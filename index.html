@@ -2823,11 +2823,12 @@
     const dom = (ev && ev.dom) || 'ap';
     const sev = (ev && ev.sev) || 1.5;
     const k = 1 + (sev - 1) * 0.35;
-    if (dom === 'eth') return { ap: -5 * k, op: -6 * k, eth: -9 * k };
-    if (dom === 'op') return { ap: -5 * k, op: -10 * k, eth: -2 * k };
-    if (dom === 'as') return { ap: -4 * k, op: -3 * k, as: -8 * k };
-    if (dom === 'fu') return { ap: -3 * k, op: -3 * k, fu: -9 * k };
-    return { ap: -9 * k, op: -5 * k, eth: -2 * k };
+    const R = function (x) { return Math.round(x * k); };
+    if (dom === 'eth') return { ap: R(-5), op: R(-6), eth: R(-9) };
+    if (dom === 'op') return { ap: R(-5), op: R(-10), eth: R(-2) };
+    if (dom === 'as') return { ap: R(-4), op: R(-3), as: R(-8) };
+    if (dom === 'fu') return { ap: R(-3), op: R(-3), fu: R(-9) };
+    return { ap: R(-9), op: R(-5), eth: R(-2) };
   }
   function checkEnd() {
     const s = state.stats;
@@ -2842,6 +2843,7 @@
   function applyDeltas(d, news, summary, opt) {
     opt = opt || {};
     const dd = normD(d);
+    Object.keys(dd).forEach(function (k) { dd[k] = Math.round(dd[k]); });
     if (state.stage === 'campus' && !opt.noScale) {
       Object.keys(dd).forEach(function (k) {
         if (dd[k] > 0) dd[k] = Math.round(dd[k] * CAMPUS_GROWTH);
