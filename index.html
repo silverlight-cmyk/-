@@ -1051,6 +1051,8 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
+    /* sticky 속보 바(약 33px)에 가리지 않도록 스크롤 여백 */
+    scroll-margin-top: 48px;
     /* 하단 탭 바(약 66px + safe-area)가 콘텐츠를 가리지 않도록 여백 확보 */
     padding-bottom: calc(72px + env(safe-area-inset-bottom));
   }
