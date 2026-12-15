@@ -1800,8 +1800,10 @@
     color: var(--text-sub);
     text-align: center;
   }
-  @media (max-width: 380px) {
-    .slot-row { grid-template-columns: 22px 1fr; }
+  /* 좁은 화면(휴대폰)에서는 슬롯 버튼을 정보 아래 줄로 내려 요약이 잘리지 않게 */
+  @media (max-width: 460px) {
+    .slot-row { grid-template-columns: 22px 1fr; row-gap: 6px; }
+    .slot-name, .slot-meta { white-space: normal; }
     .slot-no { width: 22px; height: 22px; font-size: 11px; }
     .slot-acts { grid-column: 1 / -1; max-width: none; justify-content: flex-start; margin-top: 2px; }
     .save-btn { font-size: 11px; }
