@@ -2577,7 +2577,7 @@
     if (i >= 2) return '보수';
     return '중도';
   }
-  function ideoDeltaOf(i) { return (i || 0) * 3; }
+  function ideoDeltaOf(i) { const v = i || 0; return Math.abs(v) >= 2 ? v * 3 : v; }
 
   function probOf(cfg) {
     cfg = cfg || {};
@@ -3369,7 +3369,8 @@
       ' 불출마하면 연속 실패가 1회 쌓입니다(3회 연속 시 정계 은퇴).');
     showChance('🗳️ ' + (noParty ? '본선 당선 확률' : '공천 확률 ' + nom + '% → 본선 당선 확률') + ' <strong>' + p + '%</strong>' +
       ' <span style="color:var(--text-sub)">(지지율 ' + state.stats.approval + ' · 인맥 ' + state.stats.assembly + ' · 자금 ' + state.stats.funds + ' · 정당 적합 ' + (partyFit() >= 0 ? '+' : '') + partyFit() + ' · 지역 ' + (regionFit() >= 0 ? '+' : '') + regionFit() + ' · 정책 ' + state.policyBonus + '%)</span>');
-    addChoice('🗳️ 출마한다', (noParty ? '' : '공천 ' + nom + '% 통과 후 ') + '본선 ' + p + '% · 낙선 시 연속 실패 +1', function () { runElection(kind); });
+    addChoice('<div class="row-top"><span>🗳️ 출마한다</span><span class="chance-chip ' + chanceClass(p) + '">본선 ' + p + '%</span></div>',
+      (noParty ? '무소속 출마 · ' : '공천 ' + nom + '% 통과 후 ') + '본선 ' + p + '% · 낙선 시 연속 실패 +1', function () { runElection(kind); });
     addChoice('🚫 불출마 선언', '연속 실패 +1 · 자금 +6 · 지지율 +1', passElection);
     if (state.rank === 5 && state.terms >= 3) {
       addChoice('⚖️ 당대표 경선 도전 (선거 대신)', '성공 확률 ' + leaderProb() + '% · 의원직 유지', runLeaderRace);
