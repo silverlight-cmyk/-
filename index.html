@@ -1160,7 +1160,7 @@
       <span class="pill pill-vip" id="univTierBadge">🏫 입학 확정</span>
       <h2 class="event-title" id="univResultTitle"></h2>
       <p class="event-body" id="univResultDesc" style="margin-bottom:10px;"></p>
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📚 전공을 선택하세요 (초기 능력치 + 시작 스펙)</div>
+      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📚 전공을 선택하세요 (계열 태그 + 시작 스펙 · 능력치는 0에서 시작)</div>
       <div class="choices" id="majorChoices"></div>
     </div>
 
@@ -1475,11 +1475,11 @@
   ];
 
   const MAJORS = [
-    { id: 'law', name: '⚖️ 법학 · 행정학', hint: '도덕성 +6 · 국회 +4', sp: 's_law', tags: ['law', 'admin'], bonus: { approval: 0, opinion: 0, assembly: 4, funds: 0, ethics: 6 } },
-    { id: 'pol', name: '🌐 정치외교 · 국제지역학', hint: '국회 +7 · 지지율 +3', sp: 's_english', tags: ['pol'], bonus: { approval: 3, opinion: 2, assembly: 7, funds: 0, ethics: 0 } },
-    { id: 'econ', name: '📊 경제 · 경영학', hint: '자금 +9 · 국회 +2', sp: 's_econ', tags: ['econ'], bonus: { approval: 0, opinion: 0, assembly: 2, funds: 9, ethics: 0 } },
-    { id: 'media', name: '📢 미디어 · 커뮤니케이션', hint: '지지율 +8 · 여론 +6', sp: 's_debate', tags: ['media'], bonus: { approval: 8, opinion: 6, assembly: 0, funds: 0, ethics: 1 } },
-    { id: 'admin', name: '🏙️ 행정 · 도시정책학', hint: '국회 +4 · 자금 +4', sp: 's_doc', tags: ['admin'], bonus: { approval: 2, opinion: 1, assembly: 4, funds: 4, ethics: 2 } }
+    { id: 'law', name: '⚖️ 법학 · 행정학', hint: '법조·행정 계열 · 시작 스펙 「법학 전공」', sp: 's_law', tags: ['law', 'admin'], bonus: {} },
+    { id: 'pol', name: '🌐 정치외교 · 국제지역학', hint: '정치 계열 · 시작 스펙 「국제 감각」', sp: 's_english', tags: ['pol'], bonus: {} },
+    { id: 'econ', name: '📊 경제 · 경영학', hint: '경제 계열 · 시작 스펙 「경제 분석」', sp: 's_econ', tags: ['econ'], bonus: {} },
+    { id: 'media', name: '📢 미디어 · 커뮤니케이션', hint: '미디어 계열 · 시작 스펙 「토론 능력」', sp: 's_debate', tags: ['media'], bonus: {} },
+    { id: 'admin', name: '🏙️ 행정 · 도시정책학', hint: '행정 계열 · 시작 스펙 「행정 문서」', sp: 's_doc', tags: ['admin'], bonus: {} }
   ];
 
   /* 대한민국 정당 패러디 — 상징색 · 이념 성향(진보 -, 보수 +) · 기반 */
@@ -3191,12 +3191,32 @@
     return o;
   }
   function deltaText(d, prefix) {
-    const o = normD(d);
+    const o = previewDelta(d);
     const parts = [];
     ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
       if (o[k]) parts.push(STAT_LABEL[k] + ' ' + (o[k] > 0 ? '+' : '') + o[k]);
     });
     return (prefix || '') + (parts.join(' · ') || '변동 없음');
+  }
+  /* 선택지에 미리 보여줄 때도 실제 적용되는 수치(상승폭 하향 · 군 복무 규칙)로 보여준다 */
+  function previewDelta(d) {
+    const o = normD(d);
+    Object.keys(o).forEach(function (k) { o[k] = Math.round(o[k]); });
+    Object.keys(o).forEach(function (k) {
+      o[k] = o[k] > 0 ? Math.round(o[k] * GAIN_SCALE) : Math.round(o[k] * LOSS_SCALE);
+    });
+    if (state && state.stage === 'military') {
+      Object.keys(o).forEach(function (k) {
+        if (k === 'assembly') { if (o[k] > 0) o[k] = 0; }
+        else if (o[k] > MIL_POS_CAP) o[k] = MIL_POS_CAP;
+      });
+    }
+    if (state && state.stage === 'campus') {
+      Object.keys(o).forEach(function (k) {
+        o[k] = o[k] > 0 ? Math.round(o[k] * CAMPUS_GROWTH) : Math.round(o[k] * 0.85);
+      });
+    }
+    return o;
   }
   function updateIdeo(i) {
     if (!state || !i) return;
@@ -3394,7 +3414,7 @@
   function campusGoal() {
     if (state.graduated) return '다음 목표: 정계 커리어 시작';
     if (state.leave) return '복학하면 학년이 다시 올라갑니다';
-    if (state.grade === 1) return '1학년: 기반 다지기 · 스펙은 최대 8개';
+    if (state.grade === 1) return '1학년: 기반 다지기 · 스펙은 무제한';
     if (state.grade === 2) return '2학년: 총학생회·공모전·서포터즈';
     if (state.grade === 3) return '3학년: LEET·자격증·청년위원회';
     return '4학년: 보좌진 공채·정계 입문 준비';
@@ -4202,7 +4222,7 @@
     MAJORS.forEach(function (m) {
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
-      btn.innerHTML = m.name + '<span class="choice-hint">' + m.hint + ' · 시작 스펙 「' + SPECS[m.sp].n + '」</span>';
+      btn.innerHTML = m.name + '<span class="choice-hint">' + m.hint + ' · 능력치는 0에서 시작</span>';
       btn.addEventListener('click', function () { startCampus(tier, m); });
       box.appendChild(btn);
     });
