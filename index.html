@@ -1455,24 +1455,59 @@
   }
 
   /* =========================================================
-     v5-6 · 사건 카드 씬 일러스트 배너
+     v5-6 · 사건 카드 씬 일러스트 배너 (AI 배경 이미지 scenes/*.jpg)
   ========================================================= */
   .event-scene {
     position: relative;
     margin: 0 0 10px;
     width: 100%;
-    aspect-ratio: 16 / 6.6;
+    aspect-ratio: 16 / 7;
     border-radius: 14px;
     overflow: hidden;
-    background: var(--surface-2);
+    background: linear-gradient(140deg, #0b1220 0%, #1a2740 52%, #0b1220 100%);
     border: 1px solid var(--party-line, var(--border));
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    isolation: isolate;
   }
-  .event-scene .ev-scene-svg { display: block; width: 100%; height: 100%; }
+  .event-scene .scene-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 42%;
+    user-select: none;
+    -webkit-user-drag: none;
+    animation: sceneArtIn 0.55s cubic-bezier(0.22, 0.82, 0.3, 1) both;
+  }
+  /* 하단을 살짝 가라앉혀 장면 라벨이 읽히게 + 정당 컬러 옅은 글로우 */
+  .event-scene::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, rgba(2, 6, 23, 0.8) 0%, rgba(2, 6, 23, 0.34) 19%, rgba(2, 6, 23, 0) 44%),
+      radial-gradient(135% 82% at 50% 118%, var(--party-glow, rgba(29, 78, 216, 0.18)), transparent 64%);
+  }
+  /* 안쪽 테두리 림라이트 — 파티 테마 컬러가 이미지 위에 자연스럽게 얹힌다 */
+  .event-scene::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 0 34px rgba(2, 6, 23, 0.34);
+  }
+  .event-scene[data-broken]::before {
+    background: linear-gradient(160deg, var(--party-glow, rgba(29, 78, 216, 0.2)), transparent 70%);
+  }
   .ev-scene-tag {
     position: absolute;
     left: 9px;
     bottom: 8px;
+    z-index: 3;
     padding: 3px 9px;
     border-radius: 999px;
     font-size: 10px;
@@ -1481,11 +1516,19 @@
     color: #fff;
     background: rgba(2, 6, 23, 0.62);
     border: 1px solid rgba(255, 255, 255, 0.28);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
   }
+  @keyframes sceneArtIn {
+    from { opacity: 0; transform: scale(1.05); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .event-scene .scene-img { animation: none; }
+  }
   @media (max-width: 420px) {
-    .event-scene { aspect-ratio: 16 / 6.8; border-radius: 12px; }
+    .event-scene { aspect-ratio: 16 / 7; border-radius: 12px; }
     .ev-scene-tag { font-size: 9.5px; padding: 2px 7px; }
   }
 
@@ -4710,7 +4753,7 @@
 
   /* ===== 21b_scene_art.js ===== */
   /* =========================================================
-     상황별 씬 일러스트 — 인라인 SVG (외부 URL 의존성 0, 즉시 렌더)
+     상황별 씬 일러스트 — AI 생성 배경 이미지 (scenes/*.jpg, 768×336)
      이벤트 태그·위기 여부·현재 직급/신분으로 테마를 자동 매칭한다.
   ========================================================= */
   const SCENE_LABEL = {
@@ -4723,19 +4766,40 @@
     crisis: '🚨 긴급 정치 위기 · 기자회견장',
     president: '🇰🇷 대통령 집무실',
     diplomacy: '🌐 외교 무대 · 정상회담',
-    grad: '🔬 대학원 · 법학 연구실',
+    grad: '🔬 대학원 · 법학 도서관',
     party: '🏳️ 정당 당사 · 입당식'
   };
 
-  function rep(n, fn) {
-    let s = '';
-    for (let i = 0; i < n; i++) s += fn(i);
-    return s;
-  }
-  function sceneColors() {
-    const p = state ? partyOf(state.party) : null;
-    return { pc: p ? p.color : '#1d4ed8', pc2: p ? p.accent : '#1e3a8a' };
-  }
+  /* 씬별 이미지 경로 — index.html 옆 scenes/ 폴더 (가로 768px, 16:7) */
+  const SCENE_IMG = {
+    campus: 'scenes/campus.jpg',
+    military: 'scenes/military.jpg',
+    aide: 'scenes/aide.jpg',
+    local: 'scenes/local.jpg',
+    assembly: 'scenes/assembly.jpg',
+    election: 'scenes/election.jpg',
+    crisis: 'scenes/crisis.jpg',
+    president: 'scenes/president.jpg',
+    diplomacy: 'scenes/diplomacy.jpg',
+    grad: 'scenes/grad.jpg',
+    party: 'scenes/party.jpg'
+  };
+
+  /* 이미지 대체 텍스트 (로딩 실패·스크린리더 대비) */
+  const SCENE_ALT = {
+    campus: '햇살 내리는 한국 대학 캠퍼스 광장과 시계탑',
+    military: '노을 지는 군부대 연병장과 막사',
+    aide: '밤늦은 여의도 보좌관실, 창밖의 한강 야경',
+    local: '지방의회 본회의장 반원형 좌석과 연단',
+    assembly: '국회의사당 본회의장 내부',
+    election: '밤거리 선거 유세 무대와 환호하는 군중',
+    crisis: '플래시 세례 속 긴급 기자회견장',
+    president: '태극기가 걸린 대통령 집무실',
+    diplomacy: '만국기가 걸린 국제 정상회담 회의장',
+    grad: '법학 도서관의 법전과 정의의 저울',
+    party: '정당 중앙당사 대강당과 무대 조명'
+  };
+
   /* 지금 장면에 맞는 일러스트 테마 고르기 */
   function sceneArtPick() {
     if (!state) return 'campus';
@@ -4748,10 +4812,10 @@
     if (sc === 'scout' || sc === 'partyJoin') return 'party';
     const ev = state.evId ? findEvent(state.evId) : null;
     if (ev && (sc === 'event' || sc === 'policy')) {
-      const label = String(ev.tag || '') + ' ' + String(ev.title || '');
+      const label = String(ev.tag || '') + ' ' + String(ev.title || '') + ' ' + String(ev.title_short || '');
       if (/^x/.test(String(ev.id || '')) || ev.sev >= 2 || /위기|긴급|탄핵|의혹|논란|스캔들|고발|압수수색/.test(label)) return 'crisis';
       if (/외교|정상|통상|협상|정상회담|대사|유엔/.test(label)) return 'diplomacy';
-      if (ev.dom === 'fu' && /자금|후원|회계/.test(`label`)) return 'crisis';
+      if (ev.dom === 'fu' && /자금|후원|회계/.test(label)) return 'crisis';
     }
     if (state.stage === 'campus') return 'campus';
     if (state.rank === 7) return 'president';
@@ -4761,326 +4825,24 @@
     return 'campus';
   }
 
-  const SCENE_ART = {
-    /* ① 캠퍼스 · 강의동 · 총학 */
-    campus: function (c) {
-      return '<defs>' +
-        '<linearGradient id="caSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7e0ff"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient>' +
-        '<linearGradient id="caWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e3ef"/></linearGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#caSky)"/>' +
-        '<circle cx="266" cy="26" r="15" fill="#fde68a" opacity="0.9"/>' +
-        '<ellipse cx="60" cy="24" rx="28" ry="9" fill="#ffffff" opacity="0.85"/>' +
-        '<ellipse cx="88" cy="18" rx="16" ry="7" fill="#ffffff" opacity="0.65"/>' +
-        '<rect x="0" y="106" width="320" height="26" fill="#dbeafe"/>' +
-        '<rect x="0" y="102" width="320" height="5" fill="#bfdbfe"/>' +
-        '<rect x="92" y="48" width="136" height="60" fill="url(#caWall)" stroke="#94a3b8" stroke-width="1"/>' +
-        '<polygon points="88,49 160,20 232,49" fill="' + c.pc + '" opacity="0.9"/>' +
-        '<polygon points="88,49 160,20 232,49" fill="none" stroke="rgba(15,23,42,0.16)"/>' +
-        '<circle cx="160" cy="37" r="7" fill="#fff" stroke="#64748b" stroke-width="1.2"/>' +
-        '<line x1="160" y1="37" x2="160" y2="32.5" stroke="#64748b" stroke-width="1.2"/>' +
-        '<line x1="160" y1="37" x2="163.6" y2="37" stroke="#64748b" stroke-width="1.2"/>' +
-        rep(4, function (i) { return '<rect x="' + (102 + i * 31) + '" y="57" width="18" height="21" rx="2" fill="#bfdbfe" stroke="#94a3b8" stroke-width="0.8"/>'; }) +
-        rep(4, function (i) { return '<rect x="' + (102 + i * 31) + '" y="86" width="18" height="16" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8"/>'; }) +
-        '<rect x="146" y="94" width="28" height="14" rx="2" fill="' + c.pc2 + '" opacity="0.8"/>' +
-        '<rect x="86" y="107" width="148" height="4" rx="2" fill="#94a3b8" opacity="0.45"/>' +
-        '<rect x="38" y="90" width="5" height="18" rx="2" fill="#a16207"/>' +
-        '<circle cx="40" cy="82" r="15" fill="#86efac"/><circle cx="33" cy="89" r="10" fill="#4ade80" opacity="0.9"/>' +
-        '<rect x="272" y="93" width="5" height="15" rx="2" fill="#a16207"/>' +
-        '<circle cx="274" cy="85" r="13" fill="#6ee7b7"/><circle cx="281" cy="91" r="9" fill="#34d399" opacity="0.85"/>' +
-        '<g fill="rgba(15,23,42,0.5)">' +
-        '<circle cx="126" cy="101" r="3.6"/><rect x="122" y="105" width="8" height="10" rx="3"/>' +
-        '<circle cx="138" cy="102" r="3.6"/><rect x="134" y="106" width="8" height="9" rx="3"/>' +
-        '<circle cx="196" cy="101" r="3.6"/><rect x="192" y="105" width="8" height="10" rx="3"/>' +
-        '</g>' +
-        '<rect x="212" y="70" width="3" height="40" fill="#94a3b8"/>' +
-        '<path d="M215 72 h26 v13 h-26 z" fill="' + c.pc + '"/>' +
-        '<path d="M215 72 h26 v13 h-26 z" fill="none" stroke="rgba(255,255,255,0.55)"/>';
-    },
-
-    /* ② 군 복무 · 막사 */
-    military: function (c) {
-      return '<defs>' +
-        '<linearGradient id="miSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="0.55" stop-color="#3f4a3a"/><stop offset="1" stop-color="#6b7a52"/></linearGradient>' +
-        '<radialGradient id="miBeam" cx="0.5" cy="0" r="0.8"><stop offset="0" stop-color="#fef3c7" stop-opacity="0.5"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#miSky)"/>' +
-        '<circle cx="56" cy="30" r="13" fill="#f8fafc" opacity="0.85"/>' +
-        '<circle cx="62" cy="27" r="12" fill="#3f4a3a"/>' +
-        rep(18, function (i) { return '<circle cx="' + (8 + i * 18) + '" cy="' + (10 + (i % 3) * 9) + '" r="1.1" fill="#e2e8f0" opacity="0.7"/>'; }) +
-        '<polygon points="196,0 260,0 320,132 250,132" fill="url(#miBeam)" opacity="0.55"/>' +
-        '<rect x="0" y="104" width="320" height="28" fill="#4b5540"/>' +
-        '<rect x="0" y="101" width="320" height="4" fill="#586348"/>' +
-        '<rect x="120" y="58" width="150" height="46" fill="#5c6650" stroke="#2f3a2b" stroke-width="1"/>' +
-        '<polygon points="112,58 195,36 278,58" fill="' + c.pc + '" opacity="0.85"/>' +
-        '<polygon points="112,58 195,36 278,58" fill="none" stroke="rgba(0,0,0,0.25)"/>' +
-        rep(3, function (i) { return '<rect x="' + (134 + i * 44) + '" y="70" width="20" height="16" rx="2" fill="#fde68a" opacity="0.75" stroke="#3f4a3a"/>'; }) +
-        '<rect x="146" y="88" width="18" height="16" fill="#3f4a3a" opacity="0.85"/>' +
-        rep(9, function (i) { return '<rect x="' + (12 + i * 12) + '" y="92" width="2" height="16" fill="#2f3a2b" opacity="0.8"/>'; }) +
-        '<rect x="10" y="92" width="112" height="2" fill="#2f3a2b" opacity="0.8"/>' +
-        '<rect x="10" y="104" width="112" height="2" fill="#2f3a2b" opacity="0.6"/>' +
-        '<rect x="300" y="52" width="3" height="54" fill="#94a3b8"/>' +
-        '<path d="M303 54 h-22 v14 h22 z" fill="#f8fafc"/>' +
-        '<circle cx="292" cy="61" r="5" fill="#dc2626"/><circle cx="292" cy="61" r="2.4" fill="#1d4ed8"/>' +
-        '<g fill="rgba(10,15,25,0.62)">' +
-        '<circle cx="86" cy="95" r="4"/><rect x="81" y="99" width="10" height="12" rx="3"/>' +
-        '<circle cx="104" cy="96" r="4"/><rect x="99" y="100" width="10" height="11" rx="3"/>' +
-        '<circle cx="72" cy="97" r="3.6"/><rect x="68" y="101" width="9" height="10" rx="3"/>' +
-        '</g>';
-    },
-
-    /* ③ 여의도 · 보좌관실 */
-    aide: function (c) {
-      return '<defs>' +
-        '<linearGradient id="aiWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>' +
-        '<linearGradient id="aiSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#aiWall)"/>' +
-        '<rect x="176" y="18" width="122" height="72" rx="4" fill="url(#aiSky)" stroke="#cbd5e1" stroke-width="1.5"/>' +
-        rep(5, function (i) { return '<rect x="' + (188 + i * 22) + '" y="' + (54 + (i % 3) * 6) + '" width="16" height="' + (32 - (i % 3) * 6) + '" fill="#3b82f6" opacity="0.55"/>'; }) +
-        '<rect x="214" y="34" width="10" height="52" fill="#60a5fa" opacity="0.6"/>' +
-        '<rect x="214" y="26" width="10" height="8" fill="#60a5fa" opacity="0.75"/>' +
-        rep(6, function (i) { return '<rect x="176" y="' + (20 + i * 12) + '" width="122" height="4" fill="#f8fafc" opacity="0.55"/>'; }) +
-        '<rect x="176" y="18" width="122" height="72" rx="4" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
-        '<rect x="0" y="96" width="320" height="36" fill="#cbd5e1"/>' +
-        '<rect x="0" y="92" width="320" height="6" fill="#94a3b8" opacity="0.6"/>' +
-        '<rect x="26" y="66" width="132" height="30" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>' +
-        rep(4, function (i) { return '<rect x="34" y="' + (98 + i * 4) + '" width="116" height="2" fill="#94a3b8" opacity="0.5"/>'; }) +
-        '<rect x="42" y="44" width="58" height="40" rx="3" fill="#0f172a"/>' +
-        '<rect x="46" y="48" width="50" height="32" rx="1.5" fill="#1e40af" opacity="0.9"/>' +
-        rep(3, function (i) { return '<rect x="50" y="' + (52 + i * 8) + '" width="' + (34 - i * 8) + '" height="3" fill="#bfdbfe" opacity="0.85"/>'; }) +
-        '<rect x="66" y="84" width="10" height="8" fill="#475569"/>' +
-        '<rect x="120" y="26" width="34" height="42" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>' +
-        rep(4, function (i) { return '<rect x="125" y="' + (32 + i * 8) + '" width="24" height="2" fill="#d97706" opacity="0.55"/>'; }) +
-        '<circle cx="108" cy="86" r="7" fill="#fff" stroke="#94a3b8"/>' +
-        '<path d="M104 86 h8" stroke="#94a3b8" stroke-width="1.5"/>' +
-        '<rect x="238" y="60" width="4" height="36" fill="#94a3b8"/>' +
-        '<path d="M242 62 h30 v12 h-30 z" fill="' + c.pc + '"/>' +
-        '<text x="257" y="71" font-size="7" fill="#fff" text-anchor="middle" font-family="sans-serif">' + '의원실' + '</text>' +
-        '<rect x="18" y="34" width="84" height="26" rx="3" fill="' + c.pc + '" opacity="0.16"/>' +
-        '<text x="60" y="51" font-size="8.5" fill="' + c.pc2 + '" text-anchor="middle" font-family="sans-serif">여의도 보좌관실</text>';
-    },
-
-    /* ④ 지방의회 본회의장 */
-    local: function (c) {
-      return '<defs>' +
-        '<linearGradient id="loWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>' +
-        '<linearGradient id="loStage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.pc + '"/><stop offset="1" stop-color="' + c.pc2 + '"/></linearGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#loWall)"/>' +
-        '<rect x="0" y="0" width="320" height="14" fill="#94a3b8" opacity="0.35"/>' +
-        rep(6, function (i) { return '<rect x="' + (30 + i * 44) + '" y="20" width="26" height="20" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>'; }) +
-        '<rect x="88" y="46" width="144" height="34" rx="4" fill="url(#loStage)"/>' +
-        '<text x="160" y="68" font-size="12" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="bold">본회의장</text>' +
-        rep(7, function (i) { return '<circle cx="' + (44 + i * 39) + '" cy="96" r="2" fill="#fde68a" opacity="0.85"/>'; }) +
-        '<path d="M20 132 a140 46 0 0 1 280 0 z" fill="' + c.pc + '" opacity="0.14"/>' +
-        rep(9, function (i) { return '<path d="M' + (30 + i * 33) + ' 118 a10 10 0 0 1 20 0 z" fill="#64748b" opacity="0.72"/>'; }) +
-        '<rect x="150" y="86" width="20" height="22" rx="2" fill="#475569"/>' +
-        '<circle cx="160" cy="90" r="4" fill="#f8fafc"/>' +
-        '<path d="M160 88 v-8" stroke="#334155" stroke-width="1.4"/>' +
-        '<circle cx="160" cy="78" r="2.6" fill="#1e293b"/>' +
-        '<rect x="146" y="106" width="28" height="6" rx="2" fill="#334155"/>' +
-        '<rect x="12" y="120" width="40" height="12" rx="2" fill="' + c.pc + '" opacity="0.5"/>' +
-        '<rect x="268" y="120" width="40" height="12" rx="2" fill="' + c.pc + '" opacity="0.5"/>';
-    },
-
-    /* ⑤ 국회의사당 · 본회의 · 청문회 */
-    assembly: function (c) {
-      return '<defs>' +
-        '<linearGradient id="asSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="0.6" stop-color="#1e3a8a"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>' +
-        '<linearGradient id="asBuild" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>' +
-        '<radialGradient id="asGlow" cx="0.5" cy="0.9" r="0.7"><stop offset="0" stop-color="#fde68a" stop-opacity="0.55"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#asSky)"/>' +
-        rep(20, function (i) { return '<circle cx="' + (10 + i * 16) + '" cy="' + (12 + (i % 4) * 7) + '" r="1" fill="#e2e8f0" opacity="0.6"/>'; }) +
-        '<rect x="0" y="96" width="320" height="36" fill="url(#asGlow)"/>' +
-        '<rect x="70" y="60" width="180" height="42" fill="url(#asBuild)" stroke="#94a3b8"/>' +
-        '<ellipse cx="160" cy="60" rx="52" ry="26" fill="' + c.pc + '"/>' +
-        '<ellipse cx="160" cy="60" rx="52" ry="26" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>' +
-        '<rect x="150" y="30" width="20" height="12" fill="' + c.pc2 + '"/>' +
-        '<rect x="156" y="20" width="8" height="10" fill="#f8fafc"/>' +
-        rep(8, function (i) { return '<rect x="' + (84 + i * 21) + '" y="72" width="11" height="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>'; }) +
-        rep(8, function (i) { return '<rect x="' + (84 + i * 21) + '" y="72" width="11" height="30" fill="rgba(15,23,42,0.06)"/>'; }) +
-        '<rect x="64" y="102" width="192" height="5" fill="#94a3b8" opacity="0.6"/>' +
-        '<rect x="58" y="108" width="204" height="5" fill="#94a3b8" opacity="0.5"/>' +
-        '<rect x="232" y="40" width="2.5" height="62" fill="#94a3b8"/>' +
-        '<path d="M234.5 42 h-24 v14 h24 z" fill="#f8fafc"/>' +
-        '<circle cx="222" cy="49" r="5" fill="#dc2626"/><circle cx="222" cy="49" r="2.4" fill="#1d4ed8"/>' +
-        '<rect x="40" y="44" width="60" height="16" rx="2" fill="' + c.pc + '" opacity="0.85"/>' +
-        '<text x="70" y="55" font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif">국회 본회의</text>';
-    },
-
-    /* ⑥ 선거 유세 · 개표 방송 */
-    election: function (c) {
-      return '<defs>' +
-        '<linearGradient id="elSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="0.65" stop-color="#3b82f6"/><stop offset="1" stop-color="#93c5fd"/></linearGradient>' +
-        '<radialGradient id="elSpot" cx="0.5" cy="0.15" r="0.7"><stop offset="0" stop-color="#fef9c3" stop-opacity="0.75"/><stop offset="1" stop-color="#fef9c3" stop-opacity="0"/></radialGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#elSky)"/>' +
-        '<rect width="320" height="132" fill="url(#elSpot)"/>' +
-        rep(24, function (i) { return '<circle cx="' + (6 + i * 13.5) + '" cy="' + (10 + (i % 5) * 5) + '" r="1.2" fill="#fef9c3" opacity="0.55"/>'; }) +
-        '<rect x="0" y="92" width="320" height="40" fill="#1e293b"/>' +
-        '<rect x="0" y="88" width="320" height="5" fill="' + c.pc + '"/>' +
-        '<rect x="96" y="52" width="128" height="40" rx="3" fill="#0f172a" opacity="0.9"/>' +
-        '<text x="160" y="70" font-size="15" fill="#f8fafc" text-anchor="middle" font-family="monospace" font-weight="bold">개표 51.2%</text>' +
-        '<rect x="106" y="76" width="108" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>' +
-        '<rect x="106" y="76" width="56" height="6" rx="3" fill="' + c.pc + '"/>' +
-        '<rect x="60" y="86" width="26" height="14" rx="2" fill="' + c.pc + '"/>' +
-        '<rect x="234" y="86" width="26" height="14" rx="2" fill="#f8fafc" opacity="0.85"/>' +
-        '<rect x="108" y="82" width="104" height="8" fill="#334155"/>' +
-        '<rect x="150" y="70" width="6" height="16" fill="#475569"/>' +
-        '<circle cx="153" cy="66" r="4" fill="#f8fafc" opacity="0.9"/>' +
-        rep(14, function (i) {
-          const x = 8 + i * 23;
-          const y = 96 + (i % 3) * 9;
-          return '<circle cx="' + x + '" cy="' + y + '" r="4.2" fill="rgba(15,23,42,0.55)"/>' +
-            '<rect x="' + (x - 5) + '" y="' + (y + 4) + '" width="10" height="' + (22 - (i % 3) * 3) + '" rx="3" fill="rgba(15,23,42,0.55)"/>';
-        }) +
-        rep(3, function (i) { return '<path d="M' + (30 + i * 12) + ' 88 q6 -12 12 0 z" fill="' + (i % 2 ? '#f8fafc' : c.pc) + '" opacity="0.9"/>'; }) +
-        rep(3, function (i) { return '<path d="M' + (256 + i * 12) + ' 88 q6 -12 12 0 z" fill="' + (i % 2 ? c.pc : '#f8fafc') + '" opacity="0.9"/>'; });
-    },
-
-    /* ⑦ 긴급 정치 위기 · 기자회견장 */
-    crisis: function (c) {
-      return '<defs>' +
-        '<linearGradient id="crSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0a0a"/><stop offset="0.6" stop-color="#450a0a"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>' +
-        '<radialGradient id="crFlash" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#crSky)"/>' +
-        rep(26, function (i) { return '<circle cx="' + (6 + i * 12.4) + '" cy="' + (8 + (i % 4) * 8) + '" r="1.6" fill="#fecaca" opacity="0.35"/>'; }) +
-        '<rect x="0" y="88" width="320" height="44" fill="#111827"/>' +
-        '<rect x="0" y="84" width="320" height="5" fill="#dc2626"/>' +
-        '<rect x="40" y="30" width="240" height="34" rx="3" fill="rgba(15,23,42,0.75)" stroke="#dc2626" stroke-width="1.5"/>' +
-        '<text x="160" y="52" font-size="12" fill="#fecaca" text-anchor="middle" font-family="sans-serif" font-weight="bold">긴급 기자회견 · 입장 발표</text>' +
-        '<rect x="128" y="70" width="64" height="9" rx="2" fill="#334155"/>' +
-        rep(5, function (i) { return '<rect x="' + (134 + i * 11) + '" y="64" width="3" height="8" fill="#94a3b8"/>' + '<circle cx="' + (135.5 + i * 11) + '" cy="62" r="3" fill="#1f2937" stroke="#94a3b8" stroke-width="1"/>'; }) +
-        '<circle cx="160" cy="60" r="7" fill="#475569"/>' +
-        rep(4, function (i) { return '<circle cx="' + (60 + i * 70) + '" cy="' + (26 + (i % 2) * 14) + '" r="9" fill="url(#crFlash)" opacity="0.5"/>'; }) +
-        rep(6, function (i) { const x = 26 + i * 52; return '<circle cx="' + x + '" cy="98" r="4.4" fill="rgba(226,232,240,0.35)"/><rect x="' + (x - 5) + '" y="103" width="10" height="24" rx="3" fill="rgba(226,232,240,0.3)"/>'; }) +
-        rep(3, function (i) { return '<rect x="' + (18 + i * 6) + '" y="' + (18 + i * 10) + '" width="46" height="10" rx="2" fill="#dc2626" opacity="' + (0.5 - i * 0.12) + '" transform="rotate(-12 ' + (18 + i * 6) + ' ' + (18 + i * 10) + ')"/>'; }) +
-        '<circle cx="292" cy="34" r="10" fill="#dc2626" opacity="0.85"/>' +
-        '<text x="292" y="38" font-size="10" fill="#fff" text-anchor="middle" font-family="sans-serif">!</text>';
-    },
-
-    /* ⑧ 대통령 집무실 */
-    president: function (c) {
-      return '<defs>' +
-        '<linearGradient id="prSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1b3a"/><stop offset="0.6" stop-color="#1e3a8a"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>' +
-        '<linearGradient id="prWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#dbe4ee"/></linearGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="' + '#e2e8f0' + '"/>' +
-        '<rect x="0" y="0" width="320" height="132" fill="url(#prWall)"/>' +
-        '<rect x="86" y="14" width="148" height="66" rx="4" fill="url(#prSky)" stroke="#cbd5e1" stroke-width="1.5"/>' +
-        rep(5, function (i) { return '<rect x="' + (96 + i * 28) + '" y="' + (58 + (i % 3) * 6) + '" width="18" height="' + (22 - (i % 3) * 6) + '" fill="#1e40af" opacity="0.7"/>'; }) +
-        '<rect x="188" y="38" width="12" height="42" fill="#3b82f6" opacity="0.8"/>' +
-        '<rect x="86" y="14" width="148" height="66" rx="4" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
-        '<rect x="60" y="90" width="200" height="20" rx="3" fill="#1e293b"/>' +
-        rep(3, function (i) { return '<rect x="' + (70 + i * 64) + '" y="96" width="52" height="8" rx="2" fill="#334155"/>'; }) +
-        '<rect x="246" y="52" width="3" height="40" fill="#94a3b8"/>' +
-        '<path d="M249 54 h30 v15 h-30 z" fill="#f8fafc" stroke="#94a3b8"/>' +
-        '<circle cx="264" cy="61.5" r="5" fill="#dc2626"/><circle cx="264" cy="61.5" r="2.4" fill="#1d4ed8"/>' +
-        '<rect x="34" y="54" width="3" height="38" fill="#94a3b8"/>' +
-        '<path d="M37 56 h28 v14 h-28 z" fill="' + c.pc + '"/>' +
-        '<circle cx="51" cy="63" r="4.6" fill="#fde68a" opacity="0.95"/>' +
-        '<ellipse cx="160" cy="82" rx="22" ry="7" fill="' + c.pc + '" opacity="0.25"/>' +
-        '<rect x="140" y="70" width="40" height="14" rx="2" fill="' + c.pc2 + '" opacity="0.9"/>' +
-        '<text x="160" y="80" font-size="7.5" fill="#fff" text-anchor="middle" font-family="sans-serif">대한민국</text>' +
-        '<rect x="126" y="108" width="68" height="24" fill="#0f172a" opacity="0.12"/>';
-    },
-
-    /* ⑨ 외교 · 정상회담 */
-    diplomacy: function (c) {
-      return '<defs>' +
-        '<linearGradient id="dpWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2d4a"/><stop offset="1" stop-color="#155e75"/></linearGradient>' +
-        '<radialGradient id="dpLamp" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#fef3c7" stop-opacity="0.75"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#dpWall)"/>' +
-        '<path d="M160 0 l60 46 h-120 z" fill="url(#dpLamp)"/>' +
-        rep(5, function (i) { return '<circle cx="' + (160 + (i - 2) * 26) + '" cy="' + (8 + Math.abs(i - 2) * 4) + '" r="2.4" fill="#fde68a" opacity="0.95"/>'; }) +
-        '<rect x="0" y="94" width="320" height="38" fill="#0b3b52"/>' +
-        '<ellipse cx="160" cy="94" rx="150" ry="22" fill="#1f6b8a" opacity="0.55"/>' +
-        '<rect x="40" y="84" width="240" height="12" rx="6" fill="#e2e8f0" opacity="0.9"/>' +
-        '<rect x="52" y="96" width="216" height="4" rx="2" fill="#94a3b8"/>' +
-        '<rect x="44" y="46" width="2.5" height="40" fill="#cbd5e1"/>' +
-        '<path d="M46.5 48 h24 v13 h-24 z" fill="#f8fafc"/>' +
-        '<circle cx="58.5" cy="54.5" r="4.4" fill="#dc2626"/><circle cx="58.5" cy="54.5" r="2" fill="#1d4ed8"/>' +
-        '<rect x="274" y="46" width="2.5" height="40" fill="#cbd5e1"/>' +
-        '<path d="M276.5 48 h24 v13 h-24 z" fill="' + c.pc + '"/>' +
-        '<circle cx="288.5" cy="54.5" r="4.4" fill="#f8fafc" opacity="0.9"/>' +
-        '<g fill="rgba(226,232,240,0.85)">' +
-        '<circle cx="132" cy="70" r="5.5"/><rect x="125" y="76" width="14" height="16" rx="5"/>' +
-        '<circle cx="188" cy="70" r="5.5"/><rect x="181" y="76" width="14" height="16" rx="5"/>' +
-        '</g>' +
-        '<path d="M141 78 q19 -12 38 0" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>' +
-        '<rect x="104" y="60" width="10" height="24" rx="2" fill="#0f172a" opacity="0.55"/>' +
-        '<rect x="206" y="60" width="10" height="24" rx="2" fill="#0f172a" opacity="0.55"/>' +
-        '<circle cx="160" cy="30" r="16" fill="none" stroke="#a5f3fc" stroke-width="1.4" opacity="0.8"/>' +
-        '<ellipse cx="160" cy="30" rx="7" ry="16" fill="none" stroke="#a5f3fc" stroke-width="1.2" opacity="0.7"/>' +
-        '<path d="M144 30 h32" stroke="#a5f3fc" stroke-width="1.2" opacity="0.7"/>';
-    },
-
-    /* ⑩ 대학원 · 법학 연구실 */
-    grad: function (c) {
-      return '<defs>' +
-        '<linearGradient id="grWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f0e6"/><stop offset="1" stop-color="#e6dcc8"/></linearGradient>' +
-        '<radialGradient id="grLamp" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#fde68a" stop-opacity="0.85"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#grWall)"/>' +
-        '<rect x="0" y="0" width="320" height="132" fill="url(#grLamp)"/>' +
-        rep(5, function (i) {
-          const y = 8 + i * 15;
-          return '<rect x="8" y="' + y + '" width="82" height="11" fill="#8b6f47" opacity="0.85"/>' +
-            rep(4, function (j) { return '<rect x="' + (12 + j * 19) + '" y="' + (y + 1.5) + '" width="14" height="8" rx="1" fill="' + ['#dc2626', '#1d4ed8', '#059669', '#d97706'][(i + j) % 4] + '" opacity="0.8"/>'; });
-        }) +
-        '<rect x="0" y="86" width="320" height="46" fill="#c9b896"/>' +
-        '<rect x="0" y="84" width="320" height="4" fill="#a08b63"/>' +
-        '<rect x="118" y="70" width="96" height="16" rx="2" fill="#7c5a34"/>' +
-        '<rect x="126" y="74" width="80" height="8" rx="1" fill="#f8fafc" opacity="0.9"/>' +
-        rep(3, function (i) { return '<rect x="' + (132 + i * 4) + '" y="' + (76 + i * 3) + '" width="70" height="1.6" fill="#94a3b8"/>'; }) +
-        '<rect x="238" y="56" width="4" height="34" fill="#8b6f47"/>' +
-        '<path d="M240 56 l22 -14 l6 10 z" fill="' + c.pc + '" opacity="0.9"/>' +
-        '<circle cx="262" cy="46" r="9" fill="#fde68a" opacity="0.85"/>' +
-        '<rect x="150" y="30" width="5" height="40" fill="#64748b"/>' +
-        '<path d="M152.5 26 v-6" stroke="#64748b" stroke-width="1.4"/>' +
-        '<path d="M140 48 h25" stroke="#475569" stroke-width="2" stroke-linecap="round"/>' +
-        '<path d="M140 48 a7 7 0 0 1 12.5 0 z" fill="#94a3b8"/>' +
-        '<path d="M152.5 48 a7 7 0 0 1 12.5 0 z" fill="#94a3b8"/>' +
-        '<rect x="112" y="60" width="30" height="6" rx="1" fill="#8b6f47"/>' +
-        rep(3, function (i) { return '<rect x="' + (114 + i * 9) + '" y="' + (54 - i * 3) + '" width="8" height="5" rx="1" fill="' + ['#dc2626', '#1d4ed8', '#059669'][i] + '" opacity="0.85"/>'; }) +
-        '<rect x="196" y="52" width="4" height="18" fill="#8b6f47"/>' +
-        '<rect x="186" y="70" width="24" height="4" rx="2" fill="#8b6f47"/>';
-    },
-
-    /* ⑪ 정당 당사 · 입당식 */
-    party: function (c) {
-      return '<defs>' +
-        '<linearGradient id="paSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0e7ff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>' +
-        '<linearGradient id="paWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.pc + '"/><stop offset="1" stop-color="' + c.pc2 + '"/></linearGradient>' +
-        '</defs>' +
-        '<rect width="320" height="132" fill="url(#paSky)"/>' +
-        '<rect x="0" y="98" width="320" height="34" fill="#dbe4ee"/>' +
-        '<rect x="52" y="40" width="216" height="60" rx="3" fill="url(#paWall)"/>' +
-        rep(6, function (i) { return '<rect x="' + (62 + i * 34) + '" y="52" width="22" height="24" rx="2" fill="rgba(255,255,255,0.28)"/>'; }) +
-        '<rect x="46" y="30" width="228" height="12" rx="3" fill="rgba(15,23,42,0.35)"/>' +
-        '<text x="160" y="40" font-size="8.5" fill="#f8fafc" text-anchor="middle" font-family="sans-serif" font-weight="bold">중앙당사 · 입당식</text>' +
-        '<rect x="120" y="68" width="80" height="32" rx="2" fill="rgba(15,23,42,0.35)"/>' +
-        '<circle cx="160" cy="84" r="9" fill="#f8fafc" opacity="0.9"/>' +
-        '<rect x="0" y="96" width="320" height="4" fill="rgba(15,23,42,0.25)"/>' +
-        rep(9, function (i) { const x = 18 + i * 34; return '<path d="M' + x + ' 96 q7 -18 14 0 z" fill="' + (i % 2 ? c.pc : '#f8fafc') + '" opacity="0.9"/>'; }) +
-        rep(5, function (i) { const x = 34 + i * 62; return '<circle cx="' + x + '" cy="106" r="4.6" fill="rgba(15,23,42,0.5)"/><rect x="' + (x - 6) + '" y="111" width="12" height="21" rx="4" fill="rgba(15,23,42,0.5)"/>'; }) +
-        '<rect x="20" y="18" width="70" height="14" rx="7" fill="' + c.pc + '"/>' +
-        '<text x="55" y="28" font-size="7.5" fill="#fff" text-anchor="middle" font-family="sans-serif">환영합니다</text>';
-    }
-  };
+  /* 씬 이미지가 그대로 남아 있으면 다시 그리지 않는다(깜빡임·재요청 방지) */
+  let sceneShownKey = null;
+  let sceneShownEl = null;
 
   function renderSceneBanner() {
     const box = $('eventScene');
     if (!box) return;
-    const key = sceneArtPick();
-    const colors = sceneColors();
-    const art = (SCENE_ART[key] || SCENE_ART.campus)(colors);
+    let key = sceneArtPick();
+    if (!SCENE_IMG[key]) key = 'campus';
+    if (sceneShownKey === key && sceneShownEl === box && box.getAttribute('data-scene') === key) return;
+    sceneShownKey = key;
+    sceneShownEl = box;
     box.setAttribute('data-scene', key);
-    box.innerHTML = '<svg class="ev-scene-svg" viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + art + '</svg>' +
+    /* 이미지가 없거나 로드 실패하면 어두운 그라데이션 배경 + 라벨만 남긴다 */
+    box.innerHTML =
+      '<img class="scene-img" src="' + SCENE_IMG[key] + '" alt="' + SCENE_ALT[key] + '"' +
+      ' width="768" height="336" decoding="async" draggable="false"' +
+      ' onerror="this.style.display=\'none\';this.parentNode.setAttribute(\'data-broken\',\'1\')">' +
       '<span class="ev-scene-tag">' + (SCENE_LABEL[key] || '') + '</span>';
   }
 
@@ -6423,7 +6185,7 @@
     ACTIVITIES: function () { return ACTIVITIES; },
     MIL_ACTIVITIES: function () { return MIL_ACTIVITIES; },
     LEAVE_ACTIVITIES: function () { return LEAVE_ACTIVITIES; },
-    SCENE_THEMES: function () { return Object.keys(SCENE_ART); },
+    SCENE_THEMES: function () { return Object.keys(SCENE_IMG); },
     SCENE_LABEL: function () { return SCENE_LABEL; },
     applyPartyTheme: applyPartyTheme,
     focusDelta: focusDelta,
