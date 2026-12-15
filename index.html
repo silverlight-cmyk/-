@@ -1044,13 +1044,456 @@
     .mission-item .mi-name { font-size: 12px; }
   }
 
+  /* =========================================================
+     v5-6 · 하단 고정 탭 바 + 탭 화면
+  ========================================================= */
+  #screenPlay.play-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* 하단 탭 바(약 66px + safe-area)가 콘텐츠를 가리지 않도록 여백 확보 */
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  .tab-view { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .tab-view .status-card,
+  .tab-view .profile-card { margin-bottom: 0; }
+
+  #bottomNav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    overflow: hidden;
+    background: var(--surface);
+    border-top: 2px solid var(--party, var(--primary));
+    box-shadow: 0 -10px 26px rgba(15, 23, 42, 0.16);
+    padding: 5px 4px max(8px, env(safe-area-inset-bottom));
+  }
+  .nav-btn {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 7px 2px 6px;
+    border: 0;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    cursor: pointer;
+    transition: color 0.13s ease, background 0.13s ease;
+  }
+  .nav-btn .nv-ic {
+    font-size: 18px;
+    line-height: 1;
+    filter: grayscale(1);
+    opacity: 0.55;
+    transition: filter 0.13s ease, opacity 0.13s ease, transform 0.16s ease;
+  }
+  .nav-btn .nv-tx {
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .nav-btn:active { transform: scale(0.97); }
+  .nav-btn.active {
+    color: var(--party, var(--primary));
+    background: var(--party-soft, var(--primary-soft));
+  }
+  .nav-btn.active .nv-ic { filter: none; opacity: 1; transform: translateY(-1px); }
+  .nav-btn.active::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 22%;
+    right: 22%;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+    background: var(--party, var(--primary));
+  }
+  @media (max-width: 380px) {
+    .nav-btn { font-size: 9.8px; gap: 2px; padding: 6px 1px 5px; border-radius: 9px; }
+    .nav-btn .nv-ic { font-size: 17px; }
+  }
+
+  /* 탭 화면 공통 헤더 */
+  .tab-head { margin-bottom: 6px; }
+  .tab-title { font-size: 15px; font-weight: 900; margin: 0; letter-spacing: -0.3px; }
+  .tab-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 900;
+    color: var(--party, var(--primary));
+    background: var(--party-soft, var(--primary-soft));
+    border-radius: 999px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .tab-summary { font-size: 12px; color: var(--text-sub); margin: 0 0 8px; line-height: 1.55; }
+  .tab-summary b { color: var(--text); }
+  .tab-progress {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin: 2px 0 10px;
+  }
+  .tab-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--party, var(--primary)) 0%, var(--green) 100%);
+    transition: width 0.35s ease;
+  }
+
+  /* 프로필 탭 상세 */
+  .profile-detail-card { display: flex; flex-direction: column; gap: 12px; }
+  .pd-sec + .pd-sec { border-top: 1px dashed var(--border); padding-top: 11px; }
+  .pd-title {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--party, var(--primary));
+    margin-bottom: 7px;
+    letter-spacing: -0.2px;
+  }
+  .pd-kv {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px 10px;
+    font-size: 12px;
+    align-items: baseline;
+  }
+  .pd-k { color: var(--text-sub); font-weight: 800; white-space: nowrap; }
+  .pd-v { color: var(--text); font-weight: 800; text-align: right; min-width: 0; word-break: break-all; }
+  .pd-v.good { color: var(--green); }
+  .pd-v.bad { color: var(--accent); }
+  .pd-ideo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12.5px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .pd-ideo-head span { font-family: 'JetBrains Mono', monospace; color: var(--text-sub); font-size: 11px; font-weight: 800; }
+  .pd-ideo-track { height: 11px; }
+  .pd-ideo-scale {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9.5px;
+    color: var(--text-sub);
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .pd-note { font-size: 11px; color: var(--text-sub); line-height: 1.5; margin: 8px 0 0; }
+
+  /* =========================================================
+     v5-6 · 정당 컬러 테마 — 가입 즉시 화면 전체가 당 색으로
+  ========================================================= */
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(130% 78% at 50% -12%, var(--party-glow, rgba(0, 0, 0, 0)) 0%, rgba(0, 0, 0, 0) 62%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+  /* 상단 속보 바 — 당 색으로 물들인다 */
+  .ticker {
+    background: linear-gradient(90deg, var(--party, var(--primary)) 0%, var(--ticker-bg) 62%);
+    box-shadow: 0 3px 14px var(--party-line, rgba(0, 0, 0, 0));
+  }
+  .ticker-badge { background: rgba(255, 255, 255, 0.24); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+
+  /* 카드 — 상단 포인트 보더 + 연한 당 색 그라데이션 */
+  .container .card {
+    border-top: 3px solid var(--party, var(--primary));
+    border-color: var(--party-line, var(--border));
+    border-top-color: var(--party, var(--primary));
+    background-image: linear-gradient(180deg, var(--party-glow, rgba(0, 0, 0, 0)) 0%, rgba(0, 0, 0, 0) 96px);
+  }
+  .status-card {
+    box-shadow: var(--shadow), inset 0 0 0 1px var(--party-tint, rgba(0, 0, 0, 0));
+  }
+  .status-card .status-header {
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin: 0 -2px 10px;
+    background: linear-gradient(135deg, var(--party-glow, rgba(0, 0, 0, 0)) 0%, rgba(0, 0, 0, 0) 78%);
+  }
+  .rank-icon {
+    background: var(--party, var(--primary));
+    color: #fff;
+    box-shadow: 0 6px 16px var(--party-line, rgba(0, 0, 0, 0));
+  }
+  .rank-icon * { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
+  .turn-badge {
+    background: var(--party-soft, var(--surface-2));
+    border-color: var(--party-line, var(--border));
+    color: var(--party, var(--text));
+    font-weight: 800;
+  }
+  .term-cell.active {
+    border-color: var(--party, var(--primary));
+    background: var(--party, var(--primary));
+    color: #fff;
+    font-weight: 900;
+    box-shadow: 0 5px 14px var(--party-line, rgba(0, 0, 0, 0));
+  }
+  .term-cell.active .term-ic { filter: grayscale(1) brightness(2); }
+  .policy-bar {
+    background: var(--party-soft, var(--surface-2));
+    border-color: var(--party-line, var(--border));
+    color: var(--text);
+  }
+  .policy-bar b { color: var(--party, var(--text)); }
+  .event-tag {
+    color: #fff;
+    background: var(--party, var(--primary));
+    box-shadow: 0 4px 12px var(--party-line, rgba(0, 0, 0, 0));
+    font-weight: 800;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--party, var(--primary)) 0%, var(--party-accent, var(--primary)) 100%);
+    box-shadow: 0 8px 20px var(--party-line, rgba(0, 0, 0, 0));
+  }
+  .choice-btn:hover { border-color: var(--party, var(--primary)); background: var(--party-soft, var(--primary-soft)); }
+  .outcome-box { border-left-color: var(--party, var(--primary)); }
+  .prob-box { border-color: var(--party-line, var(--border)); }
+  .modal-title { color: var(--text); }
+  .profile-card { border-left-color: var(--party, var(--primary)); }
+  .profile-title, .profile-chip.highlight, .profile-chip.party { color: var(--party, var(--primary)); }
+  .profile-chip.highlight { border-color: var(--party, var(--primary)); background: var(--party-soft, var(--primary-soft)); }
+  .profile-chip.party { border-color: var(--party, var(--primary)); background: var(--party-soft, var(--primary-soft)); }
+  .spec-more { border-color: var(--party, var(--primary)) !important; background: var(--party-soft, var(--primary-soft)) !important; color: var(--party, var(--primary)) !important; }
+  .promo-bar { border-color: var(--party, var(--primary)); background: var(--party-soft, var(--primary-soft)); }
+  .stat-delta.delta-up { color: var(--green); }
+
+  /* =========================================================
+     v5-6 · 진로 전환 연출 (챕터 오버레이 강화)
+  ========================================================= */
+  .chapter-overlay {
+    --chap-accent: #38bdf8;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    color: #fff;
+    cursor: pointer;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 58%),
+      rgba(2, 6, 23, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .chapter-overlay.open { display: flex; animation: chapFadeIn 0.28s ease forwards; }
+  .chap-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .chap-glow {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: min(82vw, 460px);
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--chap-accent) 0%, rgba(0, 0, 0, 0) 62%);
+    opacity: 0.55;
+    filter: blur(16px);
+    animation: chapGlow 2s ease-out forwards;
+  }
+  .chap-rays {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: min(200vw, 980px);
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.17) 0deg 3deg, rgba(255, 255, 255, 0) 3deg 15deg);
+    -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0) 62%);
+    mask-image: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0) 62%);
+    opacity: 0.5;
+    animation: chapSpin 11s linear infinite;
+  }
+  .chap-ring {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 118px;
+    height: 118px;
+    margin: -59px 0 0 -59px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.55);
+    opacity: 0;
+    animation: chapRing 1.9s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+  }
+  .chap-ring.r2 { animation-delay: 0.26s; border-color: var(--chap-accent); }
+  .chap-ring.r3 { animation-delay: 0.52s; }
+  .chap-confetti { position: absolute; inset: 0; overflow: hidden; }
+  .confetti-piece {
+    position: absolute;
+    top: -24px;
+    border-radius: 2px;
+    opacity: 0.95;
+    animation-name: confettiFall;
+    animation-timing-function: cubic-bezier(0.3, 0.1, 0.6, 1);
+    animation-fill-mode: forwards;
+    will-change: transform, opacity;
+  }
+  .chapter-stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 340px;
+  }
+  .chapter-overlay.open .chapter-stage { animation: chapStageIn 0.55s cubic-bezier(0.16, 0.9, 0.3, 1.15) both; }
+  .chapter-icon {
+    font-size: 64px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.5));
+    animation: chapIconIn 0.72s cubic-bezier(0.18, 0.89, 0.32, 1.28) both, chapFloat 2.8s 0.72s ease-in-out infinite;
+  }
+  .chapter-badge {
+    background: var(--chap-accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 13px;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    animation: chapBadgeIn 0.5s 0.1s both;
+  }
+  .chapter-title {
+    font-family: 'Black Han Sans', 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 30px;
+    margin: 0 0 8px;
+    line-height: 1.25;
+    text-shadow: 0 3px 26px rgba(0, 0, 0, 0.55), 0 0 34px var(--chap-accent);
+    animation: chapSlide 0.45s 0.12s both;
+  }
+  .chapter-sub {
+    font-size: 14px;
+    color: #cbd5e1;
+    max-width: 320px;
+    margin: 0 0 22px;
+    line-height: 1.5;
+    animation: chapSlide 0.45s 0.22s both;
+  }
+  .chapter-tap { font-size: 11.5px; color: #94a3b8; animation: pulseTap 1.4s infinite; }
+  .chapter-sweep {
+    position: absolute;
+    inset: -12% -40%;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(105deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0) 62%);
+    transform: translateX(-130%);
+    animation: chapSweep 1.25s 0.22s ease-out both;
+  }
+  @keyframes chapGlow {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); }
+    32% { opacity: 0.8; }
+    100% { opacity: 0.28; transform: translate(-50%, -50%) scale(1.18); }
+  }
+  @keyframes chapSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  @keyframes chapRing {
+    0% { opacity: 0.9; transform: scale(0.32); }
+    65% { opacity: 0.28; }
+    100% { opacity: 0; transform: scale(2.7); }
+  }
+  @keyframes chapStageIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes chapIconIn {
+    0% { opacity: 0; transform: scale(0.25) rotate(-14deg); }
+    60% { opacity: 1; transform: scale(1.18) rotate(4deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  @keyframes chapFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+  @keyframes chapBadgeIn {
+    0% { opacity: 0; transform: translateY(-10px) scale(0.8); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes chapSweep {
+    from { transform: translateX(-130%); }
+    to { transform: translateX(130%); }
+  }
+  @keyframes confettiFall {
+    0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 1; }
+    100% { transform: translate3d(0, 112vh, 0) rotate(760deg); opacity: 0.12; }
+  }
+
+  /* =========================================================
+     v5-6 · 사건 카드 씬 일러스트 배너
+  ========================================================= */
+  .event-scene {
+    position: relative;
+    margin: 0 0 10px;
+    width: 100%;
+    aspect-ratio: 16 / 6.6;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface-2);
+    border: 1px solid var(--party-line, var(--border));
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+  }
+  .event-scene .ev-scene-svg { display: block; width: 100%; height: 100%; }
+  .ev-scene-tag {
+    position: absolute;
+    left: 9px;
+    bottom: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+    color: #fff;
+    background: rgba(2, 6, 23, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+  @media (max-width: 420px) {
+    .event-scene { aspect-ratio: 16 / 6.8; border-radius: 12px; }
+    .ev-scene-tag { font-size: 9.5px; padding: 2px 7px; }
+  }
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v5 — 능력치 0에서 시작 · 스펙 무제한 · 미션 16종 · 정치 위기 108건 · 극악 난이도</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v5 — 대입 성적만큼 능력치 10~40 배분 · 스펙 무제한 · 미션 16종 · 정치 위기 108건 · 하단 탭 바</span>
   </div>
 
   <div class="container">
@@ -1062,28 +1505,13 @@
       </div>
       <img src="hero-taegeuk.png" alt="여의도 서바이벌 태극기 배너" class="hero-banner">
       <h1 class="title-main">여의도 서바이벌</h1>
-      <p class="subtitle">20세 새내기로 입학해 8학기를 뚫고, 청년위원 → 보좌관 → 지방의원 → 국회의원 → 당대표 → 대통령까지. 이름·성별·출신 지역을 정하고 정치 인생을 시작하세요. <strong>능력치는 0에서 시작</strong>, 스펙은 무제한, 위기는 108건.</p>
+      <p class="subtitle">20세부터 시작하는 정치 인생, 대한민국 대통령에 도전하라!</p>
 
       <button class="hero-start" id="btnStartQuiz">
-        📝 대입 정치 시사 상식 고사 응시하기
-        <small>100문항 풀에서 10문항 출제 · 문항당 10점 · 점수로 대학 결정 → 재수 가능</small>
+        정치 시뮬레이터 시작하기 - 대입시험 응시
+        <small>대입 성적이 대학과 초기 능력치(10~40)를 정합니다</small>
       </button>
 
-      <div class="update-note">
-        <p class="update-note-title">🆕 v5 업데이트 — 프로필 분리 · 무제한 스펙 · 미션 해금 · 극악 난이도</p>
-        <ul>
-          <li><strong>능력치 0에서 시작</strong>: 지지율·여론·인맥·자금·도덕성 모두 0 · 상승폭도 빡빡하게</li>
-          <li><strong>스펙 무제한</strong>: 8개 상한 폐지, 실패해도 스펙을 잃지 않음 (게이지·여론 페널티는 유지)</li>
-          <li><strong>상세 스펙 · 미션 해금</strong>: 프로필 카드에서 보유 스펙 전체와 미션 16종 달성 현황 확인</li>
-          <li><strong>극악 난이도</strong>: 보좌관·공천·국회의원·대통령 확률을 현실 수준으로 대폭 하향</li>
-          <li><strong>정치 위기 108건</strong>: 지역구 시위부터 탄핵 정국·뇌물 유혹·SNS 과거 발언까지</li>
-          <li><strong>성공 확률 %</strong>: 지지율·여론·인맥·자금·도덕성·스펙·지역·정당·정책성과로 동적 계산</li>
-          <li><strong>정당 선택 + 테마 변신</strong>: 국민의기둥·함께여는당·개혁새물결·녹색민생당·무소속</li>
-          <li><strong>엘리트 스카우트</strong>: 명문대 + 스펙 + 성향이 맞으면 정당이 먼저 제안</li>
-          <li><strong>군 복무 고증</strong>: 군대에서는 국회 인맥이 쌓이지 않습니다 (인맥 +0 · 다른 능력치도 미미)</li>
-          <li><strong>출신 지역</strong>: 전국 시(市) 선택, 실제 정치 성향에 따른 텃밭 보너스 / 험지 페널티</li>
-        </ul>
-      </div>
     </div>
 
     <!-- 2. 캐릭터 생성 -->
@@ -1093,7 +1521,8 @@
         <span class="quiz-progress" id="createAgePreview">🎂 20세</span>
       </div>
       <h2 class="event-title">정치인의 첫 프로필</h2>
-      <p class="subtitle" style="margin-bottom:14px;">이름·성별·출신 지역을 정합니다. 출신 지역의 정치 성향이 이후 모든 선거의 텃밭/험지로 작용합니다.</p>
+      <p class="subtitle" style="margin-bottom:10px;">이름·성별·출신 지역을 정합니다. 출신 지역의 정치 성향이 이후 모든 선거의 텃밭/험지로 작용합니다.</p>
+      <p class="mini-note" style="margin:0 0 14px;font-weight:800;">📝 위 시험을 바탕으로 초기 능력치(10~40)와 대학이 정해집니다.</p>
 
       <label class="field-label" for="inputName">이름</label>
       <input id="inputName" class="text-input" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="off" spellcheck="false">
@@ -1127,7 +1556,7 @@
         <span class="quiz-timer" id="quizRound">1회 응시</span>
       </div>
       <h2 class="event-title" id="quizQuestion"></h2>
-      <p class="subtitle" id="quizSub" style="margin-bottom:12px;">문항당 10점, 10문항 = 100점. 점수에 따라 합격 대학이 달라집니다.</p>
+      <p class="subtitle" id="quizSub" style="margin-bottom:12px;">문항당 10점, 10문항 = 100점. 위 시험을 바탕으로 초기 능력치(10~40)와 대학이 정해집니다.</p>
       <div class="choices" id="quizChoices"></div>
       <div id="quizFeedback" class="outcome-box hidden" style="margin-top:12px;margin-bottom:0;">
         <p class="outcome-headline" id="quizFbHead"></p>
@@ -1160,72 +1589,135 @@
       <span class="pill pill-vip" id="univTierBadge">🏫 입학 확정</span>
       <h2 class="event-title" id="univResultTitle"></h2>
       <p class="event-body" id="univResultDesc" style="margin-bottom:10px;"></p>
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📚 전공을 선택하세요 (계열 태그 + 시작 스펙 · 능력치는 0에서 시작)</div>
+      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📚 전공을 선택하세요 (계열 태그 + 시작 스펙 · 초기 능력치는 성적·대학 티어로 10~40 배분)</div>
       <div class="choices" id="majorChoices"></div>
     </div>
 
-    <!-- 6. 플레이 -->
-    <div id="screenPlay" class="hidden">
-      <!-- 독립 프로필 카드 — 핵심 프로필 1줄 + 상세 스펙/미션 해금 -->
-      <div class="card profile-card" id="profileCard">
-        <div class="profile-head">
-          <span class="profile-title">👤 정치인 프로필</span>
-          <button class="btn-secondary profile-reset" id="btnResetAsk" title="새로 시작">↺ 새로 시작</button>
-        </div>
-        <div class="profile-line" id="profileLine"></div>
-        <div class="profile-badges" id="profileBadges"></div>
-        <div class="profile-actions">
-          <button class="profile-btn" id="btnOpenSpecs" title="상세 스펙">
-            <span class="pb-ic">🏅</span><span class="pb-tx">상세 스펙</span><span class="pb-num" id="specCountBtn">0</span>
-          </button>
-          <button class="profile-btn mission" id="btnOpenMissions" title="미션 해금">
-            <span class="pb-ic">🎯</span><span class="pb-tx">미션 해금</span><span class="pb-num" id="missionCountBtn">0/0</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 현황 카드 — 이념 · 핵심 스펙 5개 · 직급/학기 · 게이지 -->
-      <div class="card status-card" id="statusCard">
-        <div class="ide-line" id="ideLine"></div>
-        <div class="spec-row" id="specRow"></div>
-        <div class="status-header">
-          <div class="rank-box">
-            <div class="rank-icon" id="rankIcon">🎓</div>
-            <div style="min-width:0;">
-              <div class="rank-name" id="rankName">1학년 1학기</div>
-              <div class="rank-sub" id="rankSub">다음 목표: 캠퍼스 기반 다지기</div>
+    <!-- 6. 플레이 — 하단 탭 바(홈·프로필·스펙·미션·도감) -->
+    <div id="screenPlay" class="play-shell hidden">
+      <!-- 🏠 홈 탭 — 이념·핵심 스펙·직급/학기·게이지·이번 분기 사건 -->
+      <div class="tab-view" id="tabHome">
+        <div class="card status-card" id="statusCard">
+          <div class="ide-line" id="ideLine"></div>
+          <div class="spec-row" id="specRow"></div>
+          <div class="status-header">
+            <div class="rank-box">
+              <div class="rank-icon" id="rankIcon">🎓</div>
+              <div style="min-width:0;">
+                <div class="rank-name" id="rankName">1학년 1학기</div>
+                <div class="rank-sub" id="rankSub">다음 목표: 캠퍼스 기반 다지기</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="turn-badge" id="turnBadge">1분기</span>
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="turn-badge" id="turnBadge">1분기</span>
-          </div>
-        </div>
-        <div class="term-strip" id="termStrip"></div>
-        <div class="stats-grid" id="statsGrid"></div>
-        <div class="policy-bar" id="policyBar"></div>
-      </div>
-
-      <div id="promoBanner" class="promo-bar hidden" style="margin-bottom:12px;">
-        <span id="promoText"></span>
-        <button class="btn-secondary" id="btnPromote" style="background:var(--primary);color:#fff;border:none;flex-shrink:0;">도전하기</button>
-      </div>
-
-      <div class="card" id="eventCard">
-        <div id="outcomeSection" class="hidden">
-          <div class="outcome-box" id="outcomeBox">
-            <p class="outcome-headline" id="outcomeHeadline"></p>
-            <p class="outcome-desc" id="outcomeDesc"></p>
-            <div class="mini-kv" id="outcomeKv"></div>
-          </div>
-          <button class="btn-primary" id="btnNextTurn">다음 분기로 →</button>
+          <div class="term-strip" id="termStrip"></div>
+          <div class="stats-grid" id="statsGrid"></div>
+          <div class="policy-bar" id="policyBar"></div>
         </div>
 
-        <div id="questionSection">
-          <div id="entryChanceBox" class="prob-box hidden"></div>
-          <span class="event-tag" id="eventTag">📌 캠퍼스 현안</span>
-          <h2 class="event-title" id="eventTitle"></h2>
-          <p class="event-body" id="eventBody"></p>
-          <div class="choices" id="choicesBox"></div>
+        <div id="promoBanner" class="promo-bar hidden">
+          <span id="promoText"></span>
+          <button class="btn-secondary" id="btnPromote" style="background:var(--primary);color:#fff;border:none;flex-shrink:0;">도전하기</button>
+        </div>
+
+        <div class="card" id="eventCard">
+          <div id="outcomeSection" class="hidden">
+            <div class="outcome-box" id="outcomeBox">
+              <p class="outcome-headline" id="outcomeHeadline"></p>
+              <p class="outcome-desc" id="outcomeDesc"></p>
+              <div class="mini-kv" id="outcomeKv"></div>
+            </div>
+            <button class="btn-primary" id="btnNextTurn">다음 분기로 →</button>
+          </div>
+
+          <div id="questionSection">
+            <div id="entryChanceBox" class="prob-box hidden"></div>
+            <div class="event-scene" id="eventScene"></div>
+            <span class="event-tag" id="eventTag">📌 캠퍼스 현안</span>
+            <h2 class="event-title" id="eventTitle"></h2>
+            <p class="event-body" id="eventBody"></p>
+            <div class="choices" id="choicesBox"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 👤 프로필 탭 — 인적사항 · 정당·지역 기반 · 이념 좌표 상세 · 통산 전적 -->
+      <div class="tab-view hidden" id="tabProfile">
+        <div class="card profile-card" id="profileCard">
+          <div class="profile-head">
+            <span class="profile-title">👤 정치인 프로필</span>
+            <button class="btn-secondary profile-reset" id="btnResetAsk" title="새로 시작">↺ 새로 시작</button>
+          </div>
+          <div class="profile-line" id="profileLine"></div>
+          <div class="profile-badges" id="profileBadges"></div>
+          <div class="profile-actions">
+            <button class="profile-btn" id="btnOpenSpecs" title="스펙 탭으로">
+              <span class="pb-ic">🏅</span><span class="pb-tx">보유 스펙</span><span class="pb-num" id="specCountBtn">0</span>
+            </button>
+            <button class="profile-btn mission" id="btnOpenMissions" title="미션 탭으로">
+              <span class="pb-ic">🎯</span><span class="pb-tx">미션 달성</span><span class="pb-num" id="missionCountBtn">0/0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card profile-detail-card" id="profileDetailCard">
+          <div class="pd-sec">
+            <div class="pd-title">🧭 이념 좌표 상세</div>
+            <div id="profileIdeo"></div>
+          </div>
+          <div class="pd-sec">
+            <div class="pd-title">🏛️ 소속 정당 · 지역 기반</div>
+            <div class="pd-kv" id="profileFit"></div>
+          </div>
+          <div class="pd-sec">
+            <div class="pd-title">🗂️ 기본 정보</div>
+            <div class="pd-kv" id="profileInfo"></div>
+          </div>
+          <div class="pd-sec">
+            <div class="pd-title">📈 통산 전적</div>
+            <div class="pd-kv" id="profileRecord"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🏅 스펙 탭 — 보유 스펙 전체 + 미획득 접이식 + 도감 진행률 -->
+      <div class="tab-view hidden" id="tabSpecs">
+        <div class="card">
+          <div class="top-actions tab-head">
+            <h3 class="tab-title">🏅 상세 스펙</h3>
+            <span class="tab-count" id="tabSpecCount">0 / 0</span>
+          </div>
+          <p class="tab-summary" id="tabSpecSummary"></p>
+          <div class="tab-progress"><div class="tab-progress-fill" id="tabSpecFill"></div></div>
+          <div class="spec-card-list" id="tabSpecList"></div>
+        </div>
+      </div>
+
+      <!-- 🎯 미션 탭 — 16종 진행바 + 달성/미달성 목록 -->
+      <div class="tab-view hidden" id="tabMissions">
+        <div class="card">
+          <div class="top-actions tab-head">
+            <h3 class="tab-title">🎯 미션 해금</h3>
+            <span class="tab-count" id="tabMissionCount">0 / 0</span>
+          </div>
+          <p class="tab-summary" id="tabMissionSummary"></p>
+          <div class="mission-progress tab-progress"><div class="mission-progress-fill" id="tabMissionFill"></div></div>
+          <div class="mission-list" id="tabMissionList"></div>
+        </div>
+      </div>
+
+      <!-- 🏆 도감 탭 — 플레이 중에도 보는 엔딩 도감 -->
+      <div class="tab-view hidden" id="tabDex">
+        <div class="card">
+          <div class="top-actions tab-head">
+            <h3 class="tab-title">🏆 엔딩 도감</h3>
+            <span class="tab-count" id="tabDexCount">0 / 0</span>
+          </div>
+          <p class="tab-summary" id="tabDexSummary"></p>
+          <div class="tab-progress"><div class="tab-progress-fill" id="tabDexFill"></div></div>
+          <div class="ending-list" id="tabDexList"></div>
         </div>
       </div>
     </div>
@@ -1244,13 +1736,43 @@
   </div>
 </div>
 
-<!-- 챕터 오버레이 -->
+<!-- 하단 고정 네비게이션 탭 바 (플레이 화면에서만 표시) -->
+<nav class="bottom-nav hidden" id="bottomNav" role="tablist" aria-label="플레이 화면 탭">
+  <button class="nav-btn active" id="btnTabHome" role="tab" aria-selected="true" aria-controls="tabHome" data-tab="home">
+    <span class="nv-ic">🏠</span><span class="nv-tx">홈</span>
+  </button>
+  <button class="nav-btn" id="btnTabProfile" role="tab" aria-selected="false" aria-controls="tabProfile" data-tab="profile">
+    <span class="nv-ic">👤</span><span class="nv-tx">프로필</span>
+  </button>
+  <button class="nav-btn" id="btnTabSpecs" role="tab" aria-selected="false" aria-controls="tabSpecs" data-tab="specs">
+    <span class="nv-ic">🏅</span><span class="nv-tx">스펙</span>
+  </button>
+  <button class="nav-btn" id="btnTabMissions" role="tab" aria-selected="false" aria-controls="tabMissions" data-tab="missions">
+    <span class="nv-ic">🎯</span><span class="nv-tx">미션</span>
+  </button>
+  <button class="nav-btn" id="btnTabDex" role="tab" aria-selected="false" aria-controls="tabDex" data-tab="dex">
+    <span class="nv-ic">🏆</span><span class="nv-tx">도감</span>
+  </button>
+</nav>
+
+<!-- 챕터 오버레이 — 진로·신분·보직이 바뀔 때마다 챕터 전환 연출 -->
 <div class="chapter-overlay" id="chapterOverlay">
-  <div class="chapter-icon" id="chapIcon">📝</div>
-  <span class="chapter-badge" id="chapBadge">CHAPTER 1</span>
-  <h2 class="chapter-title" id="chapTitle">대입 시험</h2>
-  <p class="chapter-sub" id="chapSub">정치·시사 상식으로 대학이 결정됩니다.</p>
-  <span class="chapter-tap">화면을 탭하면 계속합니다</span>
+  <div class="chap-fx" aria-hidden="true">
+    <span class="chap-glow"></span>
+    <span class="chap-rays"></span>
+    <span class="chap-ring r1"></span>
+    <span class="chap-ring r2"></span>
+    <span class="chap-ring r3"></span>
+    <span class="chap-sweep"></span>
+    <div class="chap-confetti" id="chapConfetti"></div>
+  </div>
+  <div class="chapter-stage">
+    <div class="chapter-icon" id="chapIcon">📝</div>
+    <span class="chapter-badge" id="chapBadge">CHAPTER 1</span>
+    <h2 class="chapter-title" id="chapTitle">대입 시험</h2>
+    <p class="chapter-sub" id="chapSub">정치·시사 상식으로 대학이 결정됩니다.</p>
+    <span class="chapter-tap">화면을 탭하면 계속합니다</span>
+  </div>
 </div>
 
 <!-- 상세 스펙 모달 -->
@@ -2812,13 +3334,14 @@
   const RETIRE_AGE = 75;
   const CAMPUS_GROWTH = 0.75;   /* 대학생 시기 상승폭 억제 */
   const GAIN_SCALE = 0.55;      /* 모든 상승 수치 하향 */
-  const LOSS_SCALE = 0.5;       /* 하락 수치 완만화 (0에서 시작하므로) */
+  const LOSS_SCALE = 0.5;       /* 하락 수치 완만화 */
   const DIFF_SCALE = 0.45;      /* 종합 보정 → 성공 확률 반영 계수(극악 난이도) */
   const SPEC_BASE_BONUS = 0.4;
   const ZERO_FLOOR = 2;         /* 이 값 이하면 '한계치' — 위기 경고 */
   const ZERO_LIMIT = 2;         /* 연속 2회 한계치 → 위기 엔딩 */
   const CAREER_FLOOR = 12;      /* 정계 입문 시 최소 정치 기반 */
   const MIL_POS_CAP = 2;        /* 군 복무 중 상승 상한 */
+  const DELTA_FOCUS_MAX = 3;    /* 선택지 하나가 건드리는 능력치 최대 개수 (과하지 않게 1~3개) */
 
   let state = null;
   let quizSession = null;
@@ -2843,6 +3366,10 @@
   function pickFrom(list) { return list[Math.floor(Math.random() * list.length)]; }
   function fmt(text) { return String(text == null ? '' : text).replace(/\{n\}/g, state ? state.name : '나'); }
   function calcAge() { return state ? 20 + (state.nsu || 0) + Math.floor((state.q || 0) / 4) : 20; }
+  /* 이념 좌표 → 한글 성향 라벨 (홈 요약·프로필 상세 공용) */
+  function ideoLabel(v) {
+    return v <= -35 ? '진보 성향' : v >= 35 ? '보수 성향' : v <= -10 ? '중도진보' : v >= 10 ? '중도보수' : '중도';
+  }
   function termName(n) { return n <= 1 ? '초선' : n === 2 ? '재선' : n === 3 ? '3선' : n + '선'; }
   function isMobile() { return window.innerWidth < 600; }
   function $(id) { return document.getElementById(id); }
@@ -3063,6 +3590,13 @@
       setTimeout(function () { card.classList.remove('shake'); }, 600);
     }
   }
+  /* #rrggbb → rgba(...) — 정당 색을 배경 그라데이션·보더에 바로 쓰기 위해 */
+  function hexToRgba(hex, a) {
+    const m = /^#?([0-9a-fA-F]{6})$/.exec(String(hex || '').trim());
+    if (!m) return 'rgba(29,78,216,' + a + ')';
+    const n = parseInt(m[1], 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
   function applyPartyTheme(pid, flash) {
     const root = document.documentElement;
     const p = partyOf(pid);
@@ -3070,6 +3604,9 @@
       root.style.setProperty('--party', p.color);
       root.style.setProperty('--party-soft', p.colorSoft);
       root.style.setProperty('--party-accent', p.accent);
+      root.style.setProperty('--party-glow', hexToRgba(p.color, 0.16));
+      root.style.setProperty('--party-tint', hexToRgba(p.color, 0.08));
+      root.style.setProperty('--party-line', hexToRgba(p.color, 0.42));
       root.style.setProperty('--primary', p.color);
       root.style.setProperty('--primary-soft', p.colorSoft);
       root.style.setProperty('--accent', p.accent);
@@ -3079,7 +3616,8 @@
         fxBadge(p.icon + ' ' + p.name + ' 입당 — 테마 변신!', 'gain');
       }
     } else {
-      ['--party', '--party-soft', '--party-accent', '--primary', '--primary-soft', '--accent', '--ticker-bg'].forEach(function (k) {
+      ['--party', '--party-soft', '--party-accent', '--party-glow', '--party-tint', '--party-line',
+        '--primary', '--primary-soft', '--accent', '--ticker-bg'].forEach(function (k) {
         root.style.removeProperty(k);
       });
     }
@@ -3096,13 +3634,46 @@
     const el = $('tickerText');
     if (el) el.textContent = text;
   }
-  function showChapter(icon, badge, title, sub, durationMs) {
+  /* ---------- 진로 전환 연출 (챕터 오버레이) ---------- */
+  /* 종류별 강조색 · 컨페티 개수 — 당선/취임은 화려하게, 신분 변화는 차분하게 */
+  const CHAP_KIND = {
+    chapter: { accent: '#38bdf8', pieces: 10 },
+    win: { accent: '#f59e0b', pieces: 24 },
+    career: { accent: '#a855f7', pieces: 18 },
+    party: { accent: '#1d4ed8', pieces: 16 },
+    military: { accent: '#22c55e', pieces: 12 },
+    grad: { accent: '#38bdf8', pieces: 14 }
+  };
+  function fillConfetti(box, n) {
+    if (!box) return;
+    box.innerHTML = '';
+    const colors = ['#fbbf24', '#f472b6', '#38bdf8', '#34d399', '#f87171', '#a78bfa', '#fde68a'];
+    for (let i = 0; i < n; i++) {
+      const piece = document.createElement('span');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.round(Math.random() * 100) + '%';
+      piece.style.width = (5 + Math.round(Math.random() * 5)) + 'px';
+      piece.style.height = (9 + Math.round(Math.random() * 9)) + 'px';
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDuration = (1.15 + Math.random() * 1.1).toFixed(2) + 's';
+      piece.style.animationDelay = (Math.random() * 0.55).toFixed(2) + 's';
+      box.appendChild(piece);
+    }
+  }
+  /* 아이콘 위 · 배지 · 제목 · 설명 + 빛 번짐/회전 광선/링/컨페티 (탭 또는 타이머로 닫힘) */
+  function showChapter(icon, badge, title, sub, durationMs, kind) {
     const ov = $('chapterOverlay');
     if (!ov) return;
+    const k = CHAP_KIND[kind] || CHAP_KIND.chapter;
     $('chapIcon').textContent = icon;
     $('chapBadge').textContent = badge;
     $('chapTitle').textContent = title;
     $('chapSub').textContent = sub;
+    /* className 초기화로 'open'이 빠지면서 같은 오버레이를 연속 호출해도 모션이 처음부터 다시 돈다 */
+    ov.className = 'chapter-overlay k-' + (kind || 'chapter');
+    if (ov.style && typeof ov.style.setProperty === 'function') ov.style.setProperty('--chap-accent', k.accent);
+    fillConfetti($('chapConfetti'), k.pieces);
+    void ov.offsetWidth;
     ov.classList.add('open');
     if (chapTimer) clearTimeout(chapTimer);
     chapTimer = setTimeout(function () { ov.classList.remove('open'); }, durationMs || 2200);
@@ -3113,16 +3684,59 @@
     if (b) b.textContent = String(Object.keys(ENDINGS).length);
   }
   function showScreen(name) {
+    const lower = String(name).toLowerCase();
     ['Start', 'Create', 'Quiz', 'Result', 'Major', 'Play', 'End'].forEach(function (s) {
       const el = $('screen' + s);
-      if (el) el.classList.toggle('hidden', s.toLowerCase() !== String(name).toLowerCase());
+      if (el) el.classList.toggle('hidden', s.toLowerCase() !== lower);
     });
+    /* 하단 탭 바는 플레이 화면에서만 보인다 */
+    const nav = $('bottomNav');
+    if (nav) nav.classList.toggle('hidden', lower !== 'play');
   }
 
   /* ---------- 상태 생성 · 정규화 ---------- */
-  /* 모든 게이지는 0에서 시작 — 전공·대학 보정을 능력치에 주지 않는다 */
+  /* 테스트·내부용 기본값(0). 실제 게임 시작은 대입 고사 성적·대학 티어로 initialStats()가 배분한다 */
   function baseStats() {
     return { approval: 0, opinion: 0, assembly: 0, funds: 0, ethics: 0 };
+  }
+  /* 대입 성적·대학 티어별 초기 능력치 배분 — 모든 게이지 10~40 */
+  const STAT_INIT_MIN = 10;
+  const STAT_INIT_MAX = 40;
+  const TIER_INIT_BASE = { S: 38, A: 33, B: 28, C: 23, D: 17, E: 12 };
+  const TAG_STAT_KEY = { law: 'assembly', admin: 'assembly', pol: 'approval', econ: 'funds', media: 'opinion', study: 'ethics', org: 'assembly', eth: 'ethics' };
+  function clampInitStat(v) { return Math.max(STAT_INIT_MIN, Math.min(STAT_INIT_MAX, Math.round(Number(v) || 0))); }
+  function majorStatKey(majorId) {
+    for (let i = 0; i < MAJORS.length; i++) {
+      if (MAJORS[i].id === majorId) {
+        const tags = MAJORS[i].tags || [];
+        for (let j = 0; j < tags.length; j++) if (TAG_STAT_KEY[tags[j]]) return TAG_STAT_KEY[tags[j]];
+      }
+    }
+    return null;
+  }
+  function initialStats(score, tierId, majorId) {
+    const s = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
+    const base = TIER_INIT_BASE[tierId] || TIER_INIT_BASE.E;
+    const bonus = Math.round((s - 50) * 0.06);   /* 성적 미세 보정 ±3 */
+    const avg = clampInitStat(base + bonus);
+    /* 같은 성적이면 같은 배분이 나오도록 결정론적 편차 */
+    let seed = (s + 1) * 7919 + (String(tierId || 'E').charCodeAt(0) || 69) * 31 + 17;
+    const rnd = function () { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+    const out = {};
+    STAT_DEFS.forEach(function (def) {
+      out[def.key] = clampInitStat(avg + (Math.round(rnd() * 6) - 3));
+    });
+    /* 전공 주력 능력치만 소폭 가중 (+3) */
+    const focus = majorStatKey(majorId);
+    if (focus && typeof out[focus] === 'number') out[focus] = clampInitStat(out[focus] + 3);
+    return out;
+  }
+  function statsAverage(st) {
+    const s = st || {};
+    const list = ['approval', 'opinion', 'assembly', 'funds', 'ethics'];
+    let sum = 0;
+    list.forEach(function (k) { sum += (s[k] || 0); });
+    return Math.round(sum / list.length);
   }
   function newState(mode, name, gender, region, nsu) {
     return {
@@ -3134,7 +3748,7 @@
       council: { tried: false, pres: false, pledgeId: null, stratId: null },
       scout: false, scoutParty: null,
       specs: [], ideo: 0, party: null,
-      rank: 0, terms: 0, losses: 0, strike: 0, presYears: 0, gradYears: 0, turn: 0, entryFails: 0,
+      rank: 0, terms: 0, losses: 0, wins: 0, strike: 0, presYears: 0, gradYears: 0, turn: 0, entryFails: 0,
       policyBonus: 0, policies: 0,
       univTier: 'E', univName: '새벽대학교', univLabel: '🔥 새벽대학교', univScore: 0, univBonus: 0,
       majorId: '', majorName: '',
@@ -3148,7 +3762,7 @@
   function normalizeState(s) {
     if (!s || s.v !== 5) return null;
     if (typeof s.stage !== 'string') s.stage = 'campus';
-    ['grade', 'term', 'q', 'turn', 'rank', 'terms', 'losses', 'strike', 'presYears', 'gradYears', 'entryFails', 'nsu'].forEach(function (k) {
+    ['grade', 'term', 'q', 'turn', 'rank', 'terms', 'losses', 'wins', 'strike', 'presYears', 'gradYears', 'entryFails', 'nsu'].forEach(function (k) {
       if (typeof s[k] !== 'number') s[k] = 0;
     });
     if (typeof s.ideo !== 'number') s.ideo = 0;
@@ -3176,6 +3790,41 @@
   /* ---------- 이벤트 목록 ---------- */
   const ALL_EV = [].concat(CAMPUS_EV, MIL_EV, LEAVE_EV, GRAD_EV, PARTY_EV, AIDE_EV, LOCAL_EV, METRO_EV, ASM_EV, LEADER_EV, PRES_EV);
   const ALL_CRISIS = [].concat(CRISIS_EV, CRISIS_EV_B, CRISIS_EV_C);
+
+  /* ---------- 선택지 델타 정리 — 관련 능력치만 (1~3개) ---------- */
+  /* 선택지 하나가 5개 게이지를 한꾸번에 건드리지 않게, 영향이 큰 능력치만 남긴다.
+     예) 알바 → 자금 위주 · 토론/연설 → 지지율·여론 · 도덕적 유혹 → 자금 vs 도덕성 */
+  function focusDelta(d, maxK) {
+    if (!d) return d;
+    const limit = maxK || DELTA_FOCUS_MAX;
+    const keys = Object.keys(d).filter(function (k) { return typeof d[k] === 'number' && d[k] !== 0; });
+    if (!keys.length) return d;
+    const sorted = keys.slice().sort(function (a, b) { return Math.abs(d[b]) - Math.abs(d[a]); });
+    /* 주효과(±3 이상)가 있으면 잔여 ±1은 건드리지 않은 것으로 본다 (예: 알바의 지지율 -1) */
+    const hasPrimary = sorted.some(function (k) { return Math.abs(d[k]) >= 3; });
+    const out = {};
+    sorted.slice(0, limit).forEach(function (k) {
+      if (hasPrimary && Math.abs(d[k]) <= 1) return;
+      out[k] = d[k];
+    });
+    if (!Object.keys(out).length) out[sorted[0]] = d[sorted[0]];
+    return out;
+  }
+  function focusChoiceDeltas() {
+    const fixChoice = function (ch) {
+      if (!ch || typeof ch !== 'object') return;
+      if (ch.d) ch.d = focusDelta(ch.d);
+      if (ch.df) ch.df = focusDelta(ch.df);
+      if (ch.f) ch.f = focusDelta(ch.f);
+    };
+    Object.keys(ACTIVITIES).forEach(function (g) { (ACTIVITIES[g] || []).forEach(fixChoice); });
+    LEAVE_ACTIVITIES.forEach(fixChoice);
+    MIL_ACTIVITIES.forEach(fixChoice);
+    POLICY_EV.forEach(function (ev) { (ev.ch || []).forEach(fixChoice); });
+    ALL_EV.forEach(function (ev) { (ev.ch || []).forEach(fixChoice); });
+    ALL_CRISIS.forEach(function (ev) { (ev.ch || []).forEach(fixChoice); });
+  }
+  focusChoiceDeltas();
   function findEvent(id) {
     for (let i = 0; i < ALL_EV.length; i++) if (ALL_EV[i].id === id) return ALL_EV[i];
     for (let i = 0; i < ALL_CRISIS.length; i++) if (ALL_CRISIS[i].id === id) return ALL_CRISIS[i];
@@ -3231,13 +3880,13 @@
     const sev = (ev && ev.sev) || 1.5;
     const k = 1 + (sev - 1) * 0.35;
     const R = function (x) { return Math.round(x * k); };
-    if (dom === 'eth') return { ap: R(-5), op: R(-6), eth: R(-9) };
-    if (dom === 'op') return { ap: R(-5), op: R(-10), eth: R(-2) };
-    if (dom === 'as') return { ap: R(-4), op: R(-3), as: R(-8) };
-    if (dom === 'fu') return { ap: R(-3), op: R(-3), fu: R(-9) };
-    return { ap: R(-9), op: R(-5), eth: R(-2) };
+    if (dom === 'eth') return focusDelta({ ap: R(-5), op: R(-6), eth: R(-9) });
+    if (dom === 'op') return focusDelta({ ap: R(-5), op: R(-10), eth: R(-2) });
+    if (dom === 'as') return focusDelta({ ap: R(-4), op: R(-3), as: R(-8) });
+    if (dom === 'fu') return focusDelta({ ap: R(-3), op: R(-3), fu: R(-9) });
+    return focusDelta({ ap: R(-9), op: R(-5), eth: R(-2) });
   }
-  /* ---------- 위기 엔딩 — 0에서 시작하는 게임에 맞춘 유예 규칙 ---------- */
+  /* ---------- 위기 엔딩 — 낮은 초기 능력치에 맞춘 유예 규칙 ---------- */
   /* 매 턴 경계에서 '한계치 이하' 연속 횟수를 세고, 연속 ZERO_LIMIT회면 엔딩 */
   function tickZeroStreak() {
     if (!state) return;
@@ -3462,7 +4111,7 @@
       const more = document.createElement('button');
       more.className = 'spec-pill spec-more';
       more.textContent = '+' + rest + '개';
-      more.addEventListener('click', openSpecModal);
+      more.addEventListener('click', function () { showPlayTab('specs'); });
       row.appendChild(more);
     }
   }
@@ -3512,84 +4161,161 @@
     if (el) el.textContent = String(state ? state.specs.length : 0);
   }
 
-  /* 상세 스펙 모달 — 보유 스펙 전체 + 도감 요약 */
+  /* 상세 스펙 — 모달과 🏅 스펙 탭이 같은 렌더러를 쓴다 */
   function tagEffectText(tag) {
     return '「' + (SPEC_TAG_LABEL[tag] || tag) + '」 계열 도전 성공 확률 보정 — 태그가 맞는 스펙이 많을수록 유리';
   }
-  function openSpecModal() {
-    if (!state) return;
+  function specSummaryHtml() {
     const own = rankedSpecs();
     const total = Object.keys(SPECS).length;
-    const sum = $('specModalSummary');
-    if (sum) {
-      sum.innerHTML = '보유 <b>' + state.specs.length + '개</b> · 미획득 <b>' + Math.max(0, total - own.length) + '종</b> · 전체 도감 <b>' + total + '종</b>' +
-        '<br><span style="color:var(--text-sub)">스펙은 개수 제한 없이 누적되고, 실패해도 사라지지 않습니다.</span>';
+    return '보유 <b>' + state.specs.length + '개</b> · 미획득 <b>' + Math.max(0, total - own.length) + '종</b> · 전체 도감 <b>' + total + '종</b>' +
+      '<br><span style="color:var(--text-sub)">스펙은 개수 제한 없이 누적되고, 실패해도 사라지지 않습니다.</span>';
+  }
+  function fillSpecPanel(summaryEl, listEl) {
+    if (!state) return;
+    const own = rankedSpecs();
+    if (summaryEl) summaryEl.innerHTML = specSummaryHtml();
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    if (!own.length) {
+      const empty = document.createElement('p');
+      empty.className = 'spec-empty-note';
+      empty.textContent = '아직 보유한 스펙이 없습니다. 캠퍼스 활동·시험·선거로 하나씩 쌓아보세요.';
+      listEl.appendChild(empty);
     }
-    const list = $('specCardList');
-    if (list) {
-      list.innerHTML = '';
-      if (!own.length) {
-        const empty = document.createElement('p');
-        empty.className = 'spec-empty-note';
-        empty.textContent = '아직 보유한 스펙이 없습니다. 캠퍼스 활동·시험·선거로 하나씩 쌓아보세요.';
-        list.appendChild(empty);
-      }
-      own.forEach(function (x) {
-        const card = document.createElement('div');
-        card.className = 'spec-card t' + x.sp.t;
-        card.innerHTML = '<span class="sc-ic">' + x.sp.ic + '</span>' +
-          '<span class="sc-body"><span class="sc-name">' + x.sp.n + '</span>' +
-          '<span class="sc-meta">티어 ' + x.sp.t + ' ' + (SPEC_TIER_LABEL[x.sp.t] || '') + ' · ' + (SPEC_TAG_LABEL[x.sp.tag] || x.sp.tag) + '</span>' +
-          '<span class="sc-eff">' + tagEffectText(x.sp.tag) + '</span></span>' +
-          '<span class="sc-tier">T' + x.sp.t + '</span>';
-        list.appendChild(card);
-      });
-      const left = Object.keys(SPECS).filter(function (id) { return state.specs.indexOf(id) === -1; });
-      if (left.length) {
-        const det = document.createElement('details');
-        det.className = 'spec-locked';
-        det.innerHTML = '<summary>🔒 미획득 스펙 ' + left.length + '종 보기</summary><div class="lock-list">' +
-          left.map(function (id) { return '<span class="lock-chip">' + SPECS[id].ic + ' ' + SPECS[id].n + '</span>'; }).join('') + '</div>';
-        list.appendChild(det);
-      }
+    own.forEach(function (x) {
+      const card = document.createElement('div');
+      card.className = 'spec-card t' + x.sp.t;
+      card.innerHTML = '<span class="sc-ic">' + x.sp.ic + '</span>' +
+        '<span class="sc-body"><span class="sc-name">' + x.sp.n + '</span>' +
+        '<span class="sc-meta">티어 ' + x.sp.t + ' ' + (SPEC_TIER_LABEL[x.sp.t] || '') + ' · ' + (SPEC_TAG_LABEL[x.sp.tag] || x.sp.tag) + '</span>' +
+        '<span class="sc-eff">' + tagEffectText(x.sp.tag) + '</span></span>' +
+        '<span class="sc-tier">T' + x.sp.t + '</span>';
+      listEl.appendChild(card);
+    });
+    const left = Object.keys(SPECS).filter(function (id) { return state.specs.indexOf(id) === -1; });
+    if (left.length) {
+      const det = document.createElement('details');
+      det.className = 'spec-locked';
+      det.innerHTML = '<summary>🔒 미획득 스펙 ' + left.length + '종 보기</summary><div class="lock-list">' +
+        left.map(function (id) { return '<span class="lock-chip">' + SPECS[id].ic + ' ' + SPECS[id].n + '</span>'; }).join('') + '</div>';
+      listEl.appendChild(det);
     }
+  }
+  function openSpecModal() {
+    if (!state) return;
+    fillSpecPanel($('specModalSummary'), $('specCardList'));
     $('specModal').classList.add('open');
   }
+  /* 🏅 스펙 탭 */
+  function renderSpecPanel() {
+    if (!state) return;
+    fillSpecPanel($('tabSpecSummary'), $('tabSpecList'));
+    const total = Object.keys(SPECS).length;
+    const fill = $('tabSpecFill');
+    if (fill) fill.style.width = Math.round((state.specs.length / Math.max(1, total)) * 100) + '%';
+    const cnt = $('tabSpecCount');
+    if (cnt) cnt.textContent = state.specs.length + ' / ' + total;
+    updateSpecCount();
+  }
 
-  /* 미션 해금 모달 */
-  function openMissionModal() {
+  /* 미션 해금 — 모달과 🎯 미션 탭이 같은 렌더러를 쓴다 */
+  function missionSummaryHtml() {
     const st = missionStats();
-    const sum = $('missionModalSummary');
-    if (sum) {
-      sum.innerHTML = '달성 <b>' + st.done + '</b> / 전체 <b>' + st.total + '</b> · 미션은 새 게임을 시작해도 유지됩니다.' +
-        (st.done >= st.total ? '<br><span style="color:var(--green);font-weight:800">all 미션 해금 완료!</span>' : '');
-    }
-    const fill = $('missionProgressFill');
-    if (fill) fill.style.width = Math.round((st.done / Math.max(1, st.total)) * 100) + '%';
-    const list = $('missionList');
-    if (list) {
-      list.innerHTML = '';
-      MISSIONS.forEach(function (m) {
-        const done = missionDone(m.id);
-        const item = document.createElement('div');
-        item.className = 'mission-item' + (done ? ' done' : '');
-        item.innerHTML = '<span class="mi-ic">' + m.ic + '</span>' +
-          '<span class="mi-body"><span class="mi-name">' + m.n + '</span>' +
-          '<span class="mi-desc">' + m.d + '</span></span>' +
-          '<span class="mi-state">' + (done ? '✓ 달성' : '미달성') + '</span>';
-        list.appendChild(item);
-      });
-    }
+    return '달성 <b>' + st.done + '</b> / 전체 <b>' + st.total + '</b> · 미션은 새 게임을 시작해도 유지됩니다.' +
+      (st.done >= st.total ? '<br><span style="color:var(--green);font-weight:800">all 미션 해금 완료!</span>' : '');
+  }
+  function fillMissionPanel(summaryEl, listEl, fillEl) {
+    const st = missionStats();
+    if (summaryEl) summaryEl.innerHTML = missionSummaryHtml();
+    if (fillEl) fillEl.style.width = Math.round((st.done / Math.max(1, st.total)) * 100) + '%';
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    MISSIONS.forEach(function (m) {
+      const done = missionDone(m.id);
+      const item = document.createElement('div');
+      item.className = 'mission-item' + (done ? ' done' : '');
+      item.innerHTML = '<span class="mi-ic">' + m.ic + '</span>' +
+        '<span class="mi-body"><span class="mi-name">' + m.n + '</span>' +
+        '<span class="mi-desc">' + m.d + '</span></span>' +
+        '<span class="mi-state">' + (done ? '✓ 달성' : '미달성') + '</span>';
+      listEl.appendChild(item);
+    });
+  }
+  function openMissionModal() {
+    fillMissionPanel($('missionModalSummary'), $('missionList'), $('missionProgressFill'));
     $('missionModal').classList.add('open');
+  }
+  /* 🎯 미션 탭 */
+  function renderMissionPanel() {
+    fillMissionPanel($('tabMissionSummary'), $('tabMissionList'), $('tabMissionFill'));
+    const st = missionStats();
+    const cnt = $('tabMissionCount');
+    if (cnt) cnt.textContent = st.done + ' / ' + st.total;
+    updateMissionCount();
+  }
+
+  /* 👤 프로필 탭 — 인적사항 · 정당/지역 기반 · 이념 상세 · 통산 전적 */
+  function kvRow(label, value, cls) {
+    return '<span class="pd-k">' + label + '</span><span class="pd-v' + (cls ? ' ' + cls : '') + '">' + value + '</span>';
+  }
+  function renderProfileDetail() {
+    if (!state) return;
+    const idea = $('profileIdeo'), fit = $('profileFit'), info = $('profileInfo'), rec = $('profileRecord');
+    const p = partyOf(state.party);
+    if (idea) {
+      const pct = (state.ideo + 100) / 2;
+      const dist = p ? Math.abs(state.ideo - p.ideo) : null;
+      idea.innerHTML =
+        '<div class="pd-ideo-head"><b>' + ideoLabel(state.ideo) + '</b><span>' + (state.ideo > 0 ? '+' : '') + state.ideo + ' / ±100</span></div>' +
+        '<div class="ideo-track pd-ideo-track"><div class="ideo-knob" style="left:' + pct + '%"></div></div>' +
+        '<div class="pd-ideo-scale"><span>진보 ‑100</span><span>중도 0</span><span>보수 +100</span></div>' +
+        '<p class="pd-note">' + (p
+          ? p.icon + ' ' + p.name + ' 성향(' + (p.ideo > 0 ? '+' : '') + p.ideo + ')과의 거리 <b>' + dist + '</b> · '
+          : '무소속 — 정당 성향 보정 없이 지역 민심으로만 승부합니다 · ') +
+        '선택지의 진보/보수 성향에 따라 이념 좌표가 조금씩 이동합니다.</p>';
+    }
+    if (fit) {
+      const pf = partyFit();
+      const rf = regionFit();
+      const noParty = !state.party || state.party === 'indep';
+      fit.innerHTML =
+        kvRow('소속 정당', p ? p.icon + ' ' + p.name : '⚪ 무소속') +
+        kvRow('정당 적합도', noParty ? '—' : (pf > 0 ? '+' : '') + pf, pf > 0 ? 'good' : pf < 0 ? 'bad' : '') +
+        kvRow('지역구 텃밭', rf > 0 ? '🌾 텃밭 +' + rf : rf < 0 ? '🔥 험지 ' + rf : '⚖️ 평지 0', rf > 0 ? 'good' : rf < 0 ? 'bad' : '') +
+        kvRow('출신 지역', '📍 ' + regionLabel()) +
+        kvRow('지역 지지 분포', regionSupportText());
+    }
+    if (info) {
+      info.innerHTML =
+        kvRow('이름', state.name) +
+        kvRow('나이', '만 ' + calcAge() + '세') +
+        kvRow('성별', state.gender === 'male' ? '♂ 남성' : '♀ 여성') +
+        kvRow('출신 지역', '📍 ' + regionLabel()) +
+        kvRow('출신 성향', ideoLabel((state.region && state.region.ideo) || 0)) +
+        kvRow('대학 · 전공', (state.univLabel || state.univName) + (state.majorName ? '<br>' + state.majorName : '')) +
+        kvRow('현재 신분', rankLabel());
+    }
+    if (rec) {
+      const st = missionStats();
+      rec.innerHTML =
+        kvRow('통산 전적', '🏆 ' + (state.wins || 0) + '승 · ❌ ' + state.losses + '패') +
+        kvRow('연속 실패', state.strike + '회 <span style="color:var(--text-sub);font-weight:700">(3회 시 은퇴)</span>') +
+        kvRow('의정 경력', state.terms > 0 ? termName(state.terms) + ' 의원' : '—') +
+        kvRow('경과', state.q + '분기 · ' + state.turn + '년차') +
+        kvRow('보유 스펙', state.specs.length + '개') +
+        kvRow('미션 달성', st.done + ' / ' + st.total);
+    }
+    updateSpecCount();
+    updateMissionCount();
   }
 
   function renderIdeoLine() {
     const box = $('ideLine');
     if (!box) return;
     const pct = (state.ideo + 100) / 2;
-    const label = state.ideo <= -35 ? '진보 성향' : state.ideo >= 35 ? '보수 성향' : state.ideo <= -10 ? '중도진보' : state.ideo >= 10 ? '중도보수' : '중도';
     box.innerHTML =
-      '<div class="ideo-head"><span>🧭 이념 좌표 · ' + label + '</span><span>' + (state.ideo > 0 ? '+' : '') + state.ideo + '</span></div>' +
+      '<div class="ideo-head"><span>🧭 이념 좌표 · ' + ideoLabel(state.ideo) + '</span><span>' + (state.ideo > 0 ? '+' : '') + state.ideo + '</span></div>' +
       '<div class="ideo-track"><div class="ideo-knob" style="left:' + pct + '%"></div></div>';
   }
 
@@ -3754,6 +4480,7 @@
   function renderPlay() {
     if (!state) { showScreen('start'); return; }
     showScreen('play');
+    showPlayTab('home', true);
     checkMissions();
     renderStatus();
     const outcomeOn = state.scene === 'outcome' && !!state.lastOutcome;
@@ -3789,6 +4516,7 @@
       renderScene();
     }
     renderPromo();
+    if (!outcomeOn) renderSceneBanner();
     if (!outcomeOn) focusPlayTop();
   }
   function outcomeNextLabel() {
@@ -3978,6 +4706,382 @@
     });
   }
 
+  /* ===== 21b_scene_art.js ===== */
+  /* =========================================================
+     상황별 씬 일러스트 — 인라인 SVG (외부 URL 의존성 0, 즉시 렌더)
+     이벤트 태그·위기 여부·현재 직급/신분으로 테마를 자동 매칭한다.
+  ========================================================= */
+  const SCENE_LABEL = {
+    campus: '🎓 캠퍼스 · 강의동',
+    military: '🪖 군부대 · 막사',
+    aide: '💼 여의도 · 보좌관실',
+    local: '🏛️ 지방의회 · 본회의장',
+    assembly: '🪪 국회의사당 · 본회의장',
+    election: '🗳️ 선거 유세 · 개표 방송',
+    crisis: '🚨 긴급 정치 위기 · 기자회견장',
+    president: '🇰🇷 대통령 집무실',
+    diplomacy: '🌐 외교 무대 · 정상회담',
+    grad: '🔬 대학원 · 법학 연구실',
+    party: '🏳️ 정당 당사 · 입당식'
+  };
+
+  function rep(n, fn) {
+    let s = '';
+    for (let i = 0; i < n; i++) s += fn(i);
+    return s;
+  }
+  function sceneColors() {
+    const p = state ? partyOf(state.party) : null;
+    return { pc: p ? p.color : '#1d4ed8', pc2: p ? p.accent : '#1e3a8a' };
+  }
+  /* 지금 장면에 맞는 일러스트 테마 고르기 */
+  function sceneArtPick() {
+    if (!state) return 'campus';
+    if (state.stage === 'military') return 'military';
+    if (state.stage === 'grad') return 'grad';
+    const sc = state.scene;
+    if (sc === 'enlist') return 'military';
+    if (sc === 'graduate' || sc === 'gradExit') return 'grad';
+    if (sc === 'election') return 'election';
+    if (sc === 'scout' || sc === 'partyJoin') return 'party';
+    const ev = state.evId ? findEvent(state.evId) : null;
+    if (ev && (sc === 'event' || sc === 'policy')) {
+      const label = String(ev.tag || '') + ' ' + String(ev.title || '');
+      if (/^x/.test(String(ev.id || '')) || ev.sev >= 2 || /위기|긴급|탄핵|의혹|논란|스캔들|고발|압수수색/.test(label)) return 'crisis';
+      if (/외교|정상|통상|협상|정상회담|대사|유엔/.test(label)) return 'diplomacy';
+      if (ev.dom === 'fu' && /자금|후원|회계/.test(`label`)) return 'crisis';
+    }
+    if (state.stage === 'campus') return 'campus';
+    if (state.rank === 7) return 'president';
+    if (state.rank === 6 || state.rank === 5) return 'assembly';
+    if (state.rank === 3 || state.rank === 4) return 'local';
+    if (state.rank >= 1) return 'aide';
+    return 'campus';
+  }
+
+  const SCENE_ART = {
+    /* ① 캠퍼스 · 강의동 · 총학 */
+    campus: function (c) {
+      return '<defs>' +
+        '<linearGradient id="caSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7e0ff"/><stop offset="1" stop-color="#f4f9ff"/></linearGradient>' +
+        '<linearGradient id="caWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e3ef"/></linearGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#caSky)"/>' +
+        '<circle cx="266" cy="26" r="15" fill="#fde68a" opacity="0.9"/>' +
+        '<ellipse cx="60" cy="24" rx="28" ry="9" fill="#ffffff" opacity="0.85"/>' +
+        '<ellipse cx="88" cy="18" rx="16" ry="7" fill="#ffffff" opacity="0.65"/>' +
+        '<rect x="0" y="106" width="320" height="26" fill="#dbeafe"/>' +
+        '<rect x="0" y="102" width="320" height="5" fill="#bfdbfe"/>' +
+        '<rect x="92" y="48" width="136" height="60" fill="url(#caWall)" stroke="#94a3b8" stroke-width="1"/>' +
+        '<polygon points="88,49 160,20 232,49" fill="' + c.pc + '" opacity="0.9"/>' +
+        '<polygon points="88,49 160,20 232,49" fill="none" stroke="rgba(15,23,42,0.16)"/>' +
+        '<circle cx="160" cy="37" r="7" fill="#fff" stroke="#64748b" stroke-width="1.2"/>' +
+        '<line x1="160" y1="37" x2="160" y2="32.5" stroke="#64748b" stroke-width="1.2"/>' +
+        '<line x1="160" y1="37" x2="163.6" y2="37" stroke="#64748b" stroke-width="1.2"/>' +
+        rep(4, function (i) { return '<rect x="' + (102 + i * 31) + '" y="57" width="18" height="21" rx="2" fill="#bfdbfe" stroke="#94a3b8" stroke-width="0.8"/>'; }) +
+        rep(4, function (i) { return '<rect x="' + (102 + i * 31) + '" y="86" width="18" height="16" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8"/>'; }) +
+        '<rect x="146" y="94" width="28" height="14" rx="2" fill="' + c.pc2 + '" opacity="0.8"/>' +
+        '<rect x="86" y="107" width="148" height="4" rx="2" fill="#94a3b8" opacity="0.45"/>' +
+        '<rect x="38" y="90" width="5" height="18" rx="2" fill="#a16207"/>' +
+        '<circle cx="40" cy="82" r="15" fill="#86efac"/><circle cx="33" cy="89" r="10" fill="#4ade80" opacity="0.9"/>' +
+        '<rect x="272" y="93" width="5" height="15" rx="2" fill="#a16207"/>' +
+        '<circle cx="274" cy="85" r="13" fill="#6ee7b7"/><circle cx="281" cy="91" r="9" fill="#34d399" opacity="0.85"/>' +
+        '<g fill="rgba(15,23,42,0.5)">' +
+        '<circle cx="126" cy="101" r="3.6"/><rect x="122" y="105" width="8" height="10" rx="3"/>' +
+        '<circle cx="138" cy="102" r="3.6"/><rect x="134" y="106" width="8" height="9" rx="3"/>' +
+        '<circle cx="196" cy="101" r="3.6"/><rect x="192" y="105" width="8" height="10" rx="3"/>' +
+        '</g>' +
+        '<rect x="212" y="70" width="3" height="40" fill="#94a3b8"/>' +
+        '<path d="M215 72 h26 v13 h-26 z" fill="' + c.pc + '"/>' +
+        '<path d="M215 72 h26 v13 h-26 z" fill="none" stroke="rgba(255,255,255,0.55)"/>';
+    },
+
+    /* ② 군 복무 · 막사 */
+    military: function (c) {
+      return '<defs>' +
+        '<linearGradient id="miSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e293b"/><stop offset="0.55" stop-color="#3f4a3a"/><stop offset="1" stop-color="#6b7a52"/></linearGradient>' +
+        '<radialGradient id="miBeam" cx="0.5" cy="0" r="0.8"><stop offset="0" stop-color="#fef3c7" stop-opacity="0.5"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#miSky)"/>' +
+        '<circle cx="56" cy="30" r="13" fill="#f8fafc" opacity="0.85"/>' +
+        '<circle cx="62" cy="27" r="12" fill="#3f4a3a"/>' +
+        rep(18, function (i) { return '<circle cx="' + (8 + i * 18) + '" cy="' + (10 + (i % 3) * 9) + '" r="1.1" fill="#e2e8f0" opacity="0.7"/>'; }) +
+        '<polygon points="196,0 260,0 320,132 250,132" fill="url(#miBeam)" opacity="0.55"/>' +
+        '<rect x="0" y="104" width="320" height="28" fill="#4b5540"/>' +
+        '<rect x="0" y="101" width="320" height="4" fill="#586348"/>' +
+        '<rect x="120" y="58" width="150" height="46" fill="#5c6650" stroke="#2f3a2b" stroke-width="1"/>' +
+        '<polygon points="112,58 195,36 278,58" fill="' + c.pc + '" opacity="0.85"/>' +
+        '<polygon points="112,58 195,36 278,58" fill="none" stroke="rgba(0,0,0,0.25)"/>' +
+        rep(3, function (i) { return '<rect x="' + (134 + i * 44) + '" y="70" width="20" height="16" rx="2" fill="#fde68a" opacity="0.75" stroke="#3f4a3a"/>'; }) +
+        '<rect x="146" y="88" width="18" height="16" fill="#3f4a3a" opacity="0.85"/>' +
+        rep(9, function (i) { return '<rect x="' + (12 + i * 12) + '" y="92" width="2" height="16" fill="#2f3a2b" opacity="0.8"/>'; }) +
+        '<rect x="10" y="92" width="112" height="2" fill="#2f3a2b" opacity="0.8"/>' +
+        '<rect x="10" y="104" width="112" height="2" fill="#2f3a2b" opacity="0.6"/>' +
+        '<rect x="300" y="52" width="3" height="54" fill="#94a3b8"/>' +
+        '<path d="M303 54 h-22 v14 h22 z" fill="#f8fafc"/>' +
+        '<circle cx="292" cy="61" r="5" fill="#dc2626"/><circle cx="292" cy="61" r="2.4" fill="#1d4ed8"/>' +
+        '<g fill="rgba(10,15,25,0.62)">' +
+        '<circle cx="86" cy="95" r="4"/><rect x="81" y="99" width="10" height="12" rx="3"/>' +
+        '<circle cx="104" cy="96" r="4"/><rect x="99" y="100" width="10" height="11" rx="3"/>' +
+        '<circle cx="72" cy="97" r="3.6"/><rect x="68" y="101" width="9" height="10" rx="3"/>' +
+        '</g>';
+    },
+
+    /* ③ 여의도 · 보좌관실 */
+    aide: function (c) {
+      return '<defs>' +
+        '<linearGradient id="aiWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>' +
+        '<linearGradient id="aiSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#e0f2fe"/></linearGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#aiWall)"/>' +
+        '<rect x="176" y="18" width="122" height="72" rx="4" fill="url(#aiSky)" stroke="#cbd5e1" stroke-width="1.5"/>' +
+        rep(5, function (i) { return '<rect x="' + (188 + i * 22) + '" y="' + (54 + (i % 3) * 6) + '" width="16" height="' + (32 - (i % 3) * 6) + '" fill="#3b82f6" opacity="0.55"/>'; }) +
+        '<rect x="214" y="34" width="10" height="52" fill="#60a5fa" opacity="0.6"/>' +
+        '<rect x="214" y="26" width="10" height="8" fill="#60a5fa" opacity="0.75"/>' +
+        rep(6, function (i) { return '<rect x="176" y="' + (20 + i * 12) + '" width="122" height="4" fill="#f8fafc" opacity="0.55"/>'; }) +
+        '<rect x="176" y="18" width="122" height="72" rx="4" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
+        '<rect x="0" y="96" width="320" height="36" fill="#cbd5e1"/>' +
+        '<rect x="0" y="92" width="320" height="6" fill="#94a3b8" opacity="0.6"/>' +
+        '<rect x="26" y="66" width="132" height="30" rx="3" fill="#e2e8f0" stroke="#94a3b8"/>' +
+        rep(4, function (i) { return '<rect x="34" y="' + (98 + i * 4) + '" width="116" height="2" fill="#94a3b8" opacity="0.5"/>'; }) +
+        '<rect x="42" y="44" width="58" height="40" rx="3" fill="#0f172a"/>' +
+        '<rect x="46" y="48" width="50" height="32" rx="1.5" fill="#1e40af" opacity="0.9"/>' +
+        rep(3, function (i) { return '<rect x="50" y="' + (52 + i * 8) + '" width="' + (34 - i * 8) + '" height="3" fill="#bfdbfe" opacity="0.85"/>'; }) +
+        '<rect x="66" y="84" width="10" height="8" fill="#475569"/>' +
+        '<rect x="120" y="26" width="34" height="42" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>' +
+        rep(4, function (i) { return '<rect x="125" y="' + (32 + i * 8) + '" width="24" height="2" fill="#d97706" opacity="0.55"/>'; }) +
+        '<circle cx="108" cy="86" r="7" fill="#fff" stroke="#94a3b8"/>' +
+        '<path d="M104 86 h8" stroke="#94a3b8" stroke-width="1.5"/>' +
+        '<rect x="238" y="60" width="4" height="36" fill="#94a3b8"/>' +
+        '<path d="M242 62 h30 v12 h-30 z" fill="' + c.pc + '"/>' +
+        '<text x="257" y="71" font-size="7" fill="#fff" text-anchor="middle" font-family="sans-serif">' + '의원실' + '</text>' +
+        '<rect x="18" y="34" width="84" height="26" rx="3" fill="' + c.pc + '" opacity="0.16"/>' +
+        '<text x="60" y="51" font-size="8.5" fill="' + c.pc2 + '" text-anchor="middle" font-family="sans-serif">여의도 보좌관실</text>';
+    },
+
+    /* ④ 지방의회 본회의장 */
+    local: function (c) {
+      return '<defs>' +
+        '<linearGradient id="loWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>' +
+        '<linearGradient id="loStage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.pc + '"/><stop offset="1" stop-color="' + c.pc2 + '"/></linearGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#loWall)"/>' +
+        '<rect x="0" y="0" width="320" height="14" fill="#94a3b8" opacity="0.35"/>' +
+        rep(6, function (i) { return '<rect x="' + (30 + i * 44) + '" y="20" width="26" height="20" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/>'; }) +
+        '<rect x="88" y="46" width="144" height="34" rx="4" fill="url(#loStage)"/>' +
+        '<text x="160" y="68" font-size="12" fill="#fff" text-anchor="middle" font-family="sans-serif" font-weight="bold">본회의장</text>' +
+        rep(7, function (i) { return '<circle cx="' + (44 + i * 39) + '" cy="96" r="2" fill="#fde68a" opacity="0.85"/>'; }) +
+        '<path d="M20 132 a140 46 0 0 1 280 0 z" fill="' + c.pc + '" opacity="0.14"/>' +
+        rep(9, function (i) { return '<path d="M' + (30 + i * 33) + ' 118 a10 10 0 0 1 20 0 z" fill="#64748b" opacity="0.72"/>'; }) +
+        '<rect x="150" y="86" width="20" height="22" rx="2" fill="#475569"/>' +
+        '<circle cx="160" cy="90" r="4" fill="#f8fafc"/>' +
+        '<path d="M160 88 v-8" stroke="#334155" stroke-width="1.4"/>' +
+        '<circle cx="160" cy="78" r="2.6" fill="#1e293b"/>' +
+        '<rect x="146" y="106" width="28" height="6" rx="2" fill="#334155"/>' +
+        '<rect x="12" y="120" width="40" height="12" rx="2" fill="' + c.pc + '" opacity="0.5"/>' +
+        '<rect x="268" y="120" width="40" height="12" rx="2" fill="' + c.pc + '" opacity="0.5"/>';
+    },
+
+    /* ⑤ 국회의사당 · 본회의 · 청문회 */
+    assembly: function (c) {
+      return '<defs>' +
+        '<linearGradient id="asSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="0.6" stop-color="#1e3a8a"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>' +
+        '<linearGradient id="asBuild" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#cbd5e1"/></linearGradient>' +
+        '<radialGradient id="asGlow" cx="0.5" cy="0.9" r="0.7"><stop offset="0" stop-color="#fde68a" stop-opacity="0.55"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#asSky)"/>' +
+        rep(20, function (i) { return '<circle cx="' + (10 + i * 16) + '" cy="' + (12 + (i % 4) * 7) + '" r="1" fill="#e2e8f0" opacity="0.6"/>'; }) +
+        '<rect x="0" y="96" width="320" height="36" fill="url(#asGlow)"/>' +
+        '<rect x="70" y="60" width="180" height="42" fill="url(#asBuild)" stroke="#94a3b8"/>' +
+        '<ellipse cx="160" cy="60" rx="52" ry="26" fill="' + c.pc + '"/>' +
+        '<ellipse cx="160" cy="60" rx="52" ry="26" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>' +
+        '<rect x="150" y="30" width="20" height="12" fill="' + c.pc2 + '"/>' +
+        '<rect x="156" y="20" width="8" height="10" fill="#f8fafc"/>' +
+        rep(8, function (i) { return '<rect x="' + (84 + i * 21) + '" y="72" width="11" height="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>'; }) +
+        rep(8, function (i) { return '<rect x="' + (84 + i * 21) + '" y="72" width="11" height="30" fill="rgba(15,23,42,0.06)"/>'; }) +
+        '<rect x="64" y="102" width="192" height="5" fill="#94a3b8" opacity="0.6"/>' +
+        '<rect x="58" y="108" width="204" height="5" fill="#94a3b8" opacity="0.5"/>' +
+        '<rect x="232" y="40" width="2.5" height="62" fill="#94a3b8"/>' +
+        '<path d="M234.5 42 h-24 v14 h24 z" fill="#f8fafc"/>' +
+        '<circle cx="222" cy="49" r="5" fill="#dc2626"/><circle cx="222" cy="49" r="2.4" fill="#1d4ed8"/>' +
+        '<rect x="40" y="44" width="60" height="16" rx="2" fill="' + c.pc + '" opacity="0.85"/>' +
+        '<text x="70" y="55" font-size="8" fill="#fff" text-anchor="middle" font-family="sans-serif">국회 본회의</text>';
+    },
+
+    /* ⑥ 선거 유세 · 개표 방송 */
+    election: function (c) {
+      return '<defs>' +
+        '<linearGradient id="elSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="0.65" stop-color="#3b82f6"/><stop offset="1" stop-color="#93c5fd"/></linearGradient>' +
+        '<radialGradient id="elSpot" cx="0.5" cy="0.15" r="0.7"><stop offset="0" stop-color="#fef9c3" stop-opacity="0.75"/><stop offset="1" stop-color="#fef9c3" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#elSky)"/>' +
+        '<rect width="320" height="132" fill="url(#elSpot)"/>' +
+        rep(24, function (i) { return '<circle cx="' + (6 + i * 13.5) + '" cy="' + (10 + (i % 5) * 5) + '" r="1.2" fill="#fef9c3" opacity="0.55"/>'; }) +
+        '<rect x="0" y="92" width="320" height="40" fill="#1e293b"/>' +
+        '<rect x="0" y="88" width="320" height="5" fill="' + c.pc + '"/>' +
+        '<rect x="96" y="52" width="128" height="40" rx="3" fill="#0f172a" opacity="0.9"/>' +
+        '<text x="160" y="70" font-size="15" fill="#f8fafc" text-anchor="middle" font-family="monospace" font-weight="bold">개표 51.2%</text>' +
+        '<rect x="106" y="76" width="108" height="6" rx="3" fill="rgba(255,255,255,0.18)"/>' +
+        '<rect x="106" y="76" width="56" height="6" rx="3" fill="' + c.pc + '"/>' +
+        '<rect x="60" y="86" width="26" height="14" rx="2" fill="' + c.pc + '"/>' +
+        '<rect x="234" y="86" width="26" height="14" rx="2" fill="#f8fafc" opacity="0.85"/>' +
+        '<rect x="108" y="82" width="104" height="8" fill="#334155"/>' +
+        '<rect x="150" y="70" width="6" height="16" fill="#475569"/>' +
+        '<circle cx="153" cy="66" r="4" fill="#f8fafc" opacity="0.9"/>' +
+        rep(14, function (i) {
+          const x = 8 + i * 23;
+          const y = 96 + (i % 3) * 9;
+          return '<circle cx="' + x + '" cy="' + y + '" r="4.2" fill="rgba(15,23,42,0.55)"/>' +
+            '<rect x="' + (x - 5) + '" y="' + (y + 4) + '" width="10" height="' + (22 - (i % 3) * 3) + '" rx="3" fill="rgba(15,23,42,0.55)"/>';
+        }) +
+        rep(3, function (i) { return '<path d="M' + (30 + i * 12) + ' 88 q6 -12 12 0 z" fill="' + (i % 2 ? '#f8fafc' : c.pc) + '" opacity="0.9"/>'; }) +
+        rep(3, function (i) { return '<path d="M' + (256 + i * 12) + ' 88 q6 -12 12 0 z" fill="' + (i % 2 ? c.pc : '#f8fafc') + '" opacity="0.9"/>'; });
+    },
+
+    /* ⑦ 긴급 정치 위기 · 기자회견장 */
+    crisis: function (c) {
+      return '<defs>' +
+        '<linearGradient id="crSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0a0a"/><stop offset="0.6" stop-color="#450a0a"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>' +
+        '<radialGradient id="crFlash" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#crSky)"/>' +
+        rep(26, function (i) { return '<circle cx="' + (6 + i * 12.4) + '" cy="' + (8 + (i % 4) * 8) + '" r="1.6" fill="#fecaca" opacity="0.35"/>'; }) +
+        '<rect x="0" y="88" width="320" height="44" fill="#111827"/>' +
+        '<rect x="0" y="84" width="320" height="5" fill="#dc2626"/>' +
+        '<rect x="40" y="30" width="240" height="34" rx="3" fill="rgba(15,23,42,0.75)" stroke="#dc2626" stroke-width="1.5"/>' +
+        '<text x="160" y="52" font-size="12" fill="#fecaca" text-anchor="middle" font-family="sans-serif" font-weight="bold">긴급 기자회견 · 입장 발표</text>' +
+        '<rect x="128" y="70" width="64" height="9" rx="2" fill="#334155"/>' +
+        rep(5, function (i) { return '<rect x="' + (134 + i * 11) + '" y="64" width="3" height="8" fill="#94a3b8"/>' + '<circle cx="' + (135.5 + i * 11) + '" cy="62" r="3" fill="#1f2937" stroke="#94a3b8" stroke-width="1"/>'; }) +
+        '<circle cx="160" cy="60" r="7" fill="#475569"/>' +
+        rep(4, function (i) { return '<circle cx="' + (60 + i * 70) + '" cy="' + (26 + (i % 2) * 14) + '" r="9" fill="url(#crFlash)" opacity="0.5"/>'; }) +
+        rep(6, function (i) { const x = 26 + i * 52; return '<circle cx="' + x + '" cy="98" r="4.4" fill="rgba(226,232,240,0.35)"/><rect x="' + (x - 5) + '" y="103" width="10" height="24" rx="3" fill="rgba(226,232,240,0.3)"/>'; }) +
+        rep(3, function (i) { return '<rect x="' + (18 + i * 6) + '" y="' + (18 + i * 10) + '" width="46" height="10" rx="2" fill="#dc2626" opacity="' + (0.5 - i * 0.12) + '" transform="rotate(-12 ' + (18 + i * 6) + ' ' + (18 + i * 10) + ')"/>'; }) +
+        '<circle cx="292" cy="34" r="10" fill="#dc2626" opacity="0.85"/>' +
+        '<text x="292" y="38" font-size="10" fill="#fff" text-anchor="middle" font-family="sans-serif">!</text>';
+    },
+
+    /* ⑧ 대통령 집무실 */
+    president: function (c) {
+      return '<defs>' +
+        '<linearGradient id="prSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1b3a"/><stop offset="0.6" stop-color="#1e3a8a"/><stop offset="1" stop-color="#60a5fa"/></linearGradient>' +
+        '<linearGradient id="prWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#dbe4ee"/></linearGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="' + '#e2e8f0' + '"/>' +
+        '<rect x="0" y="0" width="320" height="132" fill="url(#prWall)"/>' +
+        '<rect x="86" y="14" width="148" height="66" rx="4" fill="url(#prSky)" stroke="#cbd5e1" stroke-width="1.5"/>' +
+        rep(5, function (i) { return '<rect x="' + (96 + i * 28) + '" y="' + (58 + (i % 3) * 6) + '" width="18" height="' + (22 - (i % 3) * 6) + '" fill="#1e40af" opacity="0.7"/>'; }) +
+        '<rect x="188" y="38" width="12" height="42" fill="#3b82f6" opacity="0.8"/>' +
+        '<rect x="86" y="14" width="148" height="66" rx="4" fill="none" stroke="#94a3b8" stroke-width="2"/>' +
+        '<rect x="60" y="90" width="200" height="20" rx="3" fill="#1e293b"/>' +
+        rep(3, function (i) { return '<rect x="' + (70 + i * 64) + '" y="96" width="52" height="8" rx="2" fill="#334155"/>'; }) +
+        '<rect x="246" y="52" width="3" height="40" fill="#94a3b8"/>' +
+        '<path d="M249 54 h30 v15 h-30 z" fill="#f8fafc" stroke="#94a3b8"/>' +
+        '<circle cx="264" cy="61.5" r="5" fill="#dc2626"/><circle cx="264" cy="61.5" r="2.4" fill="#1d4ed8"/>' +
+        '<rect x="34" y="54" width="3" height="38" fill="#94a3b8"/>' +
+        '<path d="M37 56 h28 v14 h-28 z" fill="' + c.pc + '"/>' +
+        '<circle cx="51" cy="63" r="4.6" fill="#fde68a" opacity="0.95"/>' +
+        '<ellipse cx="160" cy="82" rx="22" ry="7" fill="' + c.pc + '" opacity="0.25"/>' +
+        '<rect x="140" y="70" width="40" height="14" rx="2" fill="' + c.pc2 + '" opacity="0.9"/>' +
+        '<text x="160" y="80" font-size="7.5" fill="#fff" text-anchor="middle" font-family="sans-serif">대한민국</text>' +
+        '<rect x="126" y="108" width="68" height="24" fill="#0f172a" opacity="0.12"/>';
+    },
+
+    /* ⑨ 외교 · 정상회담 */
+    diplomacy: function (c) {
+      return '<defs>' +
+        '<linearGradient id="dpWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2d4a"/><stop offset="1" stop-color="#155e75"/></linearGradient>' +
+        '<radialGradient id="dpLamp" cx="0.5" cy="0" r="1"><stop offset="0" stop-color="#fef3c7" stop-opacity="0.75"/><stop offset="1" stop-color="#fef3c7" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#dpWall)"/>' +
+        '<path d="M160 0 l60 46 h-120 z" fill="url(#dpLamp)"/>' +
+        rep(5, function (i) { return '<circle cx="' + (160 + (i - 2) * 26) + '" cy="' + (8 + Math.abs(i - 2) * 4) + '" r="2.4" fill="#fde68a" opacity="0.95"/>'; }) +
+        '<rect x="0" y="94" width="320" height="38" fill="#0b3b52"/>' +
+        '<ellipse cx="160" cy="94" rx="150" ry="22" fill="#1f6b8a" opacity="0.55"/>' +
+        '<rect x="40" y="84" width="240" height="12" rx="6" fill="#e2e8f0" opacity="0.9"/>' +
+        '<rect x="52" y="96" width="216" height="4" rx="2" fill="#94a3b8"/>' +
+        '<rect x="44" y="46" width="2.5" height="40" fill="#cbd5e1"/>' +
+        '<path d="M46.5 48 h24 v13 h-24 z" fill="#f8fafc"/>' +
+        '<circle cx="58.5" cy="54.5" r="4.4" fill="#dc2626"/><circle cx="58.5" cy="54.5" r="2" fill="#1d4ed8"/>' +
+        '<rect x="274" y="46" width="2.5" height="40" fill="#cbd5e1"/>' +
+        '<path d="M276.5 48 h24 v13 h-24 z" fill="' + c.pc + '"/>' +
+        '<circle cx="288.5" cy="54.5" r="4.4" fill="#f8fafc" opacity="0.9"/>' +
+        '<g fill="rgba(226,232,240,0.85)">' +
+        '<circle cx="132" cy="70" r="5.5"/><rect x="125" y="76" width="14" height="16" rx="5"/>' +
+        '<circle cx="188" cy="70" r="5.5"/><rect x="181" y="76" width="14" height="16" rx="5"/>' +
+        '</g>' +
+        '<path d="M141 78 q19 -12 38 0" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>' +
+        '<rect x="104" y="60" width="10" height="24" rx="2" fill="#0f172a" opacity="0.55"/>' +
+        '<rect x="206" y="60" width="10" height="24" rx="2" fill="#0f172a" opacity="0.55"/>' +
+        '<circle cx="160" cy="30" r="16" fill="none" stroke="#a5f3fc" stroke-width="1.4" opacity="0.8"/>' +
+        '<ellipse cx="160" cy="30" rx="7" ry="16" fill="none" stroke="#a5f3fc" stroke-width="1.2" opacity="0.7"/>' +
+        '<path d="M144 30 h32" stroke="#a5f3fc" stroke-width="1.2" opacity="0.7"/>';
+    },
+
+    /* ⑩ 대학원 · 법학 연구실 */
+    grad: function (c) {
+      return '<defs>' +
+        '<linearGradient id="grWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f0e6"/><stop offset="1" stop-color="#e6dcc8"/></linearGradient>' +
+        '<radialGradient id="grLamp" cx="0.5" cy="0.2" r="0.8"><stop offset="0" stop-color="#fde68a" stop-opacity="0.85"/><stop offset="1" stop-color="#fde68a" stop-opacity="0"/></radialGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#grWall)"/>' +
+        '<rect x="0" y="0" width="320" height="132" fill="url(#grLamp)"/>' +
+        rep(5, function (i) {
+          const y = 8 + i * 15;
+          return '<rect x="8" y="' + y + '" width="82" height="11" fill="#8b6f47" opacity="0.85"/>' +
+            rep(4, function (j) { return '<rect x="' + (12 + j * 19) + '" y="' + (y + 1.5) + '" width="14" height="8" rx="1" fill="' + ['#dc2626', '#1d4ed8', '#059669', '#d97706'][(i + j) % 4] + '" opacity="0.8"/>'; });
+        }) +
+        '<rect x="0" y="86" width="320" height="46" fill="#c9b896"/>' +
+        '<rect x="0" y="84" width="320" height="4" fill="#a08b63"/>' +
+        '<rect x="118" y="70" width="96" height="16" rx="2" fill="#7c5a34"/>' +
+        '<rect x="126" y="74" width="80" height="8" rx="1" fill="#f8fafc" opacity="0.9"/>' +
+        rep(3, function (i) { return '<rect x="' + (132 + i * 4) + '" y="' + (76 + i * 3) + '" width="70" height="1.6" fill="#94a3b8"/>'; }) +
+        '<rect x="238" y="56" width="4" height="34" fill="#8b6f47"/>' +
+        '<path d="M240 56 l22 -14 l6 10 z" fill="' + c.pc + '" opacity="0.9"/>' +
+        '<circle cx="262" cy="46" r="9" fill="#fde68a" opacity="0.85"/>' +
+        '<rect x="150" y="30" width="5" height="40" fill="#64748b"/>' +
+        '<path d="M152.5 26 v-6" stroke="#64748b" stroke-width="1.4"/>' +
+        '<path d="M140 48 h25" stroke="#475569" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M140 48 a7 7 0 0 1 12.5 0 z" fill="#94a3b8"/>' +
+        '<path d="M152.5 48 a7 7 0 0 1 12.5 0 z" fill="#94a3b8"/>' +
+        '<rect x="112" y="60" width="30" height="6" rx="1" fill="#8b6f47"/>' +
+        rep(3, function (i) { return '<rect x="' + (114 + i * 9) + '" y="' + (54 - i * 3) + '" width="8" height="5" rx="1" fill="' + ['#dc2626', '#1d4ed8', '#059669'][i] + '" opacity="0.85"/>'; }) +
+        '<rect x="196" y="52" width="4" height="18" fill="#8b6f47"/>' +
+        '<rect x="186" y="70" width="24" height="4" rx="2" fill="#8b6f47"/>';
+    },
+
+    /* ⑪ 정당 당사 · 입당식 */
+    party: function (c) {
+      return '<defs>' +
+        '<linearGradient id="paSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0e7ff"/><stop offset="1" stop-color="#f8fafc"/></linearGradient>' +
+        '<linearGradient id="paWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + c.pc + '"/><stop offset="1" stop-color="' + c.pc2 + '"/></linearGradient>' +
+        '</defs>' +
+        '<rect width="320" height="132" fill="url(#paSky)"/>' +
+        '<rect x="0" y="98" width="320" height="34" fill="#dbe4ee"/>' +
+        '<rect x="52" y="40" width="216" height="60" rx="3" fill="url(#paWall)"/>' +
+        rep(6, function (i) { return '<rect x="' + (62 + i * 34) + '" y="52" width="22" height="24" rx="2" fill="rgba(255,255,255,0.28)"/>'; }) +
+        '<rect x="46" y="30" width="228" height="12" rx="3" fill="rgba(15,23,42,0.35)"/>' +
+        '<text x="160" y="40" font-size="8.5" fill="#f8fafc" text-anchor="middle" font-family="sans-serif" font-weight="bold">중앙당사 · 입당식</text>' +
+        '<rect x="120" y="68" width="80" height="32" rx="2" fill="rgba(15,23,42,0.35)"/>' +
+        '<circle cx="160" cy="84" r="9" fill="#f8fafc" opacity="0.9"/>' +
+        '<rect x="0" y="96" width="320" height="4" fill="rgba(15,23,42,0.25)"/>' +
+        rep(9, function (i) { const x = 18 + i * 34; return '<path d="M' + x + ' 96 q7 -18 14 0 z" fill="' + (i % 2 ? c.pc : '#f8fafc') + '" opacity="0.9"/>'; }) +
+        rep(5, function (i) { const x = 34 + i * 62; return '<circle cx="' + x + '" cy="106" r="4.6" fill="rgba(15,23,42,0.5)"/><rect x="' + (x - 6) + '" y="111" width="12" height="21" rx="4" fill="rgba(15,23,42,0.5)"/>'; }) +
+        '<rect x="20" y="18" width="70" height="14" rx="7" fill="' + c.pc + '"/>' +
+        '<text x="55" y="28" font-size="7.5" fill="#fff" text-anchor="middle" font-family="sans-serif">환영합니다</text>';
+    }
+  };
+
+  function renderSceneBanner() {
+    const box = $('eventScene');
+    if (!box) return;
+    const key = sceneArtPick();
+    const colors = sceneColors();
+    const art = (SCENE_ART[key] || SCENE_ART.campus)(colors);
+    box.setAttribute('data-scene', key);
+    box.innerHTML = '<svg class="ev-scene-svg" viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + art + '</svg>' +
+      '<span class="ev-scene-tag">' + (SCENE_LABEL[key] || '') + '</span>';
+  }
+
   /* ===== 22_flow.js ===== */
   /* =========================================================
      커리어 확률 — 대한민국 현실 난이도
@@ -4143,7 +5247,7 @@
     const round = $('quizRound');
     if (round) round.textContent = (pending.nsu ? pending.nsu + '수' : '1회') + ' 응시';
     renderQuizQuestion();
-    showChapter('📝', 'CHAPTER 1 · 대입 시험', '대입 정치·시사 상식 고사', pending.name + '님의 정치 감각을 10문항으로 시험합니다.', 2000);
+    showChapter('📝', 'CHAPTER 1 · 대입 시험', '대입 정치·시사 상식 고사', pending.name + '님의 정치 감각을 10문항으로 시험합니다.', 2000, 'chapter');
   }
   function renderQuizQuestion() {
     const q = quizSession.questions[quizSession.idx];
@@ -4189,7 +5293,8 @@
     $('resultBadge').textContent = '📊 채점 결과 · ' + quizSession.round + '회 응시';
     $('scoreBig').innerHTML = score + '<small>점</small>';
     $('scoreUniv').textContent = score + '점으로 ' + tier.name + ' 합격!';
-    $('scoreSub').textContent = tier.desc + ' (대학 보정 +' + tier.bonus + ')';
+    $('scoreSub').textContent = tier.desc + ' (대학 보정 +' + tier.bonus + ')' +
+      ' · 이 성적·대학이면 초기 능력치 평균 ' + statsAverage(initialStats(score, tier.id, null)) + ' (10~40 배분)';
     const rn = $('retakeNote');
     if (rn) rn.textContent = '재수하면 나이 +1세, 응시 횟수 +1. 지금은 ' + (20 + (pending.nsu || 0)) + '세 · 재수 ' + (pending.nsu || 0) + '회. n수도 가능합니다.';
     const list = $('quizReviewList');
@@ -4219,14 +5324,14 @@
     pending.tier = tier;
     $('univTierBadge').textContent = '🎯 ' + quizSession.score + '점 · ' + tier.id + '티어';
     $('univResultTitle').textContent = quizSession.score + '점으로 ' + tier.name + ' 합격!';
-    $('univResultDesc').textContent = tier.desc;
+    $('univResultDesc').textContent = tier.desc + ' · 이 성적·대학으로 초기 능력치 평균 ' + statsAverage(initialStats(quizSession.score, tier.id, null)) + ' (모든 게이지 10~40 배분)';
     setTicker('[입학] ' + pending.name + '님, ' + tier.name + ' 입학 확정! 전공 선택 중...');
     const box = $('majorChoices');
     box.innerHTML = '';
     MAJORS.forEach(function (m) {
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
-      btn.innerHTML = m.name + '<span class="choice-hint">' + m.hint + ' · 능력치는 0에서 시작</span>';
+      btn.innerHTML = m.name + '<span class="choice-hint">' + m.hint + ' · 초기 능력치 평균 ' + statsAverage(initialStats(quizSession.score, tier.id, m.id)) + ' (10~40 배분)</span>';
       btn.addEventListener('click', function () { startCampus(tier, m); });
       box.appendChild(btn);
     });
@@ -4240,14 +5345,15 @@
     state.univBonus = tier.bonus;
     state.majorId = major.id;
     state.majorName = major.name;
-    /* 능력치는 모두 0에서 시작 — 전공·대학 보정은 능력치에 주지 않는다 */
-    state.stats = baseStats();
+    /* 대입 성적·대학 티어·전공에 따라 초기 능력치를 10~40으로 차등 배분 */
+    state.stats = initialStats(state.univScore, tier.id, major.id);
+    state.initAvg = statsAverage(state.stats);
     addSpec(major.sp, true);
     state.specEvents = [];
     saveState();
     applyPartyTheme(null);
     renderPlay();
-    showChapter(tier.id === 'S' ? '🏛️' : '🎓', 'CHAPTER 2 · 대학 입학', tier.name + ' 입학!', pending.name + '님, ' + (20 + (pending.nsu || 0)) + '세 새내기로 캠퍼스 정치를 시작합니다.', 2600);
+    showChapter(tier.id === 'S' ? '🏛️' : '🎓', 'CHAPTER 2 · 대학 입학', tier.name + ' 입학!', pending.name + '님, ' + (20 + (pending.nsu || 0)) + '세 새내기로 캠퍼스 정치를 시작합니다.', 2600, 'grad');
   }
   function startDirectMode(mode) {
     const name = pending.name || '홍길동';
@@ -4275,7 +5381,7 @@
       pickEvent();
       saveState();
       renderPlay();
-      showChapter('💼', 'CAREER START · 보좌관', '국회 4급 보좌관 부임', '여의도 실무부터 시작합니다. 이제 공천과 선거로 올라갈 차례입니다.', 2400);
+      showChapter('💼', 'CAREER START · 보좌관', '국회 4급 보좌관 부임', '여의도 실무부터 시작합니다. 이제 공천과 선거로 올라갈 차례입니다.', 2400, 'career');
       openPartySelect('direct');
     } else {
       state.stage = 'career';
@@ -4296,7 +5402,7 @@
       pickEvent();
       saveState();
       renderPlay();
-      showChapter('🇰🇷', 'VIP PASS · 대통령 취임', '대한민국 대통령 취임', '5년 단임 임기를 시작합니다. 임기를 완주하면 명예 퇴임 엔딩!', 2600);
+      showChapter('🇰🇷', 'VIP PASS · 대통령 취임', '대한민국 대통령 취임', '5년 단임 임기를 시작합니다. 임기를 완주하면 명예 퇴임 엔딩!', 2600, 'win');
     }
   }
 
@@ -4339,10 +5445,10 @@
       state.scoutParty = id;
       addSpec('s_elite');
       state.afterOutcome = state.stage === 'campus' ? 'quarter' : (state.stage === 'career' ? 'careerTurn' : 'gradTurn');
-      applyDeltas({ approval: 4, opinion: 3, assembly: 8, funds: 2, ethics: 1 },
+      applyDeltas(focusDelta({ approval: 4, opinion: 3, assembly: 8, funds: 2, ethics: 1 }),
         '[스카우트] ' + state.name + ', ' + p.name + ' 전격 영입... "청년 정치의 기대주"',
         '당의 지원을 받게 됩니다. 공천 심사와 조직 활용에서 유리해집니다.', { noScale: true });
-      showChapter('📞', 'CHAPTER · 스카우트', p.name + ' 영입', '정당이 먼저 손을 내밀었습니다. 이제 여의도가 보입니다.', 2600);
+      showChapter('📞', 'CHAPTER · 스카우트', p.name + ' 영입', '정당이 먼저 손을 내밀었습니다. 이제 여의도가 보입니다.', 2600, 'party');
       partyCtx = null;
       return;
     }
@@ -4356,6 +5462,7 @@
     partyCtx = null;
     saveState();
     renderPlay();
+    showChapter('🪪', 'JOIN · 입당', p.name + ' 입당', '이제 당의 이름으로 싸웁니다. 공천과 조직, 텃밭이 따라옵니다.', 2400, 'party');
   }
 
   function shouldScout() {
@@ -4421,12 +5528,14 @@
       state.leave = true;
       state.afterOutcome = 'quarter';
       applyDeltas({ funds: -2 }, '[학적] ' + state.name + '님 휴학 신청 완료', '학년이 멈추고 나이만 흐릅니다. 휴학 중에는 알바·고시·정치활동에 집중할 수 있습니다.');
+      showChapter('🏖️', 'STATUS · 휴학', '휴학 — 잠시 벗어난 캠퍼스', state.name + '님, 학년은 멈추고 시간만 흐릅니다.', 1800, 'chapter');
       return;
     }
     if (act.special === 'return') {
       state.leave = false;
       state.afterOutcome = 'quarter';
       applyDeltas({ approval: 2, assembly: 1, ethics: 2 }, '[학적] ' + state.name + '님 복학 완료', '복학이 승인됐습니다. 이번 분기부터 학년이 다시 올라갑니다.');
+      showChapter('🎒', 'STATUS · 복학', '복학 — 캠퍼스 복귀', '다시 강의실로 돌아왔습니다. 이번 학기부터 학년이 올라갑니다.', 1800, 'grad');
       return;
     }
     if (act.special === 'graduate') { graduate(); return; }
@@ -4621,7 +5730,12 @@
     state.stats.funds = clamp(state.stats.funds + 1);
     const gEnd = checkCrisisEnd();
     if (gEnd) { finishGame(gEnd); return; }
-    if (state.gradYears >= 4) { state.scene = 'gradExit'; saveState(); renderPlay(); return; }
+    if (state.gradYears >= 4) {
+      state.scene = 'gradExit';
+      saveState(); renderPlay();
+      showChapter('🔬', 'CHAPTER · 대학원 졸업', '전문가의 길 완주', '4년의 연구 생활이 끝났습니다. 이제 어디로 갈지정할 차례입니다.', 2600, 'grad');
+      return;
+    }
     pickEvent();
     saveState(); renderPlay();
   }
@@ -4632,7 +5746,7 @@
     state.turn += 1;
     state.q += 4;
     if (state.rank >= 1) state.stats.funds = clamp(state.stats.funds + 3);
-    /* 0에서 시작하는 게임이라 매턴 자동 하락은 두지 않는다 — 하락은 실패·위기로만 */
+    /* 매턴 자동 하락은 두지 않는다 — 하락은 실패·위기로만 */
     if (state.rank >= 4) {
       state.stats.approval = clamp(state.stats.approval - 1);
       state.stats.opinion = clamp(state.stats.opinion - 1);
@@ -4680,7 +5794,7 @@
     state.scene = 'military';
     state.deltas = null;
     saveState(); renderPlay();
-    showChapter('🪖', 'CHAPTER · 국방의 의무', '입대 — 훈련소 입소', state.name + '님, 6분기 복무가 시작됩니다. 학기 표기는 「군휴학 중」입니다.', 2400);
+    showChapter('🪖', 'CHAPTER · 국방의 의무', '입대 — 훈련소 입소', state.name + '님, 6분기 복무가 시작됩니다. 학기 표기는 「군휴학 중」입니다.', 2400, 'military');
   }
   function deferMilitary() {
     state.mil.deferred = true;
@@ -4704,7 +5818,7 @@
     state.deltas = { approval: 0, opinion: 1, assembly: 0, funds: 0, ethics: 4 };
     setTicker('[전역] ' + state.name + ' 병장 만기전역! 도덕성 +4 · 여론 +1 · 국회 인맥 +0');
     saveState(); renderPlay();
-    showChapter('🎖️', 'CHAPTER · 만기전역', '병장 만기전역!', '스펙 「병역 이행」 획득. 이제 캠퍼스로 복학합니다.', 2600);
+    showChapter('🎖️', 'CHAPTER · 만기전역', '병장 만기전역!', '스펙 「병역 이행」 획득. 이제 캠퍼스로 복학합니다.', 2600, 'military');
   }
   function graduate() {
     state.graduated = true;
@@ -4714,7 +5828,7 @@
     state.scene = 'graduate';
     state.deltas = null;
     saveState(); renderPlay();
-    showChapter('🎓', 'CHAPTER · 학위수여식', '졸업을 축하합니다', '이제 대학생이 아니라 정치인입니다. 정계 입문 방식을 고르세요.', 2400);
+    showChapter('🎓', 'CHAPTER · 학위수여식', '졸업을 축하합니다', '이제 대학생이 아니라 정치인입니다. 정계 입문 방식을 고르세요.', 2400, 'grad');
   }
   function renderMilitaryScene() {
     setSceneText('🪖 군휴학 중 · ' + (state.mil.served + 1) + '분기 복무', '군 생활 — 이번 분기의 선택',
@@ -4775,7 +5889,7 @@
     };
     state.afterOutcome = 'careerTurn';
     saveState(); renderPlay();
-    showChapter(icon, 'NEW CAREER', title, '이제 진짜 정치의 세계입니다!', 2600);
+    showChapter(icon, 'NEW CAREER', title, '이제 진짜 정치의 세계입니다!', 2600, 'career');
   }
   function attemptPartyEntry() {
     if (!state.party) {
@@ -4811,7 +5925,7 @@
     };
     state.afterOutcome = 'gradTurn';
     saveState(); renderPlay();
-    showChapter('🎓', 'CHAPTER · 대학원', '대학원 진학', '전문가의 길이 시작됩니다.', 2400);
+    showChapter('🎓', 'CHAPTER · 대학원', '대학원 진학', '전문가의 길이 시작됩니다.', 2400, 'grad');
   }
 
   /* =========================================================
@@ -4837,6 +5951,7 @@
     const share = clamp(Math.round(win ? p + 6 + Math.random() * 10 : p - 4 - Math.random() * 12));
     if (win) {
       state.strike = 0;
+      state.wins = (state.wins || 0) + 1;
       let title = '';
       if (kind === 'local') { state.rank = 3; title = '구·시의원 당선!'; }
       else if (kind === 'metro') { state.rank = 4; title = '광역의원 · 구청장 당선!'; }
@@ -4853,7 +5968,7 @@
       const ok = applyDeltas({ approval: 5 + (upset ? 6 : 0), opinion: 4 + (upset ? 3 : 0), assembly: 6, funds: -4, ethics: 2 },
         '[당선] ' + state.name + ', ' + officeName(kind) + ' 당선! (득표율 ' + share + '%)' + (upset ? ' — 험지 극복!' : ''),
         officeName(kind) + '에 당선됐습니다.' + (upset ? ' 반대 성향 지역에서 이겨낸 값진 승리입니다. 지지율 보너스 +6.' : ' 다음 단계가 열립니다.'), { win: true });
-      if (!ok) showChapter('🗳️', 'ELECTION · 당선', title, '주민의 선택을 받았습니다!', 2400);
+      if (!ok) showChapter('🗳️', 'ELECTION · 당선', title, '주민의 선택을 받았습니다!', 2400, 'win');
       return;
     }
     state.losses += 1;
@@ -4879,12 +5994,13 @@
     if (Math.random() * 100 < p) {
       state.rank = 6;
       state.strike = 0;
+      state.wins = (state.wins || 0) + 1;
       addSpec('s_leader');
       state.afterOutcome = 'careerTurn';
       const ok = applyDeltas({ approval: 3, opinion: 2, assembly: 5, funds: -4, ethics: 1 },
         '[당선] ' + state.name + ', ' + partyName() + ' 당대표 경선 승리! (' + p + '%)',
         '이제 당을 이끄는 자리입니다. 만 40세 이상이면 대선에 도전할 수 있습니다.', { win: true });
-      if (!ok) showChapter('⚖️', 'NEW CAREER · 당대표', '당대표 취임!', '당권을 잡았습니다. 다음은 대권입니다.', 2400);
+      if (!ok) showChapter('⚖️', 'NEW CAREER · 당대표', '당대표 취임!', '당권을 잡았습니다. 다음은 대권입니다.', 2400, 'win');
       return;
     }
     state.losses += 1;
@@ -4901,11 +6017,12 @@
     if (a.kind === 'aide') {
       if (Math.random() * 100 < a.prob) {
         state.rank = 2;
+        state.wins = (state.wins || 0) + 1;
         addSpec('s_aide');
         state.afterOutcome = 'careerTurn';
         const ok = applyDeltas({ approval: 2, opinion: 2, assembly: 6, funds: 4, ethics: 1 },
           '[임용] ' + state.name + ', 국회 4급 보좌관 임용! (' + a.prob + '%)', '여의도 실무를 시작합니다. 다음은 지방선거입니다.', { win: true });
-        if (!ok) showChapter('💼', 'NEW CAREER · 여의도', '국회 4급 보좌관 임용!', '이제 국회 안에서 일합니다.', 2400);
+        if (!ok) showChapter('💼', 'NEW CAREER · 여의도', '국회 4급 보좌관 임용!', '이제 국회 안에서 일합니다.', 2400, 'career');
         return;
       }
       state.afterOutcome = 'careerTurn';
@@ -4920,11 +6037,12 @@
         state.rank = 7;
         state.presYears = 0;
         state.strike = 0;
+        state.wins = (state.wins || 0) + 1;
         state.afterOutcome = 'careerTurn';
         fxVote(true, '대통령 당선', '예상 ' + a.prob + '%의 벽을 넘었다');
         const ok = applyDeltas({ approval: 6, opinion: 5, assembly: 4, funds: -12, ethics: 2 },
           '[당선] ' + state.name + ', 대한민국 대통령 당선! (' + a.prob + '%)', '5년 단임 임기가 시작됩니다. 완주하면 명예 퇴임 엔딩!', { win: true });
-        if (!ok) showChapter('🇰🇷', 'PRESIDENT', '대한민국 대통령 취임!', '5년 단임 임기를 완주하면 명예 퇴임입니다.', 3000);
+        if (!ok) showChapter('🇰🇷', 'PRESIDENT', '대한민국 대통령 취임!', '5년 단임 임기를 완주하면 명예 퇴임입니다.', 3000, 'win');
         return;
       }
       state.losses += 1;
@@ -5056,26 +6174,26 @@
     if (won) {
       state.council.pres = true;
       addSpec('s_council');
-      d = { approval: 8, opinion: 4, assembly: 8, funds: -6, ethics: 4 };
+      d = focusDelta({ approval: 8, opinion: 4, assembly: 8, funds: -6, ethics: 4 });
       news = '[당선] ' + state.name + ', ' + state.univName + ' 총학생회장 당선! (예상 ' + pr.prob + '% → 득표 ' + share + '%)';
       summary = '총학생회장 경력은 정계 입문 확률을 크게 올려줍니다.';
     } else {
-      d = { approval: -4, opinion: -2, assembly: 1, funds: -7, ethics: 1 };
+      d = focusDelta({ approval: -4, opinion: -2, assembly: 1, funds: -7, ethics: 1 });
       news = '[낙선] 총학생회 선거 고배... (예상 ' + pr.prob + '% · 득표 ' + share + '%)';
       summary = '아쉽게 낙선했지만 실전 선거 경험을 쌓았습니다.';
     }
     const ended = applyDeltas(d, news, summary, { win: won });
     if (ended) { councilDraft = null; $('councilModal').classList.remove('open'); return; }
     renderCouncil();
-    if (won) showChapter('📣', 'CHAPTER · 총학생회', '총학생회장 당선!', '캠퍼스를 제패했습니다. 여의도가 당신을 주목합니다.', 2400);
+    if (won) showChapter('📣', 'CHAPTER · 총학생회', '총학생회장 당선!', '캠퍼스를 제패했습니다. 여의도가 당신을 주목합니다.', 2400, 'win');
   }
 
   /* =========================================================
      도감 · 리셋
   ========================================================= */
-  function openDex() {
-    const list = $('dexList');
-    list.innerHTML = '';
+  function fillDexList(el) {
+    if (!el) return;
+    el.innerHTML = '';
     Object.keys(ENDINGS).forEach(function (k) {
       const done = unlockedEndings.indexOf(k) !== -1;
       const div = document.createElement('div');
@@ -5083,9 +6201,24 @@
       div.innerHTML = done
         ? '<strong>' + ENDINGS[k].title + '</strong><br><span style="color:var(--text-sub)">' + ENDINGS[k].desc + '</span>'
         : '<strong>🔒 미해금 엔딩</strong><br><span style="color:var(--text-sub)">다른 선택과 커리어로 도전해 보세요.</span>';
-      list.appendChild(div);
+      el.appendChild(div);
     });
+  }
+  /* 시작·엔딩 화면의 🏆 도감 모달 */
+  function openDex() {
+    fillDexList($('dexList'));
     $('dexModal').classList.add('open');
+  }
+  /* 🏆 도감 탭 — 플레이 중에도 바로 보는 엔딩 도감 */
+  function renderDexPanel() {
+    fillDexList($('tabDexList'));
+    const total = Object.keys(ENDINGS).length;
+    const cnt = $('tabDexCount');
+    if (cnt) cnt.textContent = unlockedEndings.length + ' / ' + total;
+    const sum = $('tabDexSummary');
+    if (sum) sum.innerHTML = '해금 <b>' + unlockedEndings.length + '</b> / 전체 <b>' + total + '</b> 엔딩 · 엔딩을 보면 자동으로 기록됩니다.';
+    const fill = $('tabDexFill');
+    if (fill) fill.style.width = Math.round((unlockedEndings.length / Math.max(1, total)) * 100) + '%';
   }
 
   /* ===== 40_ui.js ===== */
@@ -5100,6 +6233,37 @@
     if (state.stage === 'campus' && ['election', 'gradExit', 'partyJoin'].indexOf(s) !== -1) { state.scene = 'activity'; return; }
     if (s === 'policy' && (!state.evId || !findEvent(state.evId))) { state.scene = 'activity'; return; }
     if (s === 'event' && (!state.evId || !findEvent(state.evId))) { pickEvent(); return; }
+  }
+
+  /* =========================================================
+     하단 탭 바 — 홈 · 프로필 · 스펙 · 미션 · 도감
+  ========================================================= */
+  const PLAY_TABS = ['home', 'profile', 'specs', 'missions', 'dex'];
+  const PLAY_TAB_VIEW = { home: 'tabHome', profile: 'tabProfile', specs: 'tabSpecs', missions: 'tabMissions', dex: 'tabDex' };
+  const PLAY_TAB_BTN = { home: 'btnTabHome', profile: 'btnTabProfile', specs: 'btnTabSpecs', missions: 'btnTabMissions', dex: 'btnTabDex' };
+  let playTab = 'home';
+
+  function currentPlayTab() { return playTab; }
+
+  function showPlayTab(name, noScroll) {
+    if (PLAY_TABS.indexOf(name) === -1) name = 'home';
+    playTab = name;
+    PLAY_TABS.forEach(function (t) {
+      const view = $(PLAY_TAB_VIEW[t]);
+      if (view) view.classList.toggle('hidden', t !== name);
+      const btn = $(PLAY_TAB_BTN[t]);
+      if (btn) {
+        btn.classList.toggle('active', t === name);
+        if (typeof btn.setAttribute === 'function') btn.setAttribute('aria-selected', t === name ? 'true' : 'false');
+      }
+    });
+    /* 탭을 열 때마다 최신 상태로 렌더 */
+    if (!state) return;
+    if (name === 'profile') renderProfileDetail();
+    else if (name === 'specs') renderSpecPanel();
+    else if (name === 'missions') renderMissionPanel();
+    else if (name === 'dex') renderDexPanel();
+    if (!noScroll) focusPlayTop();
   }
 
   function bindUI() {
@@ -5141,8 +6305,12 @@
       renderPlay();
     });
     $('btnResetAsk').addEventListener('click', function () { $('resetModal').classList.add('open'); });
-    $('btnOpenSpecs').addEventListener('click', openSpecModal);
-    $('btnOpenMissions').addEventListener('click', openMissionModal);
+    $('btnOpenSpecs').addEventListener('click', function () { showPlayTab('specs'); });
+    $('btnOpenMissions').addEventListener('click', function () { showPlayTab('missions'); });
+    PLAY_TABS.forEach(function (t) {
+      const btn = $(PLAY_TAB_BTN[t]);
+      if (btn) btn.addEventListener('click', function () { showPlayTab(t); });
+    });
     $('btnSpecClose').addEventListener('click', function () { $('specModal').classList.remove('open'); });
     $('btnMissionClose').addEventListener('click', function () { $('missionModal').classList.remove('open'); });
     $('btnResetCancel').addEventListener('click', function () { $('resetModal').classList.remove('open'); });
@@ -5214,6 +6382,16 @@
     rankedSpecs: rankedSpecs,
     openSpecModal: openSpecModal,
     openMissionModal: openMissionModal,
+    openDex: openDex,
+    renderSpecPanel: renderSpecPanel,
+    renderMissionPanel: renderMissionPanel,
+    renderDexPanel: renderDexPanel,
+    renderProfileDetail: renderProfileDetail,
+    showPlayTab: showPlayTab,
+    currentPlayTab: currentPlayTab,
+    showScreen: showScreen,
+    showChapter: showChapter,
+    sceneArtPick: sceneArtPick,
     MISSIONS: function () { return MISSIONS; },
     missionStats: missionStats,
     missionDone: missionDone,
@@ -5222,6 +6400,9 @@
     checkCrisisEnd: checkCrisisEnd,
     tickZeroStreak: tickZeroStreak,
     baseStats: baseStats,
+    initialStats: initialStats,
+    statsAverage: statsAverage,
+    majorStatKey: majorStatKey,
     plainChanceOf: plainChanceOf,
     SPEC_MAIN_SHOW: function () { return SPEC_MAIN_SHOW; },
     advanceQuarter: advanceQuarter,
@@ -5236,6 +6417,14 @@
     QUIZ_POOL: function () { return QUIZ_POOL; },
     PARTIES: function () { return PARTIES; },
     SPECS: function () { return SPECS; },
+    ENDINGS: function () { return ENDINGS; },
+    ACTIVITIES: function () { return ACTIVITIES; },
+    MIL_ACTIVITIES: function () { return MIL_ACTIVITIES; },
+    LEAVE_ACTIVITIES: function () { return LEAVE_ACTIVITIES; },
+    SCENE_THEMES: function () { return Object.keys(SCENE_ART); },
+    SCENE_LABEL: function () { return SCENE_LABEL; },
+    applyPartyTheme: applyPartyTheme,
+    focusDelta: focusDelta,
     REGIONS: function () { return REGIONS; },
     REGION_GROUPS: function () { return REGION_GROUPS; },
     currentRegion: function () { return currentRegionPick(); },
