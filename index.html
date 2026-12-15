@@ -1534,6 +1534,279 @@
     .ev-scene-tag { font-size: 9.5px; padding: 2px 7px; }
   }
 
+  /* =========================================================
+     v5-7 · 저장 슬롯 · 백업(코드/파일) · 역대 기록
+  ========================================================= */
+  /* 첫 화면 — 저장된 기록 불러오기 (간결한 보조 버튼) */
+  .start-save-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .start-save-btn:active { transform: scale(0.985); }
+  .start-save-btn:hover { border-color: var(--primary); }
+  .start-save-btn .ssb-ic { font-size: 18px; line-height: 1; }
+  .start-save-btn .ssb-tx {
+    flex: 1;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+  .start-save-btn .ssb-tx small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .start-save-btn .ssb-arrow { font-size: 18px; font-weight: 900; color: var(--text-sub); }
+
+  /* 프로필 탭 — 저장 · 백업 · 기록 카드 */
+  .save-card { margin-top: 12px; }
+  .save-block {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .save-block:first-of-type { border-top: none; padding-top: 4px; }
+  .save-block-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 900;
+    margin-bottom: 8px;
+  }
+  .save-hint { font-size: 10.5px; font-weight: 700; color: var(--text-sub); }
+  .save-count { color: var(--primary); font-weight: 900; }
+  .save-mini-btn {
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .save-mini-btn:active { transform: scale(0.97); }
+
+  /* 저장 슬롯 3칸 */
+  .slot-list { display: flex; flex-direction: column; gap: 8px; }
+  .slot-row {
+    display: grid;
+    grid-template-columns: 26px 1fr auto;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 11px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+  }
+  .slot-row.filled { border-color: var(--party-line, var(--border)); background: var(--surface); }
+  .slot-row.empty { border-style: dashed; opacity: 0.92; }
+  .slot-no {
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 900;
+    color: #fff;
+    background: var(--party, var(--primary));
+  }
+  .slot-row.empty .slot-no { background: var(--border); color: var(--text-sub); }
+  .slot-main { min-width: 0; }
+  .slot-name {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .slot-party {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-sub);
+    margin-left: 2px;
+  }
+  .slot-meta {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-top: 1px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .slot-region { color: var(--text-sub); opacity: 0.8; }
+  .slot-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-top: 2px;
+    opacity: 0.85;
+  }
+  .slot-empty-tag {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px dashed var(--border);
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--text-sub);
+  }
+  .slot-acts { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; max-width: 128px; }
+  .slot-btn {
+    padding: 6px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .slot-btn:active { transform: scale(0.95); }
+  .slot-btn.save { border-color: var(--party, var(--primary)); color: var(--party, var(--primary)); background: var(--party-tint, var(--primary-soft)); }
+  .slot-btn.load { border-color: var(--primary); color: #fff; background: var(--party, var(--primary)); }
+  .slot-btn.del { color: var(--accent); border-color: var(--accent-soft); background: var(--accent-soft); }
+  .slot-btn.warn {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+    animation: slotWarn 0.9s ease-in-out infinite alternate;
+  }
+  @keyframes slotWarn { from { opacity: 1; } to { opacity: 0.72; } }
+
+  /* 백업 · 복원 */
+  .save-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .save-btn { padding: 10px 8px; font-size: 11.5px; font-weight: 900; border-radius: 10px; }
+  .save-btn:active { transform: scale(0.97); }
+  .save-code {
+    display: block;
+    width: 100%;
+    min-height: 62px;
+    max-height: 120px;
+    margin-top: 8px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px dashed var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    line-height: 1.45;
+    word-break: break-all;
+    resize: vertical;
+  }
+  .save-code::placeholder { color: var(--text-sub); font-family: inherit; font-size: 10.5px; }
+  .save-note {
+    margin: 8px 0 0;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--text-sub);
+  }
+  .hidden-file { display: none; }
+
+  /* 역대 기록 */
+  .history-list { display: flex; flex-direction: column; gap: 7px; }
+  .history-item {
+    padding: 9px 11px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    border-left: 3px solid var(--border);
+  }
+  .history-item.win { border-left-color: var(--gold); }
+  .history-item.lose { border-left-color: var(--accent); }
+  .hi-head { display: flex; align-items: center; gap: 6px; }
+  .hi-name { font-size: 12.5px; font-weight: 900; }
+  .hi-badge {
+    flex: 1;
+    min-width: 0;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--text-sub);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hi-x {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .hi-x:active { transform: scale(0.94); }
+  .hi-line {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hi-stat b { color: var(--text); }
+  .hi-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--text-sub);
+    opacity: 0.8;
+    margin-top: 3px;
+  }
+  .history-empty {
+    padding: 12px;
+    border-radius: 11px;
+    border: 1px dashed var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--text-sub);
+    text-align: center;
+  }
+  @media (max-width: 380px) {
+    .slot-row { grid-template-columns: 22px 1fr; }
+    .slot-no { width: 22px; height: 22px; font-size: 11px; }
+    .slot-acts { grid-column: 1 / -1; max-width: none; justify-content: flex-start; margin-top: 2px; }
+    .save-btn { font-size: 11px; }
+  }
+
 </style>
 </head>
 <body>
@@ -1557,6 +1830,12 @@
       <button class="hero-start" id="btnStartQuiz">
         정치 시뮬레이터 시작하기 - 대입시험 응시
         <small>대입 성적이 대학과 초기 능력치(10~40)를 정합니다</small>
+      </button>
+
+      <button class="start-save-btn" id="btnStartSaves">
+        <span class="ssb-ic">📂</span>
+        <span class="ssb-tx">저장된 기록 불러오기<small id="startSaveNote">슬롯 3칸 · 역대 기록 0건</small></span>
+        <span class="ssb-arrow">›</span>
       </button>
 
     </div>
@@ -1725,6 +2004,42 @@
           <div class="pd-sec">
             <div class="pd-title">📈 통산 전적</div>
             <div class="pd-kv" id="profileRecord"></div>
+          </div>
+        </div>
+
+        <!-- 💾 저장 · 백업 · 기록 — 수동 슬롯 3칸 · 백업 코드/파일 · 역대 기록 -->
+        <div class="card save-card" id="saveCard">
+          <div class="top-actions tab-head">
+            <h3 class="tab-title">💾 저장 · 백업 · 기록</h3>
+            <span class="tab-count" id="saveSummary">0/3 칸 · 기록 0건</span>
+          </div>
+          <p class="tab-summary">진행 상황을 슬롯 3칸에 저장하고, 코드나 파일로 백업해 다른 기기·미니앱에서도 이어서 플레이할 수 있습니다.</p>
+
+          <div class="save-block">
+            <div class="save-block-title"><span>🗂️ 저장 슬롯</span><span class="save-hint">자동 저장과 별도로 보관</span></div>
+            <div class="slot-list" id="saveSlotList"></div>
+          </div>
+
+          <div class="save-block">
+            <div class="save-block-title"><span>📦 내 기록 백업 · 복원</span><span class="save-hint">진행 + 미션 + 도감 + 슬롯 + 기록</span></div>
+            <div class="save-btn-row">
+              <button class="btn-secondary save-btn" id="btnBackupCopy">📋 코드 복사</button>
+              <button class="btn-secondary save-btn" id="btnBackupFile">📄 파일로 저장</button>
+            </div>
+            <textarea class="save-code" id="backupCodeBox" spellcheck="false" autocomplete="off" placeholder="백업 코드(KPS5:...)를 여기에 붙여넣고 [📥 코드로 복원]을 누르세요"></textarea>
+            <div class="save-btn-row">
+              <button class="btn-secondary save-btn" id="btnImportPaste">📥 코드로 복원</button>
+              <button class="btn-secondary save-btn" id="btnImportFile">📁 파일 불러오기</button>
+            </div>
+            <input type="file" id="backupFileInput" class="hidden-file" accept=".json,application/json">
+            <p class="save-note" id="backupNote">복원은 내 기록에 합쳐집니다 — 진행·슬롯은 백업 값으로 채워집니다.</p>
+          </div>
+
+          <div class="save-block">
+            <div class="save-block-title"><span>📜 내 역대 기록 <span class="save-count" id="historyCount">(0건)</span></span>
+              <button class="save-mini-btn" id="btnHistoryClear">전체 지우기</button>
+            </div>
+            <div class="history-list" id="saveHistoryList"></div>
           </div>
         </div>
       </div>
@@ -1904,6 +2219,22 @@
       <button class="btn-secondary" id="btnDexClose">닫기</button>
     </div>
     <div class="ending-list" id="dexList"></div>
+  </div>
+</div>
+
+<!-- 저장 슬롯 · 역대 기록 불러오기 (시작 화면에서 열림) -->
+<div class="modal-backdrop" id="saveModal">
+  <div class="modal-card modal-wide" style="max-height:88dvh;overflow-y:auto;">
+    <div class="top-actions">
+      <h3 class="modal-title" style="margin:0;">💾 저장 슬롯 · 기록 불러오기</h3>
+      <button class="btn-secondary" id="btnSaveModalClose">닫기</button>
+    </div>
+    <p class="modal-text" style="margin-bottom:10px;">저장해 둔 슬롯을 불러와 이어서 플레이합니다. 기록은 엔딩으로 끝난 정치 인생의 보관함입니다.</p>
+    <div class="slot-list" id="modalSlotList"></div>
+    <div class="save-block" style="margin-top:14px;">
+      <div class="save-block-title"><span>📜 내 역대 기록 <span class="save-count" id="modalHistoryCount">(0건)</span></span></div>
+      <div class="history-list" id="modalHistoryList"></div>
+    </div>
   </div>
 </div>
 
@@ -3398,7 +3729,7 @@
   const CAMPUS_GROWTH = 0.75;   /* 대학생 시기 상승폭 억제 */
   const GAIN_SCALE = 0.55;      /* 모든 상승 수치 하향 */
   const LOSS_SCALE = 0.5;       /* 하락 수치 완만화 */
-  const DIFF_SCALE = 0.45;      /* 종합 보정 → 성공 확률 반영 계수(극악 난이도) */
+  const DIFF_SCALE = 0.62;      /* 종합 보정 → 성공 확률 반영 계수(어렵지만 도전 가능한 난이도) */
   const SPEC_BASE_BONUS = 0.4;
   const ZERO_FLOOR = 2;         /* 이 값 이하면 '한계치' — 위기 경고 */
   const ZERO_LIMIT = 2;         /* 연속 2회 한계치 → 위기 엔딩 */
@@ -3553,7 +3884,7 @@
     cfg = cfg || {};
     const s = state ? state.stats : { approval: 0, opinion: 0, assembly: 0, funds: 0, ethics: 0 };
     /* 기본 성공률 — 원본 수치(c)를 극악 스케일로 재매핑 */
-    const base = cfg.base ? cfg.c : (cfg.c == null ? 38 : Math.round(4 + cfg.c * 0.66));
+    const base = cfg.base ? cfg.c : (cfg.c == null ? 44 : Math.round(12 + cfg.c * 0.66));
     const parts = [];
     const bonus = [];
     const w = cfg.w || [];
@@ -4084,6 +4415,8 @@
     state.active = false;
     state.ending = endKey;
     saveState();
+    /* 역대 기록 보관함(kps_history_v1)에 이번 정치 인생을 1건 자동 추가 */
+    pushHistory(endKey);
     if (unlockedEndings.indexOf(endKey) === -1) {
       unlockedEndings.push(endKey);
       try { localStorage.setItem(KEY_ENDINGS, JSON.stringify(unlockedEndings)); } catch (e) {}
@@ -4711,8 +5044,8 @@
     ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
       if (o[k] > 0) pos += o[k]; else neg -= o[k];
     });
-    /* 일반 사건 선택지도 25~55%대 위주 극악 난이도 */
-    return Math.max(10, Math.min(52, Math.round(26 + pos * 0.55 - neg * 0.35)));
+    /* 일반 사건 선택지도 35~60%대 위주 — 어렵지만 도전해 볼 만한 난이도 */
+    return Math.max(14, Math.min(58, Math.round(38 + pos * 0.55 - neg * 0.35)));
   }
   function plainWeights(d) {
     const o = normD(d);
@@ -4872,23 +5205,23 @@
     return Math.min(55, probOf({ c: 30, w: ['assembly', 'approval', 'op'], kind: 'appoint' }).p);
   }
   function aideProb() {
-    return Math.min(28, probOf({ c: 4, w: ['assembly', 'admin', 'law'], kind: 'appoint' }).p);
+    return Math.min(43, probOf({ c: 4, w: ['assembly', 'admin', 'law'], kind: 'appoint' }).p);
   }
   function nominationProb(kind) {
     const base = { local: 34, metro: 24, assembly: 12, reelect: 24 }[kind] || 20;
-    const cap = { local: 48, metro: 38, assembly: 26, reelect: 34 }[kind] || 38;
+    const cap = { local: 63, metro: 53, assembly: 41, reelect: 49 }[kind] || 53;
     return Math.min(cap, probOf({ c: base, w: ['assembly', 'eth', 'org'], kind: 'nominate' }).p);
   }
   function electionProb(kind) {
     const base = { local: 16, metro: 9, assembly: 4, reelect: 7 }[kind] || 8;
-    const cap = { local: 45, metro: 30, assembly: 20, reelect: 26 }[kind] || 30;
+    const cap = { local: 59, metro: 45, assembly: 35, reelect: 41 }[kind] || 45;
     return Math.min(cap, probOf({ c: base, w: ['approval', 'op', 'as', 'fu'], kind: 'election' }).p);
   }
   function leaderProb() {
-    return Math.min(30, probOf({ c: 8, w: ['assembly', 'pol', 'org'], kind: 'appoint' }).p);
+    return Math.min(45, probOf({ c: 8, w: ['assembly', 'pol', 'org'], kind: 'appoint' }).p);
   }
   function presProb() {
-    return Math.min(10, probOf({ c: 2, w: ['approval', 'op', 'as', 'fu'], kind: 'appoint' }).p);
+    return Math.min(21, probOf({ c: 2, w: ['approval', 'op', 'as', 'fu'], kind: 'appoint' }).p);
   }
   function nextOfficeKind() {
     if (state.rank <= 2) return 'local';
@@ -6003,6 +6336,668 @@
     if (fill) fill.style.width = Math.round((unlockedEndings.length / Math.max(1, total)) * 100) + '%';
   }
 
+  /* ===== 23_save.js ===== */
+  /* =========================================================
+     v5-7 · 저장 슬롯 · 기록 백업(코드/파일) · 역대 기록
+     - kps_slots_v1   : 수동 저장 슬롯 3칸
+     - kps_history_v1 : 엔딩으로 끝난 정치 인생 기록 (최근 30건)
+     - 백업 코드      : KPS5: + Base64(JSON)  (앱 전체 기록을 한 문자열로)
+  ========================================================= */
+  const KEY_SLOTS = 'kps_slots_v1';
+  const KEY_HISTORY = 'kps_history_v1';
+  const SLOT_COUNT = 3;
+  const HISTORY_MAX = 30;
+  const BACKUP_TAG = 'KPS5:';
+  const BACKUP_APP = 'yeouido-survival';
+  const BACKUP_VER = 5;
+
+  let saveSlots = [null, null, null];
+  let historyList = [];
+  let pendingAct = null;   /* 2단계 확인 상태 { key, t } — 브라우저 확인창 없이 인페이지에서 두 번 눌러 확인 */
+
+  /* ---------- 공통 유틸 ---------- */
+  function cloneJson(x) {
+    try { return JSON.parse(JSON.stringify(x)); } catch (e) { return null; }
+  }
+  function escHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function stampOf(ms) {
+    const d = new Date(typeof ms === 'number' ? ms : Date.now());
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) +
+      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function nowStamp() { return stampOf(Date.now()); }
+  function saveToast(text, kind) {
+    fxBadge(text, kind === 'loss' ? 'loss' : 'gain');
+    const note = $('backupNote');
+    if (note) note.textContent = text;
+  }
+
+  /* ---------- 저장된 상태 요약 (슬롯·역대 기록 공용) ---------- */
+  function ageOf(st) { return st ? 20 + (st.nsu || 0) + Math.floor((st.q || 0) / 4) : 20; }
+  function partyTextOf(st) {
+    const p = st ? partyOf(st.party) : null;
+    return p ? p.icon + ' ' + p.name : '⚪ 무소속';
+  }
+  function regionTextOf(st) {
+    if (!st || !st.region) return '';
+    if (!st.region.sido || st.region.sido === METRO_GROUP) return st.region.dist || '';
+    return (st.region.sido || '') + ' ' + (st.region.dist || '');
+  }
+  /* 현재 신분 — 직급/학기 (전역·휴학·대학원 포함) */
+  function rankTextOf(st) {
+    if (!st) return '—';
+    if (st.stage === 'campus') {
+      if (st.graduated) return '졸업생';
+      if (st.leave) return '휴학 중 · ' + (st.grade || 1) + '학년';
+      return termLabel(st.grade || 1, st.term || 0);
+    }
+    if (st.stage === 'military') return '군휴학 중';
+    if (st.stage === 'grad') return '대학원 ' + ((st.gradYears || 0) + 1) + '년차';
+    if (st.rank === 5) return '국회의원 · ' + termName(st.terms || 1);
+    return (CAREER[st.rank] || CAREER[0]).name;
+  }
+  function rankShortOf(st) {
+    if (!st) return '—';
+    if (st.stage === 'campus') return '대학생';
+    if (st.stage === 'military') return '군 복무';
+    if (st.stage === 'grad') return '대학원생';
+    if (st.rank === 5) return '국회의원 ' + termName(st.terms || 1);
+    return (CAREER[st.rank] || CAREER[0]).name;
+  }
+  function slotSummaryOf(st) {
+    return {
+      name: (st && st.name) || '무명',
+      rank: rankTextOf(st),
+      age: ageOf(st),
+      party: partyTextOf(st),
+      specs: (st && st.specs ? st.specs.length : 0),
+      region: regionTextOf(st)
+    };
+  }
+  function isGoodEnding(key) {
+    return key === 'legend' || key === 'king_vip' || key === 'expert' ||
+      key === 'policy_giant' || key === 'region_boss';
+  }
+
+  /* ---------- 슬롯 저장소 ---------- */
+  function normalizeSlots(arr) {
+    const out = [null, null, null];
+    if (Array.isArray(arr)) {
+      for (let i = 0; i < SLOT_COUNT; i++) {
+        const s = arr[i];
+        if (s && typeof s === 'object' && s.state && typeof s.state === 'object') {
+          out[i] = {
+            v: 1,
+            at: typeof s.at === 'number' ? s.at : 0,
+            atText: typeof s.atText === 'string' ? s.atText : '',
+            sum: slotSummaryOf(s.state),
+            state: s.state
+          };
+        }
+      }
+    }
+    return out;
+  }
+  function loadSaveData() {
+    let raw = null;
+    try { raw = safeJson(localStorage.getItem(KEY_SLOTS), []); } catch (e) { raw = []; }
+    saveSlots = normalizeSlots(raw);
+    let hist = null;
+    try { hist = safeJson(localStorage.getItem(KEY_HISTORY), []); } catch (e) { hist = []; }
+    if (!Array.isArray(hist)) hist = [];
+    historyList = hist.filter(function (h) { return h && typeof h === 'object' && h.name; }).slice(0, HISTORY_MAX);
+  }
+  function persistSlots() {
+    try { localStorage.setItem(KEY_SLOTS, JSON.stringify(saveSlots)); } catch (e) {}
+  }
+  function persistHistory() {
+    try { localStorage.setItem(KEY_HISTORY, JSON.stringify(historyList)); } catch (e) {}
+  }
+  /* __KPS5__ 노출용 — 슬롯 번호가 붙은 요약 (빈 슬롯은 null) */
+  function slotList() {
+    return saveSlots.map(function (s, i) {
+      if (!s || !s.state) return null;
+      const sum = s.sum || slotSummaryOf(s.state);
+      return {
+        slot: i + 1, name: sum.name, rank: sum.rank, age: sum.age,
+        party: sum.party, specs: sum.specs, region: sum.region, atText: s.atText, at: s.at
+      };
+    });
+  }
+
+  /* ---------- 2단계 확인 (미니앱에서는 브라우저 확인창이 동작하지 않는다) ---------- */
+  function askAgain(key) {
+    if (pendingAct && pendingAct.key === key) return true;
+    pendingAct = { key: key, t: Date.now() };
+    setTimeout(function () {
+      if (pendingAct && pendingAct.key === key) { pendingAct = null; renderSavePanel(); }
+    }, 5000);
+    return false;
+  }
+  function clearAsk() { pendingAct = null; }
+
+  /* ---------- 슬롯 저장 · 불러오기 · 삭제 ---------- */
+  function slotSave(n) {
+    n = Math.round(Number(n) || 0);
+    if (n < 1 || n > SLOT_COUNT) return false;
+    if (!state || !state.active) {
+      saveToast('진행 중인 정치가 없습니다 — 먼저 게임을 시작하세요.', 'loss');
+      return false;
+    }
+    if (saveSlots[n - 1] && !askAgain('save-' + n)) { renderSavePanel(); return false; }
+    clearAsk();
+    const copy = cloneJson(state);
+    if (!copy) { saveToast('저장에 실패했습니다 (상태 복사 오류)', 'loss'); return false; }
+    saveSlots[n - 1] = { v: 1, at: Date.now(), atText: nowStamp(), sum: slotSummaryOf(copy), state: copy };
+    persistSlots();
+    renderSavePanel();
+    saveToast('💾 슬롯 ' + n + '에 저장했습니다 · ' + copy.name + ' · ' + rankTextOf(copy), 'gain');
+    return true;
+  }
+  function slotLoad(n) {
+    n = Math.round(Number(n) || 0);
+    if (n < 1 || n > SLOT_COUNT) return false;
+    const slot = saveSlots[n - 1];
+    if (!slot || !slot.state) { saveToast('슬롯 ' + n + '은 비어 있습니다.', 'loss'); return false; }
+    if (state && state.active && !askAgain('load-' + n)) { renderSavePanel(); return false; }
+    clearAsk();
+    const restored = normalizeState(cloneJson(slot.state));
+    if (!restored) { saveToast('이 슬롯은 불러올 수 없습니다 (형식 오류)', 'loss'); return false; }
+    state = restored;
+    state.active = true;
+    applyPartyTheme(state.party, false);
+    fixScene();
+    checkMissions();
+    updateDexCount();
+    saveState();
+    closeSaveModal();
+    renderPlay();
+    renderSavePanel();
+    saveToast('📂 슬롯 ' + n + ' 불러오기 완료 · ' + state.name + ' · ' + rankTextOf(state), 'gain');
+    return true;
+  }
+  function slotDelete(n) {
+    n = Math.round(Number(n) || 0);
+    if (n < 1 || n > SLOT_COUNT) return false;
+    if (!saveSlots[n - 1]) return false;
+    if (!askAgain('del-' + n)) { renderSavePanel(); return false; }
+    clearAsk();
+    saveSlots[n - 1] = null;
+    persistSlots();
+    renderSavePanel();
+    saveToast('🗑️ 슬롯 ' + n + '을 비웠습니다.', 'gain');
+    return true;
+  }
+
+  /* ---------- 역대 기록 ---------- */
+  /* 엔딩으로 끝날 때마다 자동 1건 — finishGame()에서 호출된다 */
+  function pushHistory(endKey) {
+    if (!state) return null;
+    const key = endKey || state.ending || 'give_up';
+    const rec = {
+      at: Date.now(),
+      atText: nowStamp(),
+      name: state.name || '무명',
+      univ: state.univLabel || state.univName || '—',
+      major: state.majorName || '—',
+      region: regionTextOf(state) || '—',
+      party: partyTextOf(state),
+      rank: rankTextOf(state),
+      rankShort: rankShortOf(state),
+      age: ageOf(state),
+      approval: (state.stats && state.stats.approval) || 0,
+      opinion: (state.stats && state.stats.opinion) || 0,
+      specs: (state.specs || []).length,
+      wins: state.wins || 0,
+      losses: state.losses || 0,
+      win: isGoodEnding(key),
+      ending: key,
+      endingTitle: (ENDINGS[key] || {}).title || '엔딩',
+      quarters: state.q || 0,
+      terms: state.terms || 0
+    };
+    historyList.unshift(rec);
+    if (historyList.length > HISTORY_MAX) historyList.length = HISTORY_MAX;
+    persistHistory();
+    renderSavePanel();
+    return rec;
+  }
+  function deleteHistoryAt(idx) {
+    idx = Math.round(Number(idx));
+    if (!(idx >= 0 && idx < historyList.length)) return false;
+    if (!askAgain('hdel-' + idx)) { renderSavePanel(); return false; }
+    clearAsk();
+    historyList.splice(idx, 1);
+    persistHistory();
+    renderSavePanel();
+    saveToast('🗑️ 역대 기록 1건을 지웠습니다.', 'gain');
+    return true;
+  }
+  function clearHistory() {
+    if (!historyList.length) { saveToast('지울 역대 기록이 없습니다.', 'loss'); return false; }
+    if (!askAgain('hclear')) { renderSavePanel(); return false; }
+    clearAsk();
+    historyList = [];
+    persistHistory();
+    renderSavePanel();
+    saveToast('🗑️ 역대 기록을 모두 지웠습니다.', 'gain');
+    return true;
+  }
+
+  /* ---------- 백업: 코드(KPS5:Base64) · JSON 파일 ---------- */
+  const B64_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  function utf8Bytes(str) {
+    const out = [];
+    const s = String(str == null ? '' : str);
+    for (let i = 0; i < s.length; i++) {
+      let c = s.charCodeAt(i);
+      if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+        const c2 = s.charCodeAt(i + 1);
+        if (c2 >= 0xDC00 && c2 <= 0xDFFF) { c = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00); i++; }
+      }
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) out.push(0xC0 | (c >> 6), 0x80 | (c & 0x3F));
+      else if (c < 0x10000) out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+      else out.push(0xF0 | (c >> 18), 0x80 | ((c >> 12) & 0x3F), 0x80 | ((c >> 6) & 0x3F), 0x80 | (c & 0x3F));
+    }
+    return out;
+  }
+  function bytesUtf8(bytes) {
+    let out = '';
+    let i = 0;
+    while (i < bytes.length) {
+      const b = bytes[i++];
+      let c;
+      if (b < 0x80) c = b;
+      else if ((b & 0xE0) === 0xC0) c = ((b & 0x1F) << 6) | (bytes[i++] & 0x3F);
+      else if ((b & 0xF0) === 0xE0) c = ((b & 0x0F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F);
+      else c = ((b & 0x07) << 18) | ((bytes[i++] & 0x3F) << 12) | ((bytes[i++] & 0x3F) << 6) | (bytes[i++] & 0x3F);
+      if (c > 0xFFFF) {
+        c -= 0x10000;
+        out += String.fromCharCode(0xD800 + (c >> 10), 0xDC00 + (c & 0x3FF));
+      } else out += String.fromCharCode(c);
+    }
+    return out;
+  }
+  function b64encode(str) {
+    const b = utf8Bytes(str);
+    let out = '';
+    for (let i = 0; i < b.length; i += 3) {
+      const b1 = b[i], b2 = b[i + 1], b3 = b[i + 2];
+      out += B64_CHARS.charAt(b1 >> 2);
+      out += B64_CHARS.charAt(((b1 & 3) << 4) | ((b2 === undefined ? 0 : b2) >> 4));
+      out += b2 === undefined ? '=' : B64_CHARS.charAt(((b2 & 15) << 2) | ((b3 === undefined ? 0 : b3) >> 6));
+      out += b3 === undefined ? '=' : B64_CHARS.charAt(b3 & 63);
+    }
+    return out;
+  }
+  function b64decode(str) {
+    const clean = String(str == null ? '' : str).replace(/\s+/g, '');
+    if (!clean || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) throw new Error('bad base64');
+    if (clean.length % 4 === 1) throw new Error('bad base64');
+    const bytes = [];
+    let buf = 0, bits = 0;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean.charAt(i);
+      if (ch === '=') break;
+      const v = B64_CHARS.indexOf(ch);
+      if (v < 0) throw new Error('bad base64');
+      buf = (buf << 6) | v;
+      bits += 6;
+      if (bits >= 8) { bits -= 8; bytes.push((buf >> bits) & 255); }
+    }
+    return bytesUtf8(bytes);
+  }
+  /* 간단 체크섬 — 코드가 잘리거나 글자가 바뀌면 복원을 거부한다 */
+  function hashStr(s) {
+    let h = 5381;
+    const t = String(s == null ? '' : s);
+    for (let i = 0; i < t.length; i++) h = (((h << 5) + h) ^ t.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+  function backupData() {
+    return {
+      save: state ? cloneJson(state) : null,
+      missions: unlockedMissions.slice(),
+      endings: unlockedEndings.slice(),
+      slots: saveSlots.map(function (s) {
+        return s && s.state ? { v: 1, at: s.at, atText: s.atText, state: cloneJson(s.state) } : null;
+      }),
+      history: cloneJson(historyList) || []
+    };
+  }
+  function backupJson() {
+    const data = backupData();
+    return JSON.stringify({
+      app: BACKUP_APP, v: BACKUP_VER, at: new Date().toISOString(), atText: nowStamp(),
+      ck: hashStr(JSON.stringify(data)), data: data
+    });
+  }
+  function backupCode() { return BACKUP_TAG + b64encode(backupJson()); }
+  function parseBackup(text) {
+    if (text == null) return null;
+    let t = String(text).trim();
+    if (!t) return null;
+    if (t.indexOf(BACKUP_TAG) === 0 || t.indexOf(BACKUP_TAG) > 0) {
+      const at = t.indexOf(BACKUP_TAG);
+      t = t.slice(at + BACKUP_TAG.length).replace(/\s+/g, '');
+      try { t = b64decode(t); } catch (e) { return null; }
+    }
+    let obj = null;
+    try { obj = JSON.parse(t); } catch (e) { return null; }
+    if (!obj || typeof obj !== 'object') return null;
+    if (obj.app !== BACKUP_APP || obj.v !== BACKUP_VER) return null;
+    const data = obj.data;
+    if (!data || typeof data !== 'object') return null;
+    if (obj.ck !== hashStr(JSON.stringify(data))) return null;
+    return obj;
+  }
+  /* 백업 복원 — 미션·엔딩 도감·역대 기록은 합치고(중복 제거), 슬롯·진행은 백업 값으로 채운다 */
+  function importBackupText(text) {
+    const obj = parseBackup(text);
+    if (!obj) {
+      saveToast('손상되었거나 형식이 다른 코드입니다 — 복원하지 않았습니다.', 'loss');
+      renderSavePanel();
+      return false;
+    }
+    const d = obj.data;
+    let merged = 0;
+    if (Array.isArray(d.missions)) {
+      d.missions.forEach(function (id) {
+        if (missionOf(id) && unlockedMissions.indexOf(id) === -1) { unlockedMissions.push(id); merged++; }
+      });
+      saveMissions();
+      updateMissionCount();
+    }
+    if (Array.isArray(d.endings)) {
+      d.endings.forEach(function (k) {
+        if (ENDINGS[k] && unlockedEndings.indexOf(k) === -1) { unlockedEndings.push(k); merged++; }
+      });
+      try { localStorage.setItem(KEY_ENDINGS, JSON.stringify(unlockedEndings)); } catch (e) {}
+      updateDexCount();
+    }
+    if (Array.isArray(d.slots)) {
+      for (let i = 0; i < SLOT_COUNT; i++) {
+        const s = d.slots[i];
+        if (s && s.state && typeof s.state === 'object' && normalizeState(cloneJson(s.state))) {
+          saveSlots[i] = {
+            v: 1,
+            at: typeof s.at === 'number' ? s.at : 0,
+            atText: typeof s.atText === 'string' ? s.atText : '',
+            sum: slotSummaryOf(s.state),
+            state: cloneJson(s.state)
+          };
+          merged++;
+        }
+      }
+      persistSlots();
+    }
+    if (Array.isArray(d.history) && d.history.length) {
+      const seen = {};
+      const all = [];
+      const push = function (h) {
+        if (!h || typeof h !== 'object' || !h.name) return;
+        const key = (h.at || 0) + '|' + h.name + '|' + (h.ending || '') + '|' + (h.age || 0);
+        if (seen[key]) return;
+        seen[key] = 1;
+        all.push(h);
+      };
+      historyList.forEach(push);
+      d.history.forEach(push);
+      all.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+      historyList = all.slice(0, HISTORY_MAX);
+      persistHistory();
+    }
+    const restored = d.save ? normalizeState(cloneJson(d.save)) : null;
+    if (restored) {
+      state = restored;
+      if (state.active) {
+        applyPartyTheme(state.party, false);
+        fixScene();
+        checkMissions();
+      }
+      saveState();
+      if (state.active) { closeSaveModal(); renderPlay(); }
+    }
+    renderSavePanel();
+    saveToast('📦 기록을 복원했습니다 — 진행·슬롯·미션·도감·역대 기록 (' + merged + '개 항목 반영)', 'gain');
+    return true;
+  }
+  function readBackupFile(file) {
+    if (!file) return false;
+    try {
+      if (typeof FileReader === 'undefined') { saveToast('이 환경에서는 파일을 읽을 수 없습니다 — 코드 복사를 이용하세요.', 'loss'); return false; }
+      const fr = new FileReader();
+      fr.onload = function () { importBackupText(String(fr.result || '')); };
+      fr.onerror = function () { saveToast('파일을 읽지 못했습니다.', 'loss'); };
+      fr.readAsText(file);
+      return true;
+    } catch (e) {
+      saveToast('파일을 읽지 못했습니다.', 'loss');
+      return false;
+    }
+  }
+  function exportBackupFile() {
+    const json = backupJson();
+    try {
+      if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL) {
+        const box = $('backupCodeBox');
+        if (box) box.value = backupCode();
+        saveToast('이 환경에서는 파일 저장 대신 코드로 보관하세요.', 'loss');
+        return false;
+      }
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'yeouido-survival-record.json';
+      a.style.display = 'none';
+      if (document.body && document.body.appendChild) document.body.appendChild(a);
+      a.click();
+      if (document.body && document.body.removeChild) document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+      saveToast('📄 yeouido-survival-record.json 파일로 저장했습니다.', 'gain');
+      return true;
+    } catch (e) {
+      saveToast('파일 저장에 실패했습니다 — 코드 복사를 이용하세요.', 'loss');
+      return false;
+    }
+  }
+  function copyBackupCode() {
+    const code = backupCode();
+    const box = $('backupCodeBox');
+    if (box) box.value = code;
+    let copied = false;
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code);
+        copied = true;
+      }
+    } catch (e) { copied = false; }
+    saveToast(copied
+      ? '📋 백업 코드를 복사했습니다 (' + code.length + '자)'
+      : '백업 코드를 상자에 표시했습니다 — 길게 눌러 복사하세요', 'gain');
+    const note = $('backupNote');
+    if (note) note.textContent = '📋 백업 코드 (' + code.length + '자) — ' + (copied ? '클립보드에 복사됨' : '아래 상자에서 직접 복사') + ' · 진행+슬롯+미션+도감+역대 기록';
+    return code;
+  }
+  function importFromBox() {
+    const box = $('backupCodeBox');
+    if (!box || !String(box.value || '').trim()) {
+      saveToast('먼저 백업 코드를 상자에 붙여넣어 주세요.', 'loss');
+      return false;
+    }
+    return importBackupText(box.value);
+  }
+
+  /* ---------- 렌더 ---------- */
+  function slotRowHtml(n, allowSave) {
+    const slot = saveSlots[n - 1];
+    const askSave = !!pendingAct && pendingAct.key === 'save-' + n;
+    const askLoad = !!pendingAct && pendingAct.key === 'load-' + n;
+    const askDel = !!pendingAct && pendingAct.key === 'del-' + n;
+    if (!slot || !slot.state) {
+      return '<div class="slot-row empty">' +
+        '<div class="slot-no">' + n + '</div>' +
+        '<div class="slot-main">' +
+          '<div class="slot-name">빈 슬롯 <span class="slot-empty-tag">비어 있음</span></div>' +
+          '<div class="slot-meta">현재 진행 상황을 이 칸에 저장할 수 있습니다</div>' +
+        '</div>' +
+        '<div class="slot-acts">' +
+          (allowSave ? '<button class="slot-btn save" data-act="save" data-slot="' + n + '">저장</button>' : '') +
+        '</div>' +
+      '</div>';
+    }
+    const sum = slot.sum || slotSummaryOf(slot.state);
+    return '<div class="slot-row filled">' +
+      '<div class="slot-no">' + n + '</div>' +
+      '<div class="slot-main">' +
+        '<div class="slot-name">' + escHtml(sum.name) + ' <span class="slot-party">' + escHtml(sum.party) + '</span></div>' +
+        '<div class="slot-meta">' + escHtml(sum.rank) + ' · 만 ' + sum.age + '세 · 스펙 ' + sum.specs + '개</div>' +
+        '<div class="slot-meta slot-region">📍 ' + escHtml(sum.region || '—') + '</div>' +
+        '<div class="slot-date">🕒 ' + escHtml(slot.atText || '') + '</div>' +
+      '</div>' +
+      '<div class="slot-acts">' +
+        (allowSave ? '<button class="slot-btn save' + (askSave ? ' warn' : '') + '" data-act="save" data-slot="' + n + '">' + (askSave ? '덮어쓸까요?' : '저장') + '</button>' : '') +
+        '<button class="slot-btn load' + (askLoad ? ' warn' : '') + '" data-act="load" data-slot="' + n + '">' + (askLoad ? '불러올까요?' : '불러오기') + '</button>' +
+        '<button class="slot-btn del' + (askDel ? ' warn' : '') + '" data-act="del" data-slot="' + n + '">' + (askDel ? '정말 삭제?' : '삭제') + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function slotListHtml(allowSave) {
+    let html = '';
+    for (let n = 1; n <= SLOT_COUNT; n++) html += slotRowHtml(n, allowSave);
+    return html;
+  }
+  function historyItemHtml(h, idx, withDelete) {
+    return '<div class="history-item ' + (h.win ? 'win' : 'lose') + '">' +
+      '<div class="hi-head">' +
+        '<b class="hi-name">' + escHtml(h.name) + '</b>' +
+        '<span class="hi-badge">' + (h.win ? '🎉' : '💥') + ' ' + escHtml(h.endingTitle || '엔딩') + '</span>' +
+        (withDelete ? '<button class="hi-x" data-act="hdel" data-idx="' + idx + '" aria-label="이 기록 삭제">×</button>' : '') +
+      '</div>' +
+      '<div class="hi-line">🎓 ' + escHtml(h.univ || '—') + ' · ' + escHtml(h.major || '—') + ' · 📍 ' + escHtml(h.region || '—') + '</div>' +
+      '<div class="hi-line">' + escHtml(h.party || '⚪ 무소속') + ' · 최종 ' + escHtml(h.rank || '—') + ' · 만 ' + (h.age || 20) + '세</div>' +
+      '<div class="hi-line hi-stat">지지율 <b>' + (h.approval || 0) + '</b> · 스펙 <b>' + (h.specs || 0) + '</b>개 · ' +
+        '🏆 <b>' + (h.wins || 0) + '</b>승 ' + (h.losses || 0) + '패 · ' + (h.quarters || 0) + '분기</div>' +
+      '<div class="hi-date">🕒 ' + escHtml(h.atText || '') + '</div>' +
+    '</div>';
+  }
+  function historyListHtml(withDelete) {
+    if (!historyList.length) {
+      return '<div class="history-empty">아직 기록이 없습니다 — 정치 인생이 엔딩으로 끝나면 자동으로 여기에 쌓입니다.</div>';
+    }
+    let html = '';
+    historyList.forEach(function (h, i) { html += historyItemHtml(h, i, withDelete); });
+    return html;
+  }
+  function filledSlots() {
+    let n = 0;
+    saveSlots.forEach(function (s) { if (s && s.state) n++; });
+    return n;
+  }
+  function renderSavePanel() {
+    const count = filledSlots();
+    const sumTxt = count + '/' + SLOT_COUNT + ' 칸 · 기록 ' + historyList.length + '건';
+    const summary = $('saveSummary');
+    if (summary) summary.textContent = sumTxt;
+    const startNote = $('startSaveNote');
+    if (startNote) startNote.textContent = count > 0
+      ? '저장 슬롯 ' + count + '/' + SLOT_COUNT + ' · 역대 기록 ' + historyList.length + '건'
+      : '슬롯 3칸 · 역대 기록 ' + historyList.length + '건';
+    const slotBox = $('saveSlotList');
+    if (slotBox) slotBox.innerHTML = slotListHtml(true);
+    const modalSlots = $('modalSlotList');
+    if (modalSlots) modalSlots.innerHTML = slotListHtml(false);
+    const hCount = $('historyCount');
+    if (hCount) hCount.textContent = '(' + historyList.length + '건)';
+    const hBox = $('saveHistoryList');
+    if (hBox) hBox.innerHTML = historyListHtml(true);
+    const mCount = $('modalHistoryCount');
+    if (mCount) mCount.textContent = '(' + historyList.length + '건)';
+    const mBox = $('modalHistoryList');
+    if (mBox) mBox.innerHTML = historyListHtml(true);
+  }
+
+  /* ---------- 모달 · 이벤트 ---------- */
+  function openSaveModal() {
+    renderSavePanel();
+    const m = $('saveModal');
+    if (m) m.classList.add('open');
+  }
+  function closeSaveModal() {
+    const m = $('saveModal');
+    if (m) m.classList.remove('open');
+  }
+  function actOf(node) {
+    let n = node;
+    for (let i = 0; i < 5 && n; i++) {
+      if (n.getAttribute) {
+        const act = n.getAttribute('data-act');
+        if (act) {
+          return {
+            act: act,
+            slot: Number(n.getAttribute('data-slot') || 0),
+            idx: Number(n.getAttribute('data-idx') || -1)
+          };
+        }
+      }
+      n = n.parentNode;
+    }
+    return null;
+  }
+  function onSaveClick(ev) {
+    const hit = actOf(ev && ev.target);
+    if (!hit) return;
+    if (hit.act === 'save') slotSave(hit.slot);
+    else if (hit.act === 'load') slotLoad(hit.slot);
+    else if (hit.act === 'del') slotDelete(hit.slot);
+    else if (hit.act === 'hdel') deleteHistoryAt(hit.idx);
+    else if (hit.act === 'hclear') clearHistory();
+  }
+  function bindSaveUI() {
+    ['saveSlotList', 'modalSlotList', 'saveHistoryList', 'modalHistoryList'].forEach(function (id) {
+      const el = $(id);
+      if (el) el.addEventListener('click', onSaveClick);
+    });
+    const pairs = [
+      ['btnStartSaves', openSaveModal],
+      ['btnSaveModalClose', closeSaveModal],
+      ['btnBackupCopy', copyBackupCode],
+      ['btnBackupFile', exportBackupFile],
+      ['btnImportPaste', importFromBox],
+      ['btnHistoryClear', clearHistory]
+    ];
+    pairs.forEach(function (p) {
+      const el = $(p[0]);
+      if (el) el.addEventListener('click', p[1]);
+    });
+    const fileBtn = $('btnImportFile');
+    const fileInput = $('backupFileInput');
+    if (fileBtn && fileInput && fileInput.click) fileBtn.addEventListener('click', function () { fileInput.click(); });
+    if (fileInput) {
+      fileInput.addEventListener('change', function () {
+        const f = fileInput.files && fileInput.files[0];
+        readBackupFile(f);
+      });
+    }
+    const modal = $('saveModal');
+    if (modal) {
+      modal.addEventListener('click', function (ev) {
+        if (ev && ev.target === modal) closeSaveModal();
+      });
+    }
+  }
+
+  loadSaveData();
+  bindSaveUI();
+  renderSavePanel();
+
   /* ===== 40_ui.js ===== */
   /* =========================================================
      화면 전환 · 부트
@@ -6041,10 +7036,10 @@
     });
     /* 탭을 열 때마다 최신 상태로 렌더 */
     if (!state) return;
-    if (name === 'profile') renderProfileDetail();
+    if (name === 'profile') { renderProfileDetail(); renderSavePanel(); }
     else if (name === 'specs') renderSpecPanel();
     else if (name === 'missions') renderMissionPanel();
-    else if (name === 'dex') renderDexPanel();
+    else if (name === 'dex') { renderDexPanel(); renderSavePanel(); }
     if (!noScroll) focusPlayTop();
   }
 
@@ -6171,6 +7166,25 @@
     renderProfileDetail: renderProfileDetail,
     showPlayTab: showPlayTab,
     currentPlayTab: currentPlayTab,
+    /* 저장 슬롯 · 백업 · 역대 기록 (v5-7) */
+    saveToSlot: slotSave,
+    loadSlot: slotLoad,
+    deleteSlot: slotDelete,
+    slots: function () { return slotList(); },
+    backupJson: backupJson,
+    backupCode: backupCode,
+    importBackupText: importBackupText,
+    parseBackup: function (t) { return !!parseBackup(t); },
+    history: function () { return historyList; },
+    recordHistory: pushHistory,
+    deleteHistoryAt: deleteHistoryAt,
+    clearHistory: clearHistory,
+    finishGame: function (key) { return finishGame(key); },
+    renderSavePanel: renderSavePanel,
+    openSaveModal: openSaveModal,
+    closeSaveModal: closeSaveModal,
+    rankTextOf: rankTextOf,
+    ageOf: ageOf,
     showScreen: showScreen,
     showChapter: showChapter,
     sceneArtPick: sceneArtPick,
@@ -6216,6 +7230,7 @@
 
   bindUI();
   init();
+  renderSavePanel();
 })();
 
 </script>
