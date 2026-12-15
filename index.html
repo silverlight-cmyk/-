@@ -2812,7 +2812,7 @@
   const RETIRE_AGE = 75;
   const CAMPUS_GROWTH = 0.75;   /* 대학생 시기 상승폭 억제 */
   const GAIN_SCALE = 0.55;      /* 모든 상승 수치 하향 */
-  const LOSS_SCALE = 0.7;       /* 하락 수치 완만화 (0에서 시작하므로) */
+  const LOSS_SCALE = 0.5;       /* 하락 수치 완만화 (0에서 시작하므로) */
   const DIFF_SCALE = 0.45;      /* 종합 보정 → 성공 확률 반영 계수(극악 난이도) */
   const SPEC_BASE_BONUS = 0.4;
   const ZERO_FLOOR = 2;         /* 이 값 이하면 '한계치' — 위기 경고 */
@@ -3187,6 +3187,10 @@
   function normD(d) {
     const o = { approval: 0, opinion: 0, assembly: 0, funds: 0, ethics: 0 };
     if (!d) return o;
+    /* 전체 이름(approval)과 단축키(ap) 둘 다 인정 */
+    ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
+      o[k] += (d[k] || 0);
+    });
     STAT_KEYS.forEach(function (pair) { o[pair[1]] += (d[pair[0]] || 0); });
     return o;
   }
