@@ -1469,6 +1469,8 @@
     box-shadow: 0 10px 26px rgba(15, 23, 42, 0.18), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
     isolation: isolate;
   }
+  /* 씬 이미지 정적 참조용(레이아웃 영향 없음) */
+  .scene-manifest { display: none; }
   .event-scene .scene-img {
     display: block;
     width: 100%;
@@ -1903,6 +1905,22 @@
     </div>
     <div class="ending-list" id="dexList"></div>
   </div>
+</div>
+
+<!-- 씬 일러스트 정적 참조 — 실제 표시는 스크립트가 <img class="scene-img">로 한다.
+     정적 참조가 있어야 scenes/ 파일이 페이지와 함께 배포·패키징된다(화면에는 표시되지 않음). -->
+<div class="scene-manifest" hidden aria-hidden="true">
+  <img src="scenes/campus.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/military.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/aide.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/local.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/assembly.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/election.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/crisis.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/president.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/diplomacy.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/grad.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/party.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
 </div>
 
 <div class="fx-layer" id="fxLayer"></div>
