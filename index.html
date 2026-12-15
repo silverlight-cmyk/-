@@ -4533,11 +4533,13 @@
       $('resetModal').classList.remove('open');
       state = null;
       saveState();
+      applyPartyTheme(null);
       showScreen('start');
     });
     $('btnRestartFromEnd').addEventListener('click', function () {
       state = null;
       saveState();
+      applyPartyTheme(null);
       showScreen('start');
     });
     $('btnOpenDexFromStart').addEventListener('click', openDex);
