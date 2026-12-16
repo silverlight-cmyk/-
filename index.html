@@ -11916,46 +11916,79 @@
       return encodeURIComponent(x[0]) + '=' + encodeURIComponent(x[1]);
     }).join('&');
   }
-  /* fetch(비동기·no-cors) — 실패해도 게임은 그대로 진행하고 로컬 기록은 남긴다 */
+  /* fetch(비동기·no-cors) — 실패해도 게임은 그대로 진행하고 로컬 기록은 남긴다
+     · 앱(미니앱) 화면은 바깥 네트워크가 막혀 있어 전송이 실패할 수 있다.
+       그때는 완료 문구를 받아 안내 문구로 바꾸고 「채팅으로 보내기」로 이어 준다. */
+  function fbPostFail() {
+    const note = $('fbNote');
+    if (note) note.textContent = '지금은 바로 전송되지 않았습니다. 아래 「채팅(팡팡)으로도 보내기」를 누르면 그대로 보낼 수 있습니다.';
+    const send = $('btnFbSend');
+    if (send) { send.disabled = false; send.textContent = '개발자에게 보내기'; }
+    fbSent = false;
+  }
   function fbPostForm(p) {
     try {
-      if (typeof fetch !== 'function') return false;
+      if (typeof fetch !== 'function') { fbPostFail(); return false; }
       const body = fbFormBody(p);
-      fetch(FB_FORM_URL, {
+      const req = fetch(FB_FORM_URL, {
         method: 'POST',
         mode: 'no-cors',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: body,
         keepalive: true
-      }).catch(function () { /* 전송 실패는 조용히 넘어간다 */ });
+      });
+      if (req && typeof req.then === 'function') {
+        req.then(function () {
+          const note = $('fbNote');
+          if (note) note.textContent = '피드백이 개발자에게 전송되었습니다! 소중한 의견 감사합니다.';
+          const send = $('btnFbSend');
+          if (send) { send.disabled = true; send.textContent = '전송 완료'; }
+          fbSent = true;
+        });
+        if (typeof req.catch === 'function') req.catch(function () { fbPostFail(); });
+      }
       return true;
-    } catch (e) { return false; }
+    } catch (e) { fbPostFail(); return false; }
   }
-  /* 개발자에게 보내기 — 로컬 저장 → 구글 폼 POST → GA4 feedback_submit */
+  /* 개발자에게 보내기 — 로컬 저장 → 완료 안내 → 구글 폼 POST → GA4 feedback_submit
+     · 폼 전송이 실패하면(앱 샌드박스 등) fbPostFail이 안내 문구를 채팅 보내기로 바꾼다 */
   function fbSend() {
     const p = fbSave();
     if (!p) return;
-    fbPostForm(p);
-    if (typeof gaFeedbackSubmit === 'function') gaFeedbackSubmit(p.launchIntent);
     const note = $('fbNote');
     if (note) note.textContent = '피드백이 개발자에게 전송되었습니다! 소중한 의견 감사합니다.';
     const send = $('btnFbSend');
     if (send) { send.disabled = true; send.textContent = '전송 완료'; }
     fbSent = true;
+    fbPostForm(p);
+    if (typeof gaFeedbackSubmit === 'function') gaFeedbackSubmit(p.launchIntent);
     return p;
   }
-  /* 채팅(팡팡)으로도 보내기 — 기존 prompt: 링크 + 복사용 텍스트 */
+  /* 채팅(팡팡)으로도 보내기 — prompt: 링크 + 복사용 텍스트 */
   function fbChat() {
     const p = fbSave();
     if (!p) return null;
     const msg = fbMessageText(p);
     const ta = $('fbText');
     if (ta) ta.value = msg;
+    const href = 'prompt:' + encodeURIComponent(msg);
+    let opened = false;
     try {
-      if (typeof location !== 'undefined' && location && typeof location.assign === 'function') {
-        location.assign('prompt:' + encodeURIComponent(msg));
-      }
-    } catch (e) { /* 앱 밖에서는 복사용 텍스트로 대체 */ }
+      const a = document.createElement('a');
+      a.setAttribute('href', href);
+      a.style.display = 'none';
+      if (document.body && document.body.appendChild) document.body.appendChild(a);
+      a.click();
+      if (a.parentNode) a.parentNode.removeChild(a);
+      opened = true;
+    } catch (e) { opened = false; }
+    if (!opened) {
+      try {
+        if (typeof location !== 'undefined' && location && typeof location.assign === 'function') {
+          location.assign(href);
+        }
+      } catch (e2) { /* 앱 밖에서는 복사용 텍스트로 대체 */ }
+    }
     const note = $('fbNote');
     if (note) note.textContent = '팡팡에게 보낼 내용을 준비했습니다. 앱에서 열리지 않으면 위 내용을 복사해 채팅에 붙여 주세요.';
     return p;
