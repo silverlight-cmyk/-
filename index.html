@@ -9066,7 +9066,14 @@
     pixAttr(el, 'data-mood', ok === true ? 'win' : ok === false ? 'lose' : '');
     pixTargetOn('outcomePix', true);
   }
-  function pixPlayOutcome(win) { pixPlayChoiceResult(pixLastChoice, win === true ? true : win === false ? false : null); }
+  function pixPlayOutcome(win) {
+    /* 새로고침으로 선택지 문구가 사라졌으면 저장된 결과 뉴스로 모티프를 고른다 */
+    let src = pixLastChoice;
+    if (!src && state && state.lastOutcome) {
+      src = String(state.lastOutcome.news || '') + ' ' + String(state.lastOutcome.summary || '');
+    }
+    pixPlayChoiceResult(src, win === true ? true : win === false ? false : null);
+  }
   function pixStop(id) { pixTargetOn(id, false); }
 
   function pixInitAll() {
