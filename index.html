@@ -3602,13 +3602,70 @@
     .poster-stage { background: #2A2A2E; }
   }
 
+  /* ===== v19 — 대통령 1주/1달 · 여소야대 · 일정 배지 · 일정 사진 ===== */
+  .hh-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .sched-badge {
+    border: 1px solid var(--party-line, rgba(29,78,216,0.4));
+    background: var(--party-soft, rgba(29,78,216,0.1));
+    color: var(--party-accent, #1e3a8a);
+    font-family: inherit; font-size: 10.5px; font-weight: 900; letter-spacing: -0.01em;
+    padding: 3px 8px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: transform 0.12s ease, filter 0.15s ease;
+  }
+  .sched-badge:active { transform: scale(0.96); }
+  .sched-badge[data-kind="presidential"] { border-color: rgba(184,146,74,0.55); background: rgba(184,146,74,0.14); color: #7a5c1f; }
+  .legis-badge {
+    font-size: 10px; font-weight: 900; letter-spacing: -0.01em; padding: 3px 8px; border-radius: 999px;
+    background: rgba(19,34,56,0.92); color: #F6E3A1; border: 1px solid rgba(246,227,161,0.4);
+    white-space: nowrap;
+  }
+  .legis-badge.hidden { display: none; }
+
+  .pace-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 8px 0 2px; padding: 8px 10px; border-radius: 12px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .pace-bar.hidden { display: none; }
+  .pace-label { font-size: 11px; font-weight: 900; color: var(--ink-2, #1D3557); letter-spacing: -0.01em; }
+  .pace-seg { display: inline-flex; padding: 2px; border-radius: 999px; background: rgba(19,34,56,0.07); gap: 2px; }
+  .pace-seg button {
+    border: none; background: transparent; color: var(--text-sub); font-family: inherit;
+    font-size: 11px; font-weight: 900; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .pace-seg button.active { background: var(--party, #1D3557); color: #fff; box-shadow: 0 2px 8px rgba(2,6,23,0.18); }
+  .pace-note { font-size: 10.5px; font-weight: 800; color: var(--text-sub); margin-left: auto; }
+
+  .schedule-backdrop { z-index: 145; }
+  .schedule-card { max-width: 440px; max-height: 92dvh; overflow-y: auto; text-align: left; }
+  .schedule-kicker { display: block; font-size: 10.5px; font-weight: 900; letter-spacing: 0.08em; color: #B8924A; margin-bottom: 2px; }
+  .schedule-card .modal-title { font-family: Hahmlet, serif; font-size: 19px; margin: 0 0 10px; }
+  .schedule-photo {
+    border-radius: 14px; overflow: hidden; border: 1px solid var(--border);
+    background: var(--surface-2); box-shadow: 0 10px 24px rgba(2,6,23,0.12);
+  }
+  .schedule-photo img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .schedule-desc { font-size: 12px; line-height: 1.6; color: var(--text-sub); margin: 10px 0 8px; font-weight: 700; }
+  .schedule-rows { display: flex; flex-direction: column; gap: 6px; }
+  .sch-row {
+    display: flex; justify-content: space-between; gap: 10px; align-items: baseline;
+    padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .sch-row span { font-size: 11.5px; font-weight: 900; color: var(--ink-2, #1D3557); flex: 0 0 auto; }
+  .sch-row b { font-size: 11px; font-weight: 700; color: var(--text-sub); text-align: right; line-height: 1.45; }
+  @media (max-width: 430px) {
+    .pace-note { margin-left: 0; flex-basis: 100%; }
+    .sched-badge { font-size: 9.5px; }
+  }
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v17 · 엔딩 선거 벽보 포스터 저장·공유 · 입당 재도전 심사 · 지지도 지도(독도)</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v19 · 대통령 1주/1달 임기 모드 · 여소야대 중간 총선 · 신분별 위기 완전 분리 · 실제 선거·국회·외교 일정</span>
   </div>
 
   <div class="container">
@@ -3749,8 +3806,18 @@
             </span>
             <span class="hh-side">
               <span class="turn-badge" id="turnBadge">1분기</span>
+              <button class="sched-badge" id="schedBadge" type="button" data-kind="none" title="일정 안내">정계 입문</button>
+              <span class="legis-badge hidden" id="legisBadge">여대야소</span>
               <span class="gc-dots" id="growthDots"></span>
             </span>
+          </div>
+          <div class="pace-bar hidden" id="paceBar">
+            <span class="pace-label">대통령 임기 진행</span>
+            <span class="pace-seg" role="group" aria-label="진행 속도">
+              <button type="button" id="btnPaceWeek" data-pace="week" aria-pressed="false">1주씩 진행</button>
+              <button type="button" id="btnPaceMonth" data-pace="month" aria-pressed="true">1달씩 진행</button>
+            </span>
+            <span class="pace-note" id="paceNote"></span>
           </div>
           <div class="ide-line" id="ideLine"></div>
           <div class="spec-row" id="specRow"></div>
@@ -4072,14 +4139,17 @@
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v17·v18 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v19 대규모 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
-    <p class="modal-text" style="margin-bottom:10px;">이번 업데이트에서 달라진 점을 정리했습니다.</p>
+    <p class="modal-text" style="margin-bottom:10px;">대통령 임기를 주 단위로 즐기는 모드와 실제 대한민국 정치 일정이 들어왔습니다.</p>
     <ul class="update-list">
-      <li><b>📸 선거 벽보 저장 · 공유</b> — 엔딩 화면 아래 「선거 벽보 저장 · 공유」 버튼을 누르면 내 정치 인생이 <b>1080×1440 선거 벽보 포스터</b>로 만들어집니다. 누끼 딴 캐릭터가 하단 네이비 밴드 위에 서고, 정치 인생 연대기·핵심 이력·5개 지표·빨간 도장이 함께 찍힙니다. 이미지로 저장하거나 공유할 수 있습니다.</li>
-      <li><b>🚪 입당 재도전 — 정치 상황 질문 심사</b> — 졸업 후 입당에 실패하면 실패 컷신이 뜨고, 다시 도전할 때는 <b>「재도전 (2번째 도전)」·「마지막 도전 (3번째 도전)」</b>으로 표시됩니다. 2·3차는 확률 판정 전에 <b>정치 상황 질문</b>에 답하며, 당의 방향과 맞으면 입당 확정, 어긋나면 불발입니다. 3회 실패하면 재도전이 닫히고 다른 진로를 안내합니다.</li>
-      <li><b>⚖️ 보수·진보 선택지 균형</b> — 이념 좌표는 경제·복지·노동·시장·재정·법치·외교·안보 이슈에만 붙습니다. 위기·비리·민생 대처 선택지는 이념과 무관(중도)해졌고, 보수 선택지도 안보·자유시장·규제혁신·재정건전성 논리로 다듬어 <b>도덕성에서 한쪽만 손해 보지 않게</b> 했습니다.</li>
-      <li><b>🗺️ 지지도 지도 + 독도</b> — 여론·뉴스 탭의 지도가 <b>「지지도 지도」</b>가 되었습니다. 대학생·군 복무 때는 0%에서 시작하고, 정당 입당과 정치 활동이 쌓이면 17개 시·도 지지도가 오릅니다. 울릉도 오른쪽 <b>독도(동도·서도)</b>까지 표시되고, 지역을 누르면 전 분기 대비 증감을 볼 수 있습니다.</li>
+      <li><b>🇰🇷 대통령 하이라이트 — 1주 / 1달 진행</b> — 대통령이 되면 임기 시계가 <b>「대통령 n년차 m월 k주」</b>로 흐릅니다. 홈 상단에서 <b>[1주씩 진행] ↔ [1달씩 진행]</b>을 바꿔, 5년 임기를 촘촘히 또는 빠르게 보낼 수 있습니다.</li>
+      <li><b>🏛️ 여소야대 중간 총선</b> — 임기 4년차 총선에서 지지율이 낮으면 <b>여소야대</b> 국회가 들어섭니다. 홈·여론 탭에 <b>여대야소 / 여소야대</b> 배지가 뜨고, 법안·예산 통과 확률이 떨어지며 거부권·야당 협치·특검·탄핵 압박 이벤트가 열립니다.</li>
+      <li><b>🧭 신분별 위기 완전 분리</b> — 대학생은 학사경고·기숙사·총학 감사·동아리 예산 같은 <b>캠퍼스 위기</b>만, 군 복무 중에는 부대·훈련·경계·병영생활 같은 <b>군 위기</b>만 겪습니다. 정계 입문 뒤에는 보좌관·지방의원·국회의원·당대표·대통령 <b>직급에 맞는 정치·국정 위기</b>만 나옵니다.</li>
+      <li><b>📅 실제 선거 주기(4년 / 5년) + 일정 사진</b> — 국회의원·지방의원은 4년, 대통령은 5년 단임. 다음 선거까지 <b>D-N년</b>을 상단 배지와 프로필에 표시하고, 선거·국회·외교 일정 안내는 <b>정적 일정 사진</b>으로 보여 줍니다.</li>
+      <li><b>📜 국회의원 실제 일정</b> — 가을 국정감사, 예산안 법정 시한(12/2), 대정부질문, 상임위 법안 심사, 인사청문회, 불체포·면책특권 이슈가 이벤트로 등장합니다.</li>
+      <li><b>🛡️ 대통령 실제 권한</b> — 취임식·신년 기자회견·광복절 경축사·국회 시정연설과 함께 <b>재의요구권(거부권)·장관 임명권·국군통수권·사면권</b>, 특검·탄핵 국면을 직접 결정합니다.</li>
+      <li><b>🌏 외교 정상회담</b> — 한미·한일·한중 정상회담, G7·APEC 다자회의, 북핵·미사일 도발, 반도체·자동차 관세 갈등, 재외국민 보호가 임기 중 이벤트로 이어집니다.</li>
       <li><b>저장 기록</b> — 이전에 저장한 슬롯·백업 기록은 그대로 이어집니다.</li>
     </ul>
     <p class="fiction-notice fiction-notice-card">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
@@ -4275,6 +4345,9 @@
   <img src="scenes/diplomacy.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
   <img src="scenes/grad.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
   <img src="scenes/party.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/schedule-election.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/schedule-assembly.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/schedule-summit.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
 </div>
 
 <!-- 애니메이션 클립 정적 참조 — 움직이는 컷신·결과 카드(clips/*.webp).
@@ -4311,6 +4384,21 @@
 </div>
 
 <div class="fx-layer" id="fxLayer"></div>
+
+<!-- v19 — 선거·국회·외교 일정 안내 (정적 사진) -->
+<div class="modal-backdrop schedule-backdrop" id="scheduleModal">
+  <div class="modal-card schedule-card" role="dialog" aria-label="일정 안내">
+    <button class="modal-x" id="btnScheduleClose" aria-label="닫기">✕</button>
+    <span class="schedule-kicker" id="scheduleKicker">ELECTION · 선거 일정</span>
+    <h3 class="modal-title" id="scheduleTitle">대한민국 선거 주기</h3>
+    <div class="schedule-photo">
+      <img id="scheduleImg" src="scenes/schedule-election.jpg" alt="일정 안내" width="768" height="432" decoding="async">
+    </div>
+    <p class="schedule-desc" id="scheduleDesc"></p>
+    <div class="schedule-rows" id="scheduleRows"></div>
+    <button class="btn-primary" id="btnScheduleOk" style="margin-top:12px;">확인</button>
+  </div>
+</div>
 
 <script>
   /* ===== 10_quiz.js ===== */
@@ -5774,6 +5862,374 @@
       ] }
   ];
 
+  /* ===== 12e_v19_crisis.js ===== */
+  /* =========================================================
+     v19 — 신분·직책별 위기 완전 분리
+       · 대학생  : 캠퍼스 위기만 (12d + v19 캠퍼스 4건)
+       · 군 복무 : 군 관련 위기만 (MIL_CRISIS)
+       · 정계 입문 이후 : 직급에 맞는 정치·국정 위기만
+         (보좌관·당직 = entry / 기초·광역 = local / 국회의원 = assembly
+          / 당대표·장관 = leader / 대통령 = president)
+     위기 하나에는 적용 신분을 sc 배열로 명시하거나, tag 기준 표로 판정한다.
+  ========================================================= */
+
+  /* ---------- 군 복무 전용 위기 ---------- */
+  const MIL_CRISIS = [
+    { id: 'mg01', tag: '🪖 부대', sev: 2, dom: 'eth', title: '선임의 병영 부조리 — 목격자가 되었다',
+      body: '같은 생활관 선임이 후임 병사에게 사적인 심부름과 욕설을 반복하고 있습니다. 후임이 조용히 도움을 요청했습니다.',
+      ch: [
+        { t: '분대장과 상담해 공식 절차로 처리', i: 0, c: 60, w: ['eth', 'org'], d: { eth: 8, op: 3, ap: 1 }, s: 's_clean', n: '[군생활] {n}, 병영 부조리 공식 제보... 부대 조사 착수' },
+        { t: '후임을 감싸며 내무반에서 직접 해결', i: 0, c: 52, w: ['org', 'eth'], d: { eth: 5, op: 2, ap: 1 }, n: '[군생활] 내무반 자체 해결... 분위기 안정' },
+        { t: '모르는 척 넘어간다', i: 0, c: 20, w: ['eth'], d: { eth: -12, op: -6 }, n: '[군생활] 부조리 방관... \"그 병사도 같은 편이었다\" 소문' }
+      ] },
+    { id: 'mg02', tag: '🏖️ 휴가', sev: 1, dom: 'ap', title: '휴가 복귀 지연 통보 — 부대 사정이 우선이라는데',
+      body: '휴가 마지막 날, 부대에서 \"작전 사정으로 하루 늦게 복귀하라\"는 연락이 왔습니다. 가족과 약속이 있습니다.',
+      ch: [
+        { t: '규정대로 휴가 일수를 지키고 복귀', i: 0, c: 58, w: ['law', 'eth'], d: { eth: 6, ap: 2, as: 0 }, n: '[군생활] {n}, 휴가 규정대로 복귀... \"원칙 지켰다\"' },
+        { t: '부대 사정을 이해하고 하루 연장', i: 0, c: 70, w: ['org'], d: { ap: 1, eth: 2, op: 1 }, n: '[군생활] 부대 사정 이해하고 복귀 연장... 지휘관 신임' },
+        { t: '연락을 무시하고 예정대로 복귀', i: 0, c: 40, w: ['org'], d: { ap: -3, eth: -2 }, n: '[군생활] 연락 무시... \"지시 불이행\" 지적' }
+      ] },
+    { id: 'mg03', tag: '🎯 훈련', sev: 3, dom: 'ap', title: '사격 훈련 중 안전사고 — 보고할 것인가',
+      body: '훈련 중 통제관이 안전 수칙을 건너뛰었고, 부상자가 나왔습니다. 부대는 \"단순 부상\"으로 처리하려 합니다.',
+      ch: [
+        { t: '상부에 정확히 보고하고 안전 점검 요구', i: 0, c: 48, w: ['law', 'eth'], d: { eth: 10, ap: 3, as: 0 }, s: 's_clean', n: '[군생활] 안전사고 정식 보고... 사단 안전 점검' },
+        { t: '중대장에게 먼저 알리고 내부 처리', i: 0, c: 60, w: ['org', 'admin'], d: { eth: 4, ap: 1, as: 0 }, n: '[군생활] 내부 보고로 처리... 재발 방지 교육' },
+        { t: '눈감아 주고 넘어간다', i: 0, c: 22, w: ['eth'], d: { eth: -14, op: -5 }, n: '[군생활] 안전사고 축소... 이후 같은 사고 반복' }
+      ] },
+    { id: 'mg04', tag: '💰 물자', sev: 2, dom: 'fu', title: '피복·급식 물자 횡령 의혹',
+      body: '부대 피복·급식 물자가 장부와 맞지 않습니다. 행정병이 \"윗선에서 가져갔다\"고 말합니다.',
+      ch: [
+        { t: '증빙을 모아 감찰에 제출', i: 0, c: 44, w: ['admin', 'eth'], d: { eth: 9, ap: 2 }, s: 's_audit', n: '[군생활] 물자 횡령 감찰 제출... 부대 감사' },
+        { t: '행정병과 함께 장부를 다시 맞춰 본다', i: 0, c: 62, w: ['admin'], d: { eth: 3, ap: 1, as: 0 }, n: '[군생활] 장부 재정리... 오류 일부 확인' },
+        { t: '내 일이 아니라며 관여하지 않는다', i: 0, c: 30, w: ['eth'], d: { eth: -8, op: -2 }, n: '[군생활] 물자 의혹 외면... \"알면서 덮었다\"' }
+      ] },
+    { id: 'mg05', tag: '🌙 경계', sev: 3, dom: 'op', title: '야간 경계 중 이상 징후 — 보고와 오인 사이',
+      body: '새벽 경계 근무 중 철책 너머로 인기척이 들렸습니다. 오인 신고면 부대 전체가 난리가 납니다.',
+      ch: [
+        { t: '즉시 상황 보고 후 경계 태세 유지', i: 0, c: 66, w: ['org', 'admin'], d: { ap: 3, op: 2, eth: 5 }, n: '[군생활] 이상 징후 즉시 보고... 초소 태세 점검' },
+        { t: '초소장과 함께 확인 후 보고', i: 0, c: 70, w: ['org'], d: { ap: 2, op: 2, eth: 3 }, n: '[군생활] 초소장과 확인... 오인으로 판명' },
+        { t: '혼자 확인하고 넘긴다', i: 0, c: 34, w: ['eth'], d: { ap: -2, op: -3, eth: -5 }, n: '[군생활] 단독 확인 후 미보고... \"경계 허점\" 지적' }
+      ] },
+    { id: 'mg06', tag: '🏥 의무대', sev: 2, dom: 'eth', title: '군 병원 진료 지연 — 동기의 통증',
+      body: '동기가 며칠째 복통을 호소하는데 의무대는 \"훈련 후 진료\"만 반복합니다. 상태가 좋아 보이지 않습니다.',
+      ch: [
+        { t: '지휘관에게 민간 병원 이송 건의', i: 0, c: 58, w: ['org', 'eth'], d: { eth: 8, op: 4, ap: 1 }, n: '[군생활] 동기 민간 병원 이송... 급성 충수염 발견' },
+        { t: '의무병과 함께 증상을 재확인', i: 0, c: 66, w: ['admin'], d: { eth: 4, op: 2 }, n: '[군생활] 증상 재확인... 진료 일정 앞당김' },
+        { t: '동기가 알아서 하겠다 하니 기다린다', i: 0, c: 30, w: ['eth'], d: { eth: -9, op: -4 }, n: '[군생활] 진료 지연... 동기 상태 악화' }
+      ] },
+    { id: 'mg07', tag: '😤 지휘관', sev: 2, dom: 'as', title: '지휘관의 사적 심부름 — 공관병 논란',
+      body: '지휘관이 관사 청소와 개인 짐 운반을 병사들에게 시킵니다. \"군인은 상관 명령에 복종\"이라는 말도 나옵니다.',
+      ch: [
+        { t: '규정상 사적 심부름은 거부하고 보고', i: 0, c: 46, w: ['law', 'eth'], d: { eth: 9, ap: 2, as: 0 }, s: 's_clean', n: '[군생활] 사적 심부름 거부... 상부 인권 조사' },
+        { t: '중대장 통해 조심스럽게 문제 제기', i: 0, c: 60, w: ['org'], d: { eth: 4, op: 2 }, n: '[군생활] 중대장 통해 문제 제기... 관사 지시 중단' },
+        { t: '그냥 따른다 — 전역이 얼마 안 남았다', i: 0, c: 40, w: ['eth'], d: { eth: -7, op: -2 }, n: '[군생활] 사적 심부름 수행... 병사들 불만' }
+      ] },
+    { id: 'mg08', tag: '🫂 동기', sev: 3, dom: 'eth', title: '동기의 이상 신호 — 말을 걸어야 할까',
+      body: '동기가 며칠째 식사를 거르고 혼자 있습니다. SNS에는 의미심장한 글이 올라왔습니다.',
+      ch: [
+        { t: '먼저 다가가 이야기를 듣고 상담 연결', i: 0, c: 72, w: ['eth', 'org'], d: { eth: 10, op: 5, ap: 1 }, s: 's_civic', n: '[군생활] 동기 상담 연결... \"살렸다\"는 말' },
+        { t: '분대장에게 상태를 알린다', i: 0, c: 68, w: ['org'], d: { eth: 6, op: 3 }, n: '[군생활] 동기 상태 보고... 부대 관심 병사 관리' },
+        { t: '괜히 나섰다가 오해받을까 지켜본다', i: 0, c: 28, w: ['eth'], d: { eth: -12, op: -5 }, n: '[군생활] 이상 신호 방관... 이후 큰 문제' }
+      ] },
+    { id: 'mg09', tag: '📱 보안', sev: 2, dom: 'as', title: '부대 사진 유출 — 휴대전화 보안 규정 위반',
+      body: '동기들이 부대 내부 사진을 SNS에 올렸습니다. 규정상 금지지만 다들 \"이 정도는\"이라고 합니다.',
+      ch: [
+        { t: '규정대로 삭제 요구하고 보고', i: 0, c: 56, w: ['law', 'admin'], d: { eth: 6, ap: 2 }, n: '[군생활] 부대 사진 삭제 요구... 보안 교육' },
+        { t: '동기들을 설득해 자진 삭제 유도', i: 0, c: 64, w: ['org'], d: { eth: 4, op: 2 }, n: '[군생활] 자진 삭제 유도... 보안 사고 예방' },
+        { t: '같이 올린다 — 다들 하는데', i: 0, c: 18, w: ['eth'], d: { eth: -14, ap: -3 }, n: '[군생활] 부대 사진 게시... 보안 감찰 대상' }
+      ] },
+    { id: 'mg10', tag: '🎓 전역', sev: 1, dom: 'op', title: '전역 후 진로 — 부대 취업 지원 프로그램',
+      body: '전역을 앞두고 부대 취업 지원 프로그램과 복학 준비가 겹쳤습니다. 어느 쪽에 시간을 쓸까요.',
+      ch: [
+        { t: '취업 지원 프로그램에 집중', i: 0, c: 62, w: ['admin'], d: { as: 0, ap: 1, fu: 3, eth: 3 }, n: '[군생활] 취업 지원 프로그램 수료... 자격증 취득' },
+        { t: '복학·정치 활동 계획을 정리', i: 0, c: 62, w: ['pol'], d: { as: 0, op: 3, ap: 2, eth: 2 }, n: '[군생활] 전역 후 정치 활동 계획 정리' },
+        { t: '남은 시간 푹 쉬며 체력 회복', i: 0, c: 70, w: ['org'], d: { ap: 0, op: 2, eth: 1 }, n: '[군생활] 전역 전 휴식... 컨디션 회복' }
+      ] },
+    { id: 'mg11', tag: '⚖️ 인권', sev: 1, dom: 'eth', title: '부대 인권 교육 — 형식적인 교육에 대한 의견',
+      body: '인권 교육이 30분짜리 영상으로 끝났습니다. 병사들은 \"또 형식\"이라며 웃어넘깁니다.',
+      ch: [
+        { t: '사례 중심 교육으로 바꾸자고 건의', i: 0, c: 58, w: ['admin', 'org'], d: { eth: 6, op: 3 }, n: '[군생활] 인권 교육 개선 건의... 토론형 교육 도입' },
+        { t: '분대 차원에서 사례 공유 시간 제안', i: 0, c: 64, w: ['org'], d: { eth: 4, op: 2 }, n: '[군생활] 분대 사례 공유... 반응 좋아' },
+        { t: '그냥 조용히 참여만 한다', i: 0, c: 40, w: ['eth'], d: { eth: -2, op: -1 }, n: '[군생활] 형식적 교육 참여... 그대로' }
+      ] },
+    { id: 'mg12', tag: '🤝 협력업체', sev: 2, dom: 'fu', title: '협력업체 향응 제안 — 부대 행사 준비',
+      body: '부대 행사 준비를 맡았는데 협력업체가 식사와 선물을 제안했습니다. \"다들 이렇게 한다\"고 합니다.',
+      ch: [
+        { t: '정중히 거절하고 규정대로 진행', i: 0, c: 66, w: ['eth'], d: { eth: 8, ap: 1 }, s: 's_clean', n: '[군생활] 향응 거절... \"깨끗한 병사\" 소문' },
+        { t: '업체 선정은 공개 입찰로만', i: 0, c: 62, w: ['admin'], d: { eth: 5, ap: 1, as: 0 }, n: '[군생활] 공개 입찰 요구... 업체 불만' },
+        { t: '선물만 받고 넘어간다', i: 0, c: 24, w: ['eth'], d: { eth: -13, fu: 3 }, n: '[군생활] 협력업체 선물 수령... 감찰 대상' }
+      ] }
+  ];
+
+  /* ---------- 정계 입문(보좌관·당직) 전용 위기 ---------- */
+  const ENTRY_CRISIS = [
+    { id: 'en01', tag: '✍️ 보좌', sev: 2, dom: 'eth', title: '의원 연설문 대필 — 사실과 다른 문장',
+      body: '의원이 \"지역 예산 300억 확보\"라고 쓰라고 지시했습니다. 실제 확보액은 30억입니다.',
+      ch: [
+        { t: '숫자를 근거와 함께 고쳐 쓰자고 보고', i: 0, c: 58, w: ['admin', 'eth'], d: { eth: 8, as: 3, ap: 1 }, s: 's_report', n: '[보좌] 연설문 수치 정정... \"실무가 바로잡았다\"' },
+        { t: '표현을 완화해 쓰고 보고한다', i: 0, c: 64, w: ['admin'], d: { eth: 4, as: 2 }, n: '[보좌] 표현 완화... 무난한 연설' },
+        { t: '지시대로 쓴다 — 내 일이 아니다', i: 0, c: 26, w: ['eth'], d: { eth: -12, as: 1 }, n: '[보좌] 부풀린 수치 연설... 지역 언론 반박' }
+      ] },
+    { id: 'en02', tag: '🗳️ 공천', sev: 3, dom: 'eth', title: '공천 개입 요구 — 지역 위원장의 부탁',
+      body: '지역 위원장이 \"우리 사람을 공천 심사에 올려 달라\"며 보좌진에게 접근했습니다.',
+      ch: [
+        { t: '공천 절차는 중앙당 몫이라며 선 긋기', i: 0, c: 60, w: ['law', 'eth'], d: { eth: 9, as: 2 }, s: 's_clean', n: '[보좌] 공천 개입 요구 거절... \"원칙 지켰다\"' },
+        { t: '의원에게 보고하고 판단을 맡긴다', i: 0, c: 66, w: ['org'], d: { eth: 5, as: 3 }, n: '[보좌] 공천 요구 보고... 의원이 정리' },
+        { t: '심사 명단에 이름을 올린다', i: 0, c: 18, w: ['eth'], d: { eth: -16, as: 3, fu: 4 }, n: '[보좌] 공천 명단 조작... 당 감사 착수' }
+      ] },
+    { id: 'en03', tag: '🌙 야근', sev: 1, dom: 'op', title: '보좌진 야근 수당 — 예산이 없다',
+      body: '선거 준비로 보좌진이 두 달째 밤늦게까지 일합니다. 수당 예산은 이미 바닥입니다.',
+      ch: [
+        { t: '의원에게 초과근무 수당 예산을 요구', i: 0, c: 60, w: ['admin', 'org'], d: { eth: 7, as: 2, op: 2 }, n: '[보좌] 초과근무 수당 예산 확보... 보좌진 환영' },
+        { t: '업무를 나눠 야근을 줄이는 방식 제안', i: 0, c: 64, w: ['admin'], d: { eth: 4, as: 3 }, n: '[보좌] 업무 재분배... 야근 감소' },
+        { t: '참으라고 하고 계속 돌린다', i: 0, c: 30, w: ['eth'], d: { eth: -8, as: 1, op: -3 }, n: '[보좌] 야근 강행... 보좌진 사표' }
+      ] },
+    { id: 'en04', tag: '📰 기자', sev: 2, dom: 'op', title: '출입기자가 원내 정보를 요구한다',
+      body: '단골 출입기자가 \"내일 협상 내용 미리 알려 달라\"고 합니다. 오프더레코드 조건입니다.',
+      ch: [
+        { t: '공개 가능한 내용만 브리핑', i: 0, c: 66, w: ['media', 'eth'], d: { op: 5, eth: 6, as: 2 }, n: '[보좌] 공개 브리핑... 기자 신뢰' },
+        { t: '의원 허락을 받고 배경 설명', i: 0, c: 58, w: ['media', 'org'], d: { op: 4, as: 3, eth: 2 }, n: '[보좌] 배경 설명... \"알찬 기사\"' },
+        { t: '협상 내용을 통째로 흘린다', i: 0, c: 18, w: ['eth'], d: { eth: -14, op: 2, as: -3 }, n: '[보좌] 협상 내용 유출... 원내 파문' }
+      ] },
+    { id: 'en05', tag: '🚨 스캔들', sev: 3, dom: 'eth', title: '의원 스캔들 — 보좌진에게 진술 요구',
+      body: '의원의 후원금 의혹 보도가 나왔습니다. 기자가 보좌진에게 \"회계 장부를 봤느냐\"고 묻습니다.',
+      ch: [
+        { t: '사실대로 진술하고 회계 자료 공개', i: 0, c: 52, w: ['eth', 'law'], d: { eth: 10, op: 3, as: -2 }, s: 's_clean', n: '[보좌] 회계 자료 공개... \"정직한 보좌진\"' },
+        { t: '의원과 상의 후 공동 대응', i: 0, c: 60, w: ['org'], d: { eth: 4, as: 3, op: 1 }, n: '[보좌] 공동 대응... 당 차원 진상조사' },
+        { t: '\"모른다\"고 답하고 넘어간다', i: 0, c: 24, w: ['eth'], d: { eth: -13, op: -4 }, n: '[보좌] \"모른다\" 진술... 위증 논란' }
+      ] },
+    { id: 'en06', tag: '🪑 당직', sev: 1, dom: 'as', title: '당직 인사 — 선배와 경쟁',
+      body: '당 청년위원회 간사 자리를 두고 선배와 경쟁하게 됐습니다. 선배가 \"한 번 양보하라\"고 합니다.',
+      ch: [
+        { t: '공개 경쟁으로 정면 승부', i: 0, c: 56, w: ['org', 'pol'], d: { as: 6, op: 3, ap: 2 }, n: '[당직] 공개 경쟁 승부... 간사 선출' },
+        { t: '역할을 나누는 협상안 제시', i: 0, c: 64, w: ['org'], d: { as: 5, op: 2, eth: 4 }, n: '[당직] 역할 분담 합의... 갈등 봉합' },
+        { t: '양보하고 다음 기회를 기다린다', i: 0, c: 46, w: ['org'], d: { as: -2, op: 1, eth: 2 }, n: '[당직] 자리 양보... \"성숙한 판단\"' }
+      ] },
+    { id: 'en07', tag: '📂 자료', sev: 2, dom: 'as', title: '정책 자료 유출 의혹 — 내 책상에서',
+      body: '아직 공개되지 않은 정책 보고서가 야당 의원실로 넘어갔습니다. 마지막으로 본 사람이 나입니다.',
+      ch: [
+        { t: '자료 접근 기록을 스스로 공개', i: 0, c: 50, w: ['admin', 'eth'], d: { eth: 9, as: 2, op: 2 }, s: 's_audit', n: '[보좌] 자료 접근 기록 공개... 혐의 벗어' },
+        { t: '원내 감사에 조사를 요청', i: 0, c: 58, w: ['law'], d: { eth: 6, as: 3 }, n: '[보좌] 원내 감사 요청... 진상조사' },
+        { t: '조용히 넘어가면 모를 것이라 생각', i: 0, c: 22, w: ['eth'], d: { eth: -12, as: -4 }, n: '[보좌] 자료 유출 은폐... 의심 확산' }
+      ] },
+    { id: 'en08', tag: '☎️ 민원', sev: 1, dom: 'op', title: '지역 사무소 민원 폭주 — 하루 200통',
+      body: '지역 사무소에 같은 민원이 쏟아집니다. 전화를 받을 사람이 부족합니다.',
+      ch: [
+        { t: '민원 유형을 정리해 보고서로 만든다', i: 0, c: 64, w: ['admin'], d: { as: 3, op: 4, eth: 4 }, s: 's_report', n: '[보좌] 민원 유형 보고서... 의원 보고' },
+        { t: '자원봉사자를 모집해 응대 체계 구축', i: 0, c: 58, w: ['org'], d: { as: 4, op: 3, eth: 3 }, n: '[보좌] 민원 응대 봉사단... 대기 시간 단축' },
+        { t: '전화를 피하고 다음 주로 미룬다', i: 0, c: 30, w: ['eth'], d: { op: -5, as: -2 }, n: '[보좌] 민원 회피... \"연락 두절\" 항의' }
+      ] },
+    { id: 'en09', tag: '🧾 회계', sev: 2, dom: 'fu', title: '후원회 회계 정리 — 영수증이 없는 지출',
+      body: '후원회 회계를 맡았는데 영수증 없는 지출이 수두룩합니다. 의원은 \"알아서 정리\"라고 합니다.',
+      ch: [
+        { t: '누락 증빙을 다시 받아 정식 정리', i: 0, c: 56, w: ['admin', 'eth'], d: { eth: 8, fu: 2, as: 2 }, s: 's_audit', n: '[보좌] 후원회 회계 정리... 증빙 보완' },
+        { t: '회계 전문가 검토를 요청', i: 0, c: 62, w: ['admin'], d: { eth: 5, fu: 3 }, n: '[보좌] 회계 전문가 검토... 문제 지출 삭제' },
+        { t: '장부를 임의로 맞춘다', i: 0, c: 16, w: ['eth'], d: { eth: -16, fu: -4 }, n: '[보좌] 장부 조작... 선관위 조사' }
+      ] },
+    { id: 'en10', tag: '🚩 캠프', sev: 2, dom: 'ap', title: '선거캠프 합류 제안 — 불법 조사 요구',
+      body: '선거캠프에서 \"상대 후보 약점을 파 달라\"는 지시가 내려왔습니다. 사생활 조사입니다.',
+      ch: [
+        { t: '공개된 기록·공약 검증만 하겠다고 선 긋기', i: 0, c: 62, w: ['law', 'eth'], d: { eth: 8, ap: 2 }, n: '[캠프] 공개 검증만... \"깨끗한 캠프\"' },
+        { t: '캠프장에게 지시의 부적절함을 보고', i: 0, c: 58, w: ['eth', 'org'], d: { eth: 5, as: 2 }, n: '[캠프] 부적절 지시 보고... 지시 철회' },
+        { t: '지시대로 사생활을 캔다', i: 0, c: 18, w: ['eth'], d: { eth: -15, ap: -3, fu: 3 }, n: '[캠프] 사생활 조사... \"막가파 캠프\" 비판' }
+      ] }
+  ];
+
+  /* ---------- 대학생 전용 위기 보강 (학사경고·총학 감사·동아리 예산·학내 시국) ---------- */
+  const CAMPUS_CRISIS_V19 = [
+    { id: 'cv01', tag: '📉 학사경고', sev: 2, dom: 'ap', title: '학사경고 3회 — 제적 위기 통보',
+      body: '이번 학기 학사경고를 또 받으면 제적입니다. 정치 활동에 시간을 쏟은 결과입니다.',
+      ch: [
+        { t: '학과 교수와 상담해 재수강 계획 수립', i: 0, c: 64, w: ['study', 'admin'], d: { ap: 4, op: 3, as: 1 }, s: 's_gpa', n: '[학사] 상담 후 재수강 계획... 학점 회복' },
+        { t: '휴학 후 복학으로 학점 부담 줄이기', i: 0, c: 58, w: ['admin'], d: { ap: 2, op: 2, eth: 2 }, n: '[학사] 휴학 신청... 제적 위기 모면' },
+        { t: '정치 활동을 줄이고 학업에 집중', i: 0, c: 70, w: ['study'], d: { ap: -2, as: -2, eth: 3 }, n: '[학사] 학업 집중... 캠퍼스 활동 축소' }
+      ] },
+    { id: 'cv02', tag: '🧾 총학 감사', sev: 2, dom: 'eth', title: '총학생회 회계 감사 요구 — 내 회계',
+      body: '총학 집행부 회계에서 근거 없는 지출이 발견됐다는 주장이 나왔습니다. 감사 요구가 빗발칩니다.',
+      ch: [
+        { t: '외부 회계사 포함 감사위를 즉시 구성', i: 0, c: 62, w: ['admin', 'eth'], d: { eth: 9, as: 4, op: 5 }, s: 's_audit', n: '[총학] 외부 회계사 감사위 구성... 투명성 확보' },
+        { t: '집행 내역 전면 공개와 해명', i: 0, c: 66, w: ['eth'], d: { eth: 6, op: 4, as: 2 }, n: '[총학] 회계 전면 공개... 논란 진정' },
+        { t: '감사 요구를 \"정치 공세\"라며 거부', i: 0, c: 24, w: ['eth'], d: { eth: -13, op: -7, as: -3 }, n: '[총학] 감사 거부... \"덮으려 한다\" 규탄' }
+      ] },
+    { id: 'cv03', tag: '🤝 동아리', sev: 1, dom: 'op', title: '동아리 예산 배분 갈등 — 총회 표 대결',
+      body: '중앙동아리와 학과동아리가 예산 배분을 두고 정면 충돌했습니다. 총회에서 표 대결이 예고됐습니다.',
+      ch: [
+        { t: '배분 기준 공개와 재투표 제안', i: 0, c: 66, w: ['org', 'eth'], d: { op: 5, as: 4, eth: 6 }, n: '[동아리] 배분 기준 공개·재투표... 합의' },
+        { t: '소규모 동아리 우선 지원안으로 절충', i: 0, c: 60, w: ['admin'], d: { op: 4, as: 3, eth: 4 }, n: '[동아리] 소규모 우선 지원... 반발 최소화' },
+        { t: '다수인 중앙동아리 손을 들어준다', i: 0, c: 40, w: ['org'], d: { op: -3, as: 2, eth: -2 }, n: '[동아리] 중앙동아리 손... 학과동아리 반발' }
+      ] },
+    { id: 'cv04', tag: '📣 학내 시국', sev: 2, dom: 'op', title: '학내 시국선언 — 참여 압박과 반대 여론',
+      body: '총학이 학내 시국선언을 준비합니다. 참여하라는 압박과 \"정치 중립\" 반대 여론이 동시에 들어옵니다.',
+      ch: [
+        { t: '찬반 토론회를 열어 학생 총투표로 결정', i: 0, c: 62, w: ['org', 'pol'], d: { op: 6, as: 4, ap: 3, eth: 5 }, s: 's_speech', n: '[시국] 찬반 토론·총투표... 민주적 절차' },
+        { t: '시국선언에 참여하고 연사로 선다', i: 0, c: 56, w: ['pol', 'op'], d: { ap: 7, op: 4, as: 2, eth: 1 }, n: '[시국] 시국선언 연사... 사진 확산' },
+        { t: '정치 중립을 이유로 불참', i: 0, c: 50, w: ['eth'], d: { ap: -3, op: -2, as: 3, eth: 3 }, n: '[시국] 불참 선언... \"신중한 행보\"' }
+      ] }
+  ];
+
+  /* ---------- 대통령 전용 위기 (국정·특검·탄핵·여소야대) ---------- */
+  const PRES_CRISIS_V19 = [
+    { id: 'pv01', tag: '🔎 특검', sev: 3, dom: 'eth', title: '특검 수용 요구 — 야당과 여론의 압박',
+      body: '측근 비리 의혹으로 특검 요구가 거세집니다. 수용하면 국정 동력이 흔들리고, 거부하면 \"은폐\" 프레임이 붙습니다.',
+      ch: [
+        { t: '특검을 전격 수용하고 수사에 협조', i: 0, c: 54, w: ['law', 'eth'], d: { eth: 12, op: 6, ap: -3, as: 2 }, s: 's_clean', n: '[특검] 대통령, 특검 전격 수용... \"성역 없다\"' },
+        { t: '여야 합의 특검으로 조건부 수용', i: 0, c: 50, w: ['as', 'org'], d: { eth: 6, op: 3, as: 5 }, n: '[특검] 여야 합의 특검... 협치 성과' },
+        { t: '특검을 거부하고 법적 대응', i: 0, c: 30, w: ['eth'], d: { eth: -14, op: -9, as: -5 }, n: '[특검] 특검 거부... \"은폐\" 규탄' }
+      ] },
+    { id: 'pv02', tag: '⚖️ 탄핵', sev: 3, dom: 'as', title: '탄핵소추안 발의 — 본회의 표 계산', body: '야당이 탄핵소추안을 발의했습니다. 여소야대 국회에서 표가 어떻게 모일지가 관건입니다.',
+      ch: [
+        { t: '국회와 직접 협상해 쟁점 법안으로 돌파', i: 0, c: 44, w: ['as', 'pol'], d: { as: 10, ap: 3, op: 3, eth: 2 }, n: '[탄핵] 대통령, 국회 협상... 소추안 보류' },
+        { t: '대국민 담화로 정면 돌파', i: 0, c: 48, w: ['media', 'op'], d: { op: 7, ap: 4, as: -3 }, n: '[탄핵] 대국민 담화... 여론 반전 시도' },
+        { t: '당에 맡기고 침묵', i: 0, c: 34, w: ['pol'], d: { as: -6, op: -5, eth: -3 }, n: '[탄핵] 침묵... \"책임 회피\" 비판' }
+      ], only: 'minority' },
+    { id: 'pv03', tag: '💰 예산', sev: 3, dom: 'fu', title: '예산안 강행처리 vs 협치 — 법정 시한 임박',
+      body: '예산안 법정 시한이 코앞인데 야당이 대폭 삭감안을 들고 나왔습니다. 여소야대에서는 표가 부족합니다.',
+      ch: [
+        { t: '여야정협의체로 재협상', i: 0, c: 52, w: ['as', 'org'], d: { as: 9, ap: 4, op: 4, fu: -3 }, s: 's_negotiation', n: '[예산] 여야정협의체... 극적 타결' },
+        { t: '정부안 원안 사수 — 협상 지연 감수', i: 0, c: 36, w: ['pol'], d: { as: 3, ap: -3, op: -3, eth: 4 }, n: '[예산] 원안 사수... 예산 파행' },
+        { t: '삭감안을 수용하고 추경으로 보완', i: 0, c: 58, w: ['admin'], d: { as: 5, ap: 1, op: 2, fu: 4 }, n: '[예산] 삭감안 수용·추경... \"현실적\"' }
+      ] },
+    { id: 'pv04', tag: '🌏 통상', sev: 2, dom: 'fu', title: '통상 보복 — 자동차·반도체 관세 인상',
+      body: '주요국이 자동차·반도체 관세 인상을 예고했습니다. 업계는 긴급 대응을 요구합니다.',
+      ch: [
+        { t: '정상 외교로 관세 예외 협상', i: 0, c: 50, w: ['pol', 'econ'], d: { ap: 5, op: 4, as: 5, fu: 5 }, s: 's_negotiation', n: '[통상] 정상 외교로 관세 예외... 업계 안도' },
+        { t: 'WTO 제소와 다자 공조', i: 0, c: 56, w: ['law', 'admin'], d: { ap: 3, op: 5, as: 6, fu: -2 }, n: '[통상] WTO 제소·다자 공조... 원칙 대응' },
+        { t: '업계 지원금으로 충격 흡수', i: 0, c: 62, w: ['econ'], d: { ap: 2, op: 2, fu: -8, as: 2 }, n: '[통상] 업계 지원금... 재정 부담' }
+      ] },
+    { id: 'pv05', tag: '🚀 북핵', sev: 3, dom: 'op', title: '북핵·미사일 도발 — 대응 수위 결정',
+      body: '북한이 탄도미사일을 발사했습니다. 강경 대응과 대화 재개 사이에서 결정해야 합니다.',
+      ch: [
+        { t: '한미 연합훈련 확대와 억지력 과시', i: 0, c: 58, w: ['pol', 'org'], d: { ap: 5, op: 1, as: 4, eth: 2 }, n: '[안보] 한미 연합훈련 확대... 억지력 과시' },
+        { t: '대화 채널 재개와 인도적 지원', i: 0, c: 52, w: ['pol', 'eth'], d: { ap: 1, op: 6, as: 3, eth: 5 }, n: '[안보] 대화 채널 재개... 국제사회 환영' },
+        { t: '유엔 안보리 공조로 대응', i: 0, c: 64, w: ['law', 'admin'], d: { ap: 2, op: 4, as: 6, eth: 3 }, n: '[안보] 유엔 안보리 공조... 공동성명' }
+      ] },
+    { id: 'pv06', tag: '🧑‍💼 인사', sev: 2, dom: 'as', title: '장관 후보자 인사청문회 — 낙마 위기',
+      body: '장관 후보자의 위장전입·논문 표절 의혹이 나왔습니다. 청문회가 내일입니다.',
+      ch: [
+        { t: '후보자 자진 사퇴와 재지명', i: 0, c: 60, w: ['admin', 'eth'], d: { eth: 7, as: 3, ap: 1 }, n: '[인사] 후보자 사퇴·재지명... \"신속한 수습\"' },
+        { t: '청문회에서 소명하고 임명 강행', i: 0, c: 42, w: ['pol'], d: { as: 5, ap: -4, op: -3, eth: -2 }, n: '[인사] 임명 강행... 야당 반발' },
+        { t: '여야 협의로 대체 인사 합의', i: 0, c: 56, w: ['org', 'as'], d: { as: 7, op: 3, eth: 3 }, n: '[인사] 여야 협의 대체 인사... 무난한 통과' }
+      ] },
+    { id: 'pv07', tag: '🕊️ 사면', sev: 2, dom: 'eth', title: '특별사면 명단 — 정치적 계산',
+      body: '광복절 특별사면 명단을 확정해야 합니다. 측근과 야당 인사, 경제인 명단이 올라왔습니다.',
+      ch: [
+        { t: '경제인·서민 위주로 원칙대로 사면', i: 0, c: 58, w: ['law', 'econ'], d: { eth: 6, ap: 4, op: 4, as: 2 }, n: '[사면] 경제인·서민 중심 사면... \"원칙\"' },
+        { t: '측근을 포함해 폭넓게 사면', i: 0, c: 30, w: ['eth'], d: { eth: -11, ap: -6, op: -5, as: 3 }, n: '[사면] 측근 포함 사면... 특혜 논란' },
+        { t: '정치인 사면은 제외하고 숙려', i: 0, c: 62, w: ['eth', 'admin'], d: { eth: 5, ap: 2, op: 2, as: -2 }, n: '[사면] 정치인 제외... \"신중한 결정\"' }
+      ] },
+    { id: 'pv08', tag: '🛡️ 국군통수권', sev: 2, dom: 'as', title: '합참 보고 — 군 지휘 체계 점검',
+      body: '합참의장이 지휘 체계 개편안을 보고했습니다. 군 내부 반발과 예산 문제가 걸려 있습니다.',
+      ch: [
+        { t: '개편안 승인하고 국방 예산 증액', i: 0, c: 56, w: ['org', 'econ'], d: { as: 8, ap: 4, op: 2, fu: -6 }, n: '[국방] 지휘 체계 개편 승인... 국방 예산 증액' },
+        { t: '현 체제 유지하고 점진 개혁', i: 0, c: 64, w: ['admin'], d: { as: 5, ap: 1, op: 1, fu: 2 }, n: '[국방] 점진 개혁... 군 안정' },
+        { t: '외부 전문가 검증 후 결정', i: 0, c: 58, w: ['admin', 'law'], d: { as: 4, op: 4, eth: 5 }, n: '[국방] 외부 검증... 신중한 결정' }
+      ] },
+    { id: 'pv09', tag: '🚫 거부권', sev: 2, dom: 'as', title: '거부권 행사 후폭풍 — 재의요구권 카드',
+      body: '국회가 통과시킨 법안을 두고 재의요구권(거부권) 행사 여부를 결정해야 합니다.',
+      ch: [
+        { t: '거부권을 행사하고 국민에게 설명', i: 0, c: 50, w: ['law', 'pol'], d: { as: 4, ap: 3, op: -3, eth: 3 }, n: '[거부권] 재의요구권 행사... \"위헌 소지\"' },
+        { t: '법안을 수용하고 시행령으로 보완', i: 0, c: 62, w: ['admin', 'as'], d: { as: 7, ap: 2, op: 5, eth: 4 }, n: '[거부권] 법안 수용... \"협치\"' },
+        { t: '여야 재협상으로 대체 입법 유도', i: 0, c: 54, w: ['org', 'pol'], d: { as: 8, op: 4, ap: 1 }, n: '[거부권] 대체 입법 협상... 여야 합의' }
+      ] },
+    { id: 'pv10', tag: '🏛️ 여소야대', sev: 3, dom: 'as', title: '여소야대 국회 — 예산·법안 전면 파행',
+      body: '야당이 상임위를 장악하고 정부 법안을 전부 보류했습니다. 국정이 멈춰 섰습니다.',
+      ch: [
+        { t: '야당 대표와 영수회담을 제안', i: 0, c: 54, w: ['pol', 'org'], d: { as: 9, ap: 4, op: 4, eth: 4 }, s: 's_negotiation', n: '[여소야대] 영수회담 제안... 협치 물꼬' },
+        { t: '국민 소통으로 야당 압박', i: 0, c: 48, w: ['media', 'op'], d: { ap: 6, op: 3, as: -3 }, n: '[여소야대] 국민 소통... \"야당 책임\" 프레임' },
+        { t: '법안을 축소해 부분 타결', i: 0, c: 60, w: ['admin'], d: { as: 5, ap: 1, op: 2, eth: 3 }, n: '[여소야대] 부분 타결... 최소 성과' }
+      ], only: 'minority' }
+  ];
+
+  /* ---------- 위기 → 적용 신분(scope) 표 ----------
+     sc: campus(대학생) · military(군 복무) · entry(보좌관·당직) · local(기초·광역)
+         assembly(국회의원) · leader(당대표·장관) · president(대통령) */
+  const CRISIS_SCOPE_TAGS = {
+    /* 12d 캠퍼스 전용 */
+    '🍚 캠퍼스': ['campus'], '📝 등록금': ['campus'], '🎓 졸업': ['campus'], '💼 취업': ['campus'],
+    '🏖️ 알바': ['campus'], '🗳️ 총학': ['campus'], '📄 논문': ['campus'], '🎤 특강': ['campus'],
+    '🏠 기숙사': ['campus'], '📱 게시판': ['campus'], '🎯 취업': ['campus'], '🚨 안전': ['local', 'president'],
+    '📉 학사경고': ['campus'], '🧾 총학 감사': ['campus'], '🤝 동아리': ['campus'], '📣 학내 시국': ['campus'],
+    /* 군 복무 전용 */
+    '🪖 부대': ['military'], '🏖️ 휴가': ['military'], '🎯 훈련': ['military'], '💰 물자': ['military'],
+    '🌙 경계': ['military'], '🏥 의무대': ['military'], '😤 지휘관': ['military'], '🫂 동기': ['military'],
+    '📱 보안': ['military'], '🎓 전역': ['military'], '⚖️ 인권': ['military'], '🤝 협력업체': ['military'],
+    /* 정치 공통 */
+    '🎤 막말': ['local', 'assembly', 'leader', 'president'],
+    '💸 정치자금': ['local', 'assembly', 'leader', 'president'],
+    '💸 뇌물': ['local', 'assembly', 'leader', 'president'],
+    '😤 갑질': ['entry', 'local', 'assembly', 'leader', 'president'],
+    '🏠 부동산': ['local', 'assembly', 'president'],
+    '🎓 입시': ['local', 'assembly', 'president'],
+    '🪧 지역구': ['local', 'assembly'], '🏥 지역구': ['local', 'assembly'], '🏘️ 지역구': ['local', 'assembly'],
+    '🚧 지역구': ['local', 'assembly'], '📢 지역구': ['local', 'assembly'],
+    '⚖️ 탄핵 정국': ['assembly', 'leader', 'president'], '⚖️ 헌재': ['assembly', 'leader', 'president'],
+    '🏛️ 국회': ['assembly', 'leader', 'president'], '🏫 특권': ['local', 'assembly', 'leader', 'president'],
+    '🏢 이해충돌': ['assembly', 'leader', 'president'], '🚗 의전': ['leader', 'president'],
+    '💸 횡령': ['local', 'assembly', 'leader', 'president'], '💸 보조금': ['local', 'assembly', 'president'],
+    '🤝 청탁': ['entry', 'local', 'assembly', 'leader', 'president'],
+    '📱 과거발언': ['local', 'assembly', 'leader', 'president'], '⚔️ 계파': ['assembly', 'leader', 'president'],
+    '📺 언론': ['local', 'assembly', 'leader', 'president'], '🏠 가족': ['local', 'assembly', 'leader', 'president'],
+    '🗳️ 공천': ['entry', 'local', 'assembly', 'leader'], '🕵️ 위증': ['assembly', 'leader', 'president'],
+    '📊 여론조사': ['assembly', 'leader', 'president'], '🚗 음주운전': ['local', 'assembly', 'leader', 'president'],
+    '💔 스캔들': ['local', 'assembly', 'leader', 'president'], '🌊 재난': ['local', 'assembly', 'president'],
+    '📱 SNS': ['local', 'assembly', 'leader', 'president'], '🍷 사생활': ['local', 'assembly', 'leader', 'president'],
+    '🏭 사고': ['local', 'assembly', 'president'], '🚇 정책': ['local', 'assembly', 'president'],
+    '🏥 정책': ['assembly', 'president'], '🏗️ 정책': ['local', 'assembly', 'president'],
+    '🧑‍⚖️ 사법': ['assembly', 'leader', 'president'], '🧾 의혹': ['local', 'assembly', 'leader', 'president'],
+    '✊ 노동': ['local', 'assembly', 'president'], '🎯 특혜': ['local', 'assembly', 'president'],
+    '📰 가짜뉴스': ['local', 'assembly', 'leader', 'president'], '🗳️ 선거': ['local', 'assembly', 'leader'],
+    '🏛️ 국정': ['president', 'leader'], '🕊️ 사회': ['local', 'assembly', 'president'],
+    '🎙️ 여야': ['assembly', 'leader', 'president'], '🎯 도전': ['entry', 'local', 'assembly', 'leader', 'president'],
+    '🏥 이익단체': ['local', 'assembly', 'president'], '🏫 이익단체': ['local', 'assembly', 'president'],
+    '🌏 외교': ['assembly', 'leader', 'president'], '🌏 안보': ['assembly', 'leader', 'president'],
+    '🪖 병역': ['local', 'assembly', 'president'], '🎓 학력': ['local', 'assembly', 'leader', 'president'],
+    '📚 표절': ['local', 'assembly', 'leader', 'president'], '🗣️ 세대': ['assembly', 'leader', 'president'],
+    '⛪ 갈등': ['local', 'assembly', 'president'], '🎤 유세': ['local', 'assembly'],
+    '🧑‍💼 인사': ['assembly', 'leader', 'president'], '🏛️ 지역': ['local', 'assembly'],
+    '🏘️ 지역': ['local', 'assembly'], '💰 후원회': ['local', 'assembly', 'leader', 'president'],
+    '💬 소통': ['local', 'assembly', 'leader', 'president'],
+    /* v19 신규 */
+    '✍️ 보좌': ['entry'], '🌙 야근': ['entry'], '📰 기자': ['entry'], '🚨 스캔들': ['entry', 'local', 'assembly', 'leader', 'president'],
+    '🪑 당직': ['entry'], '📂 자료': ['entry', 'assembly'], '☎️ 민원': ['entry', 'local'], '🧾 회계': ['entry'],
+    '🚩 캠프': ['entry', 'local'],
+    '🔎 특검': ['president'], '⚖️ 탄핵': ['president'], '🌏 통상': ['president', 'leader'],
+    '🚀 북핵': ['president'],
+    '🕊️ 사면': ['president'], '🛡️ 국군통수권': ['president'], '🚫 거부권': ['president'],
+    '🏛️ 여소야대': ['president']
+  };
+  /* 같은 tag 라도 id 별로 신분을 좁혀야 하는 예외 */
+  const CRISIS_SCOPE_OVERRIDE = {
+    /* 대통령은 지역구·지역 현안 위기를 겪지 않는다 */
+    'x001': ['local', 'assembly'], 'x002': ['local', 'assembly'], 'x003': ['local', 'assembly'],
+    'x004': ['local', 'assembly'], 'x005': ['local', 'assembly'],
+    /* 12d 캠퍼스 안전 위기는 대학생 전용 */
+    'xc12': ['campus'],
+    /* 보좌진 진술 요구형 스캔들은 정계 입문 단계 전용 */
+    'en05': ['entry']
+  };
+
+  function crisisScopesOf(ev) {
+    if (!ev) return [];
+    if (CRISIS_SCOPE_OVERRIDE[ev.id]) return CRISIS_SCOPE_OVERRIDE[ev.id].slice();
+    if (Array.isArray(ev.sc)) return ev.sc.slice();
+    if (typeof ev.sc === 'string') return ev.sc.split(/[,\s]+/).filter(Boolean);
+    const key = String(ev.tag || '');
+    const list = CRISIS_SCOPE_TAGS[key];
+    if (list) return list.slice();
+    /* 표에 없는 새 위기는 정치 공통으로 본다(대학생·군에게는 절대 노출하지 않는다) */
+    return ['assembly', 'leader', 'president'];
+  }
+
+  const CRISIS_SCOPES = ['campus', 'military', 'entry', 'local', 'assembly', 'leader', 'president'];
+  const CRISIS_BY_SCOPE = { campus: [], military: [], entry: [], local: [], assembly: [], leader: [], president: [] };
+  function registerCrisisScopes(list) {
+    CRISIS_SCOPES.forEach(function (k) { CRISIS_BY_SCOPE[k].length = 0; });
+    (list || []).forEach(function (ev) {
+      crisisScopesOf(ev).forEach(function (k) { if (CRISIS_BY_SCOPE[k]) CRISIS_BY_SCOPE[k].push(ev); });
+    });
+    return CRISIS_BY_SCOPE;
+  }
+
   /* ===== 13_events.js ===== */
   /* =========================================================
      6. 기존 v4 사건 카드 (캠퍼스·군대·휴학·대학원·정당·보좌관·지방의회·국회·지도부·대통령)
@@ -6141,6 +6597,226 @@
     return null;
   }
 
+  /* ===== 13c_v19_events.js ===== */
+  /* =========================================================
+     v19 — 대한민국 실제 정치 일정·권한·외교 사건
+       ASM_SCHED_EV : 국회의원 (국정감사·예산 법정시한·대정부질문·상임위·인청·특권)
+       PRES_SCHED_EV: 대통령 연례 일정(취임식·신년 기자회견·광복절 경축사·시정연설)
+                      + 헌법상 권한(거부권·장관 임명·국군통수권·사면권·특검·탄핵)
+       DIPLO_EV     : 한미·한일·한중 정상회담, G7·APEC, 북핵, 통상·관세, 재외국민 보호
+     sched: 'election' | 'assembly' | 'summit'  → 일정 안내 정적 사진 모달
+     annual: { week: 0~51 }  → 대통령 임기 n년차 해당 주에 자동 등장
+     qc: 0~3                 → 국회의원 커리어 분기(1~4분기)에 자동 등장
+  ========================================================= */
+
+  /* ---------- 국회의원 실제 일정 ---------- */
+  const ASM_SCHED_EV = [
+    { id: 'asv01', ph: 'assembly', tag: '📂 국정감사', sched: 'assembly', qc: 3, sev: 2,
+      title: '가을 국정감사 개막 — 증인·자료 요구 시한',
+      body: '10월 국정감사가 시작됐습니다. 소관 상임위마다 증인과 참고인, 자료 제출 요구서가 쏟아집니다. 피감기관장이 출석합니다.',
+      ch: [
+        { t: '핵심 증인 3명과 자료 제출 요구서를 정밀하게 준비', i: 0, c: 60, w: ['admin', 'law'], d: { as: 8, ap: 6, op: 6, eth: 5 }, s: 's_audit', n: '[국감] 증인·자료 요구 준비... \\"알찬 국감\\" 평가' },
+        { t: '지역 현안(민생) 중심으로 감사를 진행', i: 0, c: 64, w: ['pol', 'op'], d: { as: 5, ap: 7, op: 4, eth: 4 }, n: '[국감] 지역 민생 중심 국감... 주민 호응' },
+        { t: '언론 헤드라인용 고성 질의', i: 0, c: 52, w: ['media'], d: { as: 2, ap: 7, op: -4, eth: -3 }, n: '[국감] 고성 질의... 클립 확산, 피로감도' }
+      ] },
+    { id: 'asv02', ph: 'assembly', tag: '💰 예산안', sched: 'assembly', qc: 3, sev: 3,
+      title: '예산안 법정 시한(12월 2일) — 심사 소위의 밤',
+      body: '예산안 법정 시한이 다가옵니다. 예산결산특별위원회 심사소위에서 지역 사업과 증액 요구가 걸려 있습니다.',
+      ch: [
+        { t: '원칙대로 타당성 없는 사업을 삭감', i: 2, c: 56, w: ['admin', 'econ'], d: { as: 8, ap: 3, op: 6, eth: 8 }, s: 's_budget', n: '[예산] 타당성 없는 사업 삭감... \\"재정 원칙\\"' },
+        { t: '지역구 증액 사업을 끝까지 챙긴다', i: -2, c: 62, w: ['pol', 'econ'], d: { as: 5, ap: 7, op: 1, fu: 5, eth: -2 }, n: '[예산] 지역구 증액 확보... 지역 환영' },
+        { t: '여야 절충안에 서명하고 시한을 지킨다', i: 0, c: 66, w: ['org', 'as'], d: { as: 7, ap: 2, op: 3, eth: 4 }, n: '[예산] 절충안 서명... 법정 시한 준수' }
+      ] },
+    { id: 'asv03', ph: 'assembly', tag: '🎙️ 대정부질문', sched: 'assembly', qc: 0, sev: 2,
+      title: '대정부질문 — 국무총리 출석, 내 차례 7분',
+      body: '본회의 대정부질문이 시작됐습니다. 국무총리가 단상에 섰고, 당신에게 7분의 질의 시간이 배정됐습니다.',
+      ch: [
+        { t: '정책 대안을 붙인 구조화된 질의', i: 0, c: 62, w: ['admin', 'law'], d: { as: 7, ap: 4, op: 7, eth: 5 }, s: 's_speech', n: '[대정부질문] 대안 제시형 질의... \\"준비된 의원\\"' },
+        { t: '정부 실정을 강하게 추궁', i: 0, c: 54, w: ['pol', 'media'], d: { as: 3, ap: 8, op: 2, eth: -1 }, n: '[대정부질문] 정부 추궁... 여당 반발' },
+        { t: '여당 의원과 공동 질의로 협치 메시지', i: 0, c: 58, w: ['org', 'pol'], d: { as: 8, ap: 2, op: 4, eth: 6 }, n: '[대정부질문] 여야 공동 질의... \\"협치\\"' }
+      ] },
+    { id: 'asv04', ph: 'assembly', tag: '📜 상임위', sched: 'assembly', qc: 1, sev: 1,
+      title: '상임위 법안심사소위 — 대기 법안 47건',
+      body: '법제사법위원회 법안심사소위에 계류 법안이 47건 쌓였습니다. 소위 통과 여부를 두고 여야 간사가 신경전을 벌입니다.',
+      ch: [
+        { t: '쟁점 법안부터 여야 합의로 처리', i: 0, c: 62, w: ['law', 'as'], d: { as: 9, ap: 3, op: 4, eth: 5 }, s: 's_law', n: '[상임위] 쟁점 법안 합의 처리... 법안 통과' },
+        { t: '내가 대표발의한 법안을 우선 심사', i: 0, c: 58, w: ['law', 'pol'], d: { as: 6, ap: 5, op: 2, eth: 2 }, n: '[상임위] 대표발의 법안 우선 심사... 통과' },
+        { t: '야당 간사와 정면 충돌', i: 0, c: 44, w: ['pol'], d: { as: 2, ap: 6, op: -4, eth: -2 }, n: '[상임위] 여야 충돌... 심사 중단' }
+      ] },
+    { id: 'asv05', ph: 'assembly', tag: '🧾 인사청문회', sched: 'assembly', qc: 1, sev: 2,
+      title: '인사청문회 — 장관 후보자 검증',
+      body: '국회 인사청문특별위원회가 열렸습니다. 장관 후보자의 자격과 도덕성이 쟁점입니다.',
+      ch: [
+        { t: '자료 검증 결과를 차분히 제시', i: 0, c: 62, w: ['law', 'admin'], d: { as: 7, ap: 4, op: 6, eth: 6 }, s: 's_audit', n: '[인청] 자료 검증 질의... \\"철저한 검증\\"' },
+        { t: '여당 후보자라도 문제 있으면 반대', i: 0, c: 50, w: ['eth', 'pol'], d: { as: 4, ap: 3, op: 7, eth: 9 }, n: '[인청] 소신 반대... \\"원칙\\" 평가' },
+        { t: '당론에 따라 통과 쪽으로 정리', i: 0, c: 64, w: ['org'], d: { as: 6, ap: -2, op: -4, eth: -3 }, n: '[인청] 당론 따라 통과... 야당 비판' }
+      ] },
+    { id: 'asv06', ph: 'assembly', tag: '🛡️ 특권', sched: 'assembly', qc: 2, sev: 2,
+      title: '불체포특권·면책특권 — 회의장 앞 검찰 출석 요구',
+      body: '검찰이 당신 측근의 의혹과 관련해 출석을 요구했습니다. 체포동의안이 올라올 수 있고, 면책특권 범위도 쟁점입니다.',
+      ch: [
+        { t: '특권을 내려놓고 자진 출석', i: 0, c: 52, w: ['law', 'eth'], d: { eth: 10, op: 4, as: -3, ap: -2 }, s: 's_clean', n: '[특권] 불체포특권 포기·자진 출석... \\"당당\\"' },
+        { t: '체포동의안 표결은 당론에 맡긴다', i: 0, c: 60, w: ['org', 'as'], d: { as: 5, ap: 1, op: 1, eth: 2 }, n: '[특권] 체포동의안 당론... 표결 진행' },
+        { t: '면책특권을 근거로 발언을 이어간다', i: 0, c: 40, w: ['pol'], d: { as: 3, ap: 4, op: -5, eth: -4 }, n: '[특권] 면책특권 행사... \\"특권 남용\\" 논란' }
+      ] }
+  ];
+
+  /* ---------- 대통령 연례 국정 일정 ---------- */
+  const PRES_SCHED_EV = [
+    { id: 'psv01', ph: 'president', tag: '🇰🇷 취임식', sched: 'election', annual: { week: 1 }, once: 'term', sev: 2,
+      title: '대통령 취임식 — 첫 국정 연설',
+      body: '국회의사당 앞 광장에서 취임식이 열렸습니다. 국민과 국회, 외교사절이 지켜보는 첫 연설입니다.',
+      ch: [
+        { t: '통합·민생 중심의 취임사', i: 0, c: 66, w: ['op', 'pol'], d: { ap: 8, op: 8, as: 5, eth: 6 }, s: 's_speech', n: '[취임] 통합·민생 취임사... 지지율 상승' },
+        { t: '개혁 드라이브를 선언', i: 3, c: 58, w: ['pol'], d: { ap: 8, op: 2, as: -2, eth: 4 }, n: '[취임] 개혁 드라이브 선언... 지지층 결집' },
+        { t: '국회 협치를 강조', i: -2, c: 62, w: ['as', 'org'], d: { ap: 4, op: 6, as: 8, eth: 6 }, n: '[취임] 국회 협치 강조... 여야 박수' }
+      ] },
+    { id: 'psv02', ph: 'president', tag: '📺 신년 기자회견', annual: { week: 0 }, sev: 2,
+      title: '신년 기자회견 — 국정 운영 방향 발표',
+      body: '청와대 영빈관에서 신년 기자회견이 열렸습니다. 경제·외교·민생 현안 질문이 이어집니다.',
+      ch: [
+        { t: '올해 국정 목표를 숫자로 제시', i: 0, c: 64, w: ['admin', 'econ'], d: { ap: 6, op: 6, as: 4, eth: 5 }, n: '[신년] 국정 목표 수치 제시... \\"구체적\\" 평가' },
+        { t: '현안마다 즉답으로 돌파', i: 0, c: 58, w: ['media', 'pol'], d: { ap: 7, op: 3, as: 2, eth: 1 }, n: '[신년] 즉답 회견... 헤드라인 장악' },
+        { t: '민생 투어 계획을 깜짝 발표', i: 0, c: 60, w: ['op'], d: { ap: 7, op: 7, as: 2, fu: -3 }, n: '[신년] 민생 투어 발표... \\"현장 대통령\\"' }
+      ] },
+    { id: 'psv03', ph: 'president', tag: '🇰🇷 광복절', annual: { week: 32 }, sev: 2,
+      title: '광복절 경축사 — 대일 메시지',
+      body: '제81주년 광복절 경축식입니다. 일본 관계와 역사 문제, 미래 협력 사이에서 문장을 골라야 합니다.',
+      ch: [
+        { t: '미래지향 협력과 역사 인식을 함께 담는다', i: 0, c: 60, w: ['pol', 'eth'], d: { ap: 5, op: 7, as: 4, eth: 6 }, n: '[광복절] 미래 협력·역사 인식 병기... \\"균형\\"' },
+        { t: '역사 문제를 강하게 짚는다', i: -3, c: 52, w: ['pol'], d: { ap: 6, op: 4, as: 1, eth: 3 }, n: '[광복절] 역사 문제 강조... 일본 반발' },
+        { t: '경제·안보 협력 중심으로 간다', i: 3, c: 56, w: ['econ', 'pol'], d: { ap: 3, op: 4, as: 5, fu: 3 }, n: '[광복절] 경제·안보 협력 강조... 업계 환영' }
+      ] },
+    { id: 'psv04', ph: 'president', tag: '🏛️ 시정연설', sched: 'assembly', annual: { week: 43 }, sev: 2,
+      title: '국회 시정연설 — 내년 예산안 설명',
+      body: '국회 본회의에서 시정연설을 합니다. 여소야대 국회에서 예산안 통과를 위한 첫 설득입니다.',
+      ch: [
+        { t: '예산안의 민생 효과를 조목조목 설명', i: 0, c: 62, w: ['econ', 'admin'], d: { ap: 6, op: 6, as: 6, eth: 5 }, n: '[시정연설] 민생 예산 설명... \\"설득력\\"' },
+        { t: '야당에 협조를 공개 요청', i: -2, c: 60, w: ['as', 'org'], d: { ap: 3, op: 6, as: 8, eth: 6 }, n: '[시정연설] 야당 협조 요청... 협치 분위기' },
+        { t: '정부 예산안 원안 사수를 천명', i: 3, c: 50, w: ['pol'], d: { ap: 5, op: 0, as: 2, eth: 3 }, n: '[시정연설] 원안 사수... 야당 반발' }
+      ] }
+  ];
+
+  /* ---------- 대통령 헌법상 권한 ---------- */
+  const PRES_POWER_EV = [
+    { id: 'pw01', ph: 'president', tag: '🚫 재의요구권', sched: 'assembly', sev: 3,
+      title: '재의요구권(거부권) 행사 — 국회 통과 법안',
+      body: '야당 주도로 통과된 법안이 정부로 넘어왔습니다. 재의요구권을 쓰면 국회 재표결로 가고, 정치적 부담이 큽니다.',
+      ch: [
+        { t: '거부권을 행사하고 이유를 국민께 설명', i: 3, c: 46, w: ['law', 'pol'], d: { as: 3, ap: 4, op: -4, eth: 4 }, n: '[거부권] 재의요구권 행사... \\"위헌·재정 부담\\"' },
+        { t: '법안을 수용하고 시행령으로 보완', i: -3, c: 62, w: ['admin', 'as'], d: { as: 8, ap: 2, op: 6, eth: 5 }, n: '[거부권] 법안 수용·시행령 보완... \\"협치\\"' },
+        { t: '여야 협상으로 대체 입법을 이끈다', i: 0, c: 52, w: ['org', 'pol'], d: { as: 9, op: 4, ap: 1, eth: 4 }, s: 's_negotiation', n: '[거부권] 대체 입법 협상... 여야 합의' }
+      ] },
+    { id: 'pw02', ph: 'president', tag: '👔 장관 임명', sev: 2,
+      title: '장관 임명권 — 국무위원 인선',
+      body: '개각 시기입니다. 장관 임명권은 대통령의 고유 권한이지만, 인사청문회와 국회 협조가 필요합니다.',
+      ch: [
+        { t: '전문가 중심으로 전면 개각', i: 0, c: 58, w: ['admin', 'law'], d: { ap: 5, op: 5, as: 4, eth: 8 }, n: '[인선] 전문가 전면 개각... \\"쇄신\\"' },
+        { t: '여야 추천 인사를 포함한 연립형 인선', i: -2, c: 54, w: ['org', 'as'], d: { ap: 3, op: 4, as: 9, eth: 5 }, n: '[인선] 여야 추천 포함... \\"협치 인선\\"' },
+        { t: '측근 중심으로 안정 운영', i: 0, c: 46, w: ['pol'], d: { ap: 3, as: 6, op: -3, eth: -3 }, n: '[인선] 측근 중심 인선... \\"셀프 인사\\" 비판' }
+      ] },
+    { id: 'pw03', ph: 'president', tag: '🛡️ 국군통수권', sev: 3,
+      title: '국군통수권 — 합동훈련 승인과 작전 지휘',
+      body: '한미 연합훈련 계획과 북한 도발 대응 지침이 보고됐습니다. 국군통수권자로서 승인해야 합니다.',
+      ch: [
+        { t: '훈련 규모 확대와 단호한 대응 지침', i: 3, c: 56, w: ['org', 'pol'], d: { ap: 6, op: 2, as: 5, fu: -4, eth: 3 }, n: '[통수권] 훈련 확대·단호한 대응... 억지력 과시' },
+        { t: '훈련은 축소하고 대화 채널 병행', i: -3, c: 52, w: ['pol', 'eth'], d: { ap: 2, op: 7, as: 4, eth: 6 }, n: '[통수권] 훈련 축소·대화 병행... 국제사회 환영' },
+        { t: '합참 판단을 존중해 위임', i: 0, c: 64, w: ['admin', 'org'], d: { ap: 3, op: 3, as: 6, eth: 4 }, n: '[통수권] 합참 판단 존중... 군 안정' }
+      ] },
+    { id: 'pw04', ph: 'president', tag: '🕊️ 사면권', sev: 2,
+      title: '사면권 행사 — 광복절 특별사면',
+      body: '특별사면 명단을 결재합니다. 경제인, 정치인, 서민 사범이 함께 올라 있습니다.',
+      ch: [
+        { t: '경제인·서민 위주로 원칙대로', i: 2, c: 60, w: ['law', 'econ'], d: { ap: 5, op: 5, eth: 7, fu: 4 }, n: '[사면] 경제인·서민 중심 사면... \\"원칙\\"' },
+        { t: '정치인까지 폭넓게 포함', i: 0, c: 32, w: ['eth'], d: { ap: -6, op: -6, as: 4, eth: -12 }, n: '[사면] 정치인 포함 사면... 특혜 논란' },
+        { t: '정치인은 제외하고 숙려', i: 0, c: 64, w: ['eth', 'admin'], d: { ap: 3, op: 3, as: -2, eth: 5 }, n: '[사면] 정치인 제외... \\"신중한 결정\\"' }
+      ] },
+    { id: 'pw05', ph: 'president', tag: '🔎 특검', sched: 'assembly', sev: 3,
+      title: '특검법 거부 vs 수용 — 국회 압박',
+      body: '야당이 특검법을 단독 처리했습니다. 거부권을 쓰면 \\"내란·은폐\\" 프레임이, 수용하면 국정 동력 상실이 기다립니다.',
+      ch: [
+        { t: '특검법을 수용하고 수사에 협조', i: 0, c: 52, w: ['law', 'eth'], d: { eth: 12, op: 7, ap: -4, as: 2 }, s: 's_clean', n: '[특검] 특검법 수용... \\"성역 없다\\"' },
+        { t: '거부권을 행사하고 법리로 맞선다', i: 0, c: 38, w: ['law', 'pol'], d: { eth: -10, op: -8, as: 4, ap: -2 }, n: '[특검] 거부권 행사... \\"은폐\\" 규탄' },
+        { t: '여야 합의로 특검 범위를 좁힌다', i: 0, c: 48, w: ['org', 'as'], d: { eth: 6, op: 4, as: 6 }, n: '[특검] 여야 합의 특검... 범위 축소' }
+      ] },
+    { id: 'pw06', ph: 'president', tag: '⚖️ 탄핵 정국', sched: 'assembly', sev: 3, only: 'minority',
+      title: '탄핵소추 정국 — 여소야대 국회의 칼날',
+      body: '여소야대 국회에서 탄핵소추 논의가 본격화됐습니다. 야당 원내대표가 표 단속에 들어갔습니다.',
+      ch: [
+        { t: '야당 대표와 담판 — 쟁점 법안 카드', i: 0, c: 44, w: ['as', 'pol'], d: { as: 10, ap: 4, op: 5, eth: 3 }, s: 's_negotiation', n: '[탄핵] 야당 대표 담판... 소추 논의 보류' },
+        { t: '국민 앞에 직접 호소', i: 0, c: 50, w: ['media', 'op'], d: { op: 8, ap: 5, as: -4, eth: 2 }, n: '[탄핵] 대국민 호소... 여론전' },
+        { t: '당 지도부에 전권 위임', i: 0, c: 36, w: ['pol'], d: { as: -6, op: -5, ap: -3, eth: -2 }, n: '[탄핵] 전권 위임... \\"책임 회피\\"' }
+      ] }
+  ];
+
+  /* ---------- 외교 · 정상회담 ---------- */
+  const DIPLO_EV = [
+    { id: 'dp01', ph: 'president', tag: '🇺🇸 한미 정상회담', sched: 'summit', dip: 'us', sev: 3,
+      title: '한미 정상회담 — 동맹·통상·안보 패키지',
+      body: '워싱턴에서 한미 정상회담이 열립니다. 확장억제, 반도체 투자, 자동차 관세가 한 테이블에 올랐습니다.',
+      ch: [
+        { t: '동맹 강화와 투자 패키지로 관세 예외 확보', i: 3, c: 56, w: ['pol', 'econ'], d: { ap: 7, op: 4, as: 8, fu: 6, eth: 3 }, s: 's_negotiation', n: '[한미] 정상회담... 투자 패키지·관세 예외' },
+        { t: '안보 공조를 최우선으로', i: 0, c: 62, w: ['org', 'pol'], d: { ap: 5, op: 3, as: 7, fu: -2, eth: 4 }, n: '[한미] 확장억제 공조 강화... 안보 성과' },
+        { t: '통상 이익을 앞세워 압박', i: 0, c: 44, w: ['econ'], d: { ap: 4, op: -2, as: 2, fu: 8, eth: -2 }, n: '[한미] 통상 압박... \\"실리\\"와 마찰' }
+      ] },
+    { id: 'dp02', ph: 'president', tag: '🇯🇵 한일 정상회담', sched: 'summit', dip: 'jp', sev: 2,
+      title: '한일 정상회담 — 셔틀외교와 역사 문제',
+      body: '도쿄에서 한일 정상회담이 열립니다. 셔틀외교 복원, 수출 규제, 강제동원 문제가 안건입니다.',
+      ch: [
+        { t: '셔틀외교 복원과 경제 협력', i: 2, c: 58, w: ['pol', 'econ'], d: { ap: 5, op: 5, as: 5, fu: 5, eth: 3 }, n: '[한일] 셔틀외교 복원... 경제 협력 확대' },
+        { t: '역사 문제 해법 없이는 진전 없다', i: -3, c: 48, w: ['eth', 'pol'], d: { ap: 4, op: 6, as: 2, eth: 6 }, n: '[한일] 역사 문제 우선... 일본 난색' },
+        { t: '실무 협의에 맡기고 경제만 다룬다', i: 0, c: 62, w: ['admin', 'econ'], d: { ap: 2, op: 3, as: 6, fu: 4 }, n: '[한일] 실무 협의... 경제 의제 중심' }
+      ] },
+    { id: 'dp03', ph: 'president', tag: '🇨🇳 한중 정상회담', sched: 'summit', dip: 'cn', sev: 2,
+      title: '한중 정상회담 — 사드·경제 보복·북핵',
+      body: '베이징에서 한중 정상회담이 열립니다. 경제 보복 해제와 북핵 공조가 맞물려 있습니다.',
+      ch: [
+        { t: '경제 정상화와 북핵 공조를 함께 요구', i: 0, c: 56, w: ['pol', 'econ'], d: { ap: 5, op: 4, as: 7, fu: 6, eth: 4 }, n: '[한중] 경제 정상화·북핵 공조... \\"실리\\"' },
+        { t: '안보 원칙을 먼저 세운다', i: 3, c: 50, w: ['pol'], d: { ap: 5, op: 3, as: 4, fu: -2, eth: 6 }, n: '[한중] 안보 원칙 우선... 긴장' },
+        { t: '문화·관광 교류부터 재개', i: -2, c: 64, w: ['econ', 'op'], d: { ap: 3, op: 6, as: 3, fu: 5, eth: 3 }, n: '[한중] 문화·관광 교류 재개... 업계 환영' }
+      ] },
+    { id: 'dp04', ph: 'president', tag: '🌐 G7 정상회의', sched: 'summit', dip: 'g7', sev: 2,
+      title: 'G7 확대회의 — 글로벌 의제와 한국의 역할',
+      body: 'G7 정상회의에 초청받았습니다. 공급망, 기후, AI 규범 의제에서 한국의 목소리를 내야 합니다.',
+      ch: [
+        { t: '공급망·AI 규범 선도 발언', i: 0, c: 60, w: ['admin', 'econ'], d: { ap: 5, op: 7, as: 7, eth: 5 }, s: 's_speech', n: '[G7] 공급망·AI 규범 제안... \\"글로벌 리더\\"' },
+        { t: '기후 재정 공약으로 존재감', i: -3, c: 58, w: ['pol'], d: { ap: 3, op: 7, as: 5, fu: -6, eth: 7 }, n: '[G7] 기후 재정 공약... 국제사회 환영' },
+        { t: '양자 회담 위주로 실속 챙기기', i: 0, c: 62, w: ['econ', 'org'], d: { ap: 3, op: 3, as: 6, fu: 4 }, n: '[G7] 양자 회담 집중... 투자 유치' }
+      ] },
+    { id: 'dp05', ph: 'president', tag: '🌐 APEC 정상회의', sched: 'summit', dip: 'apec', sev: 2,
+      title: 'APEC 정상회의 — 아태 통상 의제',
+      body: 'APEC 정상회의에서 아태 자유무역 의제가 논의됩니다. 통상 갈등국과의 회담도 잡혀 있습니다.',
+      ch: [
+        { t: '디지털 통상 규범을 주도', i: 0, c: 60, w: ['econ', 'admin'], d: { ap: 4, op: 5, as: 7, fu: 5, eth: 5 }, n: '[APEC] 디지털 통상 규범 주도... 합의문 반영' },
+        { t: '통상 갈등국과 양자 협상', i: 0, c: 54, w: ['pol', 'econ'], d: { ap: 4, op: 3, as: 5, fu: 7 }, n: '[APEC] 양자 협상... 관세 완화' },
+        { t: '국내 현안 때문에 일정 축소', i: 0, c: 48, w: ['pol'], d: { ap: -3, op: -3, as: -4, fu: 0, eth: -1 }, n: '[APEC] 일정 축소... \\"외교 공백\\" 비판' }
+      ] },
+    { id: 'dp06', ph: 'president', tag: '🚀 북핵 도발', sched: 'summit', dip: 'us', sev: 3,
+      title: '북핵·미사일 도발 — 한미일 공조 대응',
+      body: '북한이 ICBM급 미사일을 발사했습니다. 한미일 안보 공조와 대화 재개 사이에서 대응 수위를 정해야 합니다.',
+      ch: [
+        { t: '한미일 공조 강화와 추가 제재', i: 3, c: 58, w: ['pol', 'org'], d: { ap: 6, op: 2, as: 6, eth: 3 }, n: '[북핵] 한미일 공조·추가 제재... 단호한 대응' },
+        { t: '대화 재개와 인도적 지원 병행', i: -3, c: 50, w: ['pol', 'eth'], d: { ap: 2, op: 7, as: 4, eth: 6 }, n: '[북핵] 대화 재개 제안... 국제사회 지지' },
+        { t: '유엔 안보리 긴급회의 소집', i: 0, c: 62, w: ['law', 'admin'], d: { ap: 3, op: 5, as: 7, eth: 4 }, n: '[북핵] 유엔 안보리 긴급회의... 공동성명' }
+      ] },
+    { id: 'dp07', ph: 'president', tag: '🚗 통상·관세', sched: 'summit', dip: 'us', sev: 3,
+      title: '통상 갈등 — 반도체·자동차 관세 25%',
+      body: '주요국이 반도체·자동차에 25% 관세를 예고했습니다. 업계는 긴급 대응을 요구하고, 협상 카드는 제한적입니다.',
+      ch: [
+        { t: '정상 외교로 관세 예외를 협상', i: 0, c: 50, w: ['pol', 'econ'], d: { ap: 5, op: 4, as: 7, fu: 6, eth: 4 }, s: 's_negotiation', n: '[통상] 정상 외교로 관세 예외... 업계 안도' },
+        { t: 'WTO 제소와 다자 공조', i: 0, c: 58, w: ['law', 'admin'], d: { ap: 3, op: 6, as: 6, fu: -3, eth: 5 }, n: '[통상] WTO 제소·다자 공조... 원칙 대응' },
+        { t: '국내 업계 지원금으로 충격 흡수', i: 0, c: 64, w: ['econ'], d: { ap: 3, op: 3, as: 3, fu: -9, eth: 2 }, n: '[통상] 업계 지원금... 재정 부담' }
+      ] },
+    { id: 'dp08', ph: 'president', tag: '🌏 재외국민', sched: 'summit', dip: 'us', sev: 2,
+      title: '재외국민 보호 — 해외 재난·분쟁 지역 대피',
+      body: '분쟁 지역에 재외국민 300명이 고립됐습니다. 군 수송기 투입과 인접국 협조가 필요합니다.',
+      ch: [
+        { t: '군 수송기와 신속대응팀 투입', i: 0, c: 62, w: ['org', 'admin'], d: { ap: 8, op: 8, as: 6, fu: -8, eth: 7 }, n: '[재외국민] 군 수송기 투입... 전원 무사 대피' },
+        { t: '인접국과 협력해 육로 대피', i: 0, c: 58, w: ['pol', 'org'], d: { ap: 5, op: 6, as: 7, fu: -2, eth: 5 }, n: '[재외국민] 인접국 협력 대피... \\"외교 역량\\"' },
+        { t: '상황을 지켜보며 민간 항공편 안내', i: 0, c: 44, w: ['admin'], d: { ap: -5, op: -6, as: 1, fu: 2, eth: -2 }, n: '[재외국민] 민간 항공편 안내... \\"무대응\\" 비판' }
+      ] }
+  ];
+
   /* ===== 20_core.js ===== */
 (function () {
   'use strict';
@@ -6406,6 +7082,11 @@
     if (state && state.mil && state.mil.done) rawParts.push({ k: '병역', raw: 2 });
     if (state && state.stage === 'campus') rawParts.push({ k: '캠퍼스', raw: 4 });
     if (state && state.expertRecruit && (kind === 'nominate' || kind === 'election')) rawParts.push({ k: '인재영입 가산', raw: 8 });
+    /* v19 — 여소야대 국회에서는 대통령의 법안·예산·인선 통과가 어려워진다 */
+    if (typeof isPresident === 'function' && isPresident() && typeof legisPosture === 'function' &&
+      legisPosture() === '여소야대' && (kind === 'policy' || kind === 'appoint' || kind === 'nominate')) {
+      rawParts.push({ k: '여소야대 국회', raw: -9 });
+    }
 
     /* v16 — 노력(+) 요소를 1.35배로 후하게 인정한다(같은 노력이면 확률이 더 오른다). 페널티는 그대로 */
     rawParts.forEach(function (x) { if (x.raw > 0) x.raw = x.raw * EFFORT_GAIN; });
@@ -6754,6 +7435,9 @@
       majorId: '', majorName: '',
       stats: baseStats(),
       zeroStreak: {}, counters: { crisisWon: 0 },
+      /* v19 — 대통령 임기 시계(주 단위) · 국정 구도 */
+      pres: { weeks: 0, speed: 'month', qAcc: 0 },
+      legis: { gov: 0, opp: 0, posture: null, midtermDone: false },
       deltas: null, specEvents: [],
       scene: 'activity', evId: null, afterOutcome: null, lastOutcome: null,
       usedEv: {}, crisisTurn: {}, flags: {}
@@ -6811,14 +7495,29 @@
     if (!s.region || typeof s.region !== 'object' || typeof s.region.dist !== 'string') s.region = defaultRegion();
     if (!s.usedEv || typeof s.usedEv !== 'object') s.usedEv = {};
     if (!s.crisisTurn || typeof s.crisisTurn !== 'object') s.crisisTurn = {};
+    /* v19 — 대통령 임기 시계·국정 구도 호환 */
+    if (!s.pres || typeof s.pres !== 'object') s.pres = { weeks: 0, speed: 'month', qAcc: 0 };
+    if (typeof s.pres.weeks !== 'number' || s.pres.weeks < 0) s.pres.weeks = 0;
+    if (typeof s.pres.qAcc !== 'number' || s.pres.qAcc < 0) s.pres.qAcc = 0;
+    if (s.pres.speed !== 'week') s.pres.speed = 'month';
+    if (!s.legis || typeof s.legis !== 'object') s.legis = { gov: 0, opp: 0, posture: null, midtermDone: false };
+    if (typeof s.legis.gov !== 'number') s.legis.gov = 0;
+    if (typeof s.legis.opp !== 'number') s.legis.opp = 0;
+    if (s.legis.posture !== '여소야대' && s.legis.posture !== '여대야소') s.legis.posture = null;
+    if (typeof s.legis.midtermDone !== 'boolean') s.legis.midtermDone = false;
     if (typeof s.scene !== 'string') s.scene = 'activity';
     if (s.scene === 'outcome' && !s.lastOutcome) s.scene = 'activity';
     return s;
   }
 
   /* ---------- 이벤트 목록 ---------- */
-  const ALL_EV = [].concat(CAMPUS_EV, MIL_EV, LEAVE_EV, GRAD_EV, PARTY_EV, AIDE_EV, LOCAL_EV, METRO_EV, ASM_EV, LEADER_EV, PRES_EV);
-  const ALL_CRISIS = [].concat(CRISIS_EV, CRISIS_EV_B, CRISIS_EV_C, CAMPUS_CRISIS);
+  /* v19 — 국회 일정·대통령 권한·정상외교 이벤트를 사건 풀에 합친다 */
+  const ALL_EV = [].concat(CAMPUS_EV, MIL_EV, LEAVE_EV, GRAD_EV, PARTY_EV, AIDE_EV, LOCAL_EV, METRO_EV, ASM_EV, LEADER_EV, PRES_EV,
+    ASM_SCHED_EV, PRES_SCHED_EV, PRES_POWER_EV, DIPLO_EV);
+  /* v19 — 군·정계 입문·캠퍼스 보강·대통령 전용 위기까지 포함 */
+  const ALL_CRISIS = [].concat(CRISIS_EV, CRISIS_EV_B, CRISIS_EV_C, CAMPUS_CRISIS, CAMPUS_CRISIS_V19, MIL_CRISIS, ENTRY_CRISIS, PRES_CRISIS_V19);
+  /* 신분·직책별 위기 풀 (campus · military · entry · local · assembly · leader · president) */
+  registerCrisisScopes(ALL_CRISIS);
 
   /* ---------- 선택지 델타 정리 — 관련 능력치만 (1~3개) ---------- */
   /* 선택지 하나가 5개 게이지를 한꾸번에 건드리지 않게, 영향이 큰 능력치만 남긴다.
@@ -7153,7 +7852,7 @@
     return '4학년: 보좌진 공채·정계 입문 준비';
   }
   function careerGoal() {
-    if (state.rank === 7) return '임기 ' + state.presYears + ' / ' + PRES_YEARS + '년 (완주 시 명예 퇴임)';
+    if (state.rank === 7) return presWeekLabel() + ' · ' + nextElectionInfo().label + ' ' + (nextElectionInfo().d || '-') + (legisPosture() ? ' · ' + legisPosture() : '');
     const nexts = {
       1: '국회 4급 보좌관 임용 또는 기초의원 선거',
       2: '구·시의원 선거 (공천 → 본선)',
@@ -7406,6 +8105,13 @@
         kvRow('통산 전적', '🏆 ' + (state.wins || 0) + '승 · ❌ ' + state.losses + '패') +
         kvRow('연속 실패', state.strike + '회 <span style="color:var(--text-sub);font-weight:700">(' + RETIRE_STREAK + '회 연속 시 은퇴)</span>') +
         kvRow('의정 경력', state.terms > 0 ? termName(state.terms) + ' 의원' : '—') +
+        (function () {
+          const info = nextElectionInfo();
+          let line = kvRow('다음 선거', info.label + ' ' + (info.d || '-') + (info.note ? ' <span style="color:var(--text-sub);font-weight:700">(' + info.note + ')</span>' : ''));
+          if (legisPosture()) line += kvRow('국정 구도', legisBadgeText());
+          if (isPresident()) line += kvRow('임기 시계', presWeekLabel() + ' · ' + presSpeedLabel() + ' 진행');
+          return line;
+        })() +
         kvRow('경과', state.q + '분기 · ' + state.turn + '년차') +
         kvRow('보유 스펙', state.specs.length + '개') +
         kvRow('미션 달성', st.done + ' / ' + st.total);
@@ -7647,11 +8353,14 @@
     else if (state.stage === 'career') sub = careerGoal();
     $('rankSub').textContent = sub;
     let badge = 'Q' + (state.q + 1) + ' · ' + (state.q + 1) + '분기째';
-    if (state.stage === 'career') badge = '만 ' + calcAge() + '세 · ' + state.turn + '년차';
+    if (isPresident()) badge = presWeekLabel();
+    else if (state.stage === 'career') badge = '만 ' + calcAge() + '세 · ' + state.turn + '년차';
     else if (state.stage === 'grad') badge = '만 ' + calcAge() + '세 · ' + state.gradYears + '년차';
     else if (state.stage === 'ngo') badge = '만 ' + calcAge() + '세 · ' + (state.ngoYears || 0) + '년차';
     else if (state.stage === 'military') badge = '복무 ' + state.mil.served + '/' + MIL_SERVICE + '분기';
     $('turnBadge').textContent = badge;
+    renderScheduleBadge();
+    renderPaceBar();
     renderTermStrip();
     renderStats();
     renderPolicyBar();
@@ -7912,6 +8621,7 @@
     return true;
   }
   function renderActivityScene() {
+    if (typeof isPresident === 'function' && isPresident()) { renderPresidentActivityScene(); return; }
     const acts = currentActivities();
     const t = TERMS[state.term];
     if (state.leave) setSceneText('🏖️ 휴학 · ' + t.icon + ' ' + t.label, '휴학생의 분기 — 무엇에 올인할까요?', quarterFlavor());
@@ -7949,10 +8659,33 @@
     });
   }
 
+  /* v19 — 대통령 주간 국정 활동 (조용한 주/달) */
+  function renderPresidentActivityScene() {
+    const acts = (typeof presidentActivities === 'function') ? presidentActivities() : [];
+    const info = nextElectionInfo();
+    setSceneText('🇰🇷 대통령 주간', presWeekLabel() + ' — 국정 운영',
+      state.name + '님은 대한민국 대통령입니다. ' + (legisPosture() ? legisPosture() + ' 국회(' + legisBadgeText() + ')' : '') +
+      ' · 다음 ' + info.label + ' ' + (info.d || '-') + '. 이번 주에는 무엇을 할까요?');
+    showChance('🇰🇷 임기 <strong>' + (presYearIndex() + 1) + '년차</strong> · ' + presWeekLabel() +
+      ' · ' + presSpeedLabel() + ' 진행' + (legisPosture() ? ' <span class="pb-share">' + legisBadgeText() + '</span>' : ''));
+    acts.forEach(function (act, i) {
+      const info2 = probOf({ c: act.c, w: act.w, kind: 'policy' });
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span>' +
+        '<span class="chance-chip ' + chanceClass(info2.p) + '" title="' + probBreakText(info2) + '">성공 ' + info2.p + '%</span></div>' +
+        '<span class="choice-hint">' + (act.hint || '') + ' · 성공: ' + deltaText(act.d) + '<br>' + probBreakText(info2) + '</span>';
+      btn.addEventListener('click', function () { handleActivity(act, info2); });
+      $('choicesBox').appendChild(btn);
+    });
+  }
+
   function renderEventScene() {
     const ev = findEvent(state.evId);
     if (!ev) { pickEvent(); renderScene(); return; }
     setSceneText(ev.tag, fmt(ev.title), fmt(ev.body));
+    /* v19 — 국회·외교·선거 일정 이벤트는 정적 일정 사진을 한 번 띄운다 */
+    if (typeof maybeShowEventSchedule === 'function') maybeShowEventSchedule(ev);
     if (ev.ph === 'assembly' && state.rank === 5) {
       showChance('🪪 ' + termName(state.terms) + ' 의원 · 통산 ' + state.losses + '패 · 연속 실패 ' + state.strike + '회 <span style="color:var(--text-sub)">(' + RETIRE_STREAK + '회 연속 실패 시 은퇴)</span>');
     } else if (ev.sev >= 2) {
@@ -8892,6 +9625,8 @@
       state.specEvents = [];
       state.party = 'pillar';
       applyPartyTheme('pillar', false);
+      /* v19 — 대통령 임기 시계·국정 구도 초기화 */
+      beginPresidency();
       pickEvent();
       saveState();
       renderPlay();
@@ -9077,7 +9812,7 @@
     }
     if (act.special === 'graduate') { graduate(); return; }
     if (act.track) trackStep(act.track);
-    const after = state.stage === 'ngo' ? 'ngoTurn' : (state.stage === 'grad' ? 'gradTurn' : 'quarter');
+    const after = act.after || (state.stage === 'ngo' ? 'ngoTurn' : (state.stage === 'grad' ? 'gradTurn' : 'quarter'));
     state.afterOutcome = after;
     if (act.c != null) {
       const p = info ? info.p : probOf({ c: act.c, w: act.w, req: act.req, kind: 'policy' }).p;
@@ -9283,8 +10018,31 @@
     if (e.g && state.stage === 'campus' && e.g.indexOf(state.grade) === -1) return false;
     return true;
   }
+  /* v19 — 신분·직책별 위기 풀 선택 */
+  function crisisScopeKey() {
+    if (!state) return 'assembly';
+    if (state.stage === 'military') return 'military';
+    if (state.stage === 'campus' || state.stage === 'grad') return 'campus';
+    if (state.stage === 'ngo') return 'entry';
+    if (state.rank === 7) return 'president';
+    if (state.rank === 6) return 'leader';
+    if (state.rank === 5) return 'assembly';
+    if (state.rank >= 3) return 'local';
+    return 'entry';
+  }
   function crisisPoolFor() {
-    /* 대학생 신분에서는 캠퍼스·청년·총학·취업·고시·생활 이슈만 — 여의도 정치는 차단 */
+    /* 대학생 → 캠퍼스 위기, 군 복무 → 군 위기, 정계 입문 이후 → 직급별 정치·국정 위기만.
+       신분이 다른 위기는 절대로 섞이지 않는다. */
+    const key = crisisScopeKey();
+    const list = (typeof CRISIS_BY_SCOPE !== 'undefined' && CRISIS_BY_SCOPE[key]) ? CRISIS_BY_SCOPE[key] : null;
+    if (list && list.length) {
+      /* 여소야대·여대야소 전용 위기는 국정 구도에 맞을 때만 */
+      return list.filter(function (e) {
+        if (e.only === 'minority') return legisPosture() === '여소야대';
+        if (e.only === 'majority') return legisPosture() === '여대야소';
+        return true;
+      });
+    }
     return (state && state.stage === 'campus') ? CAMPUS_CRISIS : ALL_CRISIS;
   }
   function pickCrisis() {
@@ -9317,10 +10075,18 @@
       return;
     }
     const ph = phaseOf();
-    let pool = ALL_EV.filter(function (e) { return e.ph === ph && eventAvailable(e) && !state.usedEv[e.id]; });
+    /* v19 — 연례 일정·국회 일정·여소야대 전용 이벤트는 정해진 시점에만 따로 띄운다 */
+    const eligible = function (e) {
+      if (!e || e.ph !== ph) return false;
+      if (e.annual || e.qc != null) return false;
+      if (e.only === 'minority' && legisPosture() !== '여소야대') return false;
+      if (e.only === 'majority' && legisPosture() !== '여대야소') return false;
+      return eventAvailable(e);
+    };
+    let pool = ALL_EV.filter(function (e) { return eligible(e) && !state.usedEv[e.id]; });
     if (!pool.length) {
-      ALL_EV.forEach(function (e) { if (e.ph === ph) delete state.usedEv[e.id]; });
-      pool = ALL_EV.filter(function (e) { return e.ph === ph && eventAvailable(e); });
+      ALL_EV.forEach(function (e) { if (eligible(e)) delete state.usedEv[e.id]; });
+      pool = ALL_EV.filter(eligible);
     }
     if (!pool.length) { state.scene = 'activity'; return; }
     const ev = pickFrom(pool);
@@ -9442,6 +10208,8 @@
     saveState(); renderPlay();
   }
   function advanceCareerTurn() {
+    /* v19 — 대통령은 주 단위 임기 시계로 진행한다 */
+    if (state.rank === 7) { advancePresidentTurn(); return; }
     state.deltas = null;
     state.lastOutcome = null;
     state.specEvents = [];
@@ -9465,10 +10233,57 @@
       state.scene = 'election';
       saveState(); renderPlay(); return;
     }
+    /* v19 — 국회의원은 실제 국회 일정(국감·예산·대정부질문·상임위·인청·특권)을 겪는다 */
+    if (state.rank === 5 && state.turn % 2 === 0) {
+      const asmEv = asmScheduleDue();
+      if (asmEv) { startScheduledEvent(asmEv); return; }
+    }
     if (state.rank >= 3 && Math.random() < 0.45 && pickPolicy()) {
       saveState(); renderPlay(); return;
     }
     pickEvent();
+    saveState(); renderPlay();
+  }
+  /* ---------- v19 — 대통령 임기 진행 (1주 / 1달 단위) ---------- */
+  function advancePresidentTurn() {
+    state.deltas = null;
+    state.lastOutcome = null;
+    state.specEvents = [];
+    const p = presState();
+    const step = presStepWeeks();
+    p.weeks += step;
+    p.qAcc += step;
+    while (p.qAcc >= 13) { p.qAcc -= 13; state.q += 1; }
+    state.presYears = Math.min(PRES_YEARS, Math.floor(p.weeks / PRES_WEEKS_PER_YEAR));
+    state.turn = Math.floor(p.weeks / PRES_WEEKS_PER_YEAR);
+    if (step >= WEEK_PER_MONTH) {
+      state.stats.funds = clamp(state.stats.funds + 3);
+      payPartyDues();
+      /* 임기 중에는 매달 완만한 지지율 흐름이 있다 (급락은 위기·실패로만) */
+      if (Math.random() < 0.35) state.stats.approval = clamp(state.stats.approval - 1);
+      if (Math.random() < 0.25) state.stats.opinion = clamp(state.stats.opinion - 1);
+    }
+    const cEnd = checkCrisisEnd();
+    if (cEnd) { finishGame(cEnd); return; }
+    /* 4년차 중간 총선 — 지지율에 따라 여소야대 */
+    if (midtermDue()) { runPresidentMidterm(); return; }
+    if (p.weeks >= PRES_TERM_WEEKS) { finishGame(state.mode === 'president' ? 'king_vip' : 'legend'); return; }
+    if (calcAge() >= RETIRE_AGE) { finishGame('elder'); return; }
+    /* 연례 국정 일정 (취임식·신년 기자회견·광복절·시정연설) */
+    const annual = annualEventDue();
+    if (annual) { startScheduledEvent(annual); return; }
+    /* 정기 정상외교 — 약 3개월 간격 */
+    const diplo = diploDueEvent();
+    if (diplo && Math.random() < 0.85) { startScheduledEvent(diplo); return; }
+    if (Math.random() < 0.42 && pickPolicy()) { state.afterOutcome = 'careerTurn'; saveState(); renderPlay(); return; }
+    if (Math.random() < 0.5) {
+      pickEvent();
+      state.afterOutcome = 'careerTurn';
+      saveState(); renderPlay();
+      return;
+    }
+    state.scene = 'activity';
+    state.afterOutcome = null;
     saveState(); renderPlay();
   }
   function nextStep() {
@@ -10316,6 +11131,8 @@
         state.rank = 7;
         state.presYears = 0;
         state.strike = 0;
+        /* v19 — 대통령 임기 시계·국정 구도 초기화 */
+        beginPresidency();
         state.wins = (state.wins || 0) + 1;
         pushCareerMark('win', '🇰🇷', '대한민국 대통령 당선', partyName() + ' · 득표율 1위 · 임기 5년 단임', { party: state.party || null });
         state.afterOutcome = 'careerTurn';
@@ -13730,6 +14547,354 @@
     }
   }
 
+  /* ===== 32_v19_president.js ===== */
+  /* =========================================================
+     v19 — 대통령 하이라이트 모드
+       · 임기 시간을 주 단위로 흐르게 한다 (1주씩 / 1달씩 진행 토글)
+       · 표기: 대통령 n년차 m월 k주
+       · 4년차 중간 총선에서 지지율에 따라 여대야소 / 여소야대 국정 구도
+       · 연례 국정 일정 · 외교 일정 · 정적 사진 일정 안내
+  ========================================================= */
+
+  const PRES_WEEKS_PER_YEAR = 52;
+  const PRES_TERM_WEEKS = PRES_YEARS * PRES_WEEKS_PER_YEAR;   /* 260주 = 5년 단임 */
+  const MIDTERM_WEEK = ELECTION_EVERY * PRES_WEEKS_PER_YEAR;  /* 208주 = 4년차 총선 */
+  const PACE_WEEK = 'week';
+  const PACE_MONTH = 'month';
+  const WEEK_PER_MONTH = 4;
+
+  function isPresident() {
+    return !!state && state.stage === 'career' && state.rank === 7;
+  }
+  function presState() {
+    if (!state) return { weeks: 0, speed: PACE_MONTH, qAcc: 0 };
+    if (!state.pres || typeof state.pres !== 'object') state.pres = { weeks: 0, speed: PACE_MONTH, qAcc: 0 };
+    if (typeof state.pres.weeks !== 'number' || state.pres.weeks < 0) state.pres.weeks = 0;
+    if (typeof state.pres.qAcc !== 'number' || state.pres.qAcc < 0) state.pres.qAcc = 0;
+    if (state.pres.speed !== PACE_WEEK) state.pres.speed = PACE_MONTH;
+    return state.pres;
+  }
+  function presWeeks() { return presState().weeks; }
+  function presSpeed() { return presState().speed; }
+  function presSpeedLabel() { return presSpeed() === PACE_WEEK ? '1주씩' : '1달씩'; }
+  function presStepWeeks() { return presSpeed() === PACE_WEEK ? 1 : WEEK_PER_MONTH; }
+  function setPresSpeed(sp) {
+    if (!state) return null;
+    const p = presState();
+    p.speed = sp === PACE_WEEK ? PACE_WEEK : PACE_MONTH;
+    saveState();
+    if (typeof renderStatus === 'function') renderStatus();
+    return p.speed;
+  }
+  /* 대통령 n년차 m월 k주 */
+  function presWeekLabel() {
+    const w = presWeeks();
+    const year = Math.floor(w / PRES_WEEKS_PER_YEAR) + 1;
+    const rest = w % PRES_WEEKS_PER_YEAR;
+    const month = Math.floor(rest / WEEK_PER_MONTH) + 1;
+    const week = (rest % WEEK_PER_MONTH) + 1;
+    return '대통령 ' + year + '년차 ' + month + '월 ' + week + '주';
+  }
+  function presWeekOfYear() { return presWeeks() % PRES_WEEKS_PER_YEAR; }
+  function presYearIndex() { return Math.floor(presWeeks() / PRES_WEEKS_PER_YEAR); }
+
+  /* ---------- 여대야소 / 여소야대 ---------- */
+  function legisSeats() {
+    const l = (state && state.legis) || {};
+    return { gov: Number(l.gov) || 0, opp: Number(l.opp) || 0 };
+  }
+  function legisPosture() {
+    if (!isPresident()) return null;
+    const l = state.legis || {};
+    if (l.posture === '여소야대' || l.posture === '여대야소') return l.posture;
+    return null;
+  }
+  function legisBadgeText() {
+    const p = legisPosture();
+    if (!p) return '';
+    const s = legisSeats();
+    return p + ' ' + s.gov + ':' + s.opp;
+  }
+  function computeSeats(approval) {
+    const ap = Math.max(0, Math.min(100, Number(approval) || 0));
+    const share = Math.max(0.28, Math.min(0.66, 0.30 + ap * 0.0050));
+    let gov = Math.round(300 * share);
+    gov = Math.round(gov / 2) * 2;
+    gov = Math.max(80, Math.min(212, gov));
+    return { gov: gov, opp: 300 - gov };
+  }
+  function postureOfSeats(seats) { return seats.gov >= 150 ? '여대야소' : '여소야대'; }
+  function beginPresidency() {
+    if (!state) return null;
+    const p = presState();
+    p.weeks = 0;
+    p.qAcc = 0;
+    p.speed = p.speed === PACE_WEEK ? PACE_WEEK : PACE_MONTH;
+    state.presYears = 0;
+    const seats = computeSeats(state.stats.approval);
+    state.legis = {
+      gov: seats.gov, opp: seats.opp, posture: postureOfSeats(seats),
+      midtermDone: false, at: 0, since: 0
+    };
+    state.flags = state.flags || {};
+    state.flags.diploIdx = 0;
+    state.flags.asmSchedIdx = 0;
+    saveState();
+    return state.legis;
+  }
+  function midtermDue() {
+    if (!isPresident()) return false;
+    const l = state.legis || {};
+    if (l.midtermDone) return false;
+    return presWeeks() >= MIDTERM_WEEK;
+  }
+  /* 4년차 중간 총선 — 지지율이 낮으면 여소야대 */
+  function runPresidentMidterm() {
+    if (!state || !isPresident()) return null;
+    const seats = computeSeats(state.stats.approval);
+    const posture = postureOfSeats(seats);
+    state.legis = { gov: seats.gov, opp: seats.opp, posture: posture, midtermDone: true, at: presWeeks(), since: presWeeks() };
+    const num = 22 + Math.max(0, Math.floor((state.presYears || 0) / 5));
+    const news = '[중간선거] 제' + num + '대 국회의원 총선 — 여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석 → ' + posture;
+    const summary = posture === '여소야대'
+      ? '임기 4년차 총선에서 여당이 과반에 실패했습니다. 법안·예산 통과가 어려워지고, 거부권·야당 협치·특검·탄핵 압박이 본격화됩니다.'
+      : '임기 4년차 총선에서 여당이 과반을 확보했습니다. 국정 동력은 유지되지만 야당의 견제는 계속됩니다.';
+    const d = posture === '여소야대'
+      ? { as: -6, ap: -4, op: -3, eth: -1 }
+      : { as: 5, ap: 4, op: 3, eth: 2 };
+    state.afterOutcome = 'careerTurn';
+    if (typeof pushCareerMark === 'function') pushCareerMark('career', '🏛️', '중간 총선 — ' + posture, '여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석');
+    const ended = applyDeltas(d, news, summary, { kind: 'status', win: posture === '여대야소' });
+    if (!ended) showChapter('🏛️', 'MIDTERM · 중간 총선', posture + ' 국회 출범', '여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석' + (posture === '여소야대' ? ' — 국정 운영이 어려워집니다' : ''), 2600, posture === '여대야소' ? 'win' : 'career');
+    showSchedule('election', posture);
+    return { posture: posture, gov: seats.gov, opp: seats.opp };
+  }
+
+  /* ---------- 다음 선거까지 남은 기간 ---------- */
+  function dLabelOf(weeks) {
+    const w = Math.max(0, Number(weeks) || 0);
+    if (w >= 104) return 'D-' + Math.ceil(w / PRES_WEEKS_PER_YEAR) + '년';
+    if (w >= 8) return 'D-' + Math.ceil(w / WEEK_PER_MONTH) + '개월';
+    return 'D-' + Math.max(1, Math.ceil(w)) + '주';
+  }
+  function nextElectionInfo() {
+    if (!state) return { kind: 'none', label: '선거', d: '', note: '' };
+    if (isPresident()) {
+      const l = state.legis || {};
+      if (!l.midtermDone) {
+        const rem = Math.max(0, MIDTERM_WEEK - presWeeks());
+        return { kind: 'general', label: '총선', d: dLabelOf(rem), weeks: rem, years: Math.round(rem / PRES_WEEKS_PER_YEAR * 10) / 10, note: '임기 4년차 중간 총선' };
+      }
+      const rem = Math.max(0, PRES_TERM_WEEKS - presWeeks());
+      return { kind: 'presidential', label: '대선', d: dLabelOf(rem), weeks: rem, years: Math.round(rem / PRES_WEEKS_PER_YEAR * 10) / 10, note: '5년 단임 · 임기 만료' };
+    }
+    if (state.stage === 'career' && state.rank >= 1 && state.rank <= 5) {
+      const years = ELECTION_EVERY - ((state.turn || 0) % ELECTION_EVERY);
+      const label = state.rank >= 5 ? '총선' : '지방선거';
+      return { kind: 'general', label: label, d: 'D-' + years + '년', weeks: years * PRES_WEEKS_PER_YEAR, years: years, note: label + ' · ' + ELECTION_EVERY + '년 주기' };
+    }
+    if (state.stage === 'career' && state.rank === 6) {
+      return { kind: 'presidential', label: '대선', d: calcAge() >= 40 ? '출마 가능' : '만 40세 요건', weeks: 0, years: 0, note: '대통령 선거 · 5년 단임' };
+    }
+    return { kind: 'none', label: '정계 입문', d: '', weeks: 0, years: 0, note: '정계 입문 후 첫 선거가 열립니다' };
+  }
+
+  /* ---------- 일정 안내 정적 사진 ---------- */
+  const SCHEDULE_IMG = {
+    election: 'scenes/schedule-election.jpg',
+    assembly: 'scenes/schedule-assembly.jpg',
+    summit: 'scenes/schedule-summit.jpg'
+  };
+  const SCHEDULE_META = {
+    election: { kicker: 'ELECTION · 선거 일정', title: '대한민국 선거 주기' },
+    assembly: { kicker: 'ASSEMBLY · 국회 일정', title: '국회 연간 일정' },
+    summit: { kicker: 'DIPLOMACY · 외교 일정', title: '정상외교 연간 일정' }
+  };
+  function scheduleRowsHtml(kind) {
+    const rows = [];
+    const info = nextElectionInfo();
+    if (kind === 'election') {
+      rows.push(['국회의원 · 지방의원', '임기 4년 · 매 4년 총선/지방선거']);
+      rows.push(['대통령', '5년 단임 · 5년 주기 대선']);
+      rows.push(['다음 선거', info.label + ' ' + (info.d || '-') + (info.note ? ' (' + info.note + ')' : '')]);
+      if (legisPosture()) rows.push(['국정 구도', legisBadgeText()]);
+    } else if (kind === 'assembly') {
+      rows.push(['국정감사', '매년 10월 · 상임위별 증인·자료 요구']);
+      rows.push(['예산안 심사', '법정 시한 12월 2일 · 예결위 심사']);
+      rows.push(['대정부질문', '본회의 · 국무총리·장관 출석']);
+      rows.push(['인사청문회', '장관·헌재·감사원 인선 검증']);
+      if (legisPosture()) rows.push(['국정 구도', legisBadgeText()]);
+    } else {
+      rows.push(['한미 정상회담', '동맹·확장억제·통상 패키지']);
+      rows.push(['한일 · 한중 정상회담', '셔틀외교 · 경제 협력 · 북핵 공조']);
+      rows.push(['G7 · APEC', '다자 정상회의 · 공급망·통상 의제']);
+      rows.push(['현안', '북핵·미사일 도발, 관세 갈등, 재외국민 보호']);
+    }
+    return rows.map(function (r) {
+      return '<div class="sch-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>';
+    }).join('');
+  }
+  function showSchedule(kind, note) {
+    const key = SCHEDULE_IMG[kind] ? kind : 'election';
+    const ov = $('scheduleModal');
+    if (!ov) return key;
+    const img = $('scheduleImg');
+    if (img) { img.src = SCHEDULE_IMG[key]; img.alt = SCHEDULE_META[key].title + ' 안내'; }
+    const kick = $('scheduleKicker');
+    if (kick) kick.textContent = SCHEDULE_META[key].kicker;
+    const title = $('scheduleTitle');
+    if (title) title.textContent = SCHEDULE_META[key].title + (note ? ' — ' + note : '');
+    const desc = $('scheduleDesc');
+    if (desc) desc.textContent = key === 'election'
+      ? '대한민국 선거는 국회의원·지방의원 4년, 대통령 5년 단임으로 진행됩니다. 아래 일정이 게임 시간에 그대로 반영됩니다.'
+      : key === 'assembly'
+        ? '국회의 연간 일정입니다. 국정감사·예산 심사·대정부질문·인사청문회가 해당 분기에 이벤트로 등장합니다.'
+        : '정상외교 연간 일정입니다. 정상회담·다자회의·통상 협상이 대통령 임기 중 이벤트로 등장합니다.';
+    const rows = $('scheduleRows');
+    if (rows) rows.innerHTML = scheduleRowsHtml(key);
+    ov.classList.add('open');
+    if (state) {
+      state.flags = state.flags || {};
+      state.flags['sched_' + key] = (state.flags['sched_' + key] || 0) + 1;
+    }
+    return key;
+  }
+  function hideSchedule() {
+    const ov = $('scheduleModal');
+    if (ov) ov.classList.remove('open');
+  }
+  /* 이벤트 화면에서 일정 사진을 한 번만 띄운다 */
+  function maybeShowEventSchedule(ev) {
+    if (!ev || !ev.sched) return false;
+    if (!state) return false;
+    state.flags = state.flags || {};
+    const key = 'schedEv:' + ev.id;
+    if (state.flags[key]) return false;
+    state.flags[key] = 1;
+    showSchedule(ev.sched, null);
+    return true;
+  }
+
+  /* ---------- 연례 국정 일정 · 외교 일정 선택 ---------- */
+  function annualEventDue() {
+    if (!isPresident()) return null;
+    const wy = presWeekOfYear();
+    const yIdx = presYearIndex();
+    const used = (state && state.usedEv) || {};
+    for (let i = 0; i < PRES_SCHED_EV.length; i++) {
+      const ev = PRES_SCHED_EV[i];
+      if (ev.only === 'minority' && legisPosture() !== '여소야대') continue;
+      const w = ev.annual && ev.annual.week;
+      if (w == null) continue;
+      const key = 'an:' + ev.id + ':' + (ev.once === 'term' ? 'term' : yIdx);
+      if (used[key]) continue;
+      if (ev.once === 'term') {
+        if (yIdx !== 0 || wy < w) continue;
+      } else if (wy < w || wy > w + 6) continue;
+      used[key] = 1;
+      return ev;
+    }
+    return null;
+  }
+  /* 국회의원 — 매년 돌아오는 국회 일정 (국감 → 예산 → 대정부질문 → 상임위 → 인청 → 특권) */
+  function asmScheduleDue() {
+    if (!state || state.stage !== 'career' || state.rank !== 5) return null;
+    const used = state.usedEv || {};
+    const key = 'as:' + (state.turn || 0);
+    if (used[key]) return null;
+    let idx = Number(state.flags && state.flags.asmSchedIdx) || 0;
+    for (let n = 0; n < ASM_SCHED_EV.length; n++) {
+      const ev = ASM_SCHED_EV[(idx + n) % ASM_SCHED_EV.length];
+      if (!used['asv:' + ev.id + ':' + (state.turn || 0)]) {
+        used[key] = 1;
+        state.flags = state.flags || {};
+        state.flags.asmSchedIdx = (idx + n + 1) % ASM_SCHED_EV.length;
+        used['asv:' + ev.id + ':' + (state.turn || 0)] = 1;
+        return ev;
+      }
+    }
+    return null;
+  }
+  /* 대통령 — 정기 정상외교 (약 3개월마다) */
+  function diploDueEvent() {
+    if (!isPresident()) return null;
+    state.flags = state.flags || {};
+    const last = Number(state.flags.lastDiploWeek) || 0;
+    if (presWeeks() - last < 12) return null;
+    let idx = Number(state.flags.diploIdx) || 0;
+    const ev = DIPLO_EV[idx % DIPLO_EV.length];
+    state.flags.diploIdx = (idx + 1) % DIPLO_EV.length;
+    state.flags.lastDiploWeek = presWeeks();
+    return ev;
+  }
+  /* 일정 이벤트를 화면에 올린다 */
+  function startScheduledEvent(ev) {
+    if (!state || !ev) return false;
+    state.usedEv = state.usedEv || {};
+    state.usedEv[ev.id] = 1;
+    state.evId = ev.id;
+    state.scene = 'event';
+    state.afterOutcome = 'careerTurn';
+    setTicker('📅 일정 — ' + ev.title);
+    saveState();
+    renderPlay();
+    maybeShowEventSchedule(ev);
+    return true;
+  }
+
+  /* ---------- 대통령 국정 활동 (조용한 주) ---------- */
+  const PRESIDENT_ACTIVITIES = [
+    { t: '🏛️ 국무회의 주재', hint: '부처 현안 조정', c: 64, w: ['admin', 'org'], d: { as: 3, ap: 2, op: 2, eth: 2 }, n: '[국정] {n} 대통령, 국무회의 주재... 부처 현안 조정', after: 'careerTurn' },
+    { t: '🏘️ 민생 현장 방문', hint: '시장·전통시장·산단', c: 62, w: ['op', 'pol'], d: { ap: 4, op: 4, eth: 2 }, n: '[국정] 민생 현장 방문... \\"현장 대통령\\"', after: 'careerTurn' },
+    { t: '🎤 대국민 담화', hint: '현안 설명·국정 방향', c: 58, w: ['media', 'op'], d: { op: 4, ap: 3 }, n: '[국정] 대국민 담화... 국정 방향 설명', after: 'careerTurn' },
+    { t: '🤝 여야 원내대표 회동', hint: '법안·예산 협의', c: 54, w: ['as', 'org'], d: { as: 5, op: 2, eth: 3 }, n: '[국정] 여야 원내대표 회동... 협의 채널 가동', after: 'careerTurn' },
+    { t: '📞 정상 외교 전화', hint: '주요국 정상과 통화', c: 66, w: ['pol', 'admin'], d: { as: 3, op: 2, fu: 1 }, n: '[외교] 정상 전화 외교... 현안 조율', after: 'careerTurn' },
+    { t: '☕ 관저에서 재충전', hint: '체력·판단력 회복', c: 76, w: ['eth'], d: { ap: 0, op: 1, eth: 2 }, n: '[국정] 관저에서 하루 재충전... 컨디션 회복', after: 'careerTurn' }
+  ];
+  function presidentActivities() {
+    const list = PRESIDENT_ACTIVITIES.slice();
+    const rot = Math.abs(presWeeks()) % list.length;
+    return list.slice(rot).concat(list.slice(0, rot)).slice(0, 4);
+  }
+
+  /* ---------- 홈 상단 일정 · 국정 구도 배지 ---------- */
+  function renderScheduleBadge() {
+    const b = $('schedBadge');
+    if (!state) return;
+    const info = nextElectionInfo();
+    if (b) {
+      b.textContent = info.d ? (info.label + ' ' + info.d) : info.label;
+      if (b.setAttribute) {
+        b.setAttribute('data-kind', info.kind);
+        b.setAttribute('title', info.note || '');
+      }
+    }
+    const lb = $('legisBadge');
+    if (lb) {
+      const p = legisPosture();
+      lb.classList.toggle('hidden', !p);
+      if (p) lb.textContent = legisBadgeText();
+    }
+  }
+  /* ---------- 대통령 1주 / 1달 진행 토글 ---------- */
+  function renderPaceBar() {
+    const bar = $('paceBar');
+    if (!bar) return;
+    const on = isPresident();
+    bar.classList.toggle('hidden', !on);
+    if (!on) return;
+    const sp = presSpeed();
+    const bw = $('btnPaceWeek'), bm = $('btnPaceMonth');
+    if (bw) { bw.classList.toggle('active', sp === PACE_WEEK); if (bw.setAttribute) bw.setAttribute('aria-pressed', sp === PACE_WEEK ? 'true' : 'false'); }
+    if (bm) { bm.classList.toggle('active', sp === PACE_MONTH); if (bm.setAttribute) bm.setAttribute('aria-pressed', sp === PACE_MONTH ? 'true' : 'false'); }
+    const note = $('paceNote');
+    if (note) {
+      const left = Math.max(0, PRES_TERM_WEEKS - presWeeks());
+      note.textContent = '임기 ' + (presWeekOfYear() ? '' : '') + (presYearIndex() + 1) + '년차 · 남은 임기 ' + dLabelOf(left).replace('D-', '') +
+        ' · 1' + (sp === PACE_WEEK ? '주' : '달') + ' 진행 중';
+    }
+  }
+
   /* ===== 27_maintenance.js ===== */
   /* =========================================================
      6차 — 업데이트 점검 잠금 (maintenance.json)
@@ -13841,7 +15006,7 @@
   function fixScene() {
     if (!state) return;
     const s = state.scene;
-    if (state.stage === 'career' && ['activity', 'military', 'enlist', 'graduate', 'gradExit'].indexOf(s) !== -1) { pickEvent(); return; }
+    if (state.stage === 'career' && !(typeof isPresident === 'function' && isPresident()) && ['activity', 'military', 'enlist', 'graduate', 'gradExit'].indexOf(s) !== -1) { pickEvent(); return; }
     if (state.stage === 'grad' && ['activity', 'military', 'enlist', 'graduate', 'gradExit', 'election'].indexOf(s) !== -1) { pickEvent(); return; }
     if (state.stage === 'ngo' && ['activity', 'military', 'enlist', 'graduate', 'gradExit', 'election', 'policy', 'partyJoin'].indexOf(s) !== -1) { state.scene = 'ngo'; return; }
     if (state.stage === 'ngo' && s === 'event') { state.scene = 'ngo'; return; }
@@ -13941,6 +15106,21 @@
     $('btnDowngrade').addEventListener('click', function () { downgradeAdmission(); });
     $('btnRetake').addEventListener('click', retakeExam);
     $('btnNextTurn').addEventListener('click', nextStep);
+    /* v19 — 일정 사진 모달 · 대통령 진행 속도 토글 */
+    const schClose = $('btnScheduleClose');
+    if (schClose) schClose.addEventListener('click', hideSchedule);
+    const schOk = $('btnScheduleOk');
+    if (schOk) schOk.addEventListener('click', hideSchedule);
+    const schBadge = $('schedBadge');
+    if (schBadge) schBadge.addEventListener('click', function () {
+      if (!state) return;
+      const info = nextElectionInfo();
+      showSchedule(info.kind === 'presidential' ? 'election' : (state.rank === 5 ? 'assembly' : 'election'), info.label + ' ' + (info.d || ''));
+    });
+    const pw = $('btnPaceWeek');
+    if (pw) pw.addEventListener('click', function () { setPresSpeed('week'); });
+    const pm = $('btnPaceMonth');
+    if (pm) pm.addEventListener('click', function () { setPresSpeed('month'); });
     $('btnPromote').addEventListener('click', runAppointment);
     $('btnCouncilClose').addEventListener('click', function () {
       $('councilModal').classList.remove('open');
@@ -14040,7 +15220,7 @@
   }
 
   /* ---------- 최근 업데이트 팝업 ---------- */
-  const UPDATE_SEEN_KEY = 'kps_update_seen_v7';
+  const UPDATE_SEEN_KEY = 'kps_update_seen_v8';
   function showUpdateModal() {
     const m = $('updateModal');
     if (!m) return;
@@ -14240,6 +15420,9 @@
     runElection: runElection,
     runAppointment: runAppointment,
     handleChanceChoice: handleChanceChoice,
+    handlePolicyChoice: handlePolicyChoice,
+    handlePlainChoice: handlePlainChoice,
+    renderPlayNow: function () { renderPlay(); },
     ALL_EV: function () { return ALL_EV; },
     ALL_CRISIS: function () { return ALL_CRISIS; },
     POLICY_EV: function () { return POLICY_EV; },
@@ -14297,6 +15480,43 @@
     enlistForced: enlistForced,
     CAMPUS_CRISIS: function () { return CAMPUS_CRISIS; },
     crisisPoolFor: crisisPoolFor,
+    /* ---- v19: 신분별 위기 분리 · 대통령 1주/1달 · 여소야대 · 일정 사진 ---- */
+    crisisScopeKey: crisisScopeKey,
+    crisisScopesOf: crisisScopesOf,
+    CRISIS_BY_SCOPE: function () { return CRISIS_BY_SCOPE; },
+    MIL_CRISIS: function () { return MIL_CRISIS; },
+    ENTRY_CRISIS: function () { return ENTRY_CRISIS; },
+    PRES_CRISIS_V19: function () { return PRES_CRISIS_V19; },
+    ASM_SCHED_EV: function () { return ASM_SCHED_EV; },
+    PRES_SCHED_EV: function () { return PRES_SCHED_EV; },
+    PRES_POWER_EV: function () { return PRES_POWER_EV; },
+    DIPLO_EV: function () { return DIPLO_EV; },
+    SCHEDULE_IMG: function () { return SCHEDULE_IMG; },
+    isPresident: isPresident,
+    presWeeks: presWeeks,
+    presSpeed: presSpeed,
+    setPresSpeed: setPresSpeed,
+    presWeekLabel: presWeekLabel,
+    presStepWeeks: presStepWeeks,
+    nextElectionInfo: nextElectionInfo,
+    beginPresidency: beginPresidency,
+    midtermDue: midtermDue,
+    runPresidentMidterm: runPresidentMidterm,
+    legisPosture: legisPosture,
+    legisSeats: legisSeats,
+    computeSeats: computeSeats,
+    postureOfSeats: postureOfSeats,
+    annualEventDue: annualEventDue,
+    asmScheduleDue: asmScheduleDue,
+    showSchedule: showSchedule,
+    hideSchedule: hideSchedule,
+    PRES_WEEKS_PER_YEAR: PRES_WEEKS_PER_YEAR,
+    PRES_TERM_WEEKS: PRES_TERM_WEEKS,
+    MIDTERM_WEEK: MIDTERM_WEEK,
+    ELECTION_EVERY: ELECTION_EVERY,
+    PRES_YEARS: PRES_YEARS,
+    CAMPUS_CRISIS_V19: function () { return CAMPUS_CRISIS_V19; },
+    advancePresidentTurn: advancePresidentTurn,
     councilCostOf: councilCostOf,
     joinParty: joinParty,
     openPartySelect: openPartySelect,
