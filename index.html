@@ -5880,7 +5880,7 @@
     const ev = state.evId ? findEvent(state.evId) : null;
     if (ev && (sc === 'event' || sc === 'policy')) {
       const label = String(ev.tag || '') + ' ' + String(ev.title || '') + ' ' + String(ev.title_short || '');
-      if (/^x/.test(String(ev.id || '')) || ev.sev >= 2 || /위기|긴급|탄핵|의혹|논란|스캔들|고발|압수수색/.test(label)) return 'crisis';
+      if (/^x[0-9]/.test(String(ev.id || '')) || ev.sev >= 2 || /위기|긴급|탄핵|의혹|논란|스캔들|고발|압수수색/.test(label)) return 'crisis';
       if (/외교|정상|통상|협상|정상회담|대사|유엔/.test(label)) return 'diplomacy';
       if (ev.dom === 'fu' && /자금|후원|회계/.test(label)) return 'crisis';
     }
