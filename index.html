@@ -3478,13 +3478,81 @@
     background-image: linear-gradient(180deg, var(--party-glow, rgba(0, 0, 0, 0)) 0%, rgba(0, 0, 0, 0) 120px);
   }
 
+  /* =========================================================
+     v15 — 노력 60:확률 40 확률 표시 · 시민단체/대학원 전문가 · 엔딩 커리어 회고 + 정당 야구잠바
+  ========================================================= */
+  .prob-break { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px; font-size:11px; font-weight:800; color:var(--text-sub); background:var(--party-soft, rgba(19,34,56,.06)); border:1px solid var(--border); border-radius:999px; padding:2px 8px; margin-left:4px; vertical-align:middle; }
+  .prob-break b { color: var(--party-accent, var(--primary)); font-family:'JetBrains Mono', monospace; }
+  .prob-break .pb-share { font-size:10px; font-weight:800; color:#92400e; background:var(--gold-bg, rgba(184,146,74,.14)); border-radius:999px; padding:1px 6px; }
+  .pb-share { font-size:10px; font-weight:800; color:#92400e; background:var(--gold-bg, rgba(184,146,74,.14)); border-radius:999px; padding:1px 6px; }
+  @media (prefers-color-scheme: dark) { .prob-break .pb-share, .pb-share { color:#fcd34d; } }
+
+  /* ---- 엔딩 커리어 회고 타임라인 ---- */
+  .retro-wrap { margin:16px 0 14px; padding:14px 12px 6px; border:1px solid var(--border); border-radius:18px; background:linear-gradient(180deg, var(--party-soft, rgba(19,34,56,.04)) 0%, rgba(0,0,0,0) 70%); text-align:left; overflow:hidden; }
+  .retro-head-row { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .retro-kicker { display:block; font-family:'JetBrains Mono', monospace; font-size:9.5px; letter-spacing:.14em; font-weight:800; color:var(--party-accent, var(--primary)); }
+  .retro-title { margin:2px 0 0; font-size:15px; font-weight:900; color:var(--text); letter-spacing:-.01em; }
+  .retro-tools { display:flex; gap:6px; flex-wrap:wrap; }
+  .retro-tool { border:1px solid var(--party-line, var(--border)); background:var(--surface, #fff); color:var(--party-accent, var(--primary)); font-size:10.5px; font-weight:800; border-radius:999px; padding:4px 9px; cursor:pointer; }
+  .retro-tool:active { transform:scale(.97); }
+  .retro-track { position:relative; padding-left:6px; }
+  .retro-track:before { content:''; position:absolute; left:19px; top:10px; bottom:18px; width:2px; background:linear-gradient(180deg, var(--party, var(--primary)) 0%, var(--border) 55%, #e8dcc0 100%); opacity:.55; border-radius:2px; }
+  .retro-item { position:relative; display:flex; gap:10px; align-items:flex-start; margin:0 0 10px; opacity:0; transform:translateY(16px) scale(.985); animation:retroIn .55s cubic-bezier(.2,.8,.2,1) both; animation-delay:var(--d, 0s); }
+  .retro-wrap.show-all .retro-item { animation:none; opacity:1; transform:none; }
+  .retro-node { position:relative; z-index:1; flex:0 0 28px; width:28px; height:28px; margin-top:8px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; background:var(--surface, #fff); border:2px solid var(--party, var(--primary)); box-shadow:0 0 0 3px var(--party-soft, rgba(19,34,56,.08)); }
+  .retro-final .retro-node { border-color:#B8924A; box-shadow:0 0 0 3px rgba(184,146,74,.18); }
+  .retro-card { flex:1; min-width:0; border:1px solid var(--border); border-radius:14px; background:#FAF8F3; padding:9px 11px 10px; box-shadow:0 4px 14px rgba(15,23,42,.05); }
+  .retro-entry .retro-card { border-color:var(--party-line, var(--border)); background:linear-gradient(135deg, var(--party-soft, rgba(19,34,56,.05)) 0%, #FAF8F3 62%); }
+  .retro-card-top { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px; }
+  .retro-no { font-family:'JetBrains Mono', monospace; font-size:9px; font-weight:900; letter-spacing:.08em; color:var(--party-accent, var(--primary)); background:var(--party-soft, rgba(19,34,56,.08)); border-radius:6px; padding:1px 5px; }
+  .retro-step-title { font-size:11.5px; font-weight:900; color:var(--text-sub); }
+  .retro-at { margin-left:auto; font-size:9.5px; font-weight:800; color:var(--text-sub); font-family:'JetBrains Mono', monospace; }
+  .retro-card-body { display:flex; gap:8px; align-items:center; }
+  .retro-body-main { flex:1; min-width:0; }
+  .retro-head { font-size:14px; font-weight:900; color:var(--text); line-height:1.35; }
+  .retro-sub { font-size:11.5px; color:var(--text-sub); line-height:1.45; margin-top:2px; }
+  .retro-notes { margin-top:5px; display:flex; flex-direction:column; gap:2px; }
+  .retro-note { font-size:11px; font-weight:700; color:var(--text); padding-left:8px; position:relative; line-height:1.4; }
+  .retro-note:before { content:'▸'; position:absolute; left:0; color:var(--party, var(--primary)); }
+  .retro-chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  .retro-chip { font-size:10px; font-weight:800; color:var(--text-sub); background:rgba(19,34,56,.05); border:1px solid var(--border); border-radius:999px; padding:2px 7px; }
+  @keyframes retroIn { from { opacity:0; transform:translateY(16px) scale(.985); } to { opacity:1; transform:none; } }
+
+  /* ---- 정당 야구잠바 / 시민단체 조끼 / 무소속 정장 ---- */
+  .retro-jk-slot { flex:0 0 92px; width:92px; display:flex; align-items:center; justify-content:center; }
+  .retro-jacket { position:relative; width:92px; display:flex; flex-direction:column; align-items:center; }
+  .retro-jacket .rj-svg { width:88px; height:88px; overflow:visible; transform-origin:50% 40%; animation:retroJacketIn .85s cubic-bezier(.18,.82,.24,1.08) both; animation-delay:var(--jd, .8s); }
+  .retro-wrap.show-all .retro-jacket .rj-svg { animation:none; }
+  .retro-jacket .rj-badge { margin-top:-2px; font-size:9px; font-weight:900; color:#fff; background:var(--jk, var(--party, #475569)); border-radius:999px; padding:2px 6px; white-space:nowrap; max-width:100px; overflow:hidden; text-overflow:ellipsis; animation:retroBadgeIn .5s ease-out both; animation-delay:calc(var(--jd, .8s) + .45s); }
+  .retro-wrap.show-all .retro-jacket .rj-badge { animation:none; }
+  .retro-jacket .jk-spark { opacity:0; transform-box:fill-box; transform-origin:center; animation:retroSpark 1.5s ease-in-out infinite; animation-delay:calc(var(--jd, .8s) + .55s); }
+  .retro-jacket .jk-spark.s2 { animation-delay:calc(var(--jd, .8s) + .95s); }
+  .retro-jacket .jk-spark.s3 { animation-delay:calc(var(--jd, .8s) + 1.25s); }
+  .retro-wrap.show-all .retro-jacket .jk-spark { animation:none; opacity:.85; }
+  .retro-jacket .jk-patch { animation:retroPatchGlow 1.4s ease-in-out infinite alternate; animation-delay:calc(var(--jd, .8s) + .5s); transform-box:fill-box; transform-origin:center; }
+  .retro-jacket .jk-shine { transform-box:fill-box; transform-origin:center; animation:retroShine 2.6s ease-in-out infinite; animation-delay:calc(var(--jd, .8s) + .6s); }
+  .retro-wrap.show-all .retro-jacket .jk-patch, .retro-wrap.show-all .retro-jacket .jk-shine { animation:none; }
+  @keyframes retroJacketIn {
+    0% { opacity:0; transform:translateY(-18px) rotate(-14deg) scale(.72); }
+    55% { opacity:1; transform:translateY(2px) rotate(3deg) scale(1.04); }
+    100% { opacity:1; transform:none; }
+  }
+  @keyframes retroBadgeIn { from { opacity:0; transform:translateY(4px) scale(.9); } to { opacity:1; transform:none; } }
+  @keyframes retroSpark { 0%, 100% { opacity:0; transform:scale(.2) rotate(0deg); } 45% { opacity:1; transform:scale(1.15) rotate(35deg); } 70% { opacity:.35; transform:scale(.7) rotate(70deg); } }
+  @keyframes retroPatchGlow { from { filter:drop-shadow(0 0 0 rgba(246,227,161,0)); } to { filter:drop-shadow(0 0 6px rgba(246,227,161,.95)); } }
+  @keyframes retroShine { 0%, 100% { opacity:.08; transform:translateX(-10px); } 50% { opacity:.4; transform:translateX(14px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .retro-item, .retro-jacket .rj-svg, .retro-jacket .rj-badge, .retro-jacket .jk-spark, .retro-jacket .jk-patch, .retro-jacket .jk-shine { animation:none !important; opacity:1 !important; }
+    .retro-item { opacity:1; transform:none; }
+  }
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v14 · 엔딩 피드백 개발자 전송 · 앱 출시 의향 조사 · 픽션 고지</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v15 · NGO·대학원 전문가 정계 진출 · 노력 60:확률 40 · 커리어 회고 타임라인</span>
   </div>
 
   <div class="container">
@@ -3855,6 +3923,8 @@
       <h2 class="event-title" id="endTitle" style="font-size:22px;"></h2>
       <p class="event-body" id="endDesc"></p>
       <div class="outcome-box" id="endSummary"></div>
+      <!-- v15 — 엔딩 커리어 회고 타임라인 (정당 야구잠바 애니메이션) -->
+      <div id="careerRetro" class="retro-wrap" aria-label="나의 정치 인생 회고 커리어 타임라인"></div>
       <div class="feedback-card" id="feedbackCard">
         <div class="fb-head"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 5.4h14.8v10.2H12l-4.4 3.4v-3.4H4.6z"/><path d="M8.4 9.2h7.2M8.4 12.2h4.6"/></svg></span>이번 정치 인생은 어떠셨나요?</div>
         <div class="fb-stars" id="fbStars" role="radiogroup" aria-label="별점"></div>
@@ -3918,18 +3988,18 @@
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v14 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v15 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
     <p class="modal-text" style="margin-bottom:10px;">이번 업데이트에서 달라진 점을 정리했습니다.</p>
     <ul class="update-list">
-      <li><b>엔딩 피드백 전송</b> — 엔딩 화면에서 별점·출시 의향·의견을 남기고 「개발자에게 보내기」를 누르면 바로 전송됩니다. 저장만 하면 이 기기에 남습니다.</li>
-      <li><b>앱 출시 의향 조사</b> — 「앱으로 출시되면 플레이할 의향이 있나요?」에 예 / 고민 중 / 아니요로 답할 수 있습니다. 남겨 주신 의견은 다음 업데이트에 반영합니다.</li>
-      <li><b>접속 통계</b> — 게임 시작과 엔딩 도달만 익명 통계로 집계합니다. 이름·연락처 같은 개인정보는 보내지 않습니다.</li>
-      <li><b>픽션 고지</b> — 등장인물·정당·기관·사건이 모두 가상이라는 안내를 첫 화면과 엔딩 화면에 넣었습니다.</li>
-      <li><b>졸업식 전용 애니메이션</b> — 학사모를 던지는 졸업식 장면이 대학·대학원 졸업 컷신에서 재생됩니다.</li>
-      <li><b>졸업 후 진로 모색(무직)</b> — 입당에 실패하면 「무직 · 정치 지망생」으로 재도전 / 시민단체 / 기초의원 / 대학원 / 취업 중에서 고를 수 있습니다.</li>
-      <li><b>당선·낙선 알림을 하단으로</b> — 결과 배너가 화면 가운데를 가리지 않고 하단 탭바 위에 뜹니다.</li>
-      <li><b>클립 28종</b> — 애니메이션 클립이 28종(720px HD)입니다. 저장·백업 기록은 그대로 이어집니다.</li>
+      <li><b>시민단체(NGO) 전문가 트랙</b> — 시민단체 활동가로 합류하면 활동가 → 정책국장 → 사무총장으로 성장합니다. 공익 소송·입법 청원·국정감사 모니터·정책 토론회로 전문성을 쌓으면 정당 인재영입·국회 보좌관·비례대표·지역구 출마 선택지가 열립니다.</li>
+      <li><b>대학원 전문가 정계 진출</b> — 대학원에서 연구 성과를 쌓아 석사·박사 학위를 마치면 정당 외부 인재영입(공천 가산)·비례대표 국회의원 직행·장관·정책수석 자문으로 정계에 진출할 수 있습니다.</li>
+      <li><b>노력 60 : 확률 40 밸런스</b> — 능력치·스펙·정책 성과·연계 활동·전문가 트랙이 성공 확률의 60%, 기본 운이 40%를 차지합니다. 꾸준히 쌓으면 정계 입문·보좌관·공천·본선도 70~85%+까지 열립니다. 확률 옆에 「기본 + 노력」 표시가 붙습니다.</li>
+      <li><b>엔딩 커리어 회고 타임라인</b> — 엔딩 화면에서 대학 입학·학생 정치 → 정계 입문 → 굵직한 정치 활동 → 최종 결말을 0.45초 간격 애니메이션으로 돌아봅니다. 다시 보기 / 전체 바로 보기로 조절할 수 있습니다.</li>
+      <li><b>정당 야구잠바 애니메이션</b> — 「정계 입문의 순간」 카드에 내 정당 색의 야구잠바가 슥 걸쳐지고 뱃지가 반짝입니다. 무소속은 개인 정장, 시민단체 루트는 조끼로 보여 줍니다.</li>
+      <li><b>전문가 스펙 8종 추가</b> — 공익소송 실무 · 입법 청원 성과 · 국정감사 모니터 · 정책 토론회 · 시민 캠페인 · 시민사회 전문가 · 시민단체 사무총장 · 박사 학위가 새로 쌓입니다.</li>
+      <li><b>픽션 고지</b> — 등장인물·정당·기관·사건이 모두 가상이라는 안내는 그대로 유지됩니다.</li>
+      <li><b>저장 기록</b> — 이전에 저장한 슬롯·백업 기록은 그대로 이어집니다.</li>
     </ul>
     <p class="fiction-notice fiction-notice-card">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
     <button class="btn-primary" id="btnUpdateOk" style="margin-top:14px;">확인하고 시작하기</button>
@@ -4410,7 +4480,16 @@
     s_mil: { n: '병역 이행', ic: '🎖️', t: 1, tag: 'eth' },
     s_integrity: { n: '회계 투명성', ic: '🧾', t: 1, tag: 'eth' },
     s_elite: { n: '엘리트 스카우트', ic: '🎯', t: 3, tag: 'pol' },
-    s_region: { n: '지역 기반', ic: '📍', t: 2, tag: 'pol' }
+    s_region: { n: '지역 기반', ic: '📍', t: 2, tag: 'pol' },
+    /* v15 — 시민단체(NGO) 전문가 트랙 · 대학원 연구 성과 */
+    s_ngo_law: { n: '공익소송 실무', ic: '⚖️', t: 2, tag: 'law' },
+    s_petition: { n: '입법 청원 성과', ic: '✍️', t: 2, tag: 'pol' },
+    s_monitor: { n: '국정감사 모니터', ic: '🔍', t: 2, tag: 'admin' },
+    s_forum: { n: '정책 토론회', ic: '🎤', t: 2, tag: 'media' },
+    s_campaign: { n: '시민 캠페인', ic: '📣', t: 1, tag: 'org' },
+    s_ngo_expert: { n: '시민사회 전문가', ic: '🏛️', t: 2, tag: 'pol' },
+    s_ngo_leader: { n: '시민단체 사무총장', ic: '🏅', t: 3, tag: 'org' },
+    s_phd: { n: '박사 학위', ic: '🎓', t: 3, tag: 'study' }
   };
   const SPEC_TIER_LABEL = { 1: '일반', 2: '우수', 3: '특급' };
   const SPEC_TAG_LABEL = {
@@ -4480,7 +4559,8 @@
     expert: { title: '🎓 분야 전문가 엔딩 — 교수·연구원', desc: '대학원에서 쌓은 전문성으로 학계와 정책 연구의 길을 걸었습니다. 정치인은 아니지만 법과 정책의 전문가로 인정받았습니다.' },
     elder: { title: '🌾 원로 정치인 은퇴 (만 75세)', desc: '수십 년간 지역을 지킨 원로로 남았습니다. 대권에는 닿지 못했지만 마지막까지 의정 활동을 이어갔습니다.' },
     policy_giant: { title: '📜 정책 거인 — 여의도의 설계자', desc: '정책 성과 보정을 극한까지 쌓아, 당과 정부가 당신의 보고서대로 움직였습니다. 표가 아니라 설계로 남은 정치인이었습니다.' },
-    region_boss: { title: '📍 지역 패왕 — 텃밭의 절대자', desc: '험지를 텃밭으로 바꿔 지역의 절대 권력이 되었습니다. 전국구는 아니었지만 지역에서는 그 누구도 넘볼 수 없었습니다.' }
+    region_boss: { title: '📍 지역 패왕 — 텃밭의 절대자', desc: '험지를 텃밭으로 바꿔 지역의 절대 권력이 되었습니다. 전국구는 아니었지만 지역에서는 그 누구도 넘볼 수 없었습니다.' },
+    ngo_leader: { title: '📣 시민사회 전문가 — 사무총장', desc: '시민단체 현장에서 공익 소송·입법 청원·정책 토론으로 시민사회의 목소리를 이끌었습니다. 권력의 자리는 아니었지만, 권력을 움직인 사람은 바로 당신이었습니다.' }
   };
 
   /* =========================================================
@@ -6124,78 +6204,128 @@
     return Math.min(12, base + Math.min(7, match));
   }
 
-  /* ---------- 확률 엔진 ---------- */
+  /* ---------- 확률 엔진 — v15 노력 60 : 확률(운) 40 ---------- */
   const STAT_W = { approval: 0.42, opinion: 0.32, assembly: 0.5, funds: 0.22, ethics: 0.3 };
+  const STAT_ALIAS = { ap: 'approval', op: 'opinion', as: 'assembly', fu: 'funds' };
+  const LUCK_SHARE = 0.40;      /* 기본 확률·운 요소가 성공률에서 차지하는 비중 40% */
+  const EFFORT_SHARE = 0.60;    /* 노력 요소(능력치·스펙·정책·연계·전문가) 비중 60% */
+  const PROB_MAX = 92;          /* 확률 절대 상한 (기본 32 + 노력 60) */
+  const EFFORT_W = { stat: 0.30, spec: 0.25, policy: 0.15, track: 0.10, expert: 0.20 };
   function ideoTags(i) {
     if (i <= -2) return '진보';
     if (i >= 2) return '보수';
     return '중도';
   }
   function ideoDeltaOf(i) { const v = i || 0; return Math.abs(v) >= 2 ? v * 3 : v; }
+  function statKeyOf(k) { return STAT_W[k] ? k : (STAT_ALIAS[k] || null); }
+  /* 전문가 트랙 가산 점수(0~100) — 시민단체 연차·전문성 / 대학원 연구 성과·학위 */
+  function expertRawScore() {
+    if (!state) return 0;
+    let ngo = 0, grad = 0;
+    const ny = Math.max(0, state.ngoYears || 0);
+    const ne = Math.max(0, state.ngoExp || 0);
+    if (state.stage === 'ngo' || ny > 0 || ne > 0) {
+      const lv = state.ngoLevel || (typeof ngoLevelOf === 'function' ? ngoLevelOf(state) : 1);
+      ngo = ny * 13 + ne * 0.5 + lv * 8;
+    }
+    const gy = Math.max(0, state.gradYears || 0);
+    const ge = Math.max(0, state.gradExp || 0);
+    if (state.stage === 'grad' || ge > 0 || hasSpec('s_master') || hasSpec('s_phd')) {
+      grad = gy * 11 + ge * 0.5 + (hasSpec('s_master') ? 8 : 0) + (hasSpec('s_phd') ? 16 : 0);
+    }
+    return Math.max(0, Math.min(100, Math.round(Math.max(ngo, grad))));
+  }
 
+  /* 확률 = 0.4 × 기본(운) + 0.6 × 노력(능력치·스펙·정책 성과·연계 활동·전문가 트랙 + 주변 보정) */
   function probOf(cfg) {
     cfg = cfg || {};
     const s = state ? state.stats : { approval: 0, opinion: 0, assembly: 0, funds: 0, ethics: 0 };
-    /* 기본 성공률 — 원본 수치(c)를 극악 스케일로 재매핑 */
-    const base = cfg.base ? cfg.c : (cfg.c == null ? 44 : Math.round(12 + cfg.c * 0.66));
-    const parts = [];
-    const bonus = [];
+    const kind = cfg.kind || 'policy';
     const w = cfg.w || [];
+
+    /* ① 기본 확률·운 요소 (약 40%) — 과제별 운 점수(0~100) × 0.4 */
+    let luck;
+    if (cfg.luck != null) luck = Number(cfg.luck) || 0;
+    else if (cfg.base) luck = Number(cfg.c) || 0;                      /* 일반 사건: plainChanceOf(c) 값 */
+    else luck = (cfg.c == null ? 44 : 12 + (Number(cfg.c) || 0) * 0.66);
+    luck = Math.max(0, Math.min(100, luck));
+    const basePts = Math.round(luck * LUCK_SHARE);
+
+    /* ② 노력 요소 (약 60%) */
     let ws = 0, wsum = 0;
-    w.forEach(function (k) { if (STAT_W[k]) { ws += (s[k] || 0) * STAT_W[k]; wsum += STAT_W[k]; } });
-    let statSum = 0;
-    if (wsum) statSum = Math.round(((ws / wsum) - 22) * 0.26);
-    statSum = Math.max(-14, Math.min(14, statSum));
-    if (statSum) bonus.push({ k: '게이지', v: statSum });
+    w.forEach(function (k) { const sk = statKeyOf(k); if (sk) { ws += (s[sk] || 0) * STAT_W[sk]; wsum += STAT_W[sk]; } });
+    const statScore = Math.max(0, Math.min(100, wsum ? (ws / wsum) : statsAverage(s)));
+    const statRaw = statScore * EFFORT_W.stat;
 
-    const specPts = specPower(w);
-    if (specPts) bonus.push({ k: '스펙', v: specPts });
+    let match = 0;
+    w.forEach(function (k) { if (!statKeyOf(k)) match += specsByTag(k).length; });
+    const specCount = state ? ((state.specs || []).length) : 0;
+    const specScore = Math.min(100, specCount * 5 + match * 12);
+    const specRaw = specScore * EFFORT_W.spec;
 
-    /* 전공 맞춤 보정 — 전공 태그가 도전 과제와 맞으면 가산 */
+    const policyScore = Math.min(100, (state ? (state.policyBonus || 0) : 0) * 4);
+    const policyRaw = policyScore * EFFORT_W.policy;
+
+    const tr = Math.max(0, Math.min(4, Math.round(Number(cfg.track) || 0)));
+    const trackScore = tr * 25;
+    const trackRaw = trackScore * EFFORT_W.track;
+
+    const expertScore = expertRawScore();
+    const expertRaw = expertScore * EFFORT_W.expert;
+
+    const rawParts = [];
+    if (statRaw) rawParts.push({ k: '능력치', raw: statRaw });
+    if (specRaw) rawParts.push({ k: '스펙', raw: specRaw });
+    if (policyRaw) rawParts.push({ k: '정책 성과', raw: policyRaw });
+    if (trackRaw) rawParts.push({ k: '연계 활동', raw: trackRaw });
+    if (expertRaw) rawParts.push({ k: '전문가 트랙', raw: expertRaw });
+
+    /* 주변 보정(전공·정당·지역·학벌·스카우트·총학·병역·캠퍼스·인재영입·조건 미달)도 노력 쪽에 합산 */
     let majorPts = 0;
     const mt = majorTags();
-    (w || []).forEach(function (k) { if (mt.indexOf(k) !== -1) majorPts += 3; });
-    if (majorPts) bonus.push({ k: '전공', v: majorPts });
-
+    w.forEach(function (k) { if (mt.indexOf(k) !== -1) majorPts += 4; });
+    if (majorPts) rawParts.push({ k: '전공', raw: majorPts });
     let reqPen = 0;
-    (cfg.req || []).forEach(function (id) { if (!hasSpec(id)) reqPen -= 16; });
-    if (reqPen) bonus.push({ k: '조건 미달', v: reqPen });
-
-    let pb = 0;
-    if (cfg.kind === 'election' || cfg.kind === 'appoint' || cfg.kind === 'nominate' || cfg.kind === 'policy' || cfg.kind === 'council') {
-      pb = Math.min(25, state ? (state.policyBonus || 0) : 0) * (cfg.kind === 'policy' ? 1 : 0.25);
-      pb = Math.round(pb * 10) / 10;
-      if (pb) bonus.push({ k: '정책 성과', v: pb });
+    (cfg.req || []).forEach(function (id) { if (!hasSpec(id)) reqPen -= 25; });
+    if (reqPen) rawParts.push({ k: '조건 미달', raw: reqPen });
+    if (kind === 'election' || kind === 'appoint' || kind === 'nominate') {
+      const pf = Number(partyFit() || 0) * 0.6;
+      if (pf) rawParts.push({ k: '정당 적합', raw: pf });
+      const uf = (state ? state.univBonus || 0 : 0) * 0.5;
+      if (uf) rawParts.push({ k: '학벌', raw: uf });
     }
-    if (cfg.kind === 'election' || cfg.kind === 'appoint' || cfg.kind === 'nominate') {
-      const pf = Math.round(Number(partyFit() || 0) * 0.6);
-      if (pf) bonus.push({ k: '정당 적합', v: pf });
-      const uf = Math.round((state ? state.univBonus || 0 : 0) * 0.25);
-      if (uf) bonus.push({ k: '학벌', v: uf });
+    if (kind === 'election') {
+      const rf = Number(regionFit() || 0) * 0.8;
+      if (rf) rawParts.push({ k: rf >= 0 ? '지역 텃밭' : '험지', raw: rf });
     }
-    if (cfg.kind === 'election') {
-      const rf = Math.round(Number(regionFit() || 0) * 0.7);
-      if (rf) bonus.push({ k: rf >= 0 ? '지역 텃밭' : '험지', v: rf });
+    if (state && state.scout) rawParts.push({ k: '스카우트', raw: 5 });
+    if (state && state.council && state.council.pres) rawParts.push({ k: '총학생회', raw: 3 });
+    if (state && state.mil && state.mil.done) rawParts.push({ k: '병역', raw: 2 });
+    if (state && state.stage === 'campus') rawParts.push({ k: '캠퍼스', raw: 4 });
+    if (state && state.expertRecruit && (kind === 'nominate' || kind === 'election')) rawParts.push({ k: '인재영입 가산', raw: 8 });
+
+    let totalRaw = 0;
+    rawParts.forEach(function (x) { totalRaw += x.raw; });
+    const clamped = Math.max(0, Math.min(100, totalRaw));
+    let p = Math.round(basePts + clamped * EFFORT_SHARE);
+    if (p < 2) p = 2;
+    if (p > PROB_MAX) p = PROB_MAX;
+    const effortPts = p - basePts;
+
+    /* 구성요소 합이 실제 노력 보너스와 같도록 비율 배분(반올림 보정 포함) */
+    const parts = [{ k: '기본(운)', v: basePts, base: true }];
+    const list = rawParts.filter(function (x) { return x.raw !== 0; });
+    if (list.length) {
+      const scale = (totalRaw * EFFORT_SHARE) !== 0 ? (effortPts / (totalRaw * EFFORT_SHARE)) : 0;
+      let bigIdx = 0;
+      list.forEach(function (x, i) { if (Math.abs(x.raw) > Math.abs(list[bigIdx].raw)) bigIdx = i; });
+      const eff = list.map(function (x) { return { k: x.k, v: Math.round(x.raw * EFFORT_SHARE * scale) }; });
+      let sum = 0;
+      eff.forEach(function (x) { sum += x.v; });
+      eff[bigIdx].v += (effortPts - sum);
+      eff.forEach(function (x) { parts.push({ k: x.k, v: x.v }); });
     }
-    if (state && state.scout) bonus.push({ k: '스카우트', v: 3 });
-    if (state && state.council && state.council.pres) bonus.push({ k: '총학생회', v: 2 });
-    if (state && state.mil && state.mil.done) bonus.push({ k: '병역', v: 1 });
-    if (state && state.stage === 'campus') bonus.push({ k: '캠퍼스', v: 3 });
-    /* 5차 — 1~4학년 연계 활동 보너스 (직전 학년 이력이 다음 학년 확률로 이어진다) */
-    const tb = Math.min(9, Math.max(0, Math.round(Number(cfg.track) || 0)) * 3);
-    if (tb) bonus.push({ k: '연계 활동', v: tb });
-
-    let total = 0;
-    bonus.forEach(function (x) { total += x.v; });
-    /* 모든 보정을 난이도 계수로 압축 — 꽉 채워도 겨우 현실적인 극악 난이도 */
-    const scaled = Math.round(total * DIFF_SCALE);
-    bonus.forEach(function (x) { parts.push({ k: x.k, v: Math.round(x.v * DIFF_SCALE * 10) / 10 }); });
-
-    let p = base + scaled + SUCCESS_BONUS;
-    p = Math.max(2, Math.min(88, Math.round(p)));
-    parts.unshift({ k: '상향', v: SUCCESS_BONUS });
-    parts.unshift({ k: '기본', v: base });
-    return { p: p, parts: parts };
+    return { p: p, base: basePts, effort: effortPts, luck: Math.round(luck), raw: Math.round(clamped), parts: parts };
   }
   function chanceClass(p) { return p >= 60 ? 'chance-hi' : p >= 35 ? 'chance-mid' : 'chance-low'; }
 
@@ -6327,6 +6457,28 @@
   function setTicker(text) {
     const el = $('tickerText');
     if (el) el.textContent = text;
+  }
+  /* ---------- v15 — 커리어 마크(굵직한 순간 기록) · 엔딩 회고 타임라인용 ---------- */
+  function careerQuarterLabel() {
+    if (!state) return '';
+    if (state.stage === 'campus') return termLabel(state.grade || 1, state.term || 0);
+    if (state.stage === 'military') return '군 복무 ' + ((state.mil && state.mil.served) || 0) + '분기';
+    if (state.stage === 'grad') return '대학원 ' + Math.max(1, state.gradYears || 1) + '년차';
+    if (state.stage === 'ngo') return '시민단체 ' + Math.max(1, state.ngoYears || 1) + '년차';
+    if (state.rank === 7) return '대통령 ' + (state.presYears || 0) + '년차';
+    if (state.rank >= 1) return '커리어 ' + (state.turn || 0) + '년차';
+    return state.graduated ? '졸업 후' : '';
+  }
+  function pushCareerMark(kind, ic, title, sub, extra) {
+    if (!state) return null;
+    if (!Array.isArray(state.careerMarks)) state.careerMarks = [];
+    const mark = Object.assign({
+      kind: kind || 'career', ic: ic || '⭐', t: String(title || ''), s: String(sub || ''),
+      at: careerQuarterLabel(), age: calcAge(), party: state.party || null, q: state.q || 0, turn: state.turn || 0
+    }, extra || {});
+    state.careerMarks.push(mark);
+    if (state.careerMarks.length > 40) state.careerMarks = state.careerMarks.slice(-40);
+    return mark;
   }
   /* ---------- 진로 전환 연출 (챕터 오버레이 = 짧은 컷신) ---------- */
   /* 종류별 강조색 — 당선/취임은 금빛, 신분 변화는 차분한 색 */
@@ -6479,6 +6631,8 @@
       gradCeremony: false, jobSeeking: false,
       mil: { active: false, served: 0, done: false, deferred: false, delayUsed: false, delayCount: 0, delayMonths: 0, kind: null, unit: null, exam: null, exempt: false, retest: false, rot: 0 }, 
       tracks: { society: 0, council: 0, press: 0 }, electBoost: 0,
+      /* v15 — 전문가 트랙(시민단체·대학원) 성장 기록 · 인재영입 가산 · 커리어 회고 마크 */
+      ngoYears: 0, ngoExp: 0, ngoLevel: 1, gradExp: 0, expertRecruit: false, careerMarks: [],
       news: [], hist: [],
       council: { tried: false, pres: false, pledgeId: null, stratId: null },
       items: [], univApplied: false,
@@ -6504,6 +6658,13 @@
     if (typeof s.ideo !== 'number') s.ideo = 0;
     if (typeof s.policyBonus !== 'number') s.policyBonus = 0;
     if (typeof s.policies !== 'number') s.policies = 0;
+    /* v15 — 전문가 트랙·인재영입·커리어 마크 호환 */
+    if (typeof s.ngoYears !== 'number') s.ngoYears = 0;
+    if (typeof s.ngoExp !== 'number') s.ngoExp = 0;
+    if (typeof s.ngoLevel !== 'number' || s.ngoLevel < 1 || s.ngoLevel > 3) s.ngoLevel = Math.max(1, Math.min(3, (typeof ngoLevelOf === 'function' ? ngoLevelOf(s) : 1)));
+    if (typeof s.gradExp !== 'number') s.gradExp = 0;
+    if (typeof s.expertRecruit !== 'boolean') s.expertRecruit = false;
+    if (!Array.isArray(s.careerMarks)) s.careerMarks = [];
     if (!Array.isArray(s.specs)) s.specs = [];
     if (!Array.isArray(s.specEvents)) s.specEvents = [];
     /* v11 — 여론·뉴스 탭 기록 */
@@ -6646,7 +6807,7 @@
   function tickZeroStreak() {
     if (!state) return;
     const z = state.zeroStreak || (state.zeroStreak = {});
-    const live = state.stage === 'career' || state.stage === 'grad';
+    const live = state.stage === 'career' || state.stage === 'grad' || state.stage === 'ngo';
     ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
       const v = state.stats[k] || 0;
       if (!live) { z[k] = 0; return; }
@@ -6656,7 +6817,7 @@
   }
   function zeroDangerKeys() {
     if (!state) return [];
-    if (state.stage !== 'career' && state.stage !== 'grad') return [];
+    if (state.stage !== 'career' && state.stage !== 'grad' && state.stage !== 'ngo') return [];
     return ['approval', 'opinion', 'assembly', 'funds', 'ethics'].filter(function (k) {
       return (state.stats[k] || 0) <= ZERO_FLOOR;
     });
@@ -6664,7 +6825,7 @@
   function checkEnd() {
     if (!state) return null;
     /* 캠퍼스 · 군 복무 구간에서는 게이지가 0이어도 위기 엔딩 없음 */
-    if (state.stage !== 'career' && state.stage !== 'grad') return null;
+    if (state.stage !== 'career' && state.stage !== 'grad' && state.stage !== 'ngo') return null;
     const z = state.zeroStreak || {};
     const map = [['funds', 'bankrupt'], ['opinion', 'public_hatred'], ['ethics', 'scandal'], ['approval', 'no_support'], ['assembly', 'impeach']];
     for (let i = 0; i < map.length; i++) if ((z[map[i][0]] || 0) >= ZERO_LIMIT) return map[i][1];
@@ -6749,6 +6910,14 @@
       if ((dd.approval || 0) >= 5) gain += 0.5;
       state.policyBonus = Math.min(25, Math.round((state.policyBonus + gain) * 10) / 10);
       state.policies += 1;
+      if (state.policyBonus >= 10 && !state.flags.policyMark10) {
+        state.flags.policyMark10 = true;
+        pushCareerMark('career', '📜', '정책 성과 +10%', '정책·입법 성과가 여의도의 주목을 받기 시작');
+      }
+      if (state.policyBonus >= 20 && !state.flags.policyMark20) {
+        state.flags.policyMark20 = true;
+        pushCareerMark('career', '📜', '정책 성과 +20% — 정책의 설계자', '당과 정부가 내 보고서대로 움직인다');
+      }
       fxBadge('정책 성과 보정 +' + (Math.round(gain * 10) / 10) + '%', 'gain');
     }
     checkMissions();
@@ -6800,7 +6969,7 @@
     }
     const info = ENDINGS[endKey] || { title: '엔딩', desc: '' };
     showScreen('end');
-    const isGood = endKey === 'legend' || endKey === 'king_vip' || endKey === 'expert' || endKey === 'policy_giant' || endKey === 'region_boss';
+    const isGood = endKey === 'legend' || endKey === 'king_vip' || endKey === 'expert' || endKey === 'policy_giant' || endKey === 'region_boss' || endKey === 'ngo_leader';
     const badge = $('endBadge');
     badge.textContent = isGood ? 'ENDING · 도달' : 'RETIRED · 은퇴';
     badge.className = 'pill ' + (isGood ? 'pill-vip' : 'pill-hard');
@@ -6811,6 +6980,7 @@
     let where;
     if (state.stage === 'career') where = '만 ' + calcAge() + '세 · 커리어 ' + state.turn + '년차' + (state.rank === 5 ? ' · ' + termName(state.terms) : '');
     else if (state.stage === 'grad') where = '만 ' + calcAge() + '세 · 대학원 ' + state.gradYears + '년차';
+    else if (state.stage === 'ngo') where = '만 ' + calcAge() + '세 · 시민단체 ' + state.ngoYears + '년차';
     else where = '만 ' + calcAge() + '세 · ' + (state.graduated ? '졸업' : termLabel(state.grade, state.term));
     $('endSummary').innerHTML =
       '<p class="outcome-headline">👤 ' + state.name + ' · ' + calcAge() + '세 · ' + (state.gender === 'male' ? '남성' : '여성') + ' · ' + regionLabel() + '</p>' +
@@ -6819,6 +6989,8 @@
       '<p class="outcome-desc">스펙 ' + state.specs.length + '개: ' + specListText() + '</p>' +
       '<p class="outcome-desc">지지율 ' + s.approval + ' · 여론 ' + s.opinion + ' · 국회 ' + s.assembly + ' · 자금 ' + s.funds + ' · 도덕성 ' + s.ethics + '</p>' +
       '<p class="outcome-desc">정책 성과 보정 +' + state.policyBonus + '% · 통산 선거 ' + state.losses + '패 · 연속 실패 ' + state.strike + '회</p>';
+    /* v15 — 엔딩 커리어 회고 타임라인 (정당 점퍼 애니메이션 포함) */
+    if (typeof renderCareerRetro === 'function') renderCareerRetro(endKey);
     /* 5차 — 엔딩 피드백 카드 초기화 */
     if (typeof fbRenderEnding === 'function') fbRenderEnding();
     /* 14차 — GA4 game_ending { ending_id, ending_title, rank } */
@@ -6837,7 +7009,11 @@
       return termLabel(state.grade, state.term);
     }
     if (state.stage === 'military') return milRankBadgeText();
-    if (state.stage === 'grad') return '대학원 ' + (state.gradYears + 1) + '년차';
+    if (state.stage === 'grad') return '대학원 ' + (state.gradYears + 1) + '년차' + ((state.gradExp || 0) > 0 ? ' · 성과 ' + state.gradExp : '');
+    if (state.stage === 'ngo') {
+      const lvl = (typeof NGO_LEVELS !== 'undefined' && NGO_LEVELS[state.ngoLevel || 1]) || { short: '활동가' };
+      return '시민단체 ' + lvl.short + ' · ' + Math.max(1, state.ngoYears || 1) + '년차';
+    }
     if (state.rank === 5) return '국회의원 · ' + termName(state.terms);
     return CAREER[state.rank].name;
   }
@@ -7182,12 +7358,22 @@
         }
       }
     } else if (state.stage === 'grad') {
-      head.innerHTML = svgIc('scope', 13) + '<span>대학원 과정 · ' + state.gradYears + ' / 4년</span>';
+      head.innerHTML = svgIc('scope', 13) + '<span>대학원 과정 · ' + state.gradYears + ' / 4년 · 연구 성과 ' + (state.gradExp || 0) + ' / 100</span>';
       row.className = 'term-strip-row';
       for (let i = 0; i < 4; i++) {
         const c = document.createElement('div');
         c.className = 'term-cell' + (i < state.gradYears ? ' done' : '') + (i === state.gradYears ? ' active' : '');
         c.textContent = i < state.gradYears ? '✔' : (i + 1) + '년';
+        row.appendChild(c);
+      }
+    } else if (state.stage === 'ngo') {
+      const lvl = (typeof NGO_LEVELS !== 'undefined' && NGO_LEVELS[state.ngoLevel || 1]) || { name: '시민단체 활동가' };
+      head.innerHTML = svgIc('megaphone', 13) + '<span>시민단체 트랙 · ' + lvl.name + ' · 전문성 ' + (state.ngoExp || 0) + ' / 100</span>';
+      row.className = 'term-strip-row';
+      for (let i = 0; i < 4; i++) {
+        const c = document.createElement('div');
+        c.className = 'term-cell' + (i < state.ngoYears ? ' done' : '') + (i === state.ngoYears ? ' active' : '');
+        c.textContent = i < state.ngoYears ? '✔' : (i + 1) + '년';
         row.appendChild(c);
       }
     } else {
@@ -7210,10 +7396,20 @@
     const bar = $('policyBar');
     if (!bar) return;
     const danger = zeroDangerKeys();
+    /* v15 — 내 노력이 확률에 얼마나 반영되는지 한눈에 보이는 노력 보너스 */
+    let effChip = '';
+    if (state.stage !== 'campus' || state.grade >= 3) {
+      let info = null;
+      if (state.stage === 'ngo' || state.stage === 'grad' || state.stage === 'campus') info = partyEntryInfo();
+      else if (state.rank === 1) info = aideInfo();
+      else if (state.rank >= 2 && state.rank <= 5 && typeof nextOfficeKind === 'function' && nextOfficeKind()) info = electionInfo(nextOfficeKind());
+      if (info) effChip = '<span>' + svgIc('target', 13) + ' 노력 보너스 <b>' + (info.effort >= 0 ? '+' : '') + info.effort + '%</b> <span style="color:var(--text-sub)">(' + info.base + '%+' + info.effort + '%)</span></span>';
+    }
     bar.innerHTML =
       '<span>' + svgIc('scroll', 13) + ' 정책 성과 <b style="color:var(--primary)">+' + state.policyBonus + '%</b></span>' +
       '<span>' + svgIc('medal', 13) + ' 스펙 <b>' + state.specs.length + '개</b></span>' +
       (state.party ? '<span>' + svgIc('columns', 13) + ' 적합 <b>' + (partyFit() > 0 ? '+' : '') + partyFit() + '</b></span>' : '') +
+      effChip +
       (danger.length ? '<span class="policy-warn">' + svgIc('alert', 13) + ' ' + danger.map(function (k) { return STAT_LABEL[k]; }).join('·') + ' 위기</span>' : '');
   }
 
@@ -7328,11 +7524,13 @@
     let sub = campusGoal();
     if (state.stage === 'military') sub = '전역까지 ' + Math.max(0, MIL_SERVICE - state.mil.served) + '분기 · 복학 예정 ' + state.grade + '학년';
     else if (state.stage === 'grad') sub = '연구·논문·전문성 쌓기';
+    else if (state.stage === 'ngo') sub = '시민단체 전문성 쌓기 — 정계 진출 준비';
     else if (state.stage === 'career') sub = careerGoal();
     $('rankSub').textContent = sub;
     let badge = 'Q' + (state.q + 1) + ' · ' + (state.q + 1) + '분기째';
     if (state.stage === 'career') badge = '만 ' + calcAge() + '세 · ' + state.turn + '년차';
     else if (state.stage === 'grad') badge = '만 ' + calcAge() + '세 · ' + state.gradYears + '년차';
+    else if (state.stage === 'ngo') badge = '만 ' + calcAge() + '세 · ' + (state.ngoYears || 0) + '년차';
     else if (state.stage === 'military') badge = '복무 ' + state.mil.served + '/' + MIL_SERVICE + '분기';
     $('turnBadge').textContent = badge;
     renderTermStrip();
@@ -7377,12 +7575,13 @@
     const tag = ideoTags(c.i == null ? 0 : c.i);
     const tagCls = tag === '진보' ? 'ide-prog' : tag === '보수' ? 'ide-cons' : 'ide-cent';
     const html = '<div class="row-top"><span><span class="ide-tag ' + tagCls + '">' + tag + '</span>' + c.t + '</span>' +
-      '<span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>';
+      '<span class="chance-chip ' + chanceClass(info.p) + '" title="' + probBreakText(info) + '">성공 ' + info.p + '%</span></div>';
     const hintParts = [];
     if (c.d) hintParts.push('성공: ' + deltaText(c.d));
     if (c.s) hintParts.push('스펙 「' + (SPECS[c.s] ? (SPECS[c.s]||{}).n : c.s) + '」');
     if (c.c != null && c.c < 90) hintParts.push('실패: ' + deltaText(c.f || defaultFail(ev)));
     if (extraHint) hintParts.push(extraHint);
+    hintParts.push('확률: ' + probBreakText(info));
     const btn = document.createElement('button');
     btn.className = 'choice-btn';
     btn.innerHTML = html + '<span class="choice-hint">' + hintParts.join('<br>') + '</span>';
@@ -7455,6 +7654,7 @@
   function outcomeNextLabel() {
     if (state.stage === 'campus' || state.stage === 'military') return '다음 분기로 →';
     if (state.stage === 'grad') return '다음 해로 →';
+    if (state.stage === 'ngo') return '다음 해로 →';
     return '다음 해로 →';
   }
 
@@ -7474,14 +7674,14 @@
     const a = appointment();
     if (!a) return;
     banner.classList.remove('hidden');
-    $('promoText').textContent = a.label + ' 도전 가능 (성공 확률 ' + a.prob + '%)';
+    $('promoText').textContent = a.label + ' 도전 가능 (성공 확률 ' + a.prob + '%' + (a.info ? ' · ' + probBreakText(a.info) : '') + ')';
     btn.textContent = a.kind === 'president' ? '대선 출마' : a.kind === 'leader' ? '경선 도전' : '임용 도전';
   }
   function appointment() {
     if (state.stage !== 'career') return null;
-    if (state.rank === 1) return { kind: 'aide', label: '국회 4급 보좌관 임용 심사', prob: aideProb() };
-    if (state.rank === 5 && state.terms >= 3) return { kind: 'leader', label: '당대표 경선', prob: leaderProb() };
-    if (state.rank === 6 && calcAge() >= 40) return { kind: 'president', label: '대통령 선거', prob: presProb() };
+    if (state.rank === 1) return { kind: 'aide', label: '국회 4급 보좌관 임용 심사', prob: aideProb(), info: aideInfo() };
+    if (state.rank === 5 && state.terms >= 3) return { kind: 'leader', label: '당대표 경선', prob: leaderProb(), info: leaderInfo() };
+    if (state.rank === 6 && calcAge() >= 40) return { kind: 'president', label: '대통령 선거', prob: presProb(), info: presInfo() };
     return null;
   }
 
@@ -7495,6 +7695,8 @@
     if (sc === 'phys') { renderPhysScene(); return; }
     if (sc === 'graduate') { renderGraduateScene(); return; }
     if (sc === 'gradExit') { renderGradExitScene(); return; }
+    if (sc === 'ngo') { renderNgoScene(); return; }
+    if (sc === 'ngoExit') { renderNgoExitScene(); return; }
     if (sc === 'scout') { renderScoutScene(); return; }
     if (sc === 'partyJoin') { renderPartyJoinScene(); return; }
     renderActivityScene();
@@ -7595,7 +7797,8 @@
     if (state.leave) setSceneText('🏖️ 휴학 · ' + t.icon + ' ' + t.label, '휴학생의 분기 — 무엇에 올인할까요?', quarterFlavor());
     else setSceneText(t.icon + ' ' + termLabel(state.grade, state.term), termLabel(state.grade, state.term) + ' — 이번 분기의 선택', quarterFlavor());
     if (state.grade === 4 && !state.leave) {
-      showChance('🎓 정계 입문 확률 <strong>' + partyEntryProb() + '%</strong> <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 스펙 ' + state.specs.length + '개 · 스카우트 ' + (state.scout ? 'O' : 'X') + ' · 💰 자금 ' + state.stats.funds + ')</span>');
+      const pe = partyEntryInfo();
+      showChance('🎓 정계 입문 확률 <strong>' + pe.p + '%</strong> ' + probBreakHtml(pe) + ' <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 스펙 ' + state.specs.length + '개 · 스카우트 ' + (state.scout ? 'O' : 'X') + ' · 💰 자금 ' + state.stats.funds + ')</span>');
     }
     acts.forEach(function (act, i) {
       if (act.special) {
@@ -7609,8 +7812,8 @@
         const info = probOf({ c: act.c, w: act.w, req: act.req, kind: 'policy', track: tCount });
         const btn = document.createElement('button');
         btn.className = 'choice-btn' + (act.track ? ' choice-track' : '');
-        btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">' + (trackCount(act.track) ? '연계 +' + trackBonusOf(act.track) + '%p' : '연계 시작') + '</span>' : '') + '</span><span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>' +
-          '<span class="choice-hint">성공: ' + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + (act.req && !hasSpec(act.req[0]) ? ' · 조건 미달 페널티' : '') + '</span>';
+        btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">' + (trackCount(act.track) ? '연계 +' + trackBonusOf(act.track) + '%p' : '연계 시작') + '</span>' : '') + '</span><span class="chance-chip ' + chanceClass(info.p) + '" title="' + probBreakText(info) + '">성공 ' + info.p + '%</span></div>' +
+          '<span class="choice-hint">성공: ' + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + (act.req && !hasSpec(act.req[0]) ? ' · 조건 미달 페널티' : '') + '<br>' + probBreakText(info) + '</span>';
         btn.addEventListener('click', function () {
           if (typeof pixRememberActivity === 'function') pixRememberActivity(act.t, act.n);
           handleActivity(act, info);
@@ -7685,17 +7888,19 @@
   function renderElectionScene() {
     const kind = nextOfficeKind();
     if (!kind) { pickEvent(); renderScene(); return; }
-    const nom = nominationProb(kind);
-    const p = electionProb(kind);
+    const ni = nominationInfo(kind);
+    const ei = electionInfo(kind);
+    const nom = ni.p;
+    const p = ei.p;
     const noParty = !state.party || state.party === 'indep';
     setSceneText('🗳️ 선거의 해', officeName(kind) + ' 선거 — 출마하시겠습니까?',
       state.name + '님, 만 ' + calcAge() + '세. ' + state.turn + '년차 선거입니다. ' +
       (noParty ? '무소속은 공천 심사 없이 본선에 나가지만 조직력이 약합니다.' : '먼저 당 공천 심사를 통과해야 본선에 나갈 수 있습니다.') +
       ' 불출마하면 연속 실패가 1회 쌓입니다(' + RETIRE_STREAK + '회 연속 시 정계 은퇴).');
-    showChance('🗳️ ' + (noParty ? '본선 당선 확률' : '공천 확률 ' + nom + '% → 본선 당선 확률') + ' <strong>' + p + '%</strong>' +
+    showChance('🗳️ ' + (noParty ? '본선 당선 확률' : '공천 확률 ' + nom + '% → 본선 당선 확률') + ' <strong>' + p + '%</strong> ' + probBreakHtml(ei) +
       ' <span style="color:var(--text-sub)">(지지율 ' + state.stats.approval + ' · 인맥 ' + state.stats.assembly + ' · 자금 ' + state.stats.funds + ' · 정당 적합 ' + (partyFit() >= 0 ? '+' : '') + partyFit() + ' · 지역 ' + (regionFit() >= 0 ? '+' : '') + regionFit() + ' · 정책 ' + state.policyBonus + '%)</span>');
     addChoice('<div class="row-top"><span>🗳️ 출마한다</span><span class="chance-chip ' + chanceClass(p) + '">본선 ' + p + '%</span></div>',
-      (noParty ? '무소속 출마 · ' : '공천 ' + nom + '% 통과 후 ') + '본선 ' + p + '% · 낙선 시 연속 실패 +1', function () { runElection(kind); });
+      (noParty ? '무소속 출마 · ' : '공천 ' + nom + '% 통과 후 ') + '본선 ' + p + '% · 낙선 시 연속 실패 +1<br>' + probBreakText(ei), function () { runElection(kind); });
     addChoice('🚫 불출마 선언', '연속 실패 +1 · 자금 +6 · 지지율 +1', passElection);
     if (state.rank === 5 && state.terms >= 3) {
       addChoice('⚖️ 당대표 경선 도전 (선거 대신)', '성공 확률 ' + leaderProb() + '% · 의원직 유지', runLeaderRace);
@@ -7772,6 +7977,7 @@
     if (!state) return 'campus';
     if (state.stage === 'military') return 'military';
     if (state.stage === 'grad') return 'grad';
+    if (state.stage === 'ngo') return state.scene === 'ngoExit' ? 'assembly' : 'local';
     const sc = state.scene;
     if (sc === 'enlist' || sc === 'phys') return 'military';
     if (sc === 'graduate' || sc === 'gradExit') return 'grad';
@@ -7961,7 +8167,10 @@
     s_tube: 'video', s_sns: 'phone', s_debate: 'mic', s_speech: 'mic', s_audit: 'search',
     s_budget: 'chart', s_report: 'doc', s_ordinance: 'scroll', s_negotiation: 'handshake',
     s_doc: 'doc', s_admin: 'doc', s_econ: 'chart', s_fund: 'coins', s_biz: 'building',
-    s_clean: 'heart', s_mil: 'medal', s_integrity: 'receipt', s_elite: 'target', s_region: 'pin'
+    s_clean: 'heart', s_mil: 'medal', s_integrity: 'receipt', s_elite: 'target', s_region: 'pin',
+    /* v15 — 시민단체·대학원 전문가 트랙 스펙 */
+    s_ngo_law: 'scales', s_petition: 'pen', s_monitor: 'search', s_forum: 'mic', s_campaign: 'megaphone',
+    s_ngo_expert: 'building', s_ngo_leader: 'megaphone', s_phd: 'cap'
   };
   function specIc(id, size) { return svgIc(SPEC_IC[id] || 'medal', size || 13); }
   /* 커리어 단계 배지 아이콘 */
@@ -7971,6 +8180,7 @@
     if (!state) return 'cap';
     if (state.stage === 'military') return 'helmet';
     if (state.stage === 'grad') return 'scope';
+    if (state.stage === 'ngo') return 'megaphone';
     if (state.stage === 'career') {
       return (['cap', 'star', 'brief', 'columns', 'city', 'idcard', 'scales', 'flag'])[state.rank] || 'cap';
     }
@@ -8113,22 +8323,58 @@
   const QUIZ_COUNT = 5;
   const QUIZ_POINT = 20;
 
-  function partyEntryProb() {
-    return Math.min(55, probOf({ c: 30, w: ['assembly', 'approval', 'op'], kind: 'appoint' }).p);
+  /* v15 — 노력 60 : 확률 40 — 상한(cap)을 열어 꾸준히 쌓은 플레이어는 70~85%+까지 도달 */
+  const CAREER_CAPS = {
+    entry: 86, aide: 84, leader: 78, pres: 72,
+    nomLocal: 90, nomMetro: 88, nomAssembly: 84, nomReelect: 86,
+    elecLocal: 90, elecMetro: 86, elecAssembly: 82, elecReelect: 86,
+    expertRecruit: 86, expertAide: 84, expertPR: 78, expertAdvisor: 70
+  };
+  /* 확률 + 상한/가산을 함께 담은 정보 객체 — UI에 (기본 확률 + 노력 보너스) 표시용 */
+  function probInfoOf(cfg, cap, extra) {
+    const inf = probOf(cfg);
+    const ex = Number(extra) || 0;
+    const rawP = inf.p + ex;
+    const lim = Math.min(PROB_MAX, (cap == null ? PROB_MAX : cap) + Math.max(0, ex));
+    const p = Math.max(2, Math.min(lim, rawP));
+    const parts = inf.parts.slice();
+    if (ex) parts.push({ k: '가산', v: ex });
+    if (p < rawP) parts.push({ k: '상한', v: p - rawP });
+    if (p > rawP) parts.push({ k: '하한', v: p - rawP });
+    return { p: p, base: inf.base, effort: p - inf.base, raw: inf.raw, luck: inf.luck, parts: parts, cap: lim };
   }
-  function aideProb() {
-    return Math.min(43, probOf({ c: 4, w: ['assembly', 'admin', 'law'], kind: 'appoint' }).p);
+  function probBreakText(info) {
+    return '기본 ' + info.base + '% + 노력 ' + (info.effort >= 0 ? '+' : '') + info.effort + '% = ' + info.p + '%';
   }
+  function probBreakHtml(info) {
+    const share = info.p > 0 ? Math.round(Math.max(0, info.effort) / info.p * 100) : 0;
+    return '<span class="prob-break">기본 <b>' + info.base + '%</b> + 노력 <b>' + (info.effort >= 0 ? '+' : '') + info.effort + '%</b> → <b>' + info.p + '%</b>'
+      + ' <span class="pb-share">노력 비중 ' + share + '%</span></span>';
+  }
+  function partyEntryInfo() {
+    return probInfoOf({ luck: 70, w: ['assembly', 'approval', 'op'], kind: 'appoint', track: stateTrackScore() }, CAREER_CAPS.entry);
+  }
+  function partyEntryProb() { return partyEntryInfo().p; }
+  function aideInfo() {
+    return probInfoOf({ luck: 65, w: ['assembly', 'admin', 'law'], kind: 'appoint', track: stateTrackScore() }, CAREER_CAPS.aide);
+  }
+  function aideProb() { return aideInfo().p; }
   /* 5차 — 선거 캠프 아이템(자금 42·55)으로 얻는 확률 보너스 */
   function electionBoost() {
     return Math.max(0, Math.min(18, (state && state.electBoost) || 0));
   }
-  function nominationProb(kind) {
-    const base = { local: 34, metro: 24, assembly: 12, reelect: 24 }[kind] || 20;
-    const cap = { local: 63, metro: 53, assembly: 41, reelect: 49 }[kind] || 53;
-    const eb = electionBoost();
-    return Math.min(cap + eb, probOf({ c: base, w: ['assembly', 'eth', 'org'], kind: 'nominate' }).p + eb);
+  /* v15 — 1~4학년 연계 활동 보너스(연계 최고 단계 0~4)도 노력 보너스에 포함 */
+  function stateTrackScore() {
+    if (!state || !state.tracks) return 0;
+    return Math.max(0, Math.min(4, Math.max(state.tracks.society || 0, state.tracks.council || 0, state.tracks.press || 0)));
   }
+  function nominationInfo(kind) {
+    const luck = { local: 80, metro: 75, assembly: 65, reelect: 70 }[kind] || 75;
+    const cap = { local: CAREER_CAPS.nomLocal, metro: CAREER_CAPS.nomMetro, assembly: CAREER_CAPS.nomAssembly, reelect: CAREER_CAPS.nomReelect }[kind] || CAREER_CAPS.nomMetro;
+    const eb = electionBoost();
+    return probInfoOf({ luck: luck, w: ['assembly', 'eth', 'org'], kind: 'nominate', track: stateTrackScore() }, cap, eb);
+  }
+  function nominationProb(kind) { return nominationInfo(kind).p; }
   /* 7차 — 재선 프리미엄: 현직(재선·연임) 도전은 당선 확률 +10%p 이상 */
   const REELECT_BONUS = 10;
   /* 7차 — 3선 이상 중진은 대선에서 유의미한 가산 (3선 +10%p, 4선 +13, 5선 +16) */
@@ -8137,21 +8383,36 @@
     if (t < 3) return 0;
     return Math.min(16, 10 + (t - 3) * 3);
   }
-  function electionProb(kind) {
-    const base = { local: 16, metro: 9, assembly: 4, reelect: 7 }[kind] || 8;
-    const cap = { local: 59, metro: 45, assembly: 35, reelect: 41 }[kind] || 45;
+  function electionInfo(kind) {
+    const luck = { local: 80, metro: 75, assembly: 62, reelect: 70 }[kind] || 75;
+    const cap = { local: CAREER_CAPS.elecLocal, metro: CAREER_CAPS.elecMetro, assembly: CAREER_CAPS.elecAssembly, reelect: CAREER_CAPS.elecReelect }[kind] || CAREER_CAPS.elecMetro;
     const eb = electionBoost();
     /* 현직 재선 도전이면 상한·실확률 모두 +10%p */
     const re = (kind === 'reelect') ? REELECT_BONUS : 0;
-    return Math.min(cap + eb + re, probOf({ c: base, w: ['approval', 'op', 'as', 'fu'], kind: 'election' }).p + eb + re);
+    return probInfoOf({ luck: luck, w: ['approval', 'op', 'as', 'fu'], kind: 'election', track: stateTrackScore() }, cap, eb + re);
   }
-  function leaderProb() {
-    return Math.min(45, probOf({ c: 8, w: ['assembly', 'pol', 'org'], kind: 'appoint' }).p);
+  function electionProb(kind) { return electionInfo(kind).p; }
+  function leaderInfo() {
+    return probInfoOf({ luck: 55, w: ['assembly', 'pol', 'org'], kind: 'appoint', track: stateTrackScore() }, CAREER_CAPS.leader);
   }
-  function presProb() {
-    /* 7차 — 상한 50% · 3선 이상 중진 보너스 */
-    return Math.min(50, probOf({ c: 2, w: ['approval', 'op', 'as', 'fu'], kind: 'appoint' }).p + presidentVeteranBonus());
+  function leaderProb() { return leaderInfo().p; }
+  function presInfo() {
+    /* 7차 — 3선 이상 중진 보너스 · v15 노력 60:확률 40 반영 */
+    return probInfoOf({ luck: 48, w: ['approval', 'op', 'as', 'fu'], kind: 'appoint', track: stateTrackScore() }, CAREER_CAPS.pres, presidentVeteranBonus());
   }
+  function presProb() { return presInfo().p; }
+  /* v15 — 전문가 트랙(시민단체·대학원) 정계 진출 확률 */
+  function expertEntryInfo(kind) {
+    const map = {
+      recruit: { luck: 70, w: ['assembly', 'approval', 'op'], kind: 'appoint', cap: CAREER_CAPS.expertRecruit },
+      aide: { luck: 65, w: ['assembly', 'admin', 'law'], kind: 'appoint', cap: CAREER_CAPS.expertAide },
+      pr: { luck: 62, w: ['approval', 'op', 'assembly', 'ethics'], kind: 'appoint', cap: CAREER_CAPS.expertPR },
+      advisor: { luck: 52, w: ['assembly', 'admin', 'pol'], kind: 'appoint', cap: CAREER_CAPS.expertAdvisor }
+    };
+    const m = map[kind] || map.aide;
+    return probInfoOf({ luck: m.luck, w: m.w, kind: m.kind, track: stateTrackScore() }, m.cap);
+  }
+  function expertEntryProb(kind) { return expertEntryInfo(kind).p; }
   function nextOfficeKind() {
     if (state.rank <= 2) return 'local';
     if (state.rank === 3) return 'metro';
@@ -8459,6 +8720,7 @@
     state.initAvg = statsAverage(state.stats);
     addSpec(major.sp, true);
     state.specEvents = [];
+    pushCareerMark('admit', '🎓', tier.name + ' 입학', major.name + ' 전공 · ' + (state.region ? regionLabel() : ''), { tier: tier.id });
     saveState();
     applyPartyTheme(null);
     renderPlay();
@@ -8572,6 +8834,7 @@
     applyPartyTheme(id, true);
     $('partyModal').classList.remove('open');
     const p = partyOf(id);
+    if (p) pushCareerMark('party', '🪪', p.name + ' 입당', '이념 적합 ' + (partyFit() >= 0 ? '+' : '') + partyFit(), { party: id });
     fxVote(true, p.icon + ' ' + p.name + ' 입당', '사이트 테마가 ' + p.name + ' 색으로 바뀌었습니다');
     setTicker('[' + p.name + '] ' + state.name + ', ' + p.name + ' 입당 — 이념 적합도 ' + (partyFit() >= 0 ? '+' : '') + partyFit());
     showCertificate('join', id, p.name + ' 입당', '당원증 발급 번호 ' + (1000 + Math.floor(Math.random() * 8999)));
@@ -8585,6 +8848,12 @@
         '당의 지원을 받게 됩니다. 공천 심사와 조직 활용에서 유리해집니다.', { noScale: true });
       showChapter('📞', 'CHAPTER · 스카우트', p.name + ' 영입', '정당이 먼저 손을 내밀었습니다. 이제 여의도가 보입니다.', 2600, 'party');
       partyCtx = null;
+      return;
+    }
+    if (typeof partyCtx === 'string' && partyCtx.indexOf('expert:') === 0) {
+      const opt = partyCtx.slice(7);
+      partyCtx = null;
+      runExpertEntry(opt);
       return;
     }
     if (partyCtx === 'entry' || partyCtx === 'direct') {
@@ -8688,15 +8957,17 @@
     }
     if (act.special === 'graduate') { graduate(); return; }
     if (act.track) trackStep(act.track);
-    const after = state.stage === 'military' ? 'quarter' : 'quarter';
+    const after = state.stage === 'ngo' ? 'ngoTurn' : (state.stage === 'grad' ? 'gradTurn' : 'quarter');
     state.afterOutcome = after;
     if (act.c != null) {
       const p = info ? info.p : probOf({ c: act.c, w: act.w, req: act.req, kind: 'policy' }).p;
       const win = Math.random() * 100 < p;
       if (win) {
         if (act.s) addSpec(act.s);
+        if (act.ngoExp) addNgoExp(act.ngoExp);
         applyDeltas(act.d, fmt(act.n), '성공 확률 ' + p + '% → 성공. ' + deltaText(act.d) + (act.cost ? ' · 자금 -' + act.cost : ''), { policy: act.pol, win: true });
       } else {
+        if (act.ngoExp) addNgoExp(Math.round(act.ngoExp * 0.25));
         const failD = act.df || { approval: -3, opinion: -2, ethics: -1 };
         applyDeltas(failD, '[실패] ' + state.name + '님, ' + act.t.replace(/^[^\s]+\s/, '') + '에서 고배... (' + p + '% 도전 실패)',
           '성공 확률 ' + p + '%의 벽을 넘지 못했습니다. 게이지를 더 쌓아야 합니다. (스펙은 잃지 않습니다)', { win: false });
@@ -8774,9 +9045,10 @@
     if (typeof pixRememberChoice === 'function') pixRememberChoice(String((c && c.t) || '') + ' ' + String((ev && ev.title) || ''));
     const p = (typeof prob === 'number') ? prob : plainChanceOf(c.d);
     const win = Math.random() * 100 < p;
-    state.afterOutcome = state.stage === 'grad' ? 'gradTurn' : (state.stage === 'career' ? 'careerTurn' : 'quarter');
+    state.afterOutcome = state.stage === 'grad' ? 'gradTurn' : (state.stage === 'ngo' ? 'ngoTurn' : (state.stage === 'career' ? 'careerTurn' : 'quarter'));
     if (win) {
       if (c.sp === 'scout') state.scout = true;
+      if (state.stage === 'grad') state.gradExp = Math.min(100, (state.gradExp || 0) + 6);
       applyDeltas(c.d, fmt(c.n), '성공 확률 ' + p + '% → 성공. ' + deltaText(c.d) + (c.sp === 'scout' ? ' · 📞 당 스카우트 제안 수락' : ''), { ideo: c.i || 0 });
       return;
     }
@@ -8792,11 +9064,12 @@
     if (typeof pixRememberChoice === 'function') pixRememberChoice(String((c && c.t) || '') + ' ' + String((ev && ev.title) || ''));
     const p = info.p;
     const win = Math.random() * 100 < p;
-    state.afterOutcome = state.stage === 'grad' ? 'gradTurn' : (state.stage === 'career' ? 'careerTurn' : 'quarter');
+    state.afterOutcome = state.stage === 'grad' ? 'gradTurn' : (state.stage === 'ngo' ? 'ngoTurn' : (state.stage === 'career' ? 'careerTurn' : 'quarter'));
     const evDom = ev.dom || 'ap';
     if (win) {
       const specNote = c.s ? ' · 스펙 「' + (SPECS[c.s]||{}).n + '」' : '';
       if (c.s) addSpec(c.s);
+      if (state.stage === 'grad') state.gradExp = Math.min(100, (state.gradExp || 0) + 8);
       if (ev.sev >= 2 && state.stage === 'career') {
         state.counters.crisisWon = (state.counters.crisisWon || 0) + 1;
       }
@@ -8812,7 +9085,7 @@
     if (typeof pixRememberChoice === 'function') pixRememberChoice(String((c && c.t) || '') + ' ' + String((ev && ev.title) || ''));
     const p = info.p;
     const win = Math.random() * 100 < p;
-    state.afterOutcome = state.stage === 'career' ? 'careerTurn' : 'gradTurn';
+    state.afterOutcome = state.stage === 'career' ? 'careerTurn' : (state.stage === 'ngo' ? 'ngoTurn' : 'gradTurn');
     if (win) {
       applyDeltas(c.d, fmt(c.n), '정책 성공 확률 ' + p + '% → 통과. 정책 성과 보정이 쌓입니다.', { ideo: c.i || 0, policy: c.pol || 1 });
     } else {
@@ -8880,6 +9153,7 @@
   function phaseOf() {
     if (state.stage === 'military') return 'military';
     if (state.stage === 'grad') return 'grad';
+    if (state.stage === 'ngo') return 'ngo';
     if (state.stage === 'campus') return state.leave ? 'leave' : 'campus';
     const map = { 1: 'party', 2: 'aide', 3: 'local', 4: 'metro', 5: 'assembly', 6: 'leader', 7: 'president' };
     return map[state.rank] || 'party';
@@ -9029,10 +9303,16 @@
     state.q += 4;
     state.gradYears += 1;
     state.stats.funds = clamp(state.stats.funds + 1);
+    /* v15 — 연구 성과 누적 · 석사(2년차)·박사(졸업) 학위 */
+    state.gradExp = Math.min(100, (state.gradExp || 0) + 18);
     payPartyDues();
+    if (state.gradYears === 2 && (state.specs || []).indexOf('s_master') === -1) addSpec('s_master');
     const gEnd = checkCrisisEnd();
     if (gEnd) { finishGame(gEnd); return; }
     if (state.gradYears >= 4) {
+      if ((state.specs || []).indexOf('s_master') === -1) addSpec('s_master');
+      if ((state.gradExp || 0) >= 60 && (state.specs || []).indexOf('s_phd') === -1) addSpec('s_phd');
+      pushCareerMark('career', '🎓', '대학원 졸업 — ' + ((state.specs || []).indexOf('s_phd') !== -1 ? '박사 학위' : '석사 학위'), '연구 성과 ' + (state.gradExp || 0) + ' · ' + (state.specs || []).length + '개 스펙');
       state.scene = 'gradExit';
       saveState(); renderPlay();
       showChapter('🔬', 'CHAPTER · 대학원 졸업', '전문가의 길 완주', '4년의 연구 생활이 끝났습니다. 이제 어디로 갈지 정할 차례입니다.', 2600, 'graduate');
@@ -9081,6 +9361,9 @@
     state.lastOutcome = null;
     if (a === 'careerTurn') { advanceCareerTurn(); return; }
     if (a === 'gradTurn') { advanceGradTurn(); return; }
+    if (a === 'ngoTurn') { advanceNgoTurn(); return; }
+    if (a === 'ngoExit') { state.scene = 'ngoExit'; saveState(); renderPlay(); return; }
+    if (a === 'gradExit') { state.scene = 'gradExit'; saveState(); renderPlay(); return; }
     if (a === 'jobSeek') { openJobSeek(); return; }
     if (a === 'graduate') { graduate(); return; }
     if (a === 'scene') { saveState(); renderPlay(); return; }
@@ -9206,6 +9489,7 @@
     state.stats.ethics = clamp(state.stats.ethics + (social ? 5 : 4));
     state.stats.opinion = clamp(state.stats.opinion + 1);
     addSpec('s_mil');
+    pushCareerMark('student', '🎖️', social ? '사회복무요원 복무 만료' : '병장 만기전역', '국방의 의무 이행 — 도덕성 ' + (social ? '+5' : '+4') + ' · 군 복무는 국회 인맥과 무관', { party: null });
     state.deltas = { approval: 0, opinion: 1, assembly: 0, funds: 0, ethics: social ? 5 : 4 };
     setTicker('[전역] ' + state.name + (social ? ' 사회복무요원 복무 만료! 도덕성 +5 · 여론 +1 · 국회 인맥 +0' : ' 병장 만기전역! 도덕성 +4 · 여론 +1 · 국회 인맥 +0'));
     saveState(); renderPlay();
@@ -9221,6 +9505,7 @@
     state.scene = 'graduate';
     state.deltas = null;
     state.gradCeremony = true;
+    if (firstTime) pushCareerMark('student', '🎓', state.univName + ' 졸업', state.majorName + ' 졸업 · ' + calcAge() + '세');
     saveState(); renderPlay();
     if (firstTime) {
       showChapter('🎓', 'CHAPTER · 학위수여식', '졸업을 축하합니다', '학위를 받았습니다. 이제 정계 입문 루트를 고를 차례입니다.', 2400, 'graduate');
@@ -9240,15 +9525,226 @@
     saveState();
     renderPlay();
   }
-  /* 시민단체(NGO) 활동 · 정책 연구원 합류 — 인맥·도덕성을 쌓아 재도전 확률을 올린다 */
-  function joinCivic() {
+  /* =========================================================
+     v15 — 시민단체(NGO) 전문가 성장 트랙 · 대학원 전문가 정계 진출
+     활동가 → 정책국장/시민운동가 → 사무총장/시민사회 전문가
+     공익 소송 · 입법 청원 · 국정감사 모니터 · 정책 토론회로 전문성을 쌓으면 정계 진출 선택지가 열린다
+  ========================================================= */
+  const NGO_LEVELS = [
+    null,
+    { name: '시민단체 활동가', short: '활동가' },
+    { name: '정책국장 · 시민운동가', short: '정책국장' },
+    { name: '사무총장 · 시민사회 전문가', short: '사무총장' }
+  ];
+  const NGO_ACTIVITIES = [
+    { t: '⚖️ 공익 소송 참여', hint: '시민 권리 구제 · 법률 지원', c: 46, w: ['law', 'admin'], d: { approval: 3, opinion: 3, assembly: 4, funds: -2, ethics: 5 }, s: 's_ngo_law', ngoExp: 22,
+      n: '[시민단체] {n}, 공익 소송 참여 — 시민의 권리를 법정에서 지켰습니다' },
+    { t: '✍️ 입법 청원 · 법률안 제안', hint: '국회 청원 · 대안 입법', c: 44, w: ['pol', 'org'], d: { approval: 4, opinion: 4, assembly: 5, funds: -1, ethics: 3 }, s: 's_petition', ngoExp: 22,
+      n: '[시민단체] {n}, 입법 청원 제출 — 국회 문턱을 넘었습니다' },
+    { t: '🔍 국정감사 모니터 활동', hint: '국회 감시 · 의혹 추적', c: 42, w: ['admin', 'media'], d: { approval: 3, opinion: 4, assembly: 4, funds: 0, ethics: 4 }, s: 's_monitor', ngoExp: 22,
+      n: '[시민단체] {n}, 국정감사 모니터 보고서 발표' },
+    { t: '🎤 정책 토론회 개최', hint: '전문가·국회의원 초청 토론', c: 48, w: ['media', 'op'], d: { approval: 4, opinion: 5, assembly: 4, funds: -1, ethics: 2 }, s: 's_forum', ngoExp: 22,
+      n: '[시민단체] {n}, 정책 토론회 개최 — 여의도가 주목했습니다' },
+    { t: '📣 시민 캠페인 · 서명운동', hint: '현장 여론 · 대중 지지', c: 52, w: ['org', 'approval'], d: { approval: 5, opinion: 4, assembly: 3, funds: -1, ethics: 2 }, s: 's_campaign', ngoExp: 18,
+      n: '[시민단체] {n}, 시민 캠페인 전개 — 광장의 목소리를 모았습니다' }
+  ];
+  function ngoLevelOf(st) {
+    const s = st || state || {};
+    const years = s.ngoYears || 0, exp = s.ngoExp || 0;
+    if (years >= 4 || exp >= 70) return 3;
+    if (years >= 2 || exp >= 35) return 2;
+    return 1;
+  }
+  function syncNgoLevel() {
+    if (!state) return 1;
+    const lv = ngoLevelOf();
+    const prev = state.ngoLevel || 1;
+    if (lv > prev) {
+      state.ngoLevel = lv;
+      if (lv >= 2) addSpec('s_ngo_expert');
+      if (lv >= 3) addSpec('s_ngo_leader');
+      fxBadge('📣 시민단체 승진 — ' + NGO_LEVELS[lv].name, 'gain');
+    } else if (!state.ngoLevel) {
+      state.ngoLevel = lv;
+    }
+    return lv;
+  }
+  function addNgoExp(n) {
+    if (!state || !n) return;
+    state.ngoExp = Math.max(0, Math.min(100, (state.ngoExp || 0) + n));
+    syncNgoLevel();
+  }
+  /* 일정 연차(2년차)+전문성(30)을 넘기면 NGO 현장에서 정계 진출 선택지가 열린다 */
+  function expertExitOpen() {
+    if (!state) return false;
+    if (state.stage === 'ngo') return (state.ngoYears || 0) >= 2 && (state.ngoExp || 0) >= 30;
+    return false;
+  }
+  function startNgo() {
     if (!state) return;
+    state.stage = 'ngo';
+    state.turn = 0;
+    state.ngoYears = 0;
+    state.ngoExp = 0;
+    state.ngoLevel = 1;
+    state.jobSeeking = false;
+    state.scene = 'outcome';
+    state.deltas = null;
+    state.afterOutcome = 'ngoTurn';
     if ((state.specs || []).indexOf('s_civic') === -1) addSpec('s_civic');
-    state.jobSeeking = true;
-    state.afterOutcome = 'jobSeek';
+    pushCareerMark('entry', '📣', '시민단체 활동가로 합류', '시민단체(NGO) 전문가 트랙 — 활동가 → 정책국장 → 사무총장');
     applyDeltas({ approval: 3, opinion: 3, assembly: 4, funds: -1, ethics: 4 },
-      '[시민단체] ' + state.name + ', 시민단체 정책위원으로 합류 — 현장에서 재기',
-      '시민단체 활동으로 인맥 +4 · 지지율 +3 · 도덕성 +4. 정계 입문 재도전 확률이 올라갑니다.');
+      '[시민단체] ' + state.name + ', 시민단체 활동가로 합류 — 전문가 트랙 시작',
+      '시민단체 전용 성장 트랙입니다. 매년 공익 소송·입법 청원·국정감사 모니터·정책 토론회로 전문성을 쌓으면 정계 진출 선택지가 열립니다. (인맥 +4 · 지지율 +3 · 도덕성 +4)');
+    showChapter('📣', 'CHAPTER · 시민단체', '시민단체 활동가 합류', '현장에서 전문가로 — 시민사회의 목소리가 여의도로 이어집니다.', 2400, 'chapter');
+  }
+  /* 기존 단발성 선택지 이름 호환 — 이제 NGO 전용 성장 트랙으로 진입한다 */
+  function joinCivic() { startNgo(); }
+  function advanceNgoTurn() {
+    state.deltas = null;
+    state.lastOutcome = null;
+    state.specEvents = [];
+    state.turn += 1;
+    state.q += 4;
+    state.ngoYears = (state.ngoYears || 0) + 1;
+    state.stats.funds = clamp((state.stats.funds || 0) + 1);
+    payPartyDues();
+    syncNgoLevel();
+    const nEnd = checkCrisisEnd();
+    if (nEnd) { finishGame(nEnd); return; }
+    if ((state.ngoYears || 0) >= 4) {
+      pushCareerMark('career', '🏛️', '시민사회 전문가 — 사무총장', '시민단체 4년 · 전문성 ' + (state.ngoExp || 0) + ' · ' + (state.specs || []).length + '개 스펙');
+      state.scene = 'ngoExit';
+      saveState(); renderPlay();
+      showChapter('🏛️', 'CHAPTER · 시민사회 전문가', '시민단체 4년 — 정계 진출의 문', '전문성과 연대의 기록이 여의도로 향합니다.', 2400, 'career');
+      return;
+    }
+    state.scene = 'ngo';
+    saveState(); renderPlay();
+  }
+  function renderNgoScene() {
+    const lv = state.ngoLevel || ngoLevelOf();
+    const lvl = NGO_LEVELS[lv] || NGO_LEVELS[1];
+    const exp = state.ngoExp || 0;
+    const year = Math.max(1, state.ngoYears || 1);
+    const open = expertExitOpen();
+    setSceneText('📣 시민단체 NGO · ' + lvl.name, '시민단체 ' + year + '년차 — 이번 해의 활동',
+      state.name + '님은 ' + lvl.name + '로 시민사회 현장을 누비고 있습니다. 공익 소송·입법 청원·국정감사 모니터·정책 토론회로 전문성(현재 ' + exp + ' / 100)을 쌓으세요. ' +
+      (open ? '전문성이 쌓여 정계 진출 선택지가 열렸습니다.' : '전문성 30 이상 · 2년차를 넘기면 정계 진출 선택지가 열립니다.'));
+    showChance('📣 시민단체 전문성 <strong>' + exp + ' / 100</strong> · ' + lvl.name + ' · 연차 ' + year + ' / 4년 ' +
+      (open ? '<span class="pb-share">정계 진출 선택지 열림</span>' : '<span class="pb-share">정계 진출까지 전문성 ' + Math.max(0, 30 - exp) + ' 더</span>'));
+    const all = NGO_ACTIVITIES;
+    const start = (state.ngoYears || 0) % all.length;
+    const rotated = [];
+    for (let i = 0; i < all.length; i++) rotated.push(all[(start + i) % all.length]);
+    const acts = open ? rotated.slice(0, 4) : rotated;
+    acts.forEach(function (act, i) {
+      const info = probOf({ c: act.c, w: act.w, kind: 'policy' });
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span><span class="chance-chip ' + chanceClass(info.p) + '" title="' + probBreakText(info) + '">성공 ' + info.p + '%</span></div>' +
+        '<span class="choice-hint">' + act.hint + ' · 성공: ' + deltaText(act.d) + ' · 스펙 「' + (SPECS[act.s] || {}).n + '」 · 전문성 +' + act.ngoExp + '<br>' + probBreakText(info) + '</span>';
+      btn.addEventListener('click', function () {
+        if (typeof pixRememberActivity === 'function') pixRememberActivity(act.t, act.n);
+        handleActivity(act, info);
+      });
+      $('choicesBox').appendChild(btn);
+    });
+    if (open) {
+      addChoice('🏛️ 정계 진출 도전 — 선택지 열기', '정당 인재영입 · 국회 보좌관 · 비례대표 · 지역구 출마', function () {
+        state.scene = 'ngoExit';
+        state.deltas = null;
+        state.lastOutcome = null;
+        saveState(); renderPlay();
+      });
+    }
+  }
+  function renderNgoExitScene() {
+    const r = expertEntryInfo('recruit'), a = expertEntryInfo('aide'), pr = expertEntryInfo('pr');
+    const ni = nominationInfo('assembly'), ei = electionInfo('assembly');
+    setSceneText('🏛️ 시민사회 전문가 · 정계 진출', '시민단체 4년 — 이제 어디로 갈까요?',
+      state.name + '님은 시민단체 ' + (state.ngoYears || 0) + '년차 · 전문성 ' + (state.ngoExp || 0) + '의 시민사회 전문가입니다. 정당 인재영입·국회 보좌관·비례대표·지역구 출마 중 정계 진출 루트를 고르세요. (실패하면 다음 해에 다시 도전합니다)');
+    showChance('🎯 정계 진출 확률 — 인재영입 <strong>' + r.p + '%</strong> ' + probBreakHtml(r) +
+      ' · 보좌관 <strong>' + a.p + '%</strong> · 비례대표 <strong>' + pr.p + '%</strong> · 지역구 공천 ' + ni.p + '% → 본선 ' + ei.p + '%');
+    addChoice('🏛️ 정당 인재영입 수락 (직행)', '성공 ' + r.p + '% · ' + probBreakText(r) + ' · 이후 공천 가산', function () { requestExpertEntry('recruit'); });
+    addChoice('💼 국회 보좌관 · 정책위원 합류', '성공 ' + a.p + '% · ' + probBreakText(a), function () { requestExpertEntry('aide'); });
+    addChoice('🪪 비례대표 국회의원 출마', '성공 ' + pr.p + '% · ' + probBreakText(pr) + ' · 당선 시 국회의원 직행', function () { requestExpertEntry('pr'); });
+    addChoice('🗳️ 지역구 국회의원 출마', '공천 ' + ni.p + '% → 본선 ' + ei.p + '% · ' + probBreakText(ei), function () { requestExpertEntry('local'); });
+    addChoice('📣 시민사회 전문가로 남는다 — 사무총장', '시민단체 사무총장 엔딩', function () {
+      if (typeof pixRememberChoice === 'function') pixRememberChoice('시민사회 전문가 사무총장');
+      finishGame('ngo_leader');
+    });
+  }
+  /* 전문가 트랙 정계 진출 — 정당이 없으면 먼저 입당(정당 선택) 후 도전 */
+  function requestExpertEntry(opt) {
+    if (!state) return;
+    if (typeof pixRememberChoice === 'function') {
+      const labels = { recruit: '정당 인재영입', aide: '국회 보좌관 정책위원', pr: '비례대표 국회의원', local: '국회의원 출마 선거', advisor: '장관 정책수석' };
+      pixRememberChoice(labels[opt] || '');
+    }
+    if (!state.party || state.party === 'indep') { openPartySelect('expert:' + opt); return; }
+    runExpertEntry(opt);
+  }
+  function enterAssemblyByPR(sub) {
+    state.rank = 5; state.terms = 1;
+    state.stage = 'career'; state.turn = 0; state.jobSeeking = false;
+    state.scene = 'outcome'; state.deltas = null;
+    state.wins = (state.wins || 0) + 1; state.strike = 0;
+    ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
+      if ((state.stats[k] || 0) < CAREER_FLOOR) state.stats[k] = CAREER_FLOOR;
+    });
+    state.zeroStreak = { approval: 0, opinion: 0, assembly: 0, funds: 0, ethics: 0 };
+    addSpec('s_asm');
+    state.stats.approval = clamp((state.stats.approval || 0) + 4);
+    state.stats.opinion = clamp((state.stats.opinion || 0) + 3);
+    state.stats.assembly = clamp((state.stats.assembly || 0) + 6);
+    state.stats.ethics = clamp((state.stats.ethics || 0) + 2);
+    pushCareerMark('win', '🪪', '비례대표 국회의원 당선', '정당의 비례대표 추천으로 국회에 직행', { party: state.party || 'indep' });
+    state.lastOutcome = {
+      news: '[당선] ' + state.name + ', 비례대표 국회의원 당선!',
+      summary: sub || '정당의 비례대표 추천으로 국회의원에 직행했습니다. 4년마다 재선·지역구 선거가 찾아옵니다.',
+      deltas: { approval: 4, opinion: 3, assembly: 6, funds: 0, ethics: 2 }, win: true
+    };
+    state.afterOutcome = 'careerTurn';
+    saveState(); renderPlay();
+    showChapter('🗳️', 'ELECTION · 비례대표 당선', '비례대표 국회의원 당선!', state.name + '님, 국회의 문을 열었습니다.', 2400, 'win');
+    showCertificate('win', state.party || 'indep', '비례대표 국회의원 당선', '비례대표 직행');
+  }
+  function runExpertEntry(opt) {
+    if (!state) return;
+    const exitScene = state.stage === 'ngo' ? 'ngoExit' : 'gradExit';
+    if (opt === 'local') { runElection('assembly'); return; }
+    const info = expertEntryInfo(opt);
+    const win = Math.random() * 100 < info.p;
+    if (win) {
+      if (opt === 'recruit') {
+        state.expertRecruit = true;
+        addSpec('s_elite');
+        pushCareerMark('entry', '🏛️', '정당 외부 인재영입', partyName() + ' 인재영입 — 국회 정책위원 · 이후 공천 가산', { party: state.party || null });
+        enterCareer(2, '정당 인재영입 · 국회 정책위원', '🏛️', state.name + '님, ' + partyName() + ' 외부 인재영입으로 정계에 진출했습니다. 이후 공천·본선에 가산이 붙습니다.');
+      } else if (opt === 'aide') {
+        pushCareerMark('entry', '💼', '국회 4급 보좌관 임용', '전문가 특채 — ' + partyName(), { party: state.party || null });
+        enterCareer(2, '국회 4급 보좌관 (전문가 특채)', '💼', state.name + '님, 시민사회·정책 전문가 경력으로 국회 4급 보좌관에 특채됐습니다.');
+      } else if (opt === 'pr') {
+        enterAssemblyByPR('비례대표 — 정당의 추천으로 국회의원 직행!');
+      } else if (opt === 'advisor') {
+        pushCareerMark('career', '🏛️', '장관 · 정책수석 자문 임명', '정책 전문성으로 내각·정책수석실에 합류', { party: state.party || null });
+        enterCareer(6, '장관 · 정책수석 자문', '🏛️', state.name + '님, 정책 전문성으로 장관 · 정책수석 자문에 임명됐습니다.');
+      }
+      return;
+    }
+    state.afterOutcome = exitScene;
+    applyDeltas({ approval: -3, opinion: -2, assembly: -2, funds: -2, ethics: -1 },
+      '[고배] 전문가 정계 진출 불발... (' + info.p + '% 확률 실패)',
+      '기본 ' + info.base + '% + 노력 ' + info.effort + '%의 벽을 넘지 못했습니다. 다시 도전하거나 다른 진로를 택하세요.', { win: false });
+  }
+  /* v15 — 실패 시 돌아갈 기준 장면 (커리어·졸업 후·NGO·대학원) */
+  function fallbackAfterOutcome() {
+    if (!state) return 'careerTurn';
+    if (state.stage === 'campus') return (state.graduated && state.jobSeeking) ? 'jobSeek' : 'quarter';
+    if (state.stage === 'ngo') return 'ngoExit';
+    if (state.stage === 'grad') return 'gradExit';
+    return 'careerTurn';
   }
   function renderMilitaryScene() {
     const unit = unitOf(state.mil.unit);
@@ -9326,19 +9822,21 @@
   }
   /* 졸업 후 화면 — 최초 1회는 학위수여식, 그 뒤(입당 실패 후)는 무직·진로 모색 */
   function renderGraduateScene() {
-    const p = partyEntryProb();
+    const pe = partyEntryInfo();
+    const p = pe.p;
     const seeking = !!state.jobSeeking;
     if (seeking) {
       if (typeof pixRememberChoice === 'function') pixRememberChoice('');
       setSceneText('🧭 졸업 후 진로 모색', state.name + '님, 이제 어디로 갈까요?',
-        '졸업은 끝났지만 아직 소속이 없습니다(무직 · 정치 지망생). 정당·국회 입문에 다시 도전하거나, 시민단체 활동으로 인맥을 쌓거나, 기초의원·대학원·일반 취업 중에서 고르세요. (정계 입문 성공 확률 ' + p + '%)');
+        '졸업은 끝났지만 아직 소속이 없습니다(무직 · 정치 지망생). 정당·국회 입문에 다시 도전하거나, 시민단체 전문가 트랙으로 전문성을 쌓거나, 기초의원·대학원·일반 취업 중에서 고르세요. (정계 입문 성공 확률 ' + p + '%)');
     } else {
       setSceneText('🎓 학위수여식', state.name + '님, 졸업을 축하합니다',
         '이제 본격적으로 정계 입문 루트를 선택할 차례입니다. 정당 청년위원·비서, 시민단체, 지방의회 직행, 대학원, 취업 중에서 고르세요. (정계 입문 성공 확률 ' + p + '%)');
     }
-    showChance('🎯 정계 입문 확률: <strong>' + p + '%</strong> <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 여론 ' + state.stats.opinion + ' · 스펙 ' + state.specs.length + '개 · 스카우트 ' + (state.scout ? 'O' : 'X') + ' · 정당 ' + partyName() + ')</span>');
+    showChance('🎯 정계 입문 확률: <strong>' + p + '%</strong> ' + probBreakHtml(pe) +
+      ' <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 여론 ' + state.stats.opinion + ' · 스펙 ' + state.specs.length + '개 · 스카우트 ' + (state.scout ? 'O' : 'X') + ' · 정당 ' + partyName() + ')</span>');
     if (state.entryFails < 3) {
-      addChoice('🏛️ 정당 청년위원 · 국회 비서로 정계 입문', '성공 확률 ' + p + '% · 실패 3회 시 다른 진로 권장 (현재 ' + state.entryFails + '회 실패)', function () {
+      addChoice('🏛️ 정당 청년위원 · 국회 비서로 정계 입문', '성공 확률 ' + p + '% (' + probBreakText(pe) + ') · 실패 3회 시 다른 진로 권장 (현재 ' + state.entryFails + '회 실패)', function () {
         if (typeof pixRememberChoice === 'function') pixRememberChoice('정당 입당 청년위원 비서 정계 입문');
         attemptPartyEntry();
       });
@@ -9348,31 +9846,35 @@
       note.textContent = '정계 입문 3수 실패 — 시민단체·대학원·기초의원·취업으로 진로를 바꿔 보세요.';
       $('choicesBox').appendChild(note);
     }
-    addChoice('📣 시민단체(NGO) 활동 · 정책 연구원 합류', '인맥·도덕성 상승 → 정계 입문 확률 ↑', function () {
+    addChoice('📣 시민단체(NGO) 활동 · 정책 연구원 합류', '시민단체 전문가 트랙 진입 (활동가 → 정책국장 → 사무총장 → 정계 진출)', function () {
       if (typeof pixRememberChoice === 'function') pixRememberChoice('시민단체 봉사 활동 정책 연구원');
-      joinCivic();
+      startNgo();
     });
     addChoice('🗳️ 지방의회(기초의원) 도전', '공천 ' + nominationProb('local') + '% → 본선 ' + electionProb('local') + '%', function () {
       if (typeof pixRememberChoice === 'function') pixRememberChoice('지방의회 기초의원 출마 선거');
       attemptLocalDirect();
     });
-    addChoice('🎓 대학원 진학 — 전문가 루트', '교수·연구원·정책전문가 (4년 후 진로 결정)', function () {
+    addChoice('🎓 대학원 진학 — 전문가 루트', '석사·박사 연구 성과 → 정당 인재영입·비례대표·장관·정책수석 (4년 후 결정)', function () {
       if (typeof pixRememberChoice === 'function') pixRememberChoice('대학원 진학 공부 논문');
       startGrad();
     });
     addChoice('🏢 일반 취업 — 정치의 꿈은 접다', '현실 엔딩', function () { finishGame('give_up'); });
   }
   function renderGradExitScene() {
-    setSceneText('🎓 대학원 졸업', '전문가의 길 — 어디로 갈까요?',
-      '4년의 연구 생활이 끝났습니다. ' + state.name + '님의 전문성은 이제 선택지가 됩니다.');
+    const r = expertEntryInfo('recruit'), pr = expertEntryInfo('pr'), ad = expertEntryInfo('advisor');
+    const exp = state.gradExp || 0;
+    const deg = (state.specs || []).indexOf('s_phd') !== -1 ? '박사 학위' : ((state.specs || []).indexOf('s_master') !== -1 ? '석사 학위' : '연구 과정');
+    setSceneText('🎓 대학원 졸업 · ' + deg, '전문가의 길 — 어디로 갈까요?',
+      '4년의 연구 생활이 끝났습니다. ' + state.name + '님의 전문성(연구 성과 ' + exp + ' · ' + deg + ')은 이제 선택지가 됩니다. 교수·연구원으로 남거나, 정당 인재영입·비례대표·장관·정책수석으로 정계에 진출하세요.');
+    showChance('🎓 전문가 정계 진출 확률 — 정당 인재영입 <strong>' + r.p + '%</strong> ' + probBreakHtml(r) +
+      ' · 비례대표 <strong>' + pr.p + '%</strong> · 장관·정책수석 <strong>' + ad.p + '%</strong>');
     addChoice('🎓 교수 임용 — 학계로', '분야 전문가 엔딩 (교수)', function () { finishGame('expert'); });
     addChoice('🔬 국책연구원 — 정책 전문가', '분야 전문가 엔딩 (연구원)', function () { finishGame('expert'); });
-    addChoice('🏛️ 고위직 자문 스카우트 수락', '국회 4급 보좌관 특채 → 정치 커리어 재개', function () {
-      addSpec('s_master');
-      enterCareer(2, '국회 4급 보좌관 (전문가 특채)', '💼', '정책 전문가 출신으로 국회 보좌관에 특채됐습니다.');
-    });
+    addChoice('🏛️ 정당 외부 인재영입 — 공천 가산', '성공 ' + r.p + '% · ' + probBreakText(r) + ' · 이후 공천·본선 가산', function () { requestExpertEntry('recruit'); });
+    addChoice('🪪 비례대표 국회의원 직행', '성공 ' + pr.p + '% · ' + probBreakText(pr) + ' · 당선 시 국회의원 직행', function () { requestExpertEntry('pr'); });
+    addChoice('🏛️ 장관 · 정책수석 자문 특채', '성공 ' + ad.p + '% · ' + probBreakText(ad), function () { requestExpertEntry('advisor'); });
   }
-  function enterCareer(rank, title, icon, sub) {
+  function enterCareer(rank, title, icon, sub, skipMark) {
     state.rank = rank;
     state.stage = 'career';
     state.turn = 0;
@@ -9383,6 +9885,7 @@
       if ((state.stats[k] || 0) < CAREER_FLOOR) state.stats[k] = CAREER_FLOOR;
     });
     state.zeroStreak = { approval: 0, opinion: 0, assembly: 0, funds: 0, ethics: 0 };
+    if (!skipMark) pushCareerMark('career', icon || '⭐', title, sub || (CAREER[rank].name + ' 커리어 시작'), { party: state.party || null });
     state.lastOutcome = {
       news: '[출발] ' + state.name + ', ' + CAREER[rank].name + ' 커리어 시작!',
       summary: sub || '이제 선거와 임용의 세계입니다. 선거는 4년마다 찾아옵니다.',
@@ -9400,7 +9903,8 @@
     const p = partyEntryProb();
     if (Math.random() * 100 < p) {
       addSpec('s_youth');
-      enterCareer(1, '정당 청년위원 · 국회 비서', '🧑‍💼', state.name + '님, ' + partyName() + ' 청년위원과 국회 비서로 정계에 입문했습니다.');
+      pushCareerMark('entry', '🧑‍💼', '정당 청년위원 · 국회 비서로 정계 입문', partyName() + ' — ' + state.name + '님의 첫 여의도 발걸음', { party: state.party || null });
+      enterCareer(1, '정당 청년위원 · 국회 비서', '🧑‍💼', state.name + '님, ' + partyName() + ' 청년위원과 국회 비서로 정계에 입문했습니다.', true);
       return;
     }
     state.entryFails += 1;
@@ -9418,10 +9922,12 @@
   function startGrad() {
     state.stage = 'grad';
     state.gradYears = 0;
+    state.gradExp = 0;
     state.turn = 0;
     state.scene = 'outcome';
     state.deltas = null;
     state.jobSeeking = false;   /* 진로 모색 종료 — 대학원생 신분으로 */
+    pushCareerMark('entry', '🎓', '대학원 진학 — 전문가의 길', '석사·박사 연구 성과를 쌓아 정당 인재영입·비례대표·장관·정책수석으로 정계에 진출한다');
     state.lastOutcome = {
       news: '[진학] ' + state.name + ', 대학원 진학 — 전문가의 길',
       summary: '4년간 연구와 논문, 정책 분석을 쌓습니다. 마지막에 교수·연구원 또는 정치권 복귀를 선택합니다.',
@@ -9443,7 +9949,7 @@
       if (Math.random() * 100 >= nom) {
         state.strike += 1;
         if (state.strike >= RETIRE_STREAK) { finishGame('retire_dry'); return; }
-        state.afterOutcome = (state.graduated && state.stage === 'campus') ? 'jobSeek' : 'careerTurn';
+        state.afterOutcome = fallbackAfterOutcome();
         if (state.afterOutcome === 'jobSeek') state.jobSeeking = true;
         applyDeltas({ approval: -3, opinion: -2, assembly: -3, funds: -4, ethics: -1 },
           '[컷오프] ' + partyName() + ' 공천 심사 탈락... (' + nom + '% 벽 · 연속 ' + state.strike + '회)',
@@ -9465,6 +9971,7 @@
       if (kind === 'local') addSpec('s_local');
       if (kind === 'metro') addSpec('s_local');
       if (kind === 'assembly' || kind === 'reelect') addSpec('s_asm');
+      pushCareerMark('win', kind === 'assembly' || kind === 'reelect' ? '🪪' : (kind === 'metro' ? '🏙️' : '🏛️'), title, officeName(kind) + ' · 득표율 ' + share + '%', { party: state.party || null });
       /* v13 — 캠퍼스·대학원·무직 상태에서 기초의원에 당선되면 커리어 단계로 온전히 넘어간다 */
       if (state.stage !== 'career') {
         state.stage = 'career';
@@ -9492,7 +9999,7 @@
     fxVote(false, '낙선', '득표율 ' + share + '% · 예상 ' + p + '%');
     if (state.strike >= RETIRE_STREAK) { setTicker('[은퇴] ' + RETIRE_STREAK + '연속 낙선·불출마... ' + state.name + ', 정계 은퇴'); finishGame('retire_dry'); return; }
     if (state.losses >= 8) { setTicker('[은퇴] 통산 ' + state.losses + '패... ' + state.name + ', 정계 은퇴'); finishGame('retire_losses'); return; }
-    state.afterOutcome = (state.graduated && state.stage === 'campus') ? 'jobSeek' : 'careerTurn';
+    state.afterOutcome = fallbackAfterOutcome();
     if (state.afterOutcome === 'jobSeek') state.jobSeeking = true;
     applyDeltas({ approval: -6, opinion: -5, assembly: -3, funds: -8, ethics: -1 },
       '[낙선] ' + officeName(kind) + ' 낙선... (득표율 ' + share + '% · 통산 ' + state.losses + '패)',
@@ -9513,6 +10020,7 @@
       state.strike = 0;
       state.wins = (state.wins || 0) + 1;
       addSpec('s_leader');
+      pushCareerMark('win', '⚖️', partyName() + ' 당대표 당선', '경선 승리 · 성공 확률 ' + p + '%', { party: state.party || null });
       state.afterOutcome = 'careerTurn';
       const ok = applyDeltas({ approval: 3, opinion: 2, assembly: 5, funds: -4, ethics: 1 },
         '[당선] ' + state.name + ', ' + partyName() + ' 당대표 경선 승리! (' + p + '%)',
@@ -9537,6 +10045,7 @@
         state.rank = 2;
         state.wins = (state.wins || 0) + 1;
         addSpec('s_aide');
+        pushCareerMark('win', '💼', '국회 4급 보좌관 임용', partyName() + ' · 임용 심사 통과', { party: state.party || null });
         state.afterOutcome = 'careerTurn';
         const ok = applyDeltas({ approval: 2, opinion: 2, assembly: 6, funds: 4, ethics: 1 },
           '[임용] ' + state.name + ', 국회 4급 보좌관 임용! (' + a.prob + '%)', '여의도 실무를 시작합니다. 다음은 지방선거입니다.', { win: true });
@@ -9557,6 +10066,7 @@
         state.presYears = 0;
         state.strike = 0;
         state.wins = (state.wins || 0) + 1;
+        pushCareerMark('win', '🇰🇷', '대한민국 대통령 당선', partyName() + ' · 득표율 1위 · 임기 5년 단임', { party: state.party || null });
         state.afterOutcome = 'careerTurn';
         fxVote(true, '대통령 당선', '예상 ' + a.prob + '%의 벽을 넘었다');
         const ok = applyDeltas({ approval: 6, opinion: 5, assembly: 4, funds: -12, ethics: 2 },
@@ -9709,6 +10219,7 @@
     if (won) {
       state.council.pres = true;
       addSpec('s_council');
+      pushCareerMark('student', '👑', '총학생회장 당선', state.univName + ' 총학생회 — 캠퍼스의 지도자로', { party: null });
       d = focusDelta({ approval: 8, opinion: 4, assembly: 8, funds: -6, ethics: 4 });
       news = '[당선] ' + state.name + ', ' + state.univName + ' 총학생회장 당선! (예상 ' + pr.prob + '% → 득표 ' + share + '%)';
       summary = '총학생회장 경력은 정계 입문 확률을 크게 올려줍니다.';
@@ -10385,6 +10896,7 @@
       return (s.mil && s.mil.served % 2 === 1) ? 'military_guard' : 'military_march';
     }
     if (s.stage === 'grad') return 'grad_library';
+    if (s.stage === 'ngo') return s.scene === 'ngoExit' ? 'assembly_hall' : 'campus_megaphone';
     if (s.scene === 'election') return 'election_rally';
     if (s.scene === 'phys' || s.scene === 'enlist') return 'military_guard';
     if (s.scene === 'scout' || s.scene === 'partyJoin') return 'party_join';
@@ -10455,6 +10967,7 @@
     if (!s) return 1;
     if (s.stage === 'military') return 3;
     if (s.stage === 'grad') return 2;
+    if (s.stage === 'ngo') return 2;
     if (s.stage === 'campus') {
       if (s.council && s.council.pres) return 2;
       return s.grade >= 3 ? 2 : 1;
@@ -10886,6 +11399,7 @@
     if (state.stage === 'campus') return termLabel(state.grade, state.term);
     if (state.stage === 'military') return '복무 ' + ((state.mil && state.mil.served) || 0) + '분기';
     if (state.stage === 'grad') return '대학원 ' + (state.gradYears || 0) + '년';
+    if (state.stage === 'ngo') return '시민단체 ' + (state.ngoYears || 0) + '년';
     if (state.rank >= 7) return '임기 ' + (state.presYears || 0) + '년';
     return '분기 ' + (state.turn || 0);
   }
@@ -11159,6 +11673,7 @@
     }
     if (st.stage === 'military') return '군휴학 중';
     if (st.stage === 'grad') return '대학원 ' + ((st.gradYears || 0) + 1) + '년차';
+    if (st.stage === 'ngo') return '시민단체 ' + ((st.ngoLevel || 1) >= 3 ? '사무총장' : (st.ngoLevel || 1) === 2 ? '정책국장' : '활동가') + ' · ' + Math.max(1, st.ngoYears || 1) + '년차';
     if (st.rank === 5) return '국회의원 · ' + termName(st.terms || 1);
     return (CAREER[st.rank] || CAREER[0]).name;
   }
@@ -11167,6 +11682,7 @@
     if (st.stage === 'campus') return st.jobSeeking ? '무직 · 정치 지망생' : '대학생';
     if (st.stage === 'military') return '군 복무';
     if (st.stage === 'grad') return '대학원생';
+    if (st.stage === 'ngo') return '시민단체 활동가';
     if (st.rank === 5) return '국회의원 ' + termName(st.terms || 1);
     return (CAREER[st.rank] || CAREER[0]).name;
   }
@@ -11182,7 +11698,7 @@
   }
   function isGoodEnding(key) {
     return key === 'legend' || key === 'king_vip' || key === 'expert' ||
-      key === 'policy_giant' || key === 'region_boss';
+      key === 'policy_giant' || key === 'region_boss' || key === 'ngo_leader';
   }
 
   /* ---------- 슬롯 저장소 ---------- */
@@ -11990,6 +12506,285 @@
     fbReset();
   }
 
+  /* ===== 30_retro.js ===== */
+  /* =========================================================
+     v15 — 엔딩 「나의 정치 인생 회고 — 커리어 타임라인」
+     ① 대학 입학 & 학생 정치 → ② 정계 입문의 순간(정당 야구잠바) →
+     ③ 굵직한 정치 활동 → ④ 최종 결말. 0.45초 간격 순차 등장 + 다시 보기/전체 바로 보기.
+  ========================================================= */
+  const RETRO_STAGGER = 0.45;   /* 타임라인 카드 등장 간격(초) */
+  function retroPartyColor(pid) {
+    const p = (typeof partyOf === 'function') ? partyOf(pid) : null;
+    if (!p) return '#475569';
+    if (typeof refinePartyColor === 'function') return refinePartyColor(p.color);
+    return p.color || '#475569';
+  }
+  function retroFinalRankText(st) {
+    if (!st) return '';
+    if (st.stage === 'career') {
+      if (st.rank === 5) return '국회의원 · ' + termName(st.terms || 1);
+      return (CAREER[st.rank] || CAREER[0]).name;
+    }
+    if (st.stage === 'ngo') {
+      const lvl = (NGO_LEVELS[st.ngoLevel || 1] || NGO_LEVELS[1]);
+      return '시민단체 ' + lvl.name;
+    }
+    if (st.stage === 'grad') return '대학원 ' + Math.max(1, st.gradYears || 1) + '년차 · 연구 성과 ' + (st.gradExp || 0);
+    if (st.stage === 'campus') return st.graduated ? '졸업생' : (st.grade + '학년');
+    if (st.stage === 'military') return '군 복무 중';
+    return (CAREER[st.rank || 0] || CAREER[0]).name;
+  }
+  /* 커리어 마크가 없는 옛 저장도 뉴스·상태에서 되살려 타임라인을 만든다 */
+  function retroDeriveMarks(st) {
+    const marks = [];
+    marks.push({ kind: 'admit', ic: '🎓', t: (st.univName || '대학') + ' 입학', s: st.majorName || '', at: '' });
+    if (st.council && st.council.pres) marks.push({ kind: 'student', ic: '👑', t: '총학생회장 당선', s: (st.univName || '') + ' 총학생회' });
+    if (st.mil && st.mil.done && !st.mil.exempt) marks.push({ kind: 'student', ic: '🎖️', t: st.mil.kind === 'social' ? '사회복무요원 복무 만료' : '병장 만기전역', s: '' });
+    if (st.graduated) marks.push({ kind: 'student', ic: '🎓', t: (st.univName || '대학') + ' 졸업', s: st.majorName || '' });
+    const news = Array.isArray(st.news) ? st.news.slice().reverse() : [];
+    news.forEach(function (n) {
+      const h = String(n.head || '');
+      if (/^\[출발\]|^\[진학\]|^\[시민단체\]/.test(h)) marks.push({ kind: 'entry', ic: '🏛️', t: h.replace(/^\[[^\]]+\]\s*/, ''), s: String(n.body || '').slice(0, 70), at: n.at || '' });
+      else if (/^\[당선\]|^\[임용\]/.test(h)) marks.push({ kind: 'win', ic: '🪪', t: h.replace(/^\[[^\]]+\]\s*/, ''), s: String(n.body || '').slice(0, 70), at: n.at || '' });
+    });
+    if (!marks.some(function (m) { return m.kind === 'entry'; }) && (st.rank || 0) >= 1) {
+      marks.push({ kind: 'entry', ic: '🏛️', t: '정계 입문 — ' + (CAREER[st.rank] || {}).name, s: '', at: '' });
+    }
+    return marks;
+  }
+  function retroTopSpecs(st, n) {
+    const ids = Array.isArray(st.specs) ? st.specs.slice() : [];
+    const out = [];
+    ids.forEach(function (id) { if (SPECS[id]) out.push({ id: id, sp: SPECS[id] }); });
+    out.sort(function (a, b) { return (b.sp.t - a.sp.t); });
+    return out.slice(0, n || 3).map(function (x) { return x.sp.ic + ' ' + x.sp.n; });
+  }
+  function buildCareerRetro(endKey) {
+    if (!state) return null;
+    const st = state;
+    const key = endKey || st.endingKey || st.ending || 'give_up';
+    const ending = (typeof ENDINGS !== 'undefined' && ENDINGS[key]) || { title: '엔딩', desc: '' };
+    let marks = Array.isArray(st.careerMarks) && st.careerMarks.length ? st.careerMarks.slice() : retroDeriveMarks(st);
+    const admit = marks.filter(function (m) { return m.kind === 'admit'; })[0] ||
+      { kind: 'admit', ic: '🎓', t: (st.univName || '대학') + ' 입학', s: st.majorName || '', at: '' };
+
+    /* ① 대학 입학 & 학생 정치 */
+    const chip1 = [];
+    if (st.majorName) chip1.push(st.majorName);
+    if (st.region) chip1.push('📍 ' + regionLabel());
+    if (st.council && st.council.pres) chip1.push('👑 총학생회장');
+    if (st.mil && st.mil.done && !st.mil.exempt) chip1.push(st.mil.kind === 'social' ? '🟦 사회복무요원' : '🎖️ 병장 만기전역');
+    if (st.tracks) {
+      const tk = Math.max(st.tracks.society || 0, st.tracks.council || 0, st.tracks.press || 0);
+      if (tk > 0) chip1.push('🤝 연계 활동 ' + tk + '단계');
+    }
+    const studentSpecs = retroTopSpecs(st, 4).filter(function (t) { return /공익소송|입법 청원|국정감사|정책 토론회|시민 캠페인|시민사회|사무총장|박사/.test(t) === false; }).slice(0, 2);
+    studentSpecs.forEach(function (t) { chip1.push(t); });
+    const studentNotes = marks.filter(function (m) { return m.kind === 'student'; }).map(function (m) { return m.t; }).slice(0, 3);
+    const step1 = {
+      no: 1, kind: 'campus', ic: admit.ic || '🎓', at: admit.at || '출발',
+      title: '대학 입학 & 학생 정치', head: admit.t || ((st.univName || '대학') + ' 입학'), sub: admit.s || '',
+      notes: studentNotes, chips: chip1
+    };
+
+    /* ② 정계 입문의 순간 — 정당 야구잠바 / 무소속 정장 / 시민단체 조끼 */
+    const entryMarks = marks.filter(function (m) { return m.kind === 'entry'; });
+    let entry = entryMarks[0] || marks.filter(function (m) { return m.kind === 'win' || m.kind === 'career'; })[0] ||
+      { ic: '🏛️', t: '정계 입문', s: '', at: '', party: st.party || null };
+    const partyId = (st.party && st.party !== 'indep') ? st.party : (entry.party && entry.party !== 'indep' ? entry.party : null);
+    const party = partyId ? partyOf(partyId) : null;
+    const isNgo = st.stage === 'ngo' || key === 'ngo_leader' || /시민단체|시민사회/.test(String(entry.t || ''));
+    const jType = party ? 'jacket' : (isNgo ? 'vest' : 'suit');
+    const jacket = { type: jType, pid: party ? partyId : null, color: retroPartyColor(partyId), label: party ? party.name : (jType === 'vest' ? '시민단체' : '무소속') };
+    const chip2 = [];
+    if (party) chip2.push(party.icon + ' ' + party.name);
+    else if (jType === 'vest') chip2.push('📣 시민단체');
+    else chip2.push('⚪ 무소속');
+    if (entry.at) chip2.push(entry.at);
+    if (st.ngoYears > 0) chip2.push('시민단체 ' + st.ngoYears + '년차');
+    if ((st.gradYears || 0) > 0 && st.stage === 'grad') chip2.push('대학원 ' + st.gradYears + '년차');
+    const step2 = {
+      no: 2, kind: 'entry', ic: entry.ic || '🏛️', at: entry.at || '',
+      title: '정계 입문의 순간', head: entry.t || '정계 입문', sub: entry.s || '',
+      chips: chip2, jacket: jacket
+    };
+
+    /* ③ 굵직한 정치 활동 */
+    const actMarks = marks.filter(function (m) {
+      return m !== entry && m.kind !== 'admit' && m.kind !== 'student' && m.kind !== 'entry' && m.kind !== 'party';
+    }).slice(-4);
+    const chip3 = [];
+    if (st.stage === 'career') chip3.push('🏅 ' + retroFinalRankText(st));
+    if (st.policyBonus > 0) chip3.push('📜 정책 성과 +' + st.policyBonus + '%');
+    if ((st.wins || 0) > 0) chip3.push('🗳️ 통산 ' + st.wins + '승 ' + (st.losses || 0) + '패');
+    if (st.expertRecruit) chip3.push('🏛️ 인재영입 가산');
+    const step3 = {
+      no: 3, kind: 'career', ic: '⭐', at: actMarks.length ? (actMarks[actMarks.length - 1].at || '') : '',
+      title: '굵직한 정치 활동', head: actMarks.length ? actMarks[actMarks.length - 1].t : '스펙과 정책 성과를 쌓았습니다',
+      sub: actMarks.length ? (actMarks[actMarks.length - 1].s || '') : ((st.specs || []).length + '개 스펙 · 연구·정책 성과'),
+      notes: actMarks.map(function (m) { return (m.ic ? m.ic + ' ' : '') + m.t + (m.at ? ' · ' + m.at : ''); }),
+      chips: chip3
+    };
+    if (!actMarks.length && (st.specs || []).length) chip3.unshift((st.specs || []).length + '개 스펙');
+
+    /* ④ 최종 결말 */
+    const step4 = {
+      no: 4, kind: 'final', ic: '🏁', at: '만 ' + calcAge() + '세',
+      title: '최종 결말', head: ending.title || '엔딩',
+      sub: (ending.desc || '').slice(0, 120),
+      chips: [
+        '최종 직책: ' + retroFinalRankText(st),
+        '🎂 만 ' + calcAge() + '세',
+        '🪪 ' + partyName(),
+        '📚 스펙 ' + (st.specs || []).length + '개'
+      ]
+    };
+    return { key: key, endingTitle: ending.title || '엔딩', name: st.name || '', steps: [step1, step2, step3, step4] };
+  }
+
+  /* ---------- 정당 야구잠바 / 시민단체 조끼 / 무소속 정장 SVG ---------- */
+  function retroJacketHtml(j) {
+    j = j || {};
+    const type = j.type || 'suit';
+    const color = j.color || '#475569';
+    if (type === 'vest') {
+      return '<div class="retro-jacket rj-vest" aria-label="시민단체 조끼" style="--jk:#2F6B57">' +
+        '<svg viewBox="0 0 120 120" class="rj-svg" role="img" aria-hidden="true">' +
+          '<path class="jk-body" d="M36 34c8-5 16-7 24-7s16 2 24 7l6 62c-9 5-19 7-30 7s-21-2-30-7z" fill="#2F6B57"/>' +
+          '<path class="jk-inner" d="M48 31c4 6 8 9 12 9s8-3 12-9l-4-4H52z" fill="#E7EFEA"/>' +
+          '<path class="jk-zip" d="M60 36v60" stroke="#E7EFEA" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
+          '<rect class="jk-patch" x="40" y="54" width="16" height="18" rx="3" fill="#FAF8F3"/>' +
+          '<path class="jk-heart" d="M48 64c-4-2.4-6-4.4-6-6.6a3 3 0 0 1 6-1.6 3 3 0 0 1 6 1.6c0 2.2-2 4.2-6 6.6z" fill="#2F6B57"/>' +
+          '<path class="jk-stripe" d="M38 88h44" stroke="#E7EFEA" stroke-width="3" stroke-dasharray="4 4" fill="none"/>' +
+          '<circle class="jk-spark s1" cx="92" cy="30" r="3" fill="#f6e3a1"/>' +
+          '<circle class="jk-spark s2" cx="28" cy="48" r="2.2" fill="#f6e3a1"/>' +
+        '</svg>' +
+        '<span class="rj-badge">📣 시민단체 조끼</span>' +
+      '</div>';
+    }
+    if (type === 'suit') {
+      return '<div class="retro-jacket rj-suit" aria-label="무소속 개인 정장" style="--jk:#1D3557">' +
+        '<svg viewBox="0 0 120 120" class="rj-svg" role="img" aria-hidden="true">' +
+          '<path class="jk-sleeve l" d="M30 40 10 62l10 26 18-9z" fill="#1D3557"/>' +
+          '<path class="jk-sleeve r" d="M90 40l20 22-10 26-18-9z" fill="#1D3557"/>' +
+          '<path class="jk-torso" d="M38 36c8-5 16-7 22-7s14 2 22 7l8 58c-8 4-18 6-30 6s-22-2-30-6z" fill="#1D3557"/>' +
+          '<path class="jk-shirt" d="M48 32l12 22 12-22-6-3H54z" fill="#FAF8F3"/>' +
+          '<path class="jk-tie" d="M57 40h6l2 22-5 9-5-9z" fill="#B8924A"/>' +
+          '<path class="jk-lapel" d="M48 32l12 22-8 4-8-22zM72 32 60 54l8 4 8-22z" fill="#132238"/>' +
+          '<circle class="jk-spark s1" cx="94" cy="28" r="3" fill="#f6e3a1"/>' +
+          '<circle class="jk-spark s2" cx="26" cy="46" r="2.2" fill="#f6e3a1"/>' +
+        '</svg>' +
+        '<span class="rj-badge">⚪ 무소속 · 개인 정장</span>' +
+      '</div>';
+    }
+    const party = j.pid ? partyOf(j.pid) : null;
+    const short = party ? party.short : '무소속';
+    const initial = String(short || '').slice(0, 1);
+    return '<div class="retro-jacket rj-party" aria-label="' + (party ? party.name + ' 야구잠바' : '정당 야구잠바') + '" style="--jk:' + color + '">' +
+      '<svg viewBox="0 0 120 120" class="rj-svg" role="img" aria-hidden="true">' +
+        '<path class="jk-sleeve l" d="M30 40 10 62l10 26 18-9z" fill="var(--jk)"/>' +
+        '<path class="jk-sleeve r" d="M90 40l20 22-10 26-18-9z" fill="var(--jk)"/>' +
+        '<path class="jk-torso" d="M38 36c8-5 16-7 22-7s14 2 22 7l8 58c-8 4-18 6-30 6s-22-2-30-6z" fill="var(--jk)"/>' +
+        '<path class="jk-rib l" d="M20 79l16-8 2 7-16 8zM12 62l7-5 10 13-6 5z" fill="#FAF8F3" opacity="0.82"/>' +
+        '<path class="jk-rib r" d="M100 79l-16-8-2 7 16 8zM108 62l-7-5-10 13 6 5z" fill="#FAF8F3" opacity="0.82"/>' +
+        '<path class="jk-collar" d="M46 32c4 6 9 10 14 10s10-4 14-10" fill="none" stroke="#FAF8F3" stroke-width="3" stroke-linecap="round"/>' +
+        '<path class="jk-placket" d="M60 40v56" stroke="#FAF8F3" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.85"/>' +
+        '<circle class="jk-btn b1" cx="60" cy="52" r="2.1" fill="#f6e3a1"/>' +
+        '<circle class="jk-btn b2" cx="60" cy="65" r="2.1" fill="#f6e3a1"/>' +
+        '<circle class="jk-btn b3" cx="60" cy="78" r="2.1" fill="#f6e3a1"/>' +
+        '<rect class="jk-hem" x="32" y="92" width="56" height="7" rx="3.5" fill="#0E1622" opacity="0.35"/>' +
+        '<g class="jk-patch"><rect x="39" y="48" width="18" height="18" rx="4" fill="#FAF8F3"/>' +
+          '<text x="48" y="61.5" text-anchor="middle" font-size="11" font-weight="900" fill="' + color + '">' + initial + '</text></g>' +
+        '<g class="jk-patch2"><rect x="78" y="54" width="10" height="10" rx="2.4" fill="#FAF8F3" opacity="0.9"/></g>' +
+        '<path class="jk-shine" d="M22 46 46 24h12L26 54z" fill="#FFFFFF" opacity="0.28"/>' +
+        '<circle class="jk-spark s1" cx="96" cy="26" r="3.2" fill="#f6e3a1"/>' +
+        '<circle class="jk-spark s2" cx="22" cy="44" r="2.4" fill="#f6e3a1"/>' +
+        '<circle class="jk-spark s3" cx="84" cy="38" r="2" fill="#FFFFFF"/>' +
+      '</svg>' +
+      '<span class="rj-badge">' + (party ? party.icon + ' ' + party.name + ' 야구잠바' : '🧥 정당 야구잠바') + '</span>' +
+    '</div>';
+  }
+
+  function retroChipHtml(t) { return '<span class="retro-chip">' + t + '</span>'; }
+  function retroStepHtml(s, idx) {
+    const d = (idx * RETRO_STAGGER).toFixed(2);
+    const notes = (s.notes && s.notes.length)
+      ? '<div class="retro-notes">' + s.notes.map(function (n) { return '<div class="retro-note">' + n + '</div>'; }).join('') + '</div>'
+      : '';
+    const chips = (s.chips && s.chips.length)
+      ? '<div class="retro-chips">' + s.chips.filter(Boolean).map(retroChipHtml).join('') + '</div>'
+      : '';
+    const jk = s.jacket ? '<div class="retro-jk-slot" style="--jd:' + (idx * RETRO_STAGGER + 0.35).toFixed(2) + 's">' + retroJacketHtml(s.jacket) + '</div>' : '';
+    return '<div class="retro-item retro-' + s.kind + '" data-step="' + s.no + '" style="--i:' + idx + ';--d:' + d + 's">' +
+      '<div class="retro-node"><span class="retro-node-ic">' + (s.ic || '⭐') + '</span></div>' +
+      '<div class="retro-card">' +
+        '<div class="retro-card-top"><span class="retro-no">STEP ' + s.no + '</span>' +
+          '<span class="retro-step-title">' + s.title + '</span>' +
+          (s.at ? '<span class="retro-at">' + s.at + '</span>' : '') + '</div>' +
+        '<div class="retro-card-body">' +
+          '<div class="retro-body-main">' +
+            '<div class="retro-head">' + (s.head || '') + '</div>' +
+            (s.sub ? '<div class="retro-sub">' + s.sub + '</div>' : '') +
+            notes + chips +
+          '</div>' + jk +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+  function retroHtml(retro) {
+    const steps = (retro.steps || []).map(retroStepHtml).join('');
+    const total = ((retro.steps || []).length * RETRO_STAGGER + 0.8).toFixed(1);
+    return '<div class="retro-head-row">' +
+        '<div><span class="retro-kicker">CAREER RETROSPECTIVE</span>' +
+        '<h3 class="retro-title">나의 정치 인생 회고 — 커리어 타임라인</h3></div>' +
+        '<div class="retro-tools">' +
+          '<button type="button" class="retro-tool" id="btnRetroReplay">↻ 다시 보기</button>' +
+          '<button type="button" class="retro-tool" id="btnRetroAll">전체 바로 보기</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="retro-track" data-total="' + total + 's">' + steps + '</div>';
+  }
+  function bindRetroButtons(host) {
+    const replay = $('btnRetroReplay');
+    if (replay && !replay._retroBound) {
+      replay._retroBound = true;
+      replay.addEventListener('click', function () { replayCareerRetro(); });
+    }
+    const all = $('btnRetroAll');
+    if (all && !all._retroBound) {
+      all._retroBound = true;
+      all.addEventListener('click', function () {
+        const target = $('careerRetro') || host;
+        if (!target) return;
+        const on = target.classList.toggle('show-all');
+        all.textContent = on ? '순차 등장으로 보기' : '전체 바로 보기';
+      });
+    }
+  }
+  function replayCareerRetro() {
+    const host = $('careerRetro');
+    if (!host) return;
+    host.classList.remove('show-all');
+    const retro = window.__lastRetro;
+    if (retro) host.innerHTML = retroHtml(retro);
+    const all = $('btnRetroAll');
+    if (all) all.textContent = '전체 바로 보기';
+    bindRetroButtons(host);
+  }
+  function renderCareerRetro(endKey) {
+    const host = $('careerRetro');
+    const retro = buildCareerRetro(endKey);
+    if (!retro) { if (host) host.innerHTML = ''; return null; }
+    window.__lastRetro = retro;
+    if (!host) return retro;
+    host.classList.remove('show-all');
+    host.classList.add('retro-wrap');
+    host.setAttribute('data-ending', retro.key);
+    host.innerHTML = retroHtml(retro);
+    bindRetroButtons(host);
+    return retro;
+  }
+
   /* ===== 27_maintenance.js ===== */
   /* =========================================================
      6차 — 업데이트 점검 잠금 (maintenance.json)
@@ -12103,6 +12898,8 @@
     const s = state.scene;
     if (state.stage === 'career' && ['activity', 'military', 'enlist', 'graduate', 'gradExit'].indexOf(s) !== -1) { pickEvent(); return; }
     if (state.stage === 'grad' && ['activity', 'military', 'enlist', 'graduate', 'gradExit', 'election'].indexOf(s) !== -1) { pickEvent(); return; }
+    if (state.stage === 'ngo' && ['activity', 'military', 'enlist', 'graduate', 'gradExit', 'election', 'policy', 'partyJoin'].indexOf(s) !== -1) { state.scene = 'ngo'; return; }
+    if (state.stage === 'ngo' && s === 'event') { state.scene = 'ngo'; return; }
     if (state.stage === 'campus' && ['election', 'gradExit', 'partyJoin'].indexOf(s) !== -1) { state.scene = 'activity'; return; }
     if (s === 'policy' && (!state.evId || !findEvent(state.evId))) { state.scene = 'activity'; return; }
     if (s === 'event' && (!state.evId || !findEvent(state.evId))) { pickEvent(); return; }
@@ -12296,7 +13093,7 @@
   }
 
   /* ---------- 최근 업데이트 팝업 ---------- */
-  const UPDATE_SEEN_KEY = 'kps_update_seen_v4';
+  const UPDATE_SEEN_KEY = 'kps_update_seen_v5';
   function showUpdateModal() {
     const m = $('updateModal');
     if (!m) return;
@@ -12413,6 +13210,45 @@
     graduate: graduate,
     openJobSeek: openJobSeek,
     joinCivic: joinCivic,
+    /* ---- v15: 시민단체(NGO)·대학원 전문가 트랙 · 노력 60:확률 40 · 커리어 회고 ---- */
+    startNgo: startNgo,
+    advanceNgoTurn: advanceNgoTurn,
+    renderNgoScene: renderNgoScene,
+    renderNgoExitScene: renderNgoExitScene,
+    renderGradExitScene: renderGradExitScene,
+    NGO_LEVELS: function () { return NGO_LEVELS; },
+    NGO_ACTIVITIES: function () { return NGO_ACTIVITIES; },
+    ngoLevelOf: ngoLevelOf,
+    syncNgoLevel: syncNgoLevel,
+    addNgoExp: addNgoExp,
+    expertExitOpen: expertExitOpen,
+    expertEntryInfo: expertEntryInfo,
+    expertEntryProb: expertEntryProb,
+    runExpertEntry: runExpertEntry,
+    requestExpertEntry: requestExpertEntry,
+    enterAssemblyByPR: enterAssemblyByPR,
+    startGrad: startGrad,
+    advanceGradTurn: advanceGradTurn,
+    partyEntryInfo: partyEntryInfo,
+    aideInfo: aideInfo,
+    nominationInfo: nominationInfo,
+    electionInfo: electionInfo,
+    leaderInfo: leaderInfo,
+    presInfo: presInfo,
+    probInfoOf: probInfoOf,
+    probBreakText: probBreakText,
+    probBreakHtml: probBreakHtml,
+    CAREER_CAPS: function () { return CAREER_CAPS; },
+    LUCK_SHARE: function () { return LUCK_SHARE; },
+    EFFORT_SHARE: function () { return EFFORT_SHARE; },
+    PROB_MAX: function () { return PROB_MAX; },
+    expertRawScore: expertRawScore,
+    pushCareerMark: pushCareerMark,
+    careerQuarterLabel: careerQuarterLabel,
+    buildCareerRetro: function (endKey) { return buildCareerRetro(endKey); },
+    renderCareerRetro: function (endKey) { return renderCareerRetro(endKey); },
+    retroJacketHtml: function (opts) { return retroJacketHtml(opts); },
+    retroPartyColor: function (pid) { return retroPartyColor(pid); },
     attemptPartyEntry: attemptPartyEntry,
     renderGraduateScene: renderGraduateScene,
     rankLabel: rankLabel,
