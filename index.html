@@ -2565,7 +2565,7 @@
      v9 — 전환 컷신: 애니메이션 클립 + 챕터 전용 SVG 시퀀스
   ========================================================= */
   .chap-clip {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block;
     filter: saturate(1.06) contrast(1.03) brightness(0.9);
     animation: chapClipIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -2630,6 +2630,10 @@
   .chap-seq .sq-glitch.g3 { animation-delay: 0.7s; }
   .chap-seq .sq-streak { stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.6; animation: ohStreakSweep 4.6s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
   .chap-seq .sq-streak.s2 { animation-delay: 2.2s; opacity: 0.6; }
+  /* 넓은 화면에서도 모티프가 과하게 커지지 않게 축소 */
+  @media (min-width: 720px) {
+    .chap-seq .chap-seq-in { transform: scale(0.55); transform-origin: 50% 50%; }
+  }
   @keyframes ohPetFall {
     0% { opacity: 0; transform: translate(0, -12px) rotate(0deg); }
     16% { opacity: 0.95; }
