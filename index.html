@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko" data-wide>
 <head>
+<!-- Google Analytics 4 — 접속자 통계 (측정 ID G-QEE6DTXR91) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QEE6DTXR91"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QEE6DTXR91');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>여의도 서바이벌 v5: 대한민국 정치 시뮬레이터</title>
@@ -2878,6 +2886,26 @@
   .fb-actions { display: flex; gap: 7px; margin-top: 9px; }
   .fb-actions .btn-primary, .fb-actions .btn-secondary { flex: 1; font-size: 12.5px; padding: 10px 8px; }
   .fb-note { font-size: 10.5px; color: var(--text-sub); line-height: 1.55; margin: 8px 0 0; }
+  .fb-chat-link {
+    display: block; width: 100%; margin: 7px 0 0; padding: 6px 2px;
+    background: none; border: 0; cursor: pointer; font-family: inherit;
+    font-size: 11px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px;
+    color: var(--text-sub); opacity: 0.9;
+  }
+  .fb-chat-link:active { opacity: 0.6; }
+  .fb-actions .btn-primary[disabled] { opacity: 0.62; cursor: default; }
+
+  /* ---------- 픽션 고지 (첫 화면 · 엔딩 · 업데이트 안내) ---------- */
+  .fiction-notice {
+    margin: 0; padding: 2px 4px 0;
+    font-size: 10.5px; line-height: 1.6; font-weight: 600; letter-spacing: -0.01em;
+    text-align: center; color: rgba(255, 255, 255, 0.48);
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+  }
+  .fiction-notice-card {
+    margin: 4px 0 2px; color: var(--text-sub); opacity: 0.78;
+    font-size: 10.5px; letter-spacing: -0.01em; text-shadow: none;
+  }
 
   /* 연계 활동 선택지 · 성장 캐릭터 라벨 */
   .link-chip {
@@ -3456,7 +3484,7 @@
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v13 · 졸업식 전용 애니메이션 · 졸업 후 진로 모색(무직) 분기 · 당선·낙선 배너 하단 이동</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v14 · 엔딩 피드백 개발자 전송 · 앱 출시 의향 조사 · 픽션 고지</span>
   </div>
 
   <div class="container">
@@ -3495,6 +3523,7 @@
             <span class="ssb-arrow">›</span>
           </button>
         </div>
+        <p class="fiction-notice" id="startFictionNotice">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
       </div>
     </div>
 
@@ -3834,10 +3863,12 @@
         <textarea class="fb-text" id="fbText" rows="3" maxlength="400" placeholder="좋았던 점·아쉬웠던 점을 남겨 주세요 (선택)"></textarea>
         <div class="fb-actions">
           <button class="btn-primary" id="btnFbSave">피드백 저장</button>
-          <button class="btn-secondary" id="btnFbSend">팡팡에게 보내기</button>
+          <button class="btn-secondary" id="btnFbSend">개발자에게 보내기</button>
         </div>
-        <p class="fb-note" id="fbNote">저장된 피드백은 이 기기에 쌓이고, 보내기를 누르면 팡팡에게 그대로 전달됩니다.</p>
+        <button class="fb-chat-link" id="btnFbChat" type="button">채팅(팡팡)으로도 보내기</button>
+        <p class="fb-note" id="fbNote">보내기를 누르면 개발자에게 바로 전송되고, 저장만 하면 이 기기에 남습니다.</p>
       </div>
+      <p class="fiction-notice fiction-notice-card">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
       <div style="display:flex;gap:8px;">
         <button class="btn-primary" id="btnRestartFromEnd" style="flex:2;">다시 도전하기</button>
         <button class="btn-secondary" id="btnOpenDexFromEnd" style="flex:1;">도감</button>
@@ -3887,18 +3918,20 @@
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v13 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v14 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
     <p class="modal-text" style="margin-bottom:10px;">이번 업데이트에서 달라진 점을 정리했습니다.</p>
     <ul class="update-list">
-      <li><b>졸업식 전용 애니메이션</b> — 입학 컷신과 같은 영상이 나오던 문제를 고쳐, 학사모를 힘껏 던지는 졸업식 장면(학위증·꽃다발)이 대학 졸업·대학원 졸업 컷신에서 재생됩니다.</li>
-      <li><b>졸업 축하 반복 제거</b> — 졸업 후 정당 입당에 실패해도 축하 화면으로 되돌아가지 않습니다. 졸업 축하는 최초 1회만 나옵니다.</li>
-      <li><b>졸업 후 진로 모색(무직)</b> — 입당에 실패하면 신분이 「무직 · 정치 지망생」으로 바뀌고, 정당·국회 입문 재도전 / 시민단체(NGO) 활동 / 기초의원 도전 / 대학원 진학 / 일반 취업 중에서 고를 수 있습니다.</li>
-      <li><b>시민단체 합류 루트 추가</b> — 시민단체 정책위원으로 합류하면 「시민단체 활동」 스펙과 인맥·도덕성이 올라 다음 정계 입문 확률이 높아집니다.</li>
-      <li><b>당선·낙선 알림을 하단으로</b> — 결과 배너가 화면 가운데를 가리지 않고 하단 탭바 위에 컴팩트하게 뜹니다. 결과 클립과 카드를 가리지 않습니다.</li>
-      <li><b>안내 문구 정리</b> — 정계 은퇴 기준을 현재 규칙(연속 5회)에 맞춰 고치고, 졸업 화면의 옛 안내 문구를 자연스럽게 다듬었습니다.</li>
-      <li><b>클립 28종</b> — 졸업식 클립이 더해져 애니메이션 클립이 28종(720px HD)이 됐습니다. 저장·백업 기록은 그대로 이어집니다.</li>
+      <li><b>엔딩 피드백 전송</b> — 엔딩 화면에서 별점·출시 의향·의견을 남기고 「개발자에게 보내기」를 누르면 바로 전송됩니다. 저장만 하면 이 기기에 남습니다.</li>
+      <li><b>앱 출시 의향 조사</b> — 「앱으로 출시되면 플레이할 의향이 있나요?」에 예 / 고민 중 / 아니요로 답할 수 있습니다. 남겨 주신 의견은 다음 업데이트에 반영합니다.</li>
+      <li><b>접속 통계</b> — 게임 시작과 엔딩 도달만 익명 통계로 집계합니다. 이름·연락처 같은 개인정보는 보내지 않습니다.</li>
+      <li><b>픽션 고지</b> — 등장인물·정당·기관·사건이 모두 가상이라는 안내를 첫 화면과 엔딩 화면에 넣었습니다.</li>
+      <li><b>졸업식 전용 애니메이션</b> — 학사모를 던지는 졸업식 장면이 대학·대학원 졸업 컷신에서 재생됩니다.</li>
+      <li><b>졸업 후 진로 모색(무직)</b> — 입당에 실패하면 「무직 · 정치 지망생」으로 재도전 / 시민단체 / 기초의원 / 대학원 / 취업 중에서 고를 수 있습니다.</li>
+      <li><b>당선·낙선 알림을 하단으로</b> — 결과 배너가 화면 가운데를 가리지 않고 하단 탭바 위에 뜹니다.</li>
+      <li><b>클립 28종</b> — 애니메이션 클립이 28종(720px HD)입니다. 저장·백업 기록은 그대로 이어집니다.</li>
     </ul>
+    <p class="fiction-notice fiction-notice-card">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
     <button class="btn-primary" id="btnUpdateOk" style="margin-top:14px;">확인하고 시작하기</button>
   </div>
 </div>
@@ -6788,6 +6821,8 @@
       '<p class="outcome-desc">정책 성과 보정 +' + state.policyBonus + '% · 통산 선거 ' + state.losses + '패 · 연속 실패 ' + state.strike + '회</p>';
     /* 5차 — 엔딩 피드백 카드 초기화 */
     if (typeof fbRenderEnding === 'function') fbRenderEnding();
+    /* 14차 — GA4 game_ending { ending_id, ending_title, rank } */
+    if (typeof gaGameEnding === 'function') gaGameEnding(endKey, info.title, state.rank);
   }
 
   /* ===== 21_render.js ===== */
@@ -8246,6 +8281,8 @@
     const shuffled = QUIZ_POOL.slice().sort(function () { return Math.random() - 0.5; }).slice(0, QUIZ_COUNT);
     quizSession = { questions: shuffled, idx: 0, score: 0, logs: [], round: (pending.nsu || 0) + 1, admission: null };
     showScreen('quiz');
+    /* 14차 — GA4 game_start (대입 응시) */
+    if (typeof gaGameStart === 'function') gaGameStart(pending.nsu ? 'admission_retake' : 'admission');
     const sub = $('quizSub');
     if (sub) sub.textContent = pending.name + '님, 문항당 ' + QUIZ_POINT + '점 · ' + QUIZ_COUNT + '문항 = 100점. 본 대입 고사 이후, 대학이 선택되며 이에 맞게 게임 초기 능력치가 결정됩니다.';
     const round = $('quizRound');
@@ -8430,6 +8467,8 @@
   function startDirectMode(mode) {
     const name = pending.name || '홍길동';
     const gender = pending.gender || 'male';
+    /* 14차 — GA4 game_start (보잒관·대통령 직행 시작) */
+    if (typeof gaGameStart === 'function') gaGameStart(mode || 'direct');
     state = newState(mode, name, gender, pending.region, 0);
     state.graduated = true;
     state.grade = 4;
@@ -9716,6 +9755,40 @@
     if (sum) sum.innerHTML = '해금 <b>' + unlockedEndings.length + '</b> / 전체 <b>' + total + '</b> 엔딩 · 엔딩을 보면 자동으로 기록됩니다.';
     const fill = $('tabDexFill');
     if (fill) fill.style.width = Math.round((unlockedEndings.length / Math.max(1, total)) * 100) + '%';
+  }
+
+  /* ===== 24_analytics.js ===== */
+  /* =========================================================
+     14차 신규 — 접속자 통계(GA4) 이벤트 (24_analytics)
+     · 측정 ID G-QEE6DTXR91 — index.html <head>의 gtag.js 스니펫이 수집한다
+     · 게임 코드는 gtag가 없을 수도 있는 환경(미니앱 WebView 첫 로드·오프라인·
+       광고 차단 확장)에서도 멈추지 않아야 하므로 항상 typeof 검사 후에만 보낸다
+     · 보내는 이벤트
+       - game_start    { start_mode }            게임 시작 · 대입 응시
+       - game_ending   { ending_id, ending_title, rank }   엔딩 도달
+       - feedback_submit { app_intent }          엔딩 피드백 전송
+  ========================================================= */
+  const GA4_ID = 'G-QEE6DTXR91';
+
+  function gaEvent(name, params) {
+    try {
+      if (typeof gtag !== 'function') return false;
+      gtag('event', name, params || {});
+      return true;
+    } catch (e) { return false; }
+  }
+  function gaGameStart(mode) {
+    return gaEvent('game_start', { start_mode: mode || 'admission' });
+  }
+  function gaGameEnding(endingId, endingTitle, rank) {
+    return gaEvent('game_ending', {
+      ending_id: endingId || '',
+      ending_title: endingTitle || '',
+      rank: (typeof rank === 'number' ? rank : 0)
+    });
+  }
+  function gaFeedbackSubmit(appIntent) {
+    return gaEvent('feedback_submit', { app_intent: appIntent || 'unset' });
   }
 
   /* ===== 25_cinematic.js ===== */
@@ -11038,6 +11111,8 @@
 
   let saveSlots = [null, null, null];
   let historyList = [];
+  /* 14차 — 같은 밀리초에 끝난 서로 다른 판이 복원 때 하나로 합쳐지지 않게 고유 id를 붙인다 */
+  let historySeq = 0;
   let pendingAct = null;   /* 2단계 확인 상태 { key, t } — 브라우저 확인창 없이 인페이지에서 두 번 눌러 확인 */
 
   /* ---------- 공통 유틸 ---------- */
@@ -11226,6 +11301,7 @@
     if (!state) return null;
     const key = endKey || state.ending || 'give_up';
     const rec = {
+      id: 'h' + (++historySeq) + '-' + Date.now().toString(36),
       at: Date.now(),
       atText: nowStamp(),
       name: state.name || '무명',
@@ -11428,7 +11504,7 @@
       const all = [];
       const push = function (h) {
         if (!h || typeof h !== 'object' || !h.name) return;
-        const key = (h.at || 0) + '|' + h.name + '|' + (h.ending || '') + '|' + (h.age || 0);
+        const key = h.id ? ('id:' + h.id) : ((h.at || 0) + '|' + h.name + '|' + (h.ending || '') + '|' + (h.age || 0));
         if (seen[key]) return;
         seen[key] = 1;
         all.push(h);
@@ -11689,13 +11765,23 @@
      5차 신규 — 엔딩 피드백 (26_feedback)
      · 별점 1~5 + 출시 수요 조사 + 의견
      · localStorage 'kps_feedbacks_v1' 에 누적 (엔딩명 · 날짜 · 별점 · 의향 · 내용)
-     · 팡팡에게 바로 보내기(prompt: 링크) + 복사 가능한 텍스트 폴백
+     · 14차 — Google Forms 자동 전송(개발자 시트로 바로 쌓임) + GA4 feedback_submit
+       · entry.1304828453 앱 출시 의향 (예 / 고민 중 / 아니오)
+       · entry.88041148  플레이 피드백 및 개선 의견
+       · entry.2040048872 플레이 요약 (엔딩 | 직책 | 나이 | 정당)
+     · 보조: 채팅(팡팡)으로도 보내기(prompt: 링크) + 복사용 텍스트 유지
   ========================================================= */
   const KEY_FEEDBACK = 'kps_feedbacks_v1';
+  /* 구글 폼 — 이미 게시된 「여의도 서바이벌 엔딩 피드백」 응답 URL */
+  const FB_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSebIipk_JSqdCS_o9_ViH4IBTGL5Iu9Ikg4NLyHNpWOQPsEfw/formResponse';
+  const FB_ENTRY_INTENT = 'entry.1304828453';    /* 앱 출시 의향 */
+  const FB_ENTRY_TEXT = 'entry.88041148';        /* 플레이 피드백 및 개선 의견 */
+  const FB_ENTRY_SUMMARY = 'entry.2040048872';   /* 플레이 요약 (엔딩·직책·나이·정당) */
+  /* 선택지 라벨은 폼의 답 형식(예 / 고민 중 / 아니오)에 그대로 맞춘다 */
   const FB_INTENTS = [
-    { id: 'yes', label: '꼭 해보고 싶어요' },
-    { id: 'maybe', label: '관심 있어요' },
-    { id: 'idk', label: '잘 모르겠어요' }
+    { id: 'yes', label: '예, 출시되면 해볼래요', form: '예' },
+    { id: 'maybe', label: '고민 중이에요', form: '고민 중' },
+    { id: 'no', label: '아니요', form: '아니오' }
   ];
   let fbDraft = { rating: 0, intent: '', text: '' };
   let fbSent = false;
@@ -11714,6 +11800,19 @@
   function fbIntentText(id) {
     for (let i = 0; i < FB_INTENTS.length; i++) if (FB_INTENTS[i].id === id) return FB_INTENTS[i].label;
     return '미선택';
+  }
+  /* 폼에 넣는 값 — 예 / 고민 중 / 아니오 */
+  function fbIntentForm(id) {
+    for (let i = 0; i < FB_INTENTS.length; i++) if (FB_INTENTS[i].id === id) return FB_INTENTS[i].form;
+    return '미선택';
+  }
+  /* 플레이 요약 — 「엔딩 | 직책 | 나이세 | 정당」 */
+  function fbPlaySummary() {
+    const rk = state ? ((CAREER[state.rank] || CAREER[0]).name) : '';
+    const rankText = state && state.stage === 'career'
+      ? (state.rank === 5 ? '국회의원 ' + termName(state.terms || 1) : rk)
+      : (state ? rankLabel() : '');
+    return fbEndingName() + ' | ' + rankText + ' | ' + (state ? calcAge() : 20) + '세 | ' + (state ? partyName() : '무소속');
   }
   function fbStarSvg(on) {
     return '<svg viewBox="0 0 24 24" fill="' + (on ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 17l-5.3 2.8 1.1-5.9-4.3-4.1 5.9-.8z"/></svg>';
@@ -11749,7 +11848,9 @@
     const ta = $('fbText');
     if (ta) ta.value = '';
     const note = $('fbNote');
-    if (note) note.textContent = '저장된 피드백은 이 기기에 쌓이고, 보내기를 누르면 팡팡에게 그대로 전달됩니다.';
+    if (note) note.textContent = '보내기를 누르면 개발자에게 바로 전송되고, 저장만 하면 이 기기에 남습니다.';
+    const send = $('btnFbSend');
+    if (send) { send.disabled = false; send.textContent = '개발자에게 보내기'; }
     fbSent = false;
     fbRender();
   }
@@ -11762,6 +11863,8 @@
       rating: fbDraft.rating || 0,
       launchIntent: fbDraft.intent || 'unset',
       launchIntentText: fbIntentText(fbDraft.intent),
+      launchIntentForm: fbIntentForm(fbDraft.intent),
+      summary: fbPlaySummary(),
       text: text,
       name: state ? state.name : '',
       stage: state ? (state.stage + '/' + (state.stage === 'career' ? state.rank : state.grade)) : '',
@@ -11794,9 +11897,57 @@
       '· 의견: ' + (p.text || '(없음)') + '\n' +
       '· 기록: ' + p.at;
   }
+  /* ---- Google Forms 전송 ---- */
+  function fbFormPairs(p) {
+    return [
+      [FB_ENTRY_INTENT, p.launchIntentForm || '미선택'],
+      [FB_ENTRY_TEXT, p.text || '(의견 없음)'],
+      [FB_ENTRY_SUMMARY, p.summary || '']
+    ];
+  }
+  function fbFormBody(p) {
+    const pairs = fbFormPairs(p);
+    if (typeof URLSearchParams === 'function') {
+      const params = new URLSearchParams();
+      pairs.forEach(function (x) { params.append(x[0], x[1]); });
+      return params;
+    }
+    return pairs.map(function (x) {
+      return encodeURIComponent(x[0]) + '=' + encodeURIComponent(x[1]);
+    }).join('&');
+  }
+  /* fetch(비동기·no-cors) — 실패해도 게임은 그대로 진행하고 로컬 기록은 남긴다 */
+  function fbPostForm(p) {
+    try {
+      if (typeof fetch !== 'function') return false;
+      const body = fbFormBody(p);
+      fetch(FB_FORM_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body,
+        keepalive: true
+      }).catch(function () { /* 전송 실패는 조용히 넘어간다 */ });
+      return true;
+    } catch (e) { return false; }
+  }
+  /* 개발자에게 보내기 — 로컬 저장 → 구글 폼 POST → GA4 feedback_submit */
   function fbSend() {
     const p = fbSave();
     if (!p) return;
+    fbPostForm(p);
+    if (typeof gaFeedbackSubmit === 'function') gaFeedbackSubmit(p.launchIntent);
+    const note = $('fbNote');
+    if (note) note.textContent = '피드백이 개발자에게 전송되었습니다! 소중한 의견 감사합니다.';
+    const send = $('btnFbSend');
+    if (send) { send.disabled = true; send.textContent = '전송 완료'; }
+    fbSent = true;
+    return p;
+  }
+  /* 채팅(팡팡)으로도 보내기 — 기존 prompt: 링크 + 복사용 텍스트 */
+  function fbChat() {
+    const p = fbSave();
+    if (!p) return null;
     const msg = fbMessageText(p);
     const ta = $('fbText');
     if (ta) ta.value = msg;
@@ -11806,8 +11957,8 @@
       }
     } catch (e) { /* 앱 밖에서는 복사용 텍스트로 대체 */ }
     const note = $('fbNote');
-    if (note) note.textContent = '팡팡에게 보낼 내용을 준비했습니다. 앱에서 열리지 않으면 아래 내용을 복사해 채팅에 붙여 주세요.';
-    fbSent = true;
+    if (note) note.textContent = '팡팡에게 보낼 내용을 준비했습니다. 앱에서 열리지 않으면 위 내용을 복사해 채팅에 붙여 주세요.';
+    return p;
   }
   function fbRenderEnding() {
     fbReset();
@@ -11989,6 +12140,9 @@
     if (fbSaveBtn) fbSaveBtn.addEventListener('click', fbSave);
     const fbSendBtn = $('btnFbSend');
     if (fbSendBtn) fbSendBtn.addEventListener('click', fbSend);
+    const fbChatBtn = $('btnFbChat');
+    if (fbChatBtn) fbChatBtn.addEventListener('click', fbChat);
+    $('btnStartQuiz').addEventListener('click', function () { openCreate('admission'); });
     if (typeof fbRender === 'function') fbRender();
     document.querySelectorAll('.gender-btn').forEach(function (btn) {
       btn.addEventListener('click', function () { changeGender(btn.getAttribute('data-gender')); });
@@ -12375,8 +12529,23 @@
     feedbackDraft: function () { return fbDraft; },
     setFeedbackDraft: function (d) { fbDraft = Object.assign(fbDraft, d || {}); fbRender(); },
     feedbackMessage: fbMessageText,
+    sendFeedbackChat: fbChat,
+    feedbackSummary: fbPlaySummary,
+    feedbackFormPairs: fbFormPairs,
+    feedbackFormBody: fbFormBody,
+    postFeedbackForm: fbPostForm,
     KEY_FEEDBACK: KEY_FEEDBACK,
     FB_INTENTS: function () { return FB_INTENTS; },
+    FB_FORM_URL: FB_FORM_URL,
+    FB_ENTRY_INTENT: FB_ENTRY_INTENT,
+    FB_ENTRY_TEXT: FB_ENTRY_TEXT,
+    FB_ENTRY_SUMMARY: FB_ENTRY_SUMMARY,
+    /* ---- 14차: GA4 접속 통계 이벤트 ---- */
+    GA4_ID: GA4_ID,
+    gaEvent: gaEvent,
+    gaGameStart: gaGameStart,
+    gaGameEnding: gaGameEnding,
+    gaFeedbackSubmit: gaFeedbackSubmit,
     closeUpdateModal: closeUpdateModal,
     /* ---- 6차: 업데이트 점검 잠금 ---- */
     MAINT_DEFAULT: function () { return MAINT_DEFAULT; },
