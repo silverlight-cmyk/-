@@ -2986,13 +2986,16 @@
   .start-actions { display: flex; flex-direction: column; gap: 9px; margin-top: auto; padding-top: 6px; }
   .start-screen .hero-start {
     margin-top: 0; border-radius: 16px; padding: 17px 16px;
-    background: linear-gradient(135deg, #1d4ed8 0%, #4f46e5 52%, #7c3aed 100%);
-    box-shadow: 0 14px 34px rgba(29, 78, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-    animation: startPulse 3.6s ease-in-out infinite;
+    background: linear-gradient(135deg, #1D3557 0%, #16273F 55%, #132238 100%);
+    border: 1px solid rgba(184, 146, 74, 0.55);
+    box-shadow: 0 14px 34px rgba(9, 18, 30, 0.55), inset 0 1px 0 rgba(246, 227, 161, 0.22);
+    animation: startPulse 4.2s ease-in-out infinite;
+    color: #FBF8F1;
   }
+  .start-screen .hero-start small { color: rgba(246, 227, 161, 0.86); }
   @keyframes startPulse {
-    0%, 100% { box-shadow: 0 14px 34px rgba(29, 78, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
-    50% { box-shadow: 0 16px 42px rgba(79, 70, 229, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.26); }
+    0%, 100% { box-shadow: 0 14px 34px rgba(9, 18, 30, 0.55), inset 0 1px 0 rgba(246, 227, 161, 0.22); }
+    50% { box-shadow: 0 16px 44px rgba(29, 53, 87, 0.72), inset 0 1px 0 rgba(246, 227, 161, 0.34); }
   }
   .start-screen .start-save-btn {
     background: rgba(255, 255, 255, 0.09);
@@ -3009,6 +3012,292 @@
   @media (prefers-reduced-motion: reduce) {
     .hero-clip, .hero-glow, .hero-dust i, .start-screen .hero-start, .start-inner { animation: none !important; }
   }
+
+  /* =========================================================
+     v11 — 프리미엄 톤 (크림 · 딥네이비 · 골드)
+     크림 배경 + 오프화이트 카드 + 딥네이비 헤더 + 은은한 골드 포인트
+  ========================================================= */
+  :root {
+    --bg: #F3F0E8;
+    --surface: #FAF8F3;
+    --surface-2: #F4F1E8;
+    --text: #132238;
+    --text-sub: #5C6472;
+    --border: #E4DFD3;
+    --primary: #1D3557;
+    --primary-soft: rgba(29, 53, 87, 0.07);
+    --accent: #9F1239;
+    --accent-soft: rgba(159, 18, 57, 0.08);
+    --gold: #B8924A;
+    --gold-deep: #8C6C2F;
+    --gold-bg: linear-gradient(135deg, #F7F0DE 0%, #EADCB6 100%);
+    --green: #2F6B57;
+    --green-soft: rgba(47, 107, 87, 0.10);
+    --sky: #2C5A82;
+    --sky-soft: rgba(44, 90, 130, 0.09);
+    --shadow: 0 10px 28px rgba(19, 34, 56, 0.09);
+    --shadow-soft: 0 4px 14px rgba(19, 34, 56, 0.06);
+    --ticker-bg: #132238;
+    --ticker-text: #F3EFE3;
+    --party: #1D3557;
+    --party-soft: rgba(29, 53, 87, 0.08);
+    --party-accent: #132238;
+    --ink: #132238;
+    --ink-2: #1D3557;
+    --cream: #F3F0E8;
+    --cream-2: #FAF8F3;
+    --line-soft: rgba(19, 34, 56, 0.1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1220;
+      --surface: #141D2C;
+      --surface-2: #101825;
+      --text: #ECE7DA;
+      --text-sub: #9AA3B2;
+      --border: #26303F;
+      --primary: #C8B176;
+      --primary-soft: rgba(200, 177, 118, 0.12);
+      --accent: #E6A9B4;
+      --accent-soft: rgba(230, 169, 180, 0.12);
+      --gold: #C8B176;
+      --gold-deep: #E4D3A6;
+      --gold-bg: linear-gradient(135deg, rgba(200, 177, 118, 0.22) 0%, rgba(140, 108, 47, 0.28) 100%);
+      --green: #7FBFA4;
+      --green-soft: rgba(127, 191, 164, 0.14);
+      --sky: #8FB6D8;
+      --sky-soft: rgba(143, 182, 216, 0.14);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --ticker-bg: #070D16;
+      --ticker-text: #ECE7DA;
+      --party: #C8B176;
+      --party-soft: rgba(200, 177, 118, 0.12);
+      --party-accent: #E4D3A6;
+      --ink: #070D16;
+      --ink-2: #0F1A2B;
+      --cream: #0B1220;
+      --cream-2: #141D2C;
+      --line-soft: rgba(236, 231, 218, 0.12);
+    }
+  }
+  html, body { background: var(--bg); }
+  body {
+    background-image: radial-gradient(circle at 20% -10%, rgba(184, 146, 74, 0.10) 0%, rgba(243, 240, 232, 0) 46%),
+      radial-gradient(circle at 90% 4%, rgba(29, 53, 87, 0.07) 0%, rgba(243, 240, 232, 0) 52%);
+    background-attachment: fixed;
+  }
+  /* 상단 속보 바 — 딥네이비 + 골드 */
+  .ticker {
+    background: linear-gradient(90deg, #132238 0%, #1D3557 62%, #132238 100%);
+    color: var(--ticker-text);
+    border-bottom: 1px solid rgba(184, 146, 74, 0.34);
+    letter-spacing: -0.01em;
+  }
+  .ticker-badge {
+    background: linear-gradient(135deg, #C8A85C 0%, #B8924A 100%);
+    color: #1A1206; font-weight: 900; letter-spacing: 0.12em;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.28) inset;
+  }
+  /* 카드 — 오프화이트 + 소프트 보더 */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: var(--shadow-soft);
+  }
+  /* 타이틀 타이포 — 명조 계열 디스플레이 */
+  .title-main, .event-title, .tab-title, .profile-title, .chapter-title, .end-title,
+  .score-big, .cert-title, #endTitle {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    letter-spacing: -0.02em;
+  }
+  .tab-title { font-weight: 900; }
+  .tab-title .ti { color: var(--gold-deep); }
+  .tab-head .ti svg { color: var(--gold-deep); }
+  .mini-note, .tab-summary { color: var(--text-sub); }
+  /* 칩 · 알약 — 크림 바탕 + 골드 헤어라인 */
+  .pill, .top-actions .pill {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    box-shadow: none;
+  }
+  .pill-vip, .pill.pill-vip {
+    background: linear-gradient(135deg, #1D3557 0%, #132238 100%);
+    color: #F6E3A1; border: 1px solid rgba(184, 146, 74, 0.55);
+  }
+  .chance-chip { border: 1px solid rgba(19, 34, 56, 0.08); }
+  .link-chip {
+    color: #7A5E22; background: rgba(184, 146, 74, 0.14);
+    border: 1px solid rgba(184, 146, 74, 0.38);
+  }
+  /* 선택지 카드 */
+  .choice-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 8px rgba(19, 34, 56, 0.04);
+    color: var(--text);
+  }
+  .choice-btn:hover, .choice-btn:focus-visible {
+    border-color: var(--gold);
+    background: rgba(184, 146, 74, 0.06);
+  }
+  .choice-btn .choice-hint { color: var(--text-sub); }
+  /* 버튼 */
+  .btn-primary {
+    background: linear-gradient(135deg, #1D3557 0%, #132238 100%);
+    color: #FBF8F1;
+    box-shadow: 0 8px 20px rgba(19, 34, 56, 0.24);
+    border: 1px solid rgba(184, 146, 74, 0.4);
+  }
+  .btn-secondary, .btn-ghost {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+  }
+  /* 하단 탭 바 — 플로팅 글래스 알약 */
+  #bottomNav {
+    left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom));
+    max-width: 640px;
+    border: 1px solid rgba(228, 223, 211, 0.9);
+    border-top: 1px solid rgba(228, 223, 211, 0.9);
+    border-radius: 22px;
+    padding: 6px 6px;
+    background: rgba(250, 248, 243, 0.92);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: 0 12px 32px rgba(19, 34, 56, 0.16);
+  }
+  @media (prefers-color-scheme: dark) {
+    #bottomNav { background: rgba(20, 29, 44, 0.94); border-color: rgba(38, 48, 63, 0.95); }
+  }
+  .nav-btn { border-radius: 16px; color: var(--text-sub); }
+  .nav-btn.active {
+    color: #F6E3A1;
+    background: linear-gradient(135deg, #1D3557 0%, #132238 100%);
+    box-shadow: 0 6px 14px rgba(19, 34, 56, 0.28);
+  }
+  .nav-btn.active::before { display: none; }
+  .nav-btn.active .nv-tx { font-weight: 900; }
+  #screenPlay { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  /* 홈 헤더 — 네이비 밴드 */
+  .hero-head {
+    background: linear-gradient(135deg, rgba(29, 53, 87, 0.06) 0%, rgba(184, 146, 74, 0.06) 100%);
+    border: 1px solid var(--border);
+  }
+  /* 결과 · 브리핑 카드 헤더 밴드 */
+  .outcome-box { border-left: 3px solid var(--gold); background: var(--surface-2); }
+  /* 세그먼트(미션/도감) */
+  .seg-bar {
+    display: flex; gap: 6px; padding: 5px; border-radius: 16px;
+    background: var(--surface-2); border: 1px solid var(--border);
+  }
+  .seg-btn {
+    flex: 1 1 0; font-family: inherit; font-size: 13px; font-weight: 900;
+    padding: 9px 10px; border-radius: 12px; cursor: pointer;
+    border: 1px solid transparent; background: transparent; color: var(--text-sub);
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .seg-btn.active {
+    color: #F6E3A1; background: linear-gradient(135deg, #1D3557 0%, #132238 100%);
+    border-color: rgba(184, 146, 74, 0.5);
+    box-shadow: 0 6px 16px rgba(19, 34, 56, 0.22);
+  }
+
+  /* =========================================================
+     v11 — 여론·뉴스 탭 (지도 · 추이 · 뉴스)
+  ========================================================= */
+  .kr-map-wrap { padding: 4px 0 2px; }
+  .kr-map { width: 100%; height: auto; display: block; max-height: 460px; }
+  .kr-region { cursor: pointer; transition: filter 0.15s ease, transform 0.15s ease; outline: none; }
+  .kr-region:hover { filter: brightness(1.08) saturate(1.06); }
+  .kr-region.is-pick { stroke: var(--gold); stroke-width: 1.6; filter: brightness(1.1); }
+  .kr-region.is-home { stroke: #B8924A; stroke-width: 1.2; stroke-dasharray: 2 1.4; }
+  .kr-sea {
+    font: 700 3.4px 'Pretendard', sans-serif; fill: rgba(19, 34, 56, 0.3); letter-spacing: 0.4px;
+  }
+  .kr-detail {
+    margin-top: 6px; padding: 13px 14px; border-radius: 16px;
+    background: linear-gradient(160deg, #16273F 0%, #132238 100%);
+    color: #F3EFE3; border: 1px solid rgba(184, 146, 74, 0.36);
+  }
+  .kr-detail-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .kr-detail-head b { font-family: 'Hahmlet', serif; font-size: 16px; color: #FBF8F1; letter-spacing: -0.01em; }
+  .kr-chip {
+    font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    color: #F6E3A1; border: 1px solid rgba(246, 227, 161, 0.42); background: rgba(246, 227, 161, 0.1);
+  }
+  .kr-bar { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); margin: 10px 0 8px; overflow: hidden; }
+  .kr-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #B8924A 0%, #F6E3A1 100%); transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .kr-detail-num { display: flex; align-items: baseline; gap: 8px; }
+  .kr-detail-num b { font-family: 'Bodoni Moda', 'Hahmlet', serif; font-size: 26px; color: #F6E3A1; letter-spacing: -0.02em; }
+  .kr-detail-num span { font-size: 11px; color: rgba(243, 239, 227, 0.72); font-weight: 700; }
+  .kr-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.6; color: rgba(243, 239, 227, 0.82); }
+  .kr-legend { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+  .kr-legend-bar {
+    flex: 1 1 auto; height: 6px; border-radius: 999px;
+    background: linear-gradient(90deg, #EDE7D8 0%, #DDCEA9 22%, #C6A76A 40%, #7C6A45 58%, #2C4166 76%, #132238 100%);
+    border: 1px solid var(--border);
+  }
+  .kr-legend-lb { font-size: 10px; font-weight: 800; color: var(--text-sub); }
+  .trend-legend { display: flex; gap: 12px; margin: 2px 0 4px; }
+  .trend-legend .tl { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: var(--text-sub); }
+  .trend-legend .tl::before { content: ''; width: 14px; height: 3px; border-radius: 999px; display: inline-block; }
+  .trend-legend .tl.ap::before { background: #1D3557; }
+  .trend-legend .tl.op::before { background: #B8924A; }
+  @media (prefers-color-scheme: dark) {
+    .trend-legend .tl.ap::before { background: #8FB6D8; }
+    .trend-legend .tl.op::before { background: #C8B176; }
+  }
+  .trend-box { margin-top: 4px; }
+  .trend-chart { width: 100%; height: auto; display: block; }
+  .tr-grid { stroke: rgba(19, 34, 56, 0.1); stroke-width: 0.7; stroke-dasharray: 2 3; }
+  .tr-y, .tr-x { font: 700 7px 'JetBrains Mono', monospace; fill: rgba(19, 34, 56, 0.42); }
+  .tr-x.end { text-anchor: end; }
+  .tr-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .tr-line.ap { stroke: #1D3557; }
+  .tr-line.op { stroke: #B8924A; }
+  .tr-dot.ap { fill: #1D3557; stroke: #FAF8F3; stroke-width: 1.4; }
+  .tr-dot.op { fill: #B8924A; stroke: #FAF8F3; stroke-width: 1.4; }
+  @media (prefers-color-scheme: dark) {
+    .tr-grid { stroke: rgba(236, 231, 218, 0.14); }
+    .tr-y, .tr-x { fill: rgba(236, 231, 218, 0.5); }
+    .tr-line.ap { stroke: #8FB6D8; }
+    .tr-line.op { stroke: #C8B176; }
+    .tr-dot.ap { fill: #8FB6D8; stroke: #141D2C; }
+    .tr-dot.op { fill: #C8B176; stroke: #141D2C; }
+  }
+  .trend-empty {
+    font-size: 12px; color: var(--text-sub); line-height: 1.6;
+    padding: 16px 14px; border-radius: 14px; background: var(--surface-2);
+    border: 1px dashed var(--border); text-align: center;
+  }
+  .news-feed { display: flex; flex-direction: column; gap: 10px; }
+  .news-card {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+  .news-card.is-new { border-color: rgba(184, 146, 74, 0.55); box-shadow: 0 8px 22px rgba(184, 146, 74, 0.16); }
+  .news-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 12px; background: linear-gradient(135deg, #16273F 0%, #132238 100%);
+  }
+  .news-tag {
+    font: 900 9.5px/1 'Inter', 'Pretendard', sans-serif; letter-spacing: 0.16em;
+    color: #F6E3A1; text-transform: uppercase;
+  }
+  .news-card.lose .news-top { background: linear-gradient(135deg, #3A1620 0%, #24101A 100%); }
+  .news-card.lose .news-tag { color: #E6A9B4; }
+  .news-card.pending .news-top { background: linear-gradient(135deg, #2A2E38 0%, #1C2028 100%); }
+  .news-card.pending .news-tag { color: #D6D2C6; }
+  .news-at { font: 700 9.5px/1 'JetBrains Mono', monospace; color: rgba(243, 239, 227, 0.66); }
+  .news-head {
+    margin: 0; padding: 11px 12px 4px; font-size: 13.5px; line-height: 1.45;
+    font-weight: 800; color: var(--text); letter-spacing: -0.01em;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+  }
+  .news-body { margin: 0; padding: 0 12px 12px; font-size: 11.8px; line-height: 1.62; color: var(--text-sub); }
 
 </style>
 </head>
@@ -3315,8 +3604,46 @@
         </div>
       </div>
 
-      <!-- 🎯 미션 탭 — 16종 진행바 + 달성/미달성 목록 -->
-      <div class="tab-view hidden" id="tabMissions">
+      <!-- 🗺️ 여론·뉴스 탭 — 지지 지도 · 추이 그래프 · 뉴스 피드 -->
+      <div class="tab-view hidden" id="tabOpinion">
+        <div class="card map-card">
+          <div class="top-actions tab-head">
+            <h3 class="tab-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 6.6 9 10.4l3.4-3.2 3.2 3.2 4.2-4"/><path d="M4.2 19.4h15.6"/></svg></span>대한민국 지지 지도</h3>
+            <span class="tab-count" id="opinionMapNote">전국 평균 0%</span>
+          </div>
+          <p class="tab-summary">지역을 탭하면 그 지역의 예상 지지율과 유권자 성향을 볼 수 있습니다. 색이 짙을수록 지지세가 강합니다.</p>
+          <div class="kr-map-wrap" id="krMapWrap"></div>
+          <div class="kr-detail" id="krDetail"></div>
+          <div class="kr-legend"><span class="kr-legend-bar"></span><span class="kr-legend-lb">낮음</span><span class="kr-legend-lb end">높음</span></div>
+        </div>
+
+        <div class="card trend-card">
+          <div class="top-actions tab-head">
+            <h3 class="tab-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17.4 9.4 12l3.4 3.4L20 8.4"/><path d="M15.4 8.4H20v4.6"/></svg></span>지지율 · 여론 추이</h3>
+            <span class="tab-count" id="opinionTrendNote">기록 없음</span>
+          </div>
+          <div class="trend-legend"><span class="tl ap">지지율</span><span class="tl op">여론</span></div>
+          <div class="trend-box" id="trendChartBox"></div>
+        </div>
+
+        <div class="card news-card-wrap">
+          <div class="top-actions tab-head">
+            <h3 class="tab-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="5.4" width="12.6" height="13.2" rx="2"/><path d="M15.8 9.2h3a1.6 1.6 0 0 1 1.6 1.6v5.9a1.9 1.9 0 0 1-1.9 1.9"/><path d="M6.2 9h6.6M6.2 12.2h6.6M6.2 15.4h4"/></svg></span>나와 관련된 뉴스</h3>
+            <span class="tab-count" id="opinionNewsNote">0건</span>
+          </div>
+          <div class="news-feed" id="newsFeed"></div>
+        </div>
+      </div>
+
+      <!-- 🏆 업적·도감 탭 — 미션 / 엔딩 도감 세그먼트 -->
+      <div class="tab-view hidden" id="tabBook">
+        <div class="seg-bar" role="tablist" aria-label="업적과 도감">
+          <button class="seg-btn active" id="btnSegMissions" role="tab" aria-selected="true">미션</button>
+          <button class="seg-btn" id="btnSegDex" role="tab" aria-selected="false">도감</button>
+        </div>
+
+        <!-- 🎯 미션 — 16종 진행바 + 달성/미달성 목록 -->
+        <div id="tabMissions">
         <div class="card">
           <div class="top-actions tab-head">
             <h3 class="tab-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4"/></svg></span>미션 해금</h3>
@@ -3328,8 +3655,8 @@
         </div>
       </div>
 
-      <!-- 🏆 도감 탭 — 플레이 중에도 보는 엔딩 도감 -->
-      <div class="tab-view hidden" id="tabDex">
+        <!-- 🏆 엔딩 도감 -->
+        <div class="hidden" id="tabDex">
         <div class="card">
           <div class="top-actions tab-head">
             <h3 class="tab-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.4h8v3.4a4 4 0 0 1-8 0z"/><path d="M8 5.6H5.4v1.6A3 3 0 0 0 8.4 10M16 5.6h2.6v1.6a3 3 0 0 1-3 2.8"/><path d="M12 11.8V16M9 19.6h6"/></svg></span>엔딩 도감</h3>
@@ -3338,6 +3665,7 @@
           <p class="tab-summary" id="tabDexSummary"></p>
           <div class="tab-progress"><div class="tab-progress-fill" id="tabDexFill"></div></div>
           <div class="ending-list" id="tabDexList"></div>
+        </div>
         </div>
       </div>
     </div>
@@ -3379,11 +3707,11 @@
   <button class="nav-btn" id="btnTabSpecs" role="tab" aria-selected="false" aria-controls="tabSpecs" data-tab="specs">
     <span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4.6"/><path d="M8.6 13.2 7 20l5-2.4L17 20l-1.6-6.8"/></svg></span><span class="nv-tx">스펙</span>
   </button>
-  <button class="nav-btn" id="btnTabMissions" role="tab" aria-selected="false" aria-controls="tabMissions" data-tab="missions">
-    <span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.4"/><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4"/></svg></span><span class="nv-tx">미션</span>
+  <button class="nav-btn" id="btnTabOpinion" role="tab" aria-selected="false" aria-controls="tabOpinion" data-tab="opinion">
+    <span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 6.6 9 10.4l3.4-3.2 3.2 3.2 4.2-4"/><path d="M4.2 19.4h15.6"/><path d="M4.2 15.8c2.2-1.6 3.8-1.6 6 0s3.8 1.6 6 0"/></svg></span><span class="nv-tx">여론·뉴스</span>
   </button>
-  <button class="nav-btn" id="btnTabDex" role="tab" aria-selected="false" aria-controls="tabDex" data-tab="dex">
-    <span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.4h8v3.4a4 4 0 0 1-8 0z"/><path d="M8 5.6H5.4v1.6A3 3 0 0 0 8.4 10M16 5.6h2.6v1.6a3 3 0 0 1-3 2.8"/><path d="M12 11.8V16M9 19.6h6"/></svg></span><span class="nv-tx">도감</span>
+  <button class="nav-btn" id="btnTabBook" role="tab" aria-selected="false" aria-controls="tabBook" data-tab="book">
+    <span class="nv-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.4h8v3.4a4 4 0 0 1-8 0z"/><path d="M8 5.6H5.4v1.6A3 3 0 0 0 8.4 10M16 5.6h2.6v1.6a3 3 0 0 1-3 2.8"/><path d="M12 11.8V16M9 19.6h6"/></svg></span><span class="nv-tx">업적·도감</span>
   </button>
 </nav>
 
@@ -5746,23 +6074,44 @@
     const n = parseInt(m[1], 16);
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
   }
+  /* 색 정제 — 네이비(#1D3557) 쪽으로 45% 섞고 채도를 낮춘다 */
+  function mixHex(a, b, t) {
+    const pa = /^#?([0-9a-fA-F]{6})$/.exec(String(a || '').trim());
+    const pb = /^#?([0-9a-fA-F]{6})$/.exec(String(b || '').trim());
+    if (!pa || !pb) return a;
+    const na = parseInt(pa[1], 16), nb = parseInt(pb[1], 16);
+    const mix = function (sh) {
+      const x = (na >> sh) & 255, y = (nb >> sh) & 255;
+      return Math.round(x + (y - x) * t);
+    };
+    return '#' + [16, 8, 0].map(function (sh) { return mix(sh).toString(16).padStart(2, '0'); }).join('');
+  }
+  function shadeHex(a, t) {
+    return t < 0 ? mixHex(a, '#0A1016', -t) : mixHex(a, '#FFFFFF', t);
+  }
+  function refinePartyColor(hex) {
+    const muted = mixHex(hex, '#5C6472', 0.34);   /* 채도 낮추기 */
+    return mixHex(muted, '#1D3557', 0.4);          /* 네이비에 스며들게 */
+  }
   function applyPartyTheme(pid, flash) {
     const root = document.documentElement;
     const p = partyOf(pid);
     if (p) {
-      root.style.setProperty('--party', p.color);
-      root.style.setProperty('--party-soft', p.colorSoft);
-      root.style.setProperty('--party-accent', p.accent);
-      root.style.setProperty('--party-glow', hexToRgba(p.color, 0.16));
-      root.style.setProperty('--party-tint', hexToRgba(p.color, 0.08));
-      root.style.setProperty('--party-line', hexToRgba(p.color, 0.42));
-      root.style.setProperty('--primary', p.color);
-      root.style.setProperty('--primary-soft', p.colorSoft);
-      root.style.setProperty('--accent', p.accent);
-      root.style.setProperty('--ticker-bg', p.ticker);
+      /* v11 — 정당 원색을 네이비·골드 톤에 맞춰 정제한다 (과한 원색 금지) */
+      const ref = refinePartyColor(p.color);
+      root.style.setProperty('--party', ref);
+      root.style.setProperty('--party-soft', hexToRgba(ref, 0.1));
+      root.style.setProperty('--party-accent', shadeHex(ref, -0.22));
+      root.style.setProperty('--party-glow', hexToRgba(ref, 0.14));
+      root.style.setProperty('--party-tint', hexToRgba(ref, 0.07));
+      root.style.setProperty('--party-line', hexToRgba(ref, 0.4));
+      root.style.setProperty('--primary', 'var(--ink-2)');
+      root.style.setProperty('--primary-soft', hexToRgba(ref, 0.08));
+      root.style.setProperty('--accent', ref);
+      root.style.setProperty('--ticker-bg', '#132238');
       if (flash) {
-        fxFlash(p.color);
-        fxBadge(p.icon + ' ' + p.name + ' 입당 — 테마 변신!', 'gain');
+        fxFlash(ref);
+        fxBadge(p.name + ' 입당 — 당 색이 테마에 스며듭니다', 'gain');
       }
     } else {
       ['--party', '--party-soft', '--party-accent', '--party-glow', '--party-tint', '--party-line',
@@ -5928,6 +6277,7 @@
       stage: 'campus', grade: 1, term: 0, q: 0, leave: false, graduated: false,
       mil: { active: false, served: 0, done: false, deferred: false, delayUsed: false, delayCount: 0, delayMonths: 0, kind: null, unit: null, exam: null, exempt: false, retest: false, rot: 0 }, 
       tracks: { society: 0, council: 0, press: 0 }, electBoost: 0,
+      news: [], hist: [],
       council: { tried: false, pres: false, pledgeId: null, stratId: null },
       items: [], univApplied: false,
       scout: false, scoutParty: null, scoutOffer: null,
@@ -5954,6 +6304,9 @@
     if (typeof s.policies !== 'number') s.policies = 0;
     if (!Array.isArray(s.specs)) s.specs = [];
     if (!Array.isArray(s.specEvents)) s.specEvents = [];
+    /* v11 — 여론·뉴스 탭 기록 */
+    if (!Array.isArray(s.news)) s.news = [];
+    if (!Array.isArray(s.hist)) s.hist = [];
     if (!s.stats) s.stats = baseStats();
     ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
       if (typeof s.stats[k] !== 'number') s.stats[k] = 0;
@@ -6209,6 +6562,9 @@
       if (pos > neg) winFlag = true;
       else if (neg > pos) winFlag = false;
     }
+    /* v11 — 뉴스 피드 · 지지율 추이 기록 */
+    if (typeof pushNews === 'function') pushNews(news, sum, winFlag);
+    if (typeof pushStatHistory === 'function') pushStatHistory();
     state.lastOutcome = { news: news, summary: sum, deltas: dd, specEvents: state.specEvents.slice(), win: winFlag, kind: opt.kind || null };
     state.scene = 'outcome';
     state.specEvents = [];
@@ -9919,6 +10275,288 @@
   function pixStop() { /* 캔버스 루프가 없어 정지할 것이 없다 */ }
   function pixInitAll() { /* 모션은 CSS가 맡는다 — 초기화할 루프 없음 */ }
 
+  /* ===== 29_opinion.js ===== */
+  /* =========================================================
+     v11 — 여론·뉴스 탭
+     · 대한민국 17개 시·도 히트맵 (GeoJSON → SVG path, 실측 좌표)
+     · 지지율·여론 추이 SVG 차트 (state.hist)
+     · 나와 관련된 뉴스 피드 (state.news)
+  ========================================================= */
+  const KOREA_MAP = [{ k: 'jeju', code: '39', n: '제주', d: 'M34.4,98.8 34.7,99.0 35.1,98.9 35.2,99.2 35.6,99.6 35.8,99.5 36.3,99.6 36.5,100.1 36.4,100.3 36.5,100.6 36.9,100.6 36.9,100.8 36.7,101.0 36.4,101.9 36.4,102.2 36.1,102.3 35.9,102.6 35.8,103.0 35.4,103.4 35.5,103.5 35.3,103.8 34.8,104.0 34.4,103.9 33.8,104.4 33.6,104.4 33.0,104.6 32.5,104.6 32.2,104.7 31.8,105.2 31.5,105.3 31.3,105.1 30.7,105.2 30.3,105.2 30.1,105.4 29.8,105.4 29.5,105.5 29.2,105.2 28.9,105.3 28.6,105.1 28.1,105.3 27.1,105.2 26.7,105.5 26.7,105.8 26.3,106.1 26.0,105.7 25.7,105.3 25.2,105.1 24.9,104.8 24.5,104.2 24.6,104.0 24.6,103.5 24.7,103.1 25.0,102.7 25.4,102.5 25.5,102.2 25.8,102.1 26.1,101.7 26.1,101.4 26.9,101.0 26.9,100.8 27.3,100.7 28.1,100.3 28.3,100.4 29.6,99.9 29.8,99.7 30.2,99.8 30.6,99.5 30.7,99.7 31.2,99.6 31.5,99.4 32.0,99.3 32.2,99.0 32.4,99.1 33.4,99.0 33.5,98.9 34.0,98.9 34.4,98.8Z' },
+    { k: 'gyeongnam', code: '38', n: '경남', d: 'M59.6,58.8 59.8,58.9 60.6,58.5 60.8,58.2 61.4,58.3 61.7,58.2 61.8,57.5 62.1,57.4 62.3,58.0 62.2,58.5 62.6,58.7 63.0,59.3 63.3,59.4 64.2,59.0 64.7,59.1 64.9,59.4 65.2,59.4 65.8,59.6 66.2,59.7 66.4,59.2 66.9,59.0 67.3,59.1 67.6,58.6 68.2,58.2 68.6,58.3 69.3,58.8 69.6,58.6 69.9,58.7 70.0,59.0 69.9,59.3 69.5,59.6 69.1,59.8 69.5,60.4 69.9,60.5 71.3,61.0 71.3,61.3 71.8,61.9 72.1,62.2 72.4,62.3 72.7,62.1 73.1,62.7 72.8,63.1 72.6,63.7 72.3,63.9 71.9,63.6 71.6,64.0 71.4,64.7 71.0,64.8 70.7,65.1 70.5,64.9 70.4,65.3 69.8,65.4 69.5,66.1 68.4,66.5 67.7,66.6 67.5,66.8 67.7,67.2 67.5,67.5 67.1,67.6 66.3,67.6 66.4,68.0 66.9,68.2 67.1,68.6 66.8,68.8 66.4,69.0 66.1,68.7 65.4,68.9 64.9,68.7 64.6,67.8 64.2,68.2 63.8,67.8 63.5,67.9 63.1,67.4 63.0,66.6 62.7,67.1 63.3,68.1 63.3,68.7 63.6,69.0 63.8,69.4 63.3,69.7 62.9,69.7 62.6,69.4 62.6,69.1 62.2,68.5 61.9,68.8 61.5,68.6 61.1,68.8 61.0,69.3 60.7,69.3 60.5,69.7 60.2,69.5 59.8,69.8 59.9,70.0 60.8,69.7 60.8,69.4 61.4,69.5 61.2,69.9 61.7,70.5 61.3,70.9 61.1,71.0 60.7,70.9 60.7,71.5 60.6,71.6 60.6,72.1 60.4,72.8 60.6,73.1 60.9,72.4 61.2,72.9 61.0,73.1 60.9,73.7 60.4,74.0 60.7,74.1 60.7,74.6 60.6,75.0 60.5,75.3 60.2,75.4 59.9,74.8 59.7,74.7 59.7,74.3 59.1,74.1 59.4,73.9 59.7,74.1 59.7,73.6 60.0,73.4 59.7,73.1 59.5,73.3 58.8,73.0 58.5,72.6 58.6,72.5 59.4,72.5 59.2,72.0 59.0,71.8 58.5,72.0 58.5,72.5 58.2,72.6 57.9,72.4 58.0,72.0 57.5,71.8 56.8,72.0 57.0,72.2 56.8,72.4 56.9,72.8 56.5,72.8 55.7,72.6 54.9,72.2 54.6,72.1 54.2,71.6 54.5,71.2 54.3,70.7 54.5,70.4 54.1,70.1 53.9,70.3 54.0,70.6 54.0,70.9 53.6,70.9 53.5,71.2 53.1,71.0 52.9,71.2 52.6,70.9 52.6,70.5 52.2,71.3 52.2,71.5 51.7,71.8 51.1,71.7 50.3,71.9 50.0,71.3 50.2,71.0 50.4,70.4 50.1,70.2 50.1,69.7 49.6,69.5 49.6,69.2 49.3,69.1 48.9,68.7 48.9,68.2 47.7,67.1 47.7,66.1 47.5,65.6 47.3,65.5 47.0,64.7 47.3,64.6 47.7,64.2 47.7,64.0 47.5,63.6 48.0,62.8 48.4,62.6 48.4,62.0 48.1,61.9 47.9,61.7 48.0,61.4 48.2,61.2 47.8,60.5 47.8,60.3 47.2,59.9 47.2,59.7 47.6,59.3 47.6,58.9 47.8,58.6 47.7,58.2 47.8,57.8 48.0,57.6 48.1,57.1 48.4,56.8 48.4,55.9 49.0,55.3 49.3,55.1 49.7,54.2 50.1,54.3 50.4,54.1 50.7,54.0 51.0,53.7 51.2,53.8 51.4,53.3 51.9,52.8 51.9,53.3 52.0,53.4 52.4,53.3 52.6,53.5 52.7,54.0 52.9,53.9 53.3,54.1 53.5,54.0 53.7,54.3 53.9,54.5 54.2,54.4 54.5,54.5 54.8,54.3 55.7,54.6 55.7,55.0 55.8,55.3 56.1,55.3 56.3,55.8 56.7,56.0 56.9,56.6 56.9,57.3 56.6,57.5 56.3,57.6 56.3,57.9 56.7,57.9 56.9,58.1 57.5,58.2 57.6,57.9 57.9,58.2 58.1,58.0 58.6,57.9 59.4,58.2 59.6,58.8Z' },
+    { k: 'gyeongbuk', code: '37', n: '경북', d: 'M76.7,58.0 76.1,57.7 75.2,57.4 74.4,58.0 73.7,57.9 73.6,57.7 73.7,57.2 73.6,57.0 73.3,57.0 72.9,56.6 72.1,56.7 71.9,56.5 71.7,56.8 71.0,57.0 70.7,57.4 70.7,57.8 70.8,58.2 70.3,58.0 69.6,58.6 69.3,58.8 68.6,58.3 68.2,58.2 67.6,58.6 67.3,59.1 66.9,59.0 66.4,59.2 66.2,59.7 65.8,59.6 65.2,59.4 64.9,59.4 64.7,59.1 64.2,59.0 63.3,59.4 63.0,59.3 62.6,58.7 62.2,58.5 62.3,58.0 62.1,57.4 62.3,56.7 62.9,56.3 63.5,56.3 63.4,56.5 63.6,57.0 63.8,56.9 64.3,56.6 64.6,56.6 64.7,56.4 64.8,55.9 64.5,55.3 65.1,55.0 65.0,54.6 65.6,54.0 65.8,53.4 65.7,52.8 65.4,52.6 65.5,52.3 65.4,52.0 65.6,51.7 65.3,51.5 65.2,51.1 64.7,50.9 63.5,51.0 63.1,51.6 62.5,51.7 62.1,51.6 62.2,52.3 62.0,52.8 61.5,53.2 61.3,53.2 61.1,53.0 61.3,52.4 60.7,52.4 60.4,52.7 60.1,53.3 59.8,53.8 59.9,54.1 60.4,54.1 61.0,54.3 61.3,54.5 61.2,54.9 60.4,54.9 60.2,55.1 59.9,55.8 60.0,56.1 60.6,56.5 60.6,57.0 60.3,57.2 59.4,56.9 59.3,57.0 59.4,57.4 59.8,57.9 60.1,58.2 59.8,58.8 59.6,58.8 59.4,58.2 58.6,57.9 58.1,58.0 57.9,58.2 57.6,57.9 57.5,58.2 56.9,58.1 56.7,57.9 56.3,57.9 56.3,57.6 56.6,57.5 56.9,57.3 56.9,56.6 56.7,56.0 56.3,55.8 56.1,55.3 55.8,55.3 55.7,55.0 55.7,54.6 54.8,54.3 54.5,54.5 54.2,54.4 53.9,54.5 53.7,54.3 53.5,54.0 53.3,54.1 52.9,53.9 52.7,54.0 52.6,53.5 52.4,53.3 52.0,53.4 51.9,53.3 51.9,52.8 51.9,52.6 52.3,52.3 52.1,51.5 51.8,51.2 51.8,50.7 52.2,50.4 52.4,50.1 52.7,50.2 53.1,49.8 53.1,49.3 53.2,48.8 53.5,48.6 53.7,48.2 53.3,47.5 53.5,47.2 53.9,47.1 54.3,47.4 54.6,47.2 54.5,46.9 54.2,46.5 54.5,46.1 53.9,45.8 53.4,46.0 53.2,46.3 52.9,46.1 52.6,45.7 52.0,45.4 51.8,45.8 51.4,45.8 51.2,45.1 51.4,44.7 51.8,44.4 52.0,44.2 51.7,43.2 51.9,42.9 51.7,42.6 51.9,42.1 51.8,41.7 52.2,41.2 52.1,40.9 51.7,40.6 51.7,40.3 51.5,40.0 50.9,40.0 50.5,39.6 50.9,39.2 51.3,39.2 51.3,38.8 51.5,38.7 51.7,38.3 52.0,38.8 52.6,39.1 52.7,38.4 52.7,38.1 51.9,37.6 52.6,37.6 52.6,37.3 52.9,37.1 53.1,36.7 53.5,37.1 53.8,37.1 54.1,37.0 54.5,37.3 54.9,37.3 54.8,37.0 54.2,36.5 54.6,35.6 54.7,35.2 55.1,35.4 55.4,35.4 55.5,35.1 55.9,34.8 56.3,35.1 57.2,35.2 57.1,34.5 57.4,34.6 57.6,34.1 58.2,34.4 58.4,34.8 58.8,35.2 59.0,35.2 59.5,35.5 59.8,35.2 60.4,35.3 60.8,34.5 60.8,34.2 60.5,34.0 60.7,33.5 60.7,33.0 61.0,32.9 61.1,32.6 61.9,32.0 61.9,31.8 62.4,31.7 62.8,31.3 62.7,31.0 63.0,30.7 63.7,30.8 64.1,30.3 64.6,30.5 64.8,30.8 65.4,30.8 65.6,31.0 65.8,30.9 65.6,30.5 65.9,30.3 66.2,29.9 66.5,30.1 66.8,30.1 67.1,30.6 67.6,30.7 67.9,30.7 68.3,29.8 68.7,29.7 69.0,30.1 69.3,29.9 70.6,30.3 70.8,29.8 71.1,29.6 71.8,30.0 72.7,30.8 73.3,30.7 73.2,30.1 73.5,29.7 73.8,29.6 73.9,29.3 74.2,29.3 74.4,29.1 75.0,28.7 75.4,28.7 75.6,29.2 75.6,29.6 76.0,30.1 76.4,30.3 76.2,30.5 76.1,31.1 76.2,31.5 76.1,32.0 76.2,32.5 76.3,33.6 76.2,33.8 76.4,34.6 76.8,35.2 76.9,35.7 77.2,36.1 77.0,36.3 77.1,36.8 77.1,37.0 77.1,37.5 77.0,37.7 76.5,38.0 76.1,39.0 76.1,39.5 76.3,40.0 76.6,40.4 76.7,41.3 76.5,41.7 76.5,42.1 76.5,42.8 76.3,43.2 75.9,44.0 75.6,44.6 75.6,44.8 75.5,45.5 75.6,45.8 75.5,46.2 75.7,46.5 75.7,47.0 75.5,47.1 75.6,47.4 75.8,47.6 75.9,47.9 75.9,48.5 76.6,49.2 76.2,49.4 76.2,49.7 75.6,50.0 75.5,50.2 75.7,50.6 76.2,50.9 76.4,51.2 76.7,51.3 77.1,50.9 77.6,50.7 77.6,50.4 78.0,50.0 78.3,49.5 78.6,49.7 78.8,50.8 78.8,51.0 78.4,51.3 78.4,51.8 78.0,52.4 77.8,52.6 77.9,53.0 77.8,53.7 77.9,53.8 77.7,54.6 77.7,54.8 77.4,55.3 77.5,55.6 77.3,56.5 77.1,57.0 77.1,57.3 76.7,58.0Z' },
+    { k: 'jeonnam', code: '36', n: '전남', d: 'M47.0,64.7 47.3,65.5 47.5,65.6 47.7,66.1 47.7,67.1 48.9,68.2 48.9,68.7 49.3,69.1 49.6,69.2 49.6,69.5 50.1,69.7 50.1,70.2 50.4,70.4 50.2,71.0 50.0,71.2 49.9,71.4 49.4,71.6 49.0,72.1 48.8,72.4 48.0,73.0 47.7,72.4 47.2,72.3 47.6,72.8 47.2,73.2 47.6,73.7 48.1,74.1 48.4,73.8 48.5,73.9 48.9,73.5 49.5,73.6 50.0,73.4 50.2,73.5 50.1,74.4 49.9,74.9 49.7,75.1 49.8,75.4 49.8,75.9 49.0,76.2 48.7,75.8 48.3,75.5 48.0,76.3 47.8,76.6 47.8,76.9 48.0,77.7 47.7,77.8 47.2,77.5 46.9,77.7 46.6,77.3 46.6,76.8 46.9,76.1 47.0,76.0 47.2,75.5 47.1,75.4 46.7,74.5 46.2,74.5 46.4,74.0 46.2,73.7 46.0,73.1 45.8,73.2 45.4,73.8 44.2,74.2 44.5,74.4 44.1,74.7 44.0,75.1 44.2,75.3 44.2,75.5 43.8,75.8 44.1,76.4 45.0,76.7 45.0,77.2 45.4,77.2 45.4,77.5 45.6,77.5 45.9,78.7 45.6,79.0 45.1,78.9 44.9,79.0 44.4,78.8 44.1,78.9 44.3,79.3 44.7,79.5 44.6,79.9 44.2,80.4 43.9,80.5 43.8,80.8 43.1,81.0 43.2,81.6 43.0,81.7 42.4,81.0 42.1,80.9 42.4,80.6 41.9,80.1 41.2,80.1 41.0,79.9 40.6,80.1 40.0,80.1 39.8,80.0 39.6,79.6 39.7,79.4 40.2,78.9 40.6,78.6 40.6,78.0 41.0,77.6 41.2,78.0 41.5,77.7 41.6,77.0 41.8,76.4 42.3,76.2 42.4,76.6 42.3,77.1 42.9,77.3 42.9,77.0 43.2,76.4 43.0,75.6 42.7,75.6 42.5,76.0 42.2,75.8 42.0,76.0 41.7,75.3 41.2,75.9 41.0,76.5 40.7,76.8 40.1,76.7 39.9,76.6 39.6,77.1 39.0,77.3 38.7,77.7 37.8,78.3 38.0,78.5 37.8,78.7 37.6,79.1 37.7,79.7 37.4,79.7 37.2,79.9 37.4,80.2 37.3,80.5 37.5,80.8 37.1,81.1 36.9,81.5 36.7,81.4 35.9,81.4 36.1,81.9 35.5,81.6 35.0,81.5 34.5,81.2 34.6,80.7 34.5,80.3 34.6,79.9 34.6,79.2 34.3,78.5 34.2,79.3 34.2,79.4 34.1,80.0 34.0,80.6 33.8,80.8 33.9,81.1 33.6,81.6 33.1,81.7 32.8,82.0 32.4,82.1 31.8,82.4 31.9,83.3 31.6,83.5 31.6,84.0 31.3,84.0 30.9,84.0 30.7,84.4 30.2,84.5 30.1,84.1 30.4,83.8 30.3,83.2 29.6,83.3 29.6,82.8 29.9,82.7 29.8,82.4 30.2,82.2 30.1,82.0 29.8,81.8 29.6,82.0 29.3,81.5 29.4,81.3 29.2,81.0 29.5,80.4 29.3,79.9 28.9,79.7 28.8,79.4 28.4,79.7 28.0,79.3 27.8,79.3 27.3,79.1 27.0,79.2 26.9,78.7 26.4,78.6 26.5,78.0 26.3,77.9 26.2,77.4 26.1,77.3 26.1,76.7 26.4,76.4 26.4,76.0 26.6,75.5 26.8,75.4 27.3,75.9 27.6,76.5 27.4,76.7 27.4,77.1 27.9,77.8 28.0,78.2 28.9,78.8 28.8,78.3 27.9,77.7 27.7,77.1 27.5,76.9 27.9,76.6 28.2,76.0 27.8,75.9 28.0,75.6 28.0,75.3 29.1,75.0 29.0,74.7 28.4,75.0 27.9,75.0 27.8,74.8 27.9,74.4 28.2,73.9 28.5,73.6 28.3,73.3 28.4,73.1 28.2,72.9 28.4,72.5 28.2,72.3 28.2,71.8 28.3,71.5 28.0,71.3 27.8,72.1 27.5,72.4 27.2,72.3 27.1,71.8 26.7,71.4 26.9,71.0 27.3,71.3 27.7,71.0 27.5,70.7 28.2,70.2 28.1,69.8 27.6,70.0 27.5,69.4 27.2,69.0 26.8,69.8 26.6,69.6 26.1,69.7 26.4,70.0 26.1,70.5 25.6,70.3 25.7,69.9 25.5,69.6 25.0,69.6 24.6,69.4 24.7,68.7 25.0,68.5 25.7,68.8 25.9,68.6 26.1,68.0 26.3,67.9 27.2,68.1 27.5,67.8 27.5,68.5 27.3,68.9 27.9,69.3 28.3,69.2 28.5,69.5 28.3,70.1 29.0,69.6 29.2,69.3 29.0,69.1 29.3,68.9 29.1,68.7 28.7,68.6 28.4,68.1 27.8,67.5 27.4,67.0 26.9,67.2 26.7,66.3 26.9,65.7 27.2,65.8 27.1,65.1 27.7,65.1 28.0,64.7 28.0,64.3 28.3,63.5 28.4,62.7 28.7,62.3 29.1,62.3 29.6,62.4 29.8,62.7 29.7,63.2 30.3,63.9 30.2,64.3 30.4,64.7 30.8,64.6 31.4,64.8 31.2,64.4 31.6,64.2 31.9,64.4 32.2,64.5 32.6,63.9 33.1,63.9 33.2,63.6 33.4,63.6 33.6,63.4 33.6,63.0 33.9,62.5 33.9,61.9 34.1,61.6 34.9,61.6 35.1,61.2 35.5,61.6 35.8,61.7 36.4,62.1 36.2,62.3 36.4,62.6 36.8,62.8 36.8,63.0 37.3,63.0 37.5,62.8 37.4,62.4 38.1,61.8 38.4,61.6 38.5,62.2 38.6,62.3 38.5,62.9 38.4,63.1 38.6,63.4 38.8,63.2 39.0,63.6 38.9,64.1 38.7,64.1 38.6,64.5 38.9,64.5 39.7,64.9 40.2,64.6 40.5,64.2 41.1,64.6 41.3,64.5 41.4,64.1 42.0,64.6 42.4,64.6 42.7,64.8 43.5,64.4 44.0,64.8 44.7,63.7 45.3,63.6 45.8,63.7 46.3,64.1 47.0,64.7Z' },
+    { k: 'jeonbuk', code: '35', n: '전북', d: 'M48.0,49.8 48.2,50.1 48.3,50.4 48.7,50.0 48.9,50.1 49.1,50.5 49.5,50.5 50.4,50.9 50.6,50.6 51.4,50.4 51.8,50.7 51.8,51.2 52.1,51.5 52.3,52.3 51.9,52.6 51.9,52.8 51.4,53.3 51.2,53.8 51.0,53.7 50.7,54.0 50.4,54.1 50.1,54.3 49.7,54.2 49.3,55.1 49.0,55.3 48.4,55.9 48.4,56.8 48.1,57.1 48.0,57.6 47.8,57.8 47.7,58.2 47.8,58.6 47.6,58.9 47.6,59.3 47.2,59.7 47.2,59.9 47.8,60.3 47.8,60.5 48.2,61.2 48.0,61.4 47.9,61.7 48.1,61.9 48.4,62.0 48.4,62.6 48.0,62.8 47.5,63.6 47.7,64.0 47.7,64.2 47.3,64.6 47.0,64.7 46.3,64.1 45.8,63.7 45.3,63.6 44.7,63.7 44.0,64.8 43.5,64.4 42.7,64.8 42.4,64.6 42.0,64.6 41.4,64.1 41.3,64.5 41.1,64.6 40.5,64.2 40.2,64.6 39.7,64.9 38.9,64.5 38.6,64.5 38.7,64.1 38.9,64.1 39.0,63.6 38.8,63.2 38.6,63.4 38.4,63.1 38.5,62.9 38.6,62.3 38.5,62.2 38.4,61.6 38.1,61.8 37.4,62.4 37.5,62.8 37.3,63.0 36.8,63.0 36.8,62.8 36.4,62.6 36.2,62.3 36.4,62.1 35.8,61.7 35.5,61.6 35.1,61.2 34.9,61.6 34.1,61.6 33.9,61.9 33.9,62.5 33.6,63.0 33.6,63.4 33.4,63.6 33.2,63.6 33.1,63.9 32.6,63.9 32.2,64.5 31.9,64.4 31.6,64.2 31.2,64.4 31.4,64.8 30.8,64.6 30.4,64.7 30.2,64.3 30.3,63.9 29.7,63.2 29.8,62.7 29.6,62.4 29.1,62.3 28.8,62.2 29.0,61.9 29.7,60.6 30.2,60.3 30.6,60.4 30.9,60.1 31.6,60.1 31.8,59.8 31.8,59.6 32.3,59.6 32.6,59.9 32.7,59.4 32.1,59.1 31.8,59.3 31.1,59.2 30.6,59.2 30.4,59.4 29.8,59.3 29.4,58.9 29.4,58.3 29.7,57.9 29.9,57.9 30.5,57.3 30.9,57.1 31.1,57.1 31.6,56.6 32.0,56.1 31.9,55.3 32.2,55.1 33.1,55.1 33.6,55.2 34.2,55.5 34.3,55.0 33.6,54.7 33.1,54.3 33.0,54.1 33.6,53.8 34.5,53.8 34.7,53.6 34.7,53.2 34.4,53.1 34.2,53.3 33.7,53.3 33.5,53.4 33.1,53.2 32.7,53.2 32.6,53.4 31.8,53.4 31.7,52.8 31.8,52.3 31.5,52.2 30.4,52.3 30.3,51.7 31.0,51.6 32.2,51.6 32.6,51.5 32.8,51.2 33.5,51.3 33.7,51.1 33.9,50.7 34.3,50.5 34.9,50.5 35.2,50.2 35.7,50.0 35.9,49.4 35.9,48.9 36.2,48.4 36.7,48.4 37.2,48.1 37.7,48.3 37.9,48.2 38.2,48.5 38.7,48.4 38.8,49.3 39.2,49.6 40.0,49.8 40.0,49.5 40.5,49.5 40.7,49.3 41.0,49.5 41.1,49.2 41.8,49.3 41.9,49.0 42.2,49.1 42.5,48.9 42.7,48.7 43.2,48.6 43.5,49.0 43.6,49.4 43.6,50.1 43.8,50.5 44.2,51.0 44.6,50.6 44.9,51.0 45.1,51.5 45.3,51.4 45.6,51.6 45.9,51.5 46.3,51.3 46.4,50.9 46.4,50.5 47.2,50.7 47.4,50.9 47.7,51.0 47.9,50.4 47.7,50.3 47.8,49.9 48.0,49.8Z' },
+    { k: 'chungnam', code: '34', n: '충남', d: 'M36.4,33.4 37.8,32.8 38.4,33.0 38.8,32.8 39.0,32.8 39.7,32.1 39.9,32.3 40.2,32.1 40.9,32.5 41.1,32.5 41.4,32.9 41.7,33.2 42.2,33.3 42.5,33.7 42.8,33.8 42.7,34.3 43.2,34.4 43.2,34.9 43.5,34.9 43.9,35.2 44.2,35.6 44.1,35.8 44.4,36.0 44.4,36.3 44.2,36.5 44.0,36.3 43.2,36.4 43.3,36.8 43.0,36.8 42.8,37.0 42.8,37.4 42.4,37.6 41.8,37.6 41.1,37.0 40.5,36.8 40.0,37.3 40.1,37.6 40.4,37.6 40.5,37.9 40.3,38.1 40.4,38.7 40.3,39.3 40.8,39.5 40.9,39.8 40.9,40.1 40.6,40.7 40.8,40.9 40.6,41.1 41.1,42.2 41.1,42.5 41.4,42.9 42.0,43.2 42.3,43.0 42.3,43.8 42.2,44.1 42.3,44.3 42.0,44.8 42.0,45.4 41.8,45.6 42.3,46.0 42.4,46.5 42.9,46.8 43.0,47.2 43.3,47.5 43.5,47.0 43.7,46.9 43.6,46.0 43.8,45.8 44.0,46.0 44.0,46.3 44.2,46.6 44.3,47.0 44.9,47.4 45.3,47.0 45.3,46.8 45.7,46.5 46.1,46.4 46.3,46.3 46.6,46.5 47.1,46.6 47.3,46.9 47.3,47.3 47.4,48.0 47.2,48.5 47.7,49.1 47.7,49.3 48.0,49.8 47.8,49.9 47.7,50.3 47.9,50.4 47.7,51.0 47.4,50.9 47.2,50.7 46.4,50.5 46.4,50.9 46.3,51.3 45.9,51.5 45.6,51.6 45.3,51.4 45.1,51.5 44.9,51.0 44.6,50.6 44.2,51.0 43.8,50.5 43.6,50.1 43.6,49.4 43.5,49.0 43.2,48.6 42.7,48.7 42.5,48.9 42.2,49.1 41.9,49.0 41.8,49.3 41.1,49.2 41.0,49.5 40.7,49.3 40.5,49.5 40.0,49.5 40.0,49.8 39.2,49.6 38.8,49.3 38.7,48.4 38.2,48.5 37.9,48.2 37.7,48.3 37.2,48.1 36.7,48.4 36.2,48.4 35.9,48.9 35.9,49.4 35.7,50.0 35.2,50.2 34.9,50.5 34.3,50.5 33.9,50.7 33.7,51.1 32.5,50.9 32.6,50.5 32.2,50.1 32.0,50.1 32.1,49.3 31.6,49.0 31.2,48.4 30.9,48.6 30.5,48.3 30.1,48.2 30.3,47.5 30.6,47.3 30.4,46.8 30.4,46.5 30.7,46.0 30.4,45.3 30.2,45.3 30.0,44.8 30.8,44.3 30.1,43.7 29.6,43.7 29.8,43.1 29.9,42.8 29.7,42.3 29.5,41.3 29.7,41.1 29.3,40.6 29.1,39.7 29.2,39.5 29.6,39.3 29.5,39.1 29.3,38.9 29.4,38.4 29.3,38.2 29.0,38.1 29.1,38.5 28.7,39.4 28.5,39.4 28.3,39.1 27.8,38.9 27.7,38.1 27.4,38.1 27.5,38.6 27.7,38.9 27.1,39.5 26.7,39.7 26.5,39.5 26.5,39.1 26.7,38.8 26.5,38.2 26.2,38.0 26.2,37.5 26.3,37.4 26.3,37.0 26.0,37.1 25.6,37.6 25.4,37.6 25.1,38.0 24.8,37.9 24.1,38.1 24.1,37.7 24.3,37.7 24.3,37.4 24.7,37.1 25.3,37.3 25.5,37.0 25.2,36.9 24.9,36.4 24.6,36.3 24.4,36.5 24.4,36.9 24.2,37.1 24.0,36.9 24.1,36.7 23.6,36.0 24.1,36.0 24.3,35.7 24.5,35.0 24.3,34.7 24.6,34.6 24.8,34.8 25.1,34.5 25.0,34.2 25.3,33.5 26.0,33.3 25.9,33.8 25.5,33.9 25.9,34.2 26.0,33.9 26.3,33.9 26.5,33.5 26.7,33.0 26.5,32.3 26.9,32.1 27.0,32.5 26.8,32.7 26.8,33.1 27.1,33.4 27.1,33.7 26.7,34.7 27.0,34.7 26.5,35.1 26.7,35.3 27.4,35.2 27.1,34.8 27.2,34.4 27.4,34.6 27.8,34.5 27.9,34.2 27.8,34.0 28.3,33.7 28.5,33.4 28.1,32.7 27.3,32.4 27.4,32.1 27.2,31.7 28.0,31.4 28.8,31.3 29.2,31.5 29.6,32.2 29.7,31.9 29.2,31.1 29.9,30.3 30.3,30.4 30.4,30.7 31.5,31.3 32.2,31.6 33.2,31.6 33.4,31.7 34.4,32.0 34.4,32.2 34.7,33.1 34.9,33.1 35.0,33.6 35.1,33.8 35.2,34.3 35.5,34.0 36.0,33.8 36.5,33.7 36.4,33.4Z' },
+    { k: 'chungbuk', code: '33', n: '충북', d: 'M64.1,30.3 63.7,30.8 63.0,30.7 62.7,31.0 62.8,31.3 62.4,31.7 61.9,31.8 61.9,32.0 61.1,32.6 61.0,32.9 60.7,33.0 60.7,33.5 60.5,34.0 60.8,34.2 60.8,34.5 60.4,35.3 59.8,35.2 59.5,35.5 59.0,35.2 58.8,35.2 58.4,34.8 58.2,34.4 57.6,34.1 57.4,34.6 57.1,34.5 57.2,35.2 56.3,35.1 55.9,34.8 55.5,35.1 55.4,35.4 55.1,35.4 54.7,35.2 54.6,35.6 54.2,36.5 54.8,37.0 54.9,37.3 54.5,37.3 54.1,37.0 53.8,37.1 53.5,37.1 53.1,36.7 52.9,37.1 52.6,37.3 52.6,37.6 51.9,37.6 52.7,38.1 52.7,38.4 52.6,39.1 52.0,38.8 51.7,38.3 51.5,38.7 51.3,38.8 51.3,39.2 50.9,39.2 50.5,39.6 50.9,40.0 51.5,40.0 51.7,40.3 51.7,40.6 52.1,40.9 52.2,41.2 51.8,41.7 51.9,42.1 51.7,42.6 51.9,42.9 51.7,43.2 52.0,44.2 51.8,44.4 51.4,44.7 51.2,45.1 51.4,45.8 51.8,45.8 52.0,45.4 52.6,45.7 52.9,46.1 53.2,46.3 53.4,46.0 53.9,45.8 54.5,46.1 54.2,46.5 54.5,46.9 54.6,47.2 54.3,47.4 53.9,47.1 53.5,47.2 53.3,47.5 53.7,48.2 53.5,48.6 53.2,48.8 53.1,49.3 53.1,49.8 52.7,50.2 52.4,50.1 52.2,50.4 51.8,50.7 51.4,50.4 50.6,50.6 50.4,50.9 49.5,50.5 49.1,50.5 48.9,50.1 48.7,50.0 48.3,50.4 48.2,50.1 48.0,49.8 47.7,49.3 47.7,49.1 47.2,48.5 47.4,48.0 47.3,47.3 47.3,46.9 47.1,46.6 46.6,46.5 46.3,46.3 46.1,46.4 45.7,46.5 45.6,46.1 45.8,45.5 45.8,44.6 46.2,43.9 46.2,43.6 46.7,43.4 46.5,42.9 46.0,42.9 45.8,43.2 45.6,42.7 45.8,42.4 45.5,42.2 45.1,42.3 44.8,42.2 44.3,42.2 44.3,41.7 44.1,41.5 44.3,41.5 44.4,40.9 44.2,40.6 44.0,40.6 43.8,40.2 43.2,40.1 43.0,39.8 42.8,39.7 42.6,39.1 42.3,38.7 42.4,38.4 42.6,38.3 42.7,37.8 42.4,37.6 42.8,37.4 42.8,37.0 43.0,36.8 43.3,36.8 43.2,36.4 44.0,36.3 44.2,36.5 44.4,36.3 44.4,36.0 44.1,35.8 44.2,35.6 43.9,35.2 43.5,34.9 43.2,34.9 43.2,34.4 42.7,34.3 42.8,33.8 42.5,33.7 42.8,33.0 43.3,32.7 43.4,32.5 43.9,32.5 44.2,32.2 44.0,31.9 44.1,31.6 44.7,31.5 45.1,31.2 45.1,30.7 45.6,30.5 45.8,30.7 46.0,30.4 46.6,30.7 46.9,30.7 46.8,30.4 47.4,29.9 47.9,29.7 48.0,28.8 48.8,28.9 49.3,28.0 49.4,28.0 49.6,27.5 49.7,27.3 49.7,27.5 49.8,28.1 50.0,28.5 50.4,28.8 50.8,28.7 51.5,28.5 51.7,28.4 52.2,28.6 52.5,28.4 52.7,27.9 52.5,27.2 52.9,26.8 53.5,26.5 54.0,26.8 54.0,27.0 54.3,27.4 54.2,27.6 54.4,27.9 55.0,27.8 55.5,27.5 55.7,27.3 56.2,27.4 56.5,27.3 56.5,27.0 56.9,26.7 57.2,26.9 57.3,27.1 57.7,27.1 58.0,27.5 58.7,27.2 59.0,27.4 58.9,27.7 58.1,28.2 57.9,28.4 58.1,28.7 58.4,28.9 59.0,28.6 59.1,28.5 60.1,28.7 60.0,29.1 60.4,29.4 61.2,29.4 61.4,29.2 61.8,29.4 61.9,29.6 62.3,29.8 62.6,29.8 63.1,30.1 63.7,30.1 64.1,30.3Z' },
+    { k: 'gangwon', code: '32', n: '강원', d: 'M75.4,28.7 75.0,28.7 74.4,29.1 74.2,29.3 73.9,29.3 73.8,29.6 73.5,29.7 73.2,30.1 73.3,30.7 72.7,30.8 71.8,30.0 71.1,29.6 70.8,29.8 70.6,30.3 69.3,29.9 69.0,30.1 68.7,29.7 68.3,29.8 67.9,30.7 67.6,30.7 67.1,30.6 66.8,30.1 66.5,30.1 66.2,29.9 65.9,30.3 65.6,30.5 65.8,30.9 65.6,31.0 65.4,30.8 64.8,30.8 64.6,30.5 64.1,30.3 63.7,30.1 63.1,30.1 62.6,29.8 62.3,29.8 61.9,29.6 61.8,29.4 61.4,29.2 61.2,29.4 60.4,29.4 60.0,29.1 60.1,28.7 59.1,28.5 59.0,28.6 58.4,28.9 58.1,28.7 57.9,28.4 58.1,28.2 58.9,27.7 59.0,27.4 58.7,27.2 58.0,27.5 57.7,27.1 57.3,27.1 57.2,26.9 56.9,26.7 56.5,27.0 56.5,27.3 56.2,27.4 55.7,27.3 55.5,27.5 55.0,27.8 54.4,27.9 54.2,27.6 54.3,27.4 54.0,27.0 54.0,26.8 53.5,26.5 52.9,26.8 52.5,27.2 52.7,27.9 52.5,28.4 52.2,28.6 51.7,28.4 51.5,28.5 50.8,28.7 50.4,28.8 50.0,28.5 49.8,28.1 49.7,27.5 49.7,27.3 49.7,26.7 49.9,26.5 49.8,25.8 50.1,25.6 49.9,25.1 49.9,24.4 50.2,24.3 50.2,24.0 50.5,23.3 50.6,23.2 50.5,22.5 50.1,22.0 50.1,21.7 50.7,21.1 51.2,21.0 51.3,20.8 50.8,20.5 50.4,20.1 50.0,20.2 49.8,20.0 49.1,20.1 48.9,19.8 48.2,19.4 47.8,19.0 47.4,18.8 47.1,19.2 46.7,19.3 46.4,19.0 46.6,18.6 46.6,18.2 46.8,17.5 46.4,17.5 45.9,17.3 46.5,16.7 46.1,16.1 46.4,15.7 46.2,15.5 46.3,15.1 46.8,14.8 47.1,14.4 47.4,14.5 47.7,13.8 47.6,13.2 47.4,12.9 46.5,12.6 46.6,12.4 46.4,12.0 45.8,12.0 45.4,11.9 45.1,11.7 44.9,10.9 45.0,10.6 44.9,9.9 44.7,9.8 44.4,10.0 44.3,9.8 44.0,9.8 43.0,10.1 42.8,9.7 42.4,9.7 42.2,9.3 42.4,9.0 42.5,8.5 42.2,8.5 41.9,8.8 41.4,9.1 40.9,8.9 40.7,8.4 40.5,8.1 40.6,7.8 40.4,7.5 40.2,7.3 39.9,7.5 39.6,7.3 39.7,6.8 39.6,6.3 40.0,5.9 40.1,5.6 40.4,5.5 40.8,5.8 41.0,5.8 41.7,5.4 42.0,5.5 42.5,5.6 42.8,5.8 43.2,5.5 43.4,5.6 44.0,5.4 44.6,5.5 45.0,5.8 45.4,5.8 45.6,6.1 45.9,6.1 46.5,5.6 47.2,5.4 47.5,5.3 48.0,5.6 48.8,5.5 49.0,5.3 49.4,5.4 49.7,5.2 50.2,5.1 50.6,5.6 51.2,5.6 51.9,5.3 52.5,5.4 53.4,5.7 54.7,5.9 56.1,5.1 57.1,4.5 57.6,4.1 57.7,3.9 58.2,3.5 58.5,2.8 58.7,1.0 58.7,0.4 58.8,0.1 59.3,0.0 60.0,0.9 60.2,1.4 60.4,1.8 60.4,2.1 60.7,2.7 61.1,3.2 61.0,3.3 61.0,3.6 61.2,4.0 61.9,4.7 62.1,5.4 62.5,5.9 62.7,6.7 63.1,7.3 63.0,7.5 63.2,8.1 63.4,8.4 63.4,9.1 63.8,9.7 64.3,10.2 64.5,10.7 64.9,11.2 65.2,11.5 65.4,11.9 66.0,12.9 66.3,13.1 66.3,13.3 67.0,14.0 66.9,14.3 67.6,15.2 67.7,15.3 69.4,17.1 69.8,17.7 70.5,18.4 70.5,18.7 70.3,19.0 70.4,19.4 71.4,20.3 71.5,20.7 71.4,21.0 71.5,21.4 72.1,22.3 72.6,22.7 72.7,23.4 73.1,23.8 73.6,24.1 73.6,24.5 73.8,24.9 73.9,25.3 74.4,25.6 74.4,25.8 74.8,26.1 74.8,26.4 75.2,27.0 75.0,27.2 75.1,27.4 75.0,27.8 75.0,28.1 75.4,28.7Z' },
+    { k: 'gyeonggi', code: '31', n: '경기', d: 'M49.7,27.3 49.6,27.5 49.4,28.0 49.3,28.0 48.8,28.9 48.0,28.8 47.9,29.7 47.4,29.9 46.8,30.4 46.9,30.7 46.6,30.7 46.0,30.4 45.8,30.7 45.6,30.5 45.1,30.7 45.1,31.2 44.7,31.5 44.1,31.6 44.0,31.9 44.2,32.2 43.9,32.5 43.4,32.5 43.3,32.7 42.8,33.0 42.5,33.7 42.2,33.3 41.7,33.2 41.4,32.9 41.1,32.5 40.9,32.5 40.2,32.1 39.9,32.3 39.7,32.1 39.0,32.8 38.8,32.8 38.4,33.0 37.8,32.8 36.4,33.4 36.4,33.0 36.1,32.8 35.7,32.9 35.7,32.6 35.4,32.4 35.1,31.8 35.1,31.7 34.7,31.4 34.5,31.0 33.9,31.0 33.9,30.6 34.1,30.3 34.2,29.6 34.0,29.4 34.2,29.1 34.6,29.1 34.8,28.6 34.5,28.2 34.4,28.4 33.9,28.3 33.6,28.9 32.9,29.3 32.7,28.9 32.8,28.7 32.5,28.4 32.6,27.5 32.8,27.2 32.6,27.0 32.9,26.4 33.7,26.7 34.0,26.6 34.5,26.8 34.5,26.4 35.1,25.9 34.8,25.8 34.3,25.9 33.5,25.7 33.5,25.5 33.0,25.1 32.9,24.8 33.1,24.6 33.7,23.8 34.0,23.3 34.2,23.2 34.4,22.8 34.2,22.4 33.8,22.1 33.8,21.5 34.1,21.5 34.2,20.7 34.2,20.8 35.1,21.0 35.2,21.3 34.9,21.9 35.1,22.3 35.3,22.3 35.8,21.9 36.3,23.1 36.7,22.8 36.9,23.1 37.3,23.0 37.9,22.4 38.0,22.7 38.5,22.6 38.4,23.0 38.7,23.2 38.9,23.2 39.4,22.6 39.7,22.5 40.2,22.3 40.4,21.8 40.1,21.6 40.5,20.9 40.7,20.9 40.8,20.6 40.6,20.2 39.5,20.6 39.5,20.2 39.7,19.8 39.6,19.0 39.3,18.9 39.4,18.1 39.2,18.0 38.7,18.1 38.1,17.9 38.0,18.2 37.8,18.3 37.5,18.8 37.6,19.1 37.5,19.2 37.0,18.7 36.5,19.0 36.3,19.6 36.3,19.9 35.9,20.2 35.5,20.3 35.0,20.0 34.8,19.8 34.6,20.2 33.8,20.0 33.5,20.0 33.1,19.5 32.4,19.1 32.1,19.3 32.0,19.7 31.7,19.8 31.1,20.1 30.8,19.7 30.7,19.3 30.4,18.8 30.5,18.5 30.3,18.3 30.4,17.8 30.2,17.6 30.4,17.1 30.4,16.9 30.2,16.6 30.5,16.5 30.8,16.5 31.0,16.8 31.7,16.8 32.1,16.3 32.5,16.1 32.7,15.3 32.5,15.2 33.0,14.6 32.7,14.2 32.8,14.0 32.6,13.6 32.7,12.9 33.0,13.1 33.3,13.2 33.8,13.0 33.7,12.5 34.1,12.3 34.4,12.3 34.6,12.1 35.2,12.1 35.1,11.8 35.2,11.4 35.5,11.4 35.8,11.6 36.0,11.2 36.2,11.0 36.2,10.6 35.8,10.4 35.5,10.2 35.1,10.5 35.0,10.3 34.6,10.4 34.5,10.1 33.9,9.5 34.2,9.0 35.1,8.1 35.9,7.6 36.2,8.0 36.7,8.0 37.1,7.9 37.3,8.1 37.6,7.9 37.5,7.4 37.7,7.4 38.3,7.0 39.0,6.7 39.6,6.3 39.7,6.8 39.6,7.3 39.9,7.5 40.2,7.3 40.4,7.5 40.6,7.8 40.5,8.1 40.7,8.4 40.9,8.9 41.4,9.1 41.9,8.8 42.2,8.5 42.5,8.5 42.4,9.0 42.2,9.3 42.4,9.7 42.8,9.7 43.0,10.1 44.0,9.8 44.3,9.8 44.4,10.0 44.7,9.8 44.9,9.9 45.0,10.6 44.9,10.9 45.1,11.7 45.4,11.9 45.8,12.0 46.4,12.0 46.6,12.4 46.5,12.6 47.4,12.9 47.6,13.2 47.7,13.8 47.4,14.5 47.1,14.4 46.8,14.8 46.3,15.1 46.2,15.5 46.4,15.7 46.1,16.1 46.5,16.7 45.9,17.3 46.4,17.5 46.8,17.5 46.6,18.2 46.6,18.6 46.4,19.0 46.7,19.3 47.1,19.2 47.4,18.8 47.8,19.0 48.2,19.4 48.9,19.8 49.1,20.1 49.8,20.0 50.0,20.2 50.4,20.1 50.8,20.5 51.3,20.8 51.2,21.0 50.7,21.1 50.1,21.7 50.1,22.0 50.5,22.5 50.6,23.2 50.5,23.3 50.2,24.0 50.2,24.3 49.9,24.4 49.9,25.1 50.1,25.6 49.8,25.8 49.9,26.5 49.7,26.7 49.7,27.3Z' },
+    { k: 'sejong', code: '29', n: '세종', d: 'M42.4,37.6 42.7,37.8 42.6,38.3 42.4,38.4 42.3,38.7 42.6,39.1 42.8,39.7 43.0,39.8 43.2,40.1 43.8,40.2 44.0,40.6 44.2,40.6 44.4,40.9 44.3,41.5 44.1,41.5 43.9,41.4 43.6,41.7 43.6,41.9 43.5,42.4 43.1,42.9 42.5,42.9 42.3,43.0 42.0,43.2 41.4,42.9 41.1,42.5 41.1,42.2 40.6,41.1 40.8,40.9 40.6,40.7 40.9,40.1 40.9,39.8 40.8,39.5 40.3,39.3 40.4,38.7 40.3,38.1 40.5,37.9 40.4,37.6 40.1,37.6 40.0,37.3 40.5,36.8 41.1,37.0 41.8,37.6 42.4,37.6Z' },
+    { k: 'ulsan', code: '26', n: '울산', d: 'M76.7,58.0 76.6,58.4 76.9,58.9 77.0,59.3 76.8,59.5 76.8,59.8 76.6,60.5 76.5,61.2 75.7,61.4 75.1,62.0 75.4,62.1 75.3,62.7 75.1,63.4 75.3,63.8 74.7,64.0 74.4,64.3 74.0,64.0 74.1,63.6 73.8,63.2 73.0,63.3 72.8,63.1 73.1,62.7 72.7,62.1 72.4,62.3 72.1,62.2 71.8,61.9 71.3,61.3 71.3,61.0 69.9,60.5 69.5,60.4 69.1,59.8 69.5,59.6 69.9,59.3 70.0,59.0 69.9,58.7 69.6,58.6 70.3,58.0 70.8,58.2 70.7,57.8 70.7,57.4 71.0,57.0 71.7,56.8 71.9,56.5 72.1,56.7 72.9,56.6 73.3,57.0 73.6,57.0 73.7,57.2 73.6,57.7 73.7,57.9 74.4,58.0 75.2,57.4 76.1,57.7 76.7,58.0Z' },
+    { k: 'daejeon', code: '25', n: '대전', d: 'M45.7,46.5 45.3,46.8 45.3,47.0 44.9,47.4 44.3,47.0 44.2,46.6 44.0,46.3 44.0,46.0 43.8,45.8 43.6,46.0 43.7,46.9 43.5,47.0 43.3,47.5 43.0,47.2 42.9,46.8 42.4,46.5 42.3,46.0 41.8,45.6 42.0,45.4 42.0,44.8 42.3,44.3 42.2,44.1 42.3,43.8 42.3,43.0 42.5,42.9 43.1,42.9 43.5,42.4 43.6,41.9 43.6,41.7 43.9,41.4 44.1,41.5 44.3,41.7 44.3,42.2 44.8,42.2 45.1,42.3 45.5,42.2 45.8,42.4 45.6,42.7 45.8,43.2 46.0,42.9 46.5,42.9 46.7,43.4 46.2,43.6 46.2,43.9 45.8,44.6 45.8,45.5 45.6,46.1 45.7,46.5Z' },
+    { k: 'gwangju', code: '24', n: '광주', d: 'M36.4,65.7 36.8,65.8 36.8,66.0 37.5,67.1 37.9,67.1 38.2,67.5 38.0,67.7 38.0,68.3 37.7,68.9 37.3,69.0 37.1,69.3 36.8,69.3 36.6,69.0 35.8,69.3 35.6,69.2 35.0,69.7 34.6,69.5 34.4,69.7 34.1,69.0 33.8,68.6 32.9,68.5 32.8,68.7 32.3,68.4 32.4,67.5 32.7,67.4 32.5,67.0 32.8,66.9 32.9,66.5 33.2,66.7 33.4,66.6 33.4,66.3 33.7,65.8 34.1,65.8 34.0,66.1 34.8,66.4 35.3,66.2 35.9,65.8 36.1,65.9 36.4,65.7Z' },
+    { k: 'incheon', code: '23', n: '인천', d: 'M34.6,20.2 34.2,20.7 34.1,21.5 33.8,21.5 33.8,22.1 34.2,22.4 34.4,22.8 34.2,23.2 34.0,23.3 33.7,23.8 33.6,24.0 32.5,24.9 31.8,24.9 31.7,24.3 31.5,24.1 31.5,23.2 31.4,22.5 31.6,21.9 31.6,21.3 31.6,20.7 31.4,20.6 31.1,20.1 31.7,19.8 32.0,19.7 32.1,19.3 32.4,19.1 33.1,19.5 33.5,20.0 33.8,20.0 34.6,20.2ZM30.4,17.1 30.2,17.6 30.4,17.8 30.3,18.3 30.5,18.5 30.4,18.8 30.4,19.1 30.7,19.7 30.3,19.9 30.2,20.2 30.0,20.0 29.6,20.2 29.5,19.9 28.9,20.0 28.4,20.0 28.0,19.7 27.9,19.2 28.4,18.8 28.1,18.1 27.6,17.8 27.5,17.5 27.4,16.9 27.6,16.7 27.5,16.1 27.9,15.8 28.3,15.4 28.9,15.3 29.4,15.8 30.1,16.3 30.1,16.6 30.4,17.1ZM31.2,21.8 31.3,22.0 31.0,22.2 30.6,22.2 30.1,22.5 29.9,22.8 29.0,23.3 28.7,23.3 28.6,23.1 28.3,22.9 27.9,22.8 27.7,22.4 27.9,22.3 28.9,21.7 29.4,21.8 29.7,21.7 29.9,21.2 30.4,21.3 31.0,21.5 31.2,21.8Z' },
+    { k: 'daegu', code: '22', n: '대구', d: 'M62.1,57.4 61.8,57.5 61.7,58.2 61.4,58.3 60.8,58.2 60.6,58.5 59.8,58.9 59.6,58.8 59.8,58.8 60.1,58.2 59.8,57.9 59.4,57.4 59.3,57.0 59.4,56.9 60.3,57.2 60.6,57.0 60.6,56.5 60.0,56.1 59.9,55.8 60.2,55.1 60.4,54.9 61.2,54.9 61.3,54.5 61.0,54.3 60.4,54.1 59.9,54.1 59.8,53.8 60.1,53.3 60.4,52.7 60.7,52.4 61.3,52.4 61.1,53.0 61.3,53.2 61.5,53.2 62.0,52.8 62.2,52.3 62.1,51.6 62.5,51.7 63.1,51.6 63.5,51.0 64.7,50.9 65.2,51.1 65.3,51.5 65.6,51.7 65.4,52.0 65.5,52.3 65.4,52.6 65.7,52.8 65.8,53.4 65.6,54.0 65.0,54.6 65.1,55.0 64.5,55.3 64.8,55.9 64.7,56.4 64.6,56.6 64.3,56.6 63.8,56.9 63.6,57.0 63.4,56.5 63.5,56.3 62.9,56.3 62.3,56.7 62.1,57.4Z' },
+    { k: 'busan', code: '21', n: '부산', d: 'M74.4,64.3 73.8,64.5 73.7,65.2 73.4,65.6 73.6,65.9 73.3,66.5 73.1,67.1 72.7,67.2 72.7,67.6 71.7,67.7 71.5,68.1 71.6,68.6 71.5,68.8 71.1,68.8 70.6,68.6 70.6,68.3 70.4,68.3 70.2,68.6 70.7,68.9 70.8,69.3 71.1,69.6 70.9,69.7 70.1,69.1 69.9,69.5 69.6,69.8 69.3,69.8 69.1,70.1 68.8,69.2 68.3,69.0 68.2,69.2 67.0,69.2 67.2,69.7 67.2,70.1 67.0,70.5 66.5,70.3 66.6,69.9 66.4,69.7 66.7,69.5 66.9,69.3 66.8,68.8 67.1,68.6 66.9,68.2 66.4,68.0 66.3,67.6 67.1,67.6 67.5,67.5 67.7,67.2 67.5,66.8 67.7,66.6 68.4,66.5 69.5,66.1 69.8,65.4 70.4,65.3 70.5,64.9 70.7,65.1 71.0,64.8 71.4,64.7 71.6,64.0 71.9,63.6 72.3,63.9 72.6,63.7 72.8,63.1 73.0,63.3 73.8,63.2 74.1,63.6 74.0,64.0 74.4,64.3Z' },
+    { k: 'seoul', code: '11', n: '서울', d: 'M34.2,20.7 34.6,20.2 34.8,19.8 35.0,20.0 35.5,20.3 35.9,20.2 36.3,19.9 36.3,19.6 36.5,19.0 37.0,18.7 37.5,19.2 37.6,19.1 37.5,18.8 37.8,18.3 38.0,18.2 38.1,17.9 38.7,18.1 39.2,18.0 39.4,18.1 39.3,18.9 39.6,19.0 39.7,19.8 39.5,20.2 39.5,20.6 40.6,20.2 40.8,20.6 40.7,20.9 40.5,20.9 40.1,21.6 40.4,21.8 40.2,22.3 39.7,22.5 39.4,22.6 38.9,23.2 38.7,23.2 38.4,23.0 38.5,22.6 38.0,22.7 37.9,22.4 37.3,23.0 36.9,23.1 36.7,22.8 36.3,23.1 35.8,21.9 35.3,22.3 35.1,22.3 34.9,21.9 35.2,21.3 35.1,21.0 34.2,20.8 34.2,20.7Z' }];
+  const KOREA_VIEW = '0 0 100 108';
+
+  /* 17개 시·도 메타 — 성향(진보 -, 보수 +) · 유권자 요약 */
+  const SIDO_META = [
+    { k: 'seoul',     name: '서울특별시', short: '서울', ideo: -10, note: '수도권 표심의 중심. 진보·보수가 3%p 안에서 뒤집히는 격전지입니다.' },
+    { k: 'busan',     name: '부산광역시', short: '부산', ideo: 12,  note: '중도보수 우위지만 청년·노동 이슈에 민감합니다. PK의 바로미터.' },
+    { k: 'daegu',     name: '대구광역시', short: '대구', ideo: 30,  note: '보수 텃밭. 범보수 후보 단일화가 승부를 가릅니다.' },
+    { k: 'incheon',   name: '인천광역시', short: '인천', ideo: -5,  note: '공항·항만 노동자와 신도시 젊은 층이 섞인 중도 지역.' },
+    { k: 'gwangju',   name: '광주광역시', short: '광주', ideo: -35, note: '진보 성향이 가장 강한 지역. 개혁 의제에 즉각 반응합니다.' },
+    { k: 'daejeon',   name: '대전광역시', short: '대전', ideo: -2,  note: '연구단지·공무원 도시. 정책과 실무 능력을 봅니다.' },
+    { k: 'ulsan',     name: '울산광역시', short: '울산', ideo: 22,  note: '산업 노동 도시. 일자리·임금 이슈가 표심을 흔듭니다.' },
+    { k: 'sejong',    name: '세종특별자치시', short: '세종', ideo: -3, note: '행정수도. 정책 보고서와 행정 실무 평가가 강합니다.' },
+    { k: 'gyeonggi',  name: '경기도',     short: '경기', ideo: -8,  note: '전국 유권자의 4분의 1. 수도권 민생 의제로 승부가 갈립니다.' },
+    { k: 'gangwon',   name: '강원도',     short: '강원', ideo: 8,   note: '중도보수 우위. 지역 경제·관광·군 관련 이슈가 중요합니다.' },
+    { k: 'chungbuk',  name: '충청북도',   short: '충북', ideo: 2,   note: '중도. 캐스팅보트로 불리는 충청권의 한 축입니다.' },
+    { k: 'chungnam',  name: '충청남도',   short: '충남', ideo: 6,   note: '중도보수. 산업단지·농어촌 의제가 함께 걸려 있습니다.' },
+    { k: 'jeonbuk',   name: '전라북도',   short: '전북', ideo: -28, note: '진보 성향. 민생·복지 공약의 진정성이 평가됩니다.' },
+    { k: 'jeonnam',   name: '전라남도',   short: '전남', ideo: -32, note: '진보 텃밭. 지역 현안 해결 능력을 가장 중요하게 봅니다.' },
+    { k: 'gyeongbuk', name: '경상북도',   short: '경북', ideo: 28,  note: '보수 텃밭. 조직과 당내 기반이 그대로 표로 이어집니다.' },
+    { k: 'gyeongnam', name: '경상남도',   short: '경남', ideo: 20,  note: '보수 우위지만 산업·조선 노동 이슈에 민감합니다.' },
+    { k: 'jeju',      name: '제주특별자치도', short: '제주', ideo: -12, note: '중도진보. 환경·관광·이주민 의제가 표심을 움직입니다.' }
+  ];
+  const SIDO_BY_KEY = {};
+  SIDO_META.forEach(function (m) { SIDO_BY_KEY[m.k] = m; });
+  /* 게임 지역(시·도 이름) → 지도 키 */
+  function sidoKeyOf(name) {
+    const s = String(name || '');
+    if (s.indexOf('서울') === 0) return 'seoul';
+    if (s.indexOf('부산') === 0) return 'busan';
+    if (s.indexOf('대구') === 0) return 'daegu';
+    if (s.indexOf('인천') === 0) return 'incheon';
+    if (s.indexOf('광주') === 0) return 'gwangju';
+    if (s.indexOf('대전') === 0) return 'daejeon';
+    if (s.indexOf('울산') === 0) return 'ulsan';
+    if (s.indexOf('세종') === 0) return 'sejong';
+    if (s.indexOf('경기') === 0) return 'gyeonggi';
+    if (s.indexOf('강원') === 0) return 'gangwon';
+    if (s.indexOf('충청북') === 0 || s === '충북') return 'chungbuk';
+    if (s.indexOf('충청남') === 0 || s === '충남') return 'chungnam';
+    if (s.indexOf('전라북') === 0 || s.indexOf('전북') === 0) return 'jeonbuk';
+    if (s.indexOf('전라남') === 0 || s.indexOf('전남') === 0) return 'jeonnam';
+    if (s.indexOf('경상북') === 0 || s === '경북') return 'gyeongbuk';
+    if (s.indexOf('경상남') === 0 || s === '경남') return 'gyeongnam';
+    if (s.indexOf('제주') === 0) return 'jeju';
+    return '';
+  }
+
+  /* ---------- 기록 ---------- */
+  function opinionQuarter() {
+    if (!state) return '';
+    if (state.stage === 'campus') return termLabel(state.grade, state.term);
+    if (state.stage === 'military') return '복무 ' + ((state.mil && state.mil.served) || 0) + '분기';
+    if (state.stage === 'grad') return '대학원 ' + (state.gradYears || 0) + '년';
+    if (state.rank >= 7) return '임기 ' + (state.presYears || 0) + '년';
+    return '분기 ' + (state.turn || 0);
+  }
+  /* 선택지·사건 결과를 뉴스로 남긴다 (최신순, 최대 40건) */
+  function pushNews(head, body, win) {
+    if (!state || !head) return;
+    state.news = Array.isArray(state.news) ? state.news : [];
+    const item = {
+      at: opinionQuarter(),
+      t: state.turn || 0,
+      head: String(head).slice(0, 160),
+      body: String(body || '').slice(0, 220),
+      win: win === true ? 'win' : win === false ? 'lose' : 'pending'
+    };
+    if (state.news[0] && state.news[0].head === item.head && state.news[0].at === item.at) return;
+    state.news.unshift(item);
+    if (state.news.length > 40) state.news.length = 40;
+  }
+  /* 분기마다 지지율·여론 스냅샷 (같은 분기는 마지막 값으로 갱신) */
+  function pushStatHistory() {
+    if (!state || !state.stats) return;
+    state.hist = Array.isArray(state.hist) ? state.hist : [];
+    const q = opinionQuarter();
+    const row = { at: q, t: state.turn || 0, ap: state.stats.approval || 0, op: state.stats.opinion || 0 };
+    const last = state.hist[state.hist.length - 1];
+    if (last && last.at === q && last.t === row.t) state.hist[state.hist.length - 1] = row;
+    else state.hist.push(row);
+    if (state.hist.length > 60) state.hist.shift();
+  }
+
+  /* ---------- 지역 지지율 ---------- */
+  function partySidoBonus(key) {
+    if (!state || !state.party || state.party === 'indep') return 0;
+    const p = PARTIES.filter(function (x) { return x.id === state.party; })[0];
+    if (!p || !p.favor) return 0;
+    const meta = SIDO_BY_KEY[key];
+    if (!meta) return 0;
+    const hit = p.favor.some(function (f) {
+      const fk = sidoKeyOf(f);
+      return fk === key || (fk && key.indexOf(fk) === 0);
+    });
+    if (hit) return 6;
+    const opp = (p.ideo > 15 && meta.ideo <= -20) || (p.ideo < -15 && meta.ideo >= 20);
+    return opp ? -5 : 0;
+  }
+  function regionSupport(key) {
+    const meta = SIDO_BY_KEY[key];
+    if (!state || !meta) return 0;
+    const s = state.stats || { approval: 0, opinion: 0 };
+    const ideoP = Number(state.ideo) || 0;
+    const align = 1 - Math.min(1, Math.abs(ideoP - meta.ideo) / 160);
+    const homeKey = state.region ? sidoKeyOf(state.region.sido) : '';
+    let v = 10 + (s.approval || 0) * 0.6 + align * 16 + partySidoBonus(key) + (homeKey === key ? 9 : 0);
+    if (s.opinion) v += ((s.opinion || 0) - 40) * 0.08;
+    return Math.max(3, Math.min(96, Math.round(v)));
+  }
+  const HEAT_STEPS = [
+    { min: 0,  fill: '#EDE7D8', ink: '#5c6472' },
+    { min: 22, fill: '#DDCEA9', ink: '#4a4132' },
+    { min: 38, fill: '#C6A76A', ink: '#2f2718' },
+    { min: 54, fill: '#7C6A45', ink: '#FBF8F1' },
+    { min: 70, fill: '#2C4166', ink: '#FBF8F1' },
+    { min: 84, fill: '#132238', ink: '#F6E3A1' }
+  ];
+  function heatOf(v) {
+    let step = HEAT_STEPS[0];
+    HEAT_STEPS.forEach(function (s) { if (v >= s.min) step = s; });
+    return step;
+  }
+  let opinionPick = '';
+
+  /* ---------- 지도 ---------- */
+  function koreaMapHtml() {
+    const homeKey = state && state.region ? sidoKeyOf(state.region.sido) : '';
+    let g = '';
+    KOREA_MAP.forEach(function (r) {
+      const v = regionSupport(r.k);
+      const st = heatOf(v);
+      const picked = opinionPick === r.k ? ' is-pick' : '';
+      const home = homeKey === r.k ? ' is-home' : '';
+      g += '<path class="kr-region' + picked + home + '" data-k="' + r.k + '" d="' + r.d + '" fill="' + st.fill + '" ' +
+        'stroke="#FBF8F1" stroke-width="0.55" role="button" tabindex="0" aria-label="' + r.n + ' 예상 지지율 ' + v + '%"></path>';
+    });
+    return '<svg class="kr-map" viewBox="' + KOREA_VIEW + '" role="img" aria-label="대한민국 17개 시·도 예상 지지율 지도">' +
+      '<g class="kr-paths">' + g + '</g>' +
+      '<text class="kr-sea" x="8" y="96">서해</text><text class="kr-sea" x="82" y="86">동해</text><text class="kr-sea" x="24" y="106">남해</text>' +
+      '</svg>';
+  }
+  function regionDetailHtml() {
+    const key = opinionPick || (state && state.region ? sidoKeyOf(state.region.sido) : 'seoul') || 'seoul';
+    const meta = SIDO_BY_KEY[key];
+    if (!meta) return '';
+    const v = regionSupport(key);
+    const s = state ? state.stats : { approval: 0 };
+    const lean = meta.ideo <= -20 ? '진보 성향' : meta.ideo <= -5 ? '중도진보' : meta.ideo < 5 ? '중도' : meta.ideo < 20 ? '중도보수' : '보수 성향';
+    const diff = v - (s.approval || 0);
+    return '<div class="kr-detail-head"><b>' + meta.name + '</b>' +
+        '<span class="kr-chip">' + lean + ' · ' + (meta.ideo > 0 ? '+' : '') + meta.ideo + '</span></div>' +
+      '<div class="kr-bar"><div class="kr-bar-fill" style="width:' + v + '%"></div></div>' +
+      '<div class="kr-detail-num"><b>' + v + '%</b><span>예상 지지율 · 전국 평균 대비 ' + (diff >= 0 ? '+' : '') + diff + '%p</span></div>' +
+      '<p class="kr-note">' + meta.note + '</p>';
+  }
+
+  /* ---------- 추이 차트 ---------- */
+  function trendChartHtml() {
+    const hist = (state && Array.isArray(state.hist)) ? state.hist.slice(-24) : [];
+    const W = 300, H = 132, padL = 26, padR = 8, padT = 12, padB = 20;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    if (hist.length === 0) {
+      return '<div class="trend-empty">아직 기록이 없습니다. 분기를 진행하면 지지율·여론 추이가 쌓입니다.</div>';
+    }
+    const n = hist.length;
+    const X = function (i) { return padL + (n === 1 ? iw / 2 : (iw * i) / (n - 1)); };
+    const Y = function (v) { return padT + ih - (Math.max(0, Math.min(100, v)) / 100) * ih; };
+    const line = function (key) {
+      return hist.map(function (r, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(r[key]).toFixed(1); }).join(' ');
+    };
+    const area = function (key) {
+      return 'M' + X(0).toFixed(1) + ' ' + (padT + ih) + ' ' +
+        hist.map(function (r, i) { return 'L' + X(i).toFixed(1) + ' ' + Y(r[key]).toFixed(1); }).join(' ') +
+        ' L' + X(n - 1).toFixed(1) + ' ' + (padT + ih) + ' Z';
+    };
+    let grid = '';
+    [0, 25, 50, 75, 100].forEach(function (v) {
+      grid += '<line class="tr-grid" x1="' + padL + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - padR) + '" y2="' + Y(v).toFixed(1) + '"/>' +
+        '<text class="tr-y" x="' + (padL - 5) + '" y="' + (Y(v) + 3).toFixed(1) + '">' + v + '</text>';
+    });
+    let dots = '';
+    const last = hist[n - 1];
+    dots += '<circle class="tr-dot ap" cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(last.ap).toFixed(1) + '" r="2.6"/>';
+    dots += '<circle class="tr-dot op" cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(last.op).toFixed(1) + '" r="2.6"/>';
+    const labels = '<text class="tr-x" x="' + padL + '" y="' + (H - 6) + '">' + (hist[0].at || '') + '</text>' +
+      '<text class="tr-x end" x="' + (W - padR) + '" y="' + (H - 6) + '">' + (last.at || '') + '</text>';
+    return '<svg class="trend-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="지지율과 여론 추이 그래프">' +
+      '<defs><linearGradient id="trAp" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#1D3557" stop-opacity=".28"/><stop offset="1" stop-color="#1D3557" stop-opacity="0"/>' +
+      '</linearGradient><linearGradient id="trOp" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#B8924A" stop-opacity=".3"/><stop offset="1" stop-color="#B8924A" stop-opacity="0"/>' +
+      '</linearGradient></defs>' +
+      grid +
+      '<path class="tr-area ap" d="' + area('ap') + '" fill="url(#trAp)"/>' +
+      '<path class="tr-area op" d="' + area('op') + '" fill="url(#trOp)"/>' +
+      '<path class="tr-line ap" d="' + line('ap') + '"/>' +
+      '<path class="tr-line op" d="' + line('op') + '"/>' +
+      dots + labels + '</svg>';
+  }
+
+  /* ---------- 뉴스 피드 ---------- */
+  function newsFeedHtml() {
+    const list = (state && Array.isArray(state.news)) ? state.news.slice(0, 20) : [];
+    if (!list.length) return '<div class="trend-empty">아직 보도된 뉴스가 없습니다. 이번 분기 선택을 하면 언론 보도가 쌓입니다.</div>';
+    return list.map(function (n, i) {
+      const cls = n.win === 'win' ? 'win' : n.win === 'lose' ? 'lose' : 'pending';
+      const label = cls === 'win' ? '보도 · 성과' : cls === 'lose' ? '보도 · 논란' : '보도 · 진행';
+      return '<article class="news-card ' + cls + (i === 0 ? ' is-new' : '') + '">' +
+        '<div class="news-top"><span class="news-tag">' + label + '</span><span class="news-at">' + (n.at || '') + '</span></div>' +
+        '<h4 class="news-head">' + n.head + '</h4>' +
+        (n.body ? '<p class="news-body">' + n.body + '</p>' : '') +
+        '</article>';
+    }).join('');
+  }
+
+  /* ---------- 탭 렌더 ---------- */
+  function renderOpinionPanel() {
+    if (!state) return;
+    const avg = Math.round(SIDO_META.reduce(function (a, m) { return a + regionSupport(m.k); }, 0) / SIDO_META.length);
+    const mapEl = $('krMapWrap');
+    if (mapEl) mapEl.innerHTML = koreaMapHtml();
+    const note = $('opinionMapNote');
+    if (note) note.textContent = '전국 평균 ' + avg + '%';
+    const det = $('krDetail');
+    if (det) det.innerHTML = regionDetailHtml();
+    const tr = $('trendChartBox');
+    if (tr) tr.innerHTML = trendChartHtml();
+    const nem = $('newsFeed');
+    if (nem) nem.innerHTML = newsFeedHtml();
+    const tCount = $('opinionTrendNote');
+    if (tCount) {
+      const h = state.hist || [];
+      tCount.textContent = h.length ? ('최근 ' + h.length + '분기 · 지지율 ' + h[h.length - 1].ap + ' / 여론 ' + h[h.length - 1].op) : '기록 없음';
+    }
+    const nCount = $('opinionNewsNote');
+    if (nCount) nCount.textContent = ((state.news || []).length) + '건';
+  }
+  function pickRegion(key) {
+    opinionPick = key;
+    renderOpinionPanel();
+  }
+  /* 지도 클릭/키보드 */
+  function bindKoreaMap(box) {
+    const root = box || (typeof document !== 'undefined' ? document.getElementById('tabOpinion') : null);
+    if (!root || !root.addEventListener) return;
+    root.addEventListener('click', function (ev) {
+      const t = ev.target;
+      const k = t && t.getAttribute ? t.getAttribute('data-k') : '';
+      if (k) pickRegion(k);
+    });
+    root.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Enter' && ev.key !== ' ') return;
+      const t = ev.target;
+      const k = t && t.getAttribute ? t.getAttribute('data-k') : '';
+      if (k) { ev.preventDefault(); pickRegion(k); }
+    });
+  }
+
   /* ===== 23_save.js ===== */
   /* =========================================================
      v5-7 · 저장 슬롯 · 기록 백업(코드/파일) · 역대 기록
@@ -10831,9 +11469,19 @@
   /* =========================================================
      하단 탭 바 — 홈 · 프로필 · 스펙 · 미션 · 도감
   ========================================================= */
-  const PLAY_TABS = ['home', 'profile', 'specs', 'missions', 'dex'];
-  const PLAY_TAB_VIEW = { home: 'tabHome', profile: 'tabProfile', specs: 'tabSpecs', missions: 'tabMissions', dex: 'tabDex' };
-  const PLAY_TAB_BTN = { home: 'btnTabHome', profile: 'btnTabProfile', specs: 'btnTabSpecs', missions: 'btnTabMissions', dex: 'btnTabDex' };
+  const PLAY_TABS = ['home', 'profile', 'specs', 'opinion', 'missions', 'dex'];
+  const PLAY_TAB_VIEW = { home: 'tabHome', profile: 'tabProfile', specs: 'tabSpecs', opinion: 'tabOpinion', missions: 'tabBook', dex: 'tabBook' };
+  const PLAY_TAB_BTN = { home: 'btnTabHome', profile: 'btnTabProfile', specs: 'btnTabSpecs', opinion: 'btnTabOpinion', missions: 'btnTabBook', dex: 'btnTabBook' };
+  /* 업적·도감 탭 안의 세그먼트(미션 / 도감) */
+  function setBookSeg(name) {
+    const seg = name === 'dex' ? 'dex' : 'missions';
+    const m = $('tabMissions'), d = $('tabDex');
+    if (m) m.classList.toggle('hidden', seg !== 'missions');
+    if (d) d.classList.toggle('hidden', seg !== 'dex');
+    const bm = $('btnSegMissions'), bd = $('btnSegDex');
+    if (bm) { bm.classList.toggle('active', seg === 'missions'); bm.setAttribute('aria-selected', seg === 'missions' ? 'true' : 'false'); }
+    if (bd) { bd.classList.toggle('active', seg === 'dex'); bd.setAttribute('aria-selected', seg === 'dex' ? 'true' : 'false'); }
+  }
   let playTab = 'home';
 
   function currentPlayTab() { return playTab; }
@@ -10841,21 +11489,32 @@
   function showPlayTab(name, noScroll) {
     if (PLAY_TABS.indexOf(name) === -1) name = 'home';
     playTab = name;
+    /* 화면(뷰)은 이름 기준으로 한 번만 토글한다 — 미션·도감은 같은 tabBook 을 공유 */
+    const showView = PLAY_TAB_VIEW[name];
+    const showBtn = PLAY_TAB_BTN[name];
     PLAY_TABS.forEach(function (t) {
       const view = $(PLAY_TAB_VIEW[t]);
-      if (view) view.classList.toggle('hidden', t !== name);
+      if (view && PLAY_TAB_VIEW[t] !== showView) view.classList.add('hidden');
       const btn = $(PLAY_TAB_BTN[t]);
-      if (btn) {
-        btn.classList.toggle('active', t === name);
-        if (typeof btn.setAttribute === 'function') btn.setAttribute('aria-selected', t === name ? 'true' : 'false');
+      if (btn && PLAY_TAB_BTN[t] !== showBtn) {
+        btn.classList.remove('active');
+        if (typeof btn.setAttribute === 'function') btn.setAttribute('aria-selected', 'false');
       }
     });
+    const view = showView ? $(showView) : null;
+    if (view) view.classList.remove('hidden');
+    const btn = showBtn ? $(showBtn) : null;
+    if (btn) {
+      btn.classList.add('active');
+      if (typeof btn.setAttribute === 'function') btn.setAttribute('aria-selected', 'true');
+    }
     /* 탭을 열 때마다 최신 상태로 렌더 */
     if (!state) return;
     if (name === 'profile') { renderProfileDetail(); renderSavePanel(); }
     else if (name === 'specs') renderSpecPanel();
-    else if (name === 'missions') renderMissionPanel();
-    else if (name === 'dex') { renderDexPanel(); renderSavePanel(); }
+    else if (name === 'opinion') renderOpinionPanel();
+    else if (name === 'missions') { setBookSeg('missions'); renderMissionPanel(); }
+    else if (name === 'dex') { setBookSeg('dex'); renderDexPanel(); renderSavePanel(); }
     if (!noScroll) focusPlayTop();
   }
 
@@ -10916,10 +11575,17 @@
     $('btnResetAsk').addEventListener('click', function () { $('resetModal').classList.add('open'); });
     $('btnOpenSpecs').addEventListener('click', function () { showPlayTab('specs'); });
     $('btnOpenMissions').addEventListener('click', function () { showPlayTab('missions'); });
-    PLAY_TABS.forEach(function (t) {
+    ['home', 'profile', 'specs', 'opinion'].forEach(function (t) {
       const btn = $(PLAY_TAB_BTN[t]);
       if (btn) btn.addEventListener('click', function () { showPlayTab(t); });
     });
+    /* 업적·도감 — 탭 버튼은 마지막 세그먼트를 기억한다 */
+    const bookBtn = $('btnTabBook');
+    if (bookBtn) bookBtn.addEventListener('click', function () { showPlayTab(playTab === 'dex' ? 'dex' : 'missions'); });
+    const segM = $('btnSegMissions'), segD = $('btnSegDex');
+    if (segM) segM.addEventListener('click', function () { showPlayTab('missions'); });
+    if (segD) segD.addEventListener('click', function () { showPlayTab('dex'); });
+    bindKoreaMap($('tabOpinion'));
     $('btnSpecClose').addEventListener('click', function () { $('specModal').classList.remove('open'); });
     $('btnMissionClose').addEventListener('click', function () { $('missionModal').classList.remove('open'); });
     $('btnResetCancel').addEventListener('click', function () { $('resetModal').classList.remove('open'); });
@@ -11251,7 +11917,23 @@
     emojiName: emojiName,
     emojiSvg: emojiSvg,
     emojiSweep: emojiSweep,
-    EMOJI_IC: function () { return EMOJI_IC; }
+    EMOJI_IC: function () { return EMOJI_IC; },
+    /* ---- 11차: 여론·뉴스 탭 ---- */
+    KOREA_MAP: function () { return KOREA_MAP; },
+    SIDO_META: function () { return SIDO_META; },
+    regionSupport: regionSupport,
+    sidoKeyOf: sidoKeyOf,
+    heatOf: heatOf,
+    koreaMapHtml: koreaMapHtml,
+    regionDetailHtml: regionDetailHtml,
+    trendChartHtml: trendChartHtml,
+    newsFeedHtml: newsFeedHtml,
+    renderOpinionPanel: renderOpinionPanel,
+    pickRegion: pickRegion,
+    pushNews: pushNews,
+    pushStatHistory: pushStatHistory,
+    refinePartyColor: refinePartyColor,
+    setBookSeg: setBookSeg
   };
 
   bindUI();
