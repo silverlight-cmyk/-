@@ -3620,6 +3620,10 @@
     white-space: nowrap;
   }
   .legis-badge.hidden { display: none; }
+  /* v19-08 — 여야 균형 정국 배지 (초박빙 · 협치) */
+  .legis-badge[data-posture="여야 균형"] {
+    background: rgba(46,38,16,0.92); color: #F0C86B; border-color: rgba(240,200,107,0.55);
+  }
 
   .pace-bar {
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
@@ -3674,7 +3678,7 @@
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v19 · 대통령 1주/1달 임기 모드 · 여소야대 중간 총선 · 신분별 위기 완전 분리 · 실제 선거·국회·외교 일정</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v19-08 · 중간 총선 3단 정국(여소야대·여야 균형·여대야소) · 대통령 실패는 지지율 -1~-8 · 정치 이슈 38종 추가</span>
   </div>
 
   <div class="container">
@@ -4149,12 +4153,14 @@
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v19 대규모 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v19-08 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
-    <p class="modal-text" style="margin-bottom:10px;">대통령 임기를 주 단위로 즐기는 모드와 실제 대한민국 정치 일정이 들어왔습니다.</p>
+    <p class="modal-text" style="margin-bottom:10px;">중간 총선이 3단 정국으로 갈리고, 대통령의 실패가 무거워졌습니다. 정치 이슈 38종이 새로 들어왔습니다.</p>
     <ul class="update-list">
+      <li><b>⚖️ 중간 총선 3단 정국</b> — 임기 4년차 총선에서 <b>지지율 40% 미만</b>이면 <b>여소야대</b>(여당 80~144석), <b>40~60%</b>면 <b>여야 균형</b>(146~154석 · 150:150 초박빙), <b>60% 이상</b>이면 <b>여대야소</b>(160~216석) 국회가 들어섭니다. 홈·여론 탭 배지와 일정 안내가 세 구도로 바뀌고, <b>여야 균형</b>에서는 협치·조율 이슈가 따로 등장합니다. <b>법안·예산 페널티</b>와 <b>거부권·특검·탄핵 정국</b>은 그대로 <b>여소야대 + 지지율 30% 미만</b>에서만 열립니다.</li>
+      <li><b>📉 대통령의 실패는 지지율 -1~-8</b> — 대통령이 된 뒤 선택지에 실패하면 지지율이 <b>최소 -1, 최대 -8</b> 떨어집니다. 가벼운 실수도 그냥 넘어가지 않고, 큰 이슈에서 무너지면 한 번에 -8까지 빠집니다.</li>
+      <li><b>🗞️ 정치 이슈 38종 추가</b> — 여야 협치·필리버스터·추경과 민생지원금·전세사기·국민연금·의대 정원·AI 반도체 전력망·저출생·당정 갈등·국감 스타와 설화·공영방송·관세 협상·지방소멸·청년 주거·노사정·개헌·검사 탄핵·세종의사당까지, 대통령·국회의원·당대표 신분에 맞는 이슈가 쏟아집니다.</li>
       <li><b>🇰🇷 대통령 하이라이트 — 1주 / 1달 진행</b> — 대통령이 되면 임기 시계가 <b>「대통령 n년차 m월 k주」</b>로 흐릅니다. 홈 상단에서 <b>[1주씩 진행] ↔ [1달씩 진행]</b>을 바꿔, 5년 임기를 촘촘히 또는 빠르게 보낼 수 있습니다.</li>
-      <li><b>🏛️ 여소야대 중간 총선</b> — 임기 4년차 총선에서 <b>지지율 40% 미만</b>이면 <b>여소야대</b> 국회가 들어섭니다(40% 이상은 여대야소). 홈·여론 탭에 <b>여대야소 / 여소야대</b> 배지가 뜨고 야당 견제가 본격화됩니다. <b>법안·예산 페널티</b>와 <b>거부권·특검·탄핵 정국</b>은 지지율이 <b>30% 미만</b>으로 떨어졌을 때만 열립니다.</li>
       <li><b>🧭 신분별 위기 완전 분리</b> — 대학생은 학사경고·기숙사·총학 감사·동아리 예산 같은 <b>캠퍼스 위기</b>만, 군 복무 중에는 부대·훈련·경계·병영생활 같은 <b>군 위기</b>만 겪습니다. 정계 입문 뒤에는 보좌관·지방의원·국회의원·당대표·대통령 <b>직급에 맞는 정치·국정 위기</b>만 나옵니다.</li>
       <li><b>📅 실제 선거 주기(4년 / 5년) + 일정 사진</b> — 국회의원·지방의원은 4년, 대통령은 5년 단임. 다음 선거까지 <b>D-N년</b>을 상단 배지와 프로필에 표시하고, 선거·국회·외교 일정 안내는 <b>정적 일정 사진</b>으로 보여 줍니다.</li>
       <li><b>📜 국회의원 실제 일정</b> — 가을 국정감사, 예산안 법정 시한(12/2), 대정부질문, 상임위 법안 심사, 인사청문회, 불체포·면책특권 이슈가 이벤트로 등장합니다.</li>
@@ -6827,6 +6833,333 @@
       ] }
   ];
 
+  /* ===== 13d_v19b_issues.js ===== */
+  /* =========================================================
+     v19-08 — 정치 이슈 대폭 추가
+       V19B_EV     : 정치 이슈 이벤트 (ph 별로 자동 등장 · only:'balanced' 는 여야 균형 정국 전용)
+                     ph: 'president'(대통령) · 'assembly'(국회의원) · 'leader'(당대표·장관)
+       V19B_CRISIS : 정치 위기 (sc 배열로 신분을 고정 — 대학생·군 복무 이슈와 절대 섞이지 않는다)
+       · 모든 선택지는 3개 이하 (최대 5개 규칙 준수)
+       · 보수·진보 선택지는 도덕성(eth)을 어느 쪽도 깎지 않는다
+       · 이모지는 데이터에만 두고 화면에서는 28b_emoji.js 가 SVG 로 바꾼다
+  ========================================================= */
+
+  const V19B_EV = [
+    /* ---------- 대통령 — 국정 이슈 ---------- */
+    { id: 'b01', ph: 'president', tag: '🤝 협치', only: 'balanced', sev: 2, dom: 'as',
+      title: '여야 균형 정국 — 민생 법안 협상 테이블',
+      body: '여야가 150 대 150으로 맞선 국회입니다. 민생 법안 하나를 통과시키려면 상대 원내대표의 서명이 필요합니다.',
+      ch: [
+        { t: '민생 법안 3건을 묶어 여야 원내대표 회동 제안', c: 56, w: ['as', 'org'], d: { as: 9, ap: 5, op: 5, eth: 6 }, s: 's_negotiation', n: '[협치] 민생 법안 패키지 협상... 여야 공동 기자회견' },
+        { t: '공개 토론회로 여론을 먼저 만들고 압박', c: 54, w: ['media', 'op'], d: { ap: 7, op: 6, as: 3, eth: 3 }, n: '[협치] 공개 토론회... 여론이 야당을 압박' },
+        { t: '여당 당론으로 밀어붙이고 표 대결', c: 40, w: ['pol'], d: { ap: 3, as: -4, op: -2 }, n: '[협치] 표 대결 강행... 법안 부결·협치 파열' }
+      ] },
+    { id: 'b02', ph: 'president', tag: '🧾 추경', sev: 3, dom: 'fu',
+      title: '추경과 민생지원금 — 25만원 지급 논쟁',
+      body: '소비 심리가 꺾였습니다. 여야는 민생지원금 지급 규모와 재원을 두고 정면으로 충돌하고, 기획재정부는 재정 부담을 경고합니다.',
+      ch: [
+        { t: '저소득층 우선 선별지원으로 추경 편성', c: 58, w: ['econ', 'admin'], d: { ap: 8, op: 8, fu: -10, eth: 6 }, s: 's_budget', n: '[추경] 선별지원 추경... 민생 체감' },
+        { t: '전 국민 지급으로 내수를 살린다', c: 46, w: ['pol', 'op'], d: { ap: 9, op: 6, fu: -16, eth: 1 }, n: '[추경] 전 국민 지원금... 재정 건전성 논란' },
+        { t: '추경 없이 세제·규제 완화로 대응', c: 56, w: ['econ'], d: { ap: -3, op: -4, fu: 8, as: 6, eth: 5 }, s: 's_econ', n: '[추경] 감세·규제 완화... 재정은 지켰다' }
+      ] },
+    { id: 'b03', ph: 'president', tag: '🏠 전세사기', sev: 3, dom: 'op',
+      title: '전세사기 피해 — 특별법과 경매 유예',
+      body: '전세사기 피해자가 수천 명으로 늘었습니다. 경매 유예와 공공 매입, 피해자 우선매수권 중 무엇을 줄지 결정해야 합니다.',
+      ch: [
+        { t: '피해자 우선매수권과 공공 매입을 함께 추진', c: 56, w: ['law', 'admin'], d: { ap: 8, op: 9, fu: -12, eth: 8 }, s: 's_law', n: '[전세사기] 특별법·공공 매입... 피해자 환영' },
+        { t: '경매 유예 6개월과 긴급 주거 지원', c: 62, w: ['admin', 'op'], d: { ap: 5, op: 7, fu: -6, eth: 6 }, n: '[전세사기] 경매 유예·긴급 주거... 숨통' },
+        { t: '책임 공방을 가리고 시장 원칙으로 정리', c: 40, w: ['pol'], d: { ap: -4, op: -8, fu: 4, eth: -5 }, n: '[전세사기] 시장 원칙... 피해자 반발' }
+      ] },
+    { id: 'b04', ph: 'president', tag: '🧓 연금', sev: 3, dom: 'op',
+      title: '국민연금 모수개혁 — 보험료율 13%',
+      body: '기금 소진 시점이 앞당겨졌습니다. 보험료율 인상과 소득대체율 조정을 함께 다루는 모수개혁안이 국회에 걸려 있습니다.',
+      ch: [
+        { t: '보험료율 인상·세대별 차등을 담은 개혁안 추진', c: 50, w: ['admin', 'law'], d: { ap: -5, op: 6, as: 8, eth: 9 }, s: 's_admin', n: '[연금] 모수개혁 추진... 청년 세대 지지' },
+        { t: '노사·전문가 사회적 대화에 맡긴다', c: 62, w: ['org', 'eth'], d: { ap: 3, op: 5, as: 6, eth: 6 }, s: 's_negotiation', n: '[연금] 사회적 대화... 논의 지속' },
+        { t: '세대 간 부담을 늘리지 않고 현 상태 유지', c: 54, w: ['pol'], d: { ap: 5, op: -3, as: -5, eth: -3 }, n: '[연금] 개혁 보류... 미래 부담만 커졌다' }
+      ] },
+    { id: 'b05', ph: 'president', tag: '🩺 의료', sev: 3, dom: 'op',
+      title: '의대 정원·의료대란 — 전공의와의 협상',
+      body: '의대 정원 확대 이후 전공의들이 병원을 떠났습니다. 응급실이 닫히기 시작했고, 의료계는 정원 재논의를 요구합니다.',
+      ch: [
+        { t: '증원 규모는 유지하되 처우·수련 개선을 패키지로', c: 52, w: ['admin', 'pol'], d: { ap: 6, op: 4, as: 6, eth: 6 }, n: '[의료] 증원 유지·처우 개선... 복귀 물꼬' },
+        { t: '정원 재검토 협의체를 열어 갈등 봉합', c: 56, w: ['org', 'eth'], d: { ap: 4, op: 7, as: 4, eth: 7 }, s: 's_negotiation', n: '[의료] 정원 협의체... 협상 재개' },
+        { t: '원칙 고수 — 흔들리면 개혁이 무너진다', c: 44, w: ['pol'], d: { ap: -5, op: -7, as: 3, eth: 2 }, n: '[의료] 원칙 고수... 의료 공백 장기화' }
+      ] },
+    { id: 'b06', ph: 'president', tag: '🤖 AI', sev: 2, dom: 'fu',
+      title: 'AI·반도체 특별법 — 전력망이 병목',
+      body: 'AI 데이터센터 투자가 몰리는데 전력망이 버티지 못합니다. 특별법으로 인허가를 단축할지, 주민 수용성을 먼저 볼지 갈립니다.',
+      ch: [
+        { t: '특별법으로 인허가 원스톱·전력망 조기 건설', c: 58, w: ['admin', 'econ'], d: { as: 8, ap: 5, fu: 7, eth: 4 }, s: 's_econ', n: '[AI] 특별법 통과... 데이터센터 투자 확대' },
+        { t: '주민 수용성·환경 검증 절차를 먼저', c: 60, w: ['law', 'eth'], d: { ap: 3, op: 7, as: 5, eth: 7 }, n: '[AI] 주민 검증 우선... 갈등 예방' },
+        { t: '민간 투자에 맡기고 정부는 감독만', c: 52, w: ['econ'], d: { ap: -2, op: -3, as: 4, fu: 8 }, n: '[AI] 민간 주도... 속도는 붙었지만 전력 병목' }
+      ] },
+    { id: 'b07', ph: 'president', tag: '👶 저출생', sev: 2, dom: 'fu',
+      title: '저출생 대책 — 육아휴직과 돌봄 예산',
+      body: '합계출산율이 다시 최저치입니다. 육아휴직 급여 인상, 돌봄 인력 확충, 주거 지원 중 무엇에 예산을 걸지 결정해야 합니다.',
+      ch: [
+        { t: '육아휴직 급여 인상과 대체인력 지원을 함께', c: 58, w: ['admin', 'econ'], d: { ap: 7, op: 8, fu: -12, eth: 8 }, s: 's_budget', n: '[저출생] 육아휴직 급여 인상... 청년 세대 반응' },
+        { t: '돌봄 인력 확충과 국공립 보육 확대', c: 62, w: ['admin'], d: { ap: 6, op: 7, fu: -10, eth: 7 }, n: '[저출생] 돌봄 인력·국공립 확대... 현장 환영' },
+        { t: '기업 자율 참여와 세제 유인 중심', c: 50, w: ['econ'], d: { ap: 2, op: -2, fu: 6, eth: 3 }, n: '[저출생] 기업 자율... 속도 더딤' }
+      ] },
+    { id: 'b08', ph: 'president', tag: '🏢 당정', sev: 2, dom: 'as',
+      title: '당정 갈등 — 여당 대표와의 신경전',
+      body: '여당 대표가 대통령실의 인선과 정책 속도를 공개 비판했습니다. 당정 협의 채널이 멈추면 국회 일정도 멈춥니다.',
+      ch: [
+        { t: '여당 대표를 만나 당정 협의 정례화에 합의', c: 60, w: ['org', 'pol'], d: { as: 9, ap: 4, op: 5, eth: 6 }, s: 's_negotiation', n: '[당정] 당정 협의 정례화... 갈등 봉합' },
+        { t: '정책으로 압박 — 성과로 당을 설득', c: 50, w: ['admin', 'op'], d: { as: 3, ap: 6, op: 4, eth: 3 }, n: '[당정] 정책 성과로 설득... 당내 논쟁 지속' },
+        { t: '당 지도부 교체 카드로 정면 대응', i: 2, c: 44, w: ['pol'], d: { as: 2, ap: 5, op: -3, eth: 2 }, n: '[당정] 당 지도부 교체... 당내 분열' }
+      ] },
+    { id: 'b09', ph: 'president', tag: '🏙️ 지방', sev: 2, dom: 'as',
+      title: '지방소멸·메가시티 — 광역 통합 논의',
+      body: '소멸 위험 지자체가 절반을 넘었습니다. 광역 통합과 특례시 승격, 재정 이전 중 무엇으로 대응할지 결론을 내야 합니다.',
+      ch: [
+        { t: '초광역 협력권과 재정 이전으로 정면 대응', i: -2, c: 56, w: ['admin', 'pol'], d: { as: 8, ap: 5, op: 7, fu: -8, eth: 7 }, s: 's_local', n: '[지방] 초광역 협력권... 지자체 환영' },
+        { t: '주민 투표로 통합 여부를 결정하게 한다', c: 62, w: ['law', 'org'], d: { as: 6, op: 7, ap: 3, eth: 6 }, n: '[지방] 주민 투표... 민주적 절차' },
+        { t: '지역별 특례와 규제 완화로 분권', i: 2, c: 54, w: ['econ', 'admin'], d: { as: 6, ap: 3, op: 4, fu: 2, eth: 5 }, n: '[지방] 지역 특례·규제 완화... 자율성 확대' }
+      ] },
+    { id: 'b10', ph: 'president', tag: '🧑‍💼 청년', sev: 2, dom: 'op',
+      title: '청년 주거·일자리 — 월세와 첫 취업',
+      body: '청년 월세 부담과 구직 단념자가 동시에 늘었습니다. 주거 지원을 넓힐지, 일자리 미스매치를 풀지 선택해야 합니다.',
+      ch: [
+        { t: '청년 월세 지원 확대와 공공임대 물량 확보', i: -2, c: 58, w: ['admin', 'op'], d: { ap: 8, op: 8, fu: -10, eth: 7 }, n: '[청년] 월세 지원·공공임대... 청년 체감' },
+        { t: '기업 채용 연계와 직업훈련으로 일자리', c: 60, w: ['econ', 'admin'], d: { ap: 6, op: 6, as: 5, fu: -6, eth: 6 }, s: 's_intern', n: '[청년] 채용 연계·직업훈련... 취업 문턱 완화' },
+        { t: '규제 완화로 민간 임대 공급을 늘린다', i: 2, c: 50, w: ['econ'], d: { ap: 2, op: 3, fu: 6, as: 3, eth: 4 }, n: '[청년] 민간 임대 공급... 공급은 늘었다' }
+      ] },
+    { id: 'b11', ph: 'president', tag: '✊ 노사', sev: 3, dom: 'op',
+      title: '노사정 대타협 — 임금과 근로시간',
+      body: '노동계가 총파업 예고를 냈고 경영계는 근로시간 유연화를 요구합니다. 정부가 중재 테이블을 열어야 합니다.',
+      ch: [
+        { t: '노사정 협의체를 열어 임금·근로시간 패키지 합의', c: 54, w: ['org', 'admin'], d: { ap: 5, op: 7, as: 7, eth: 7 }, s: 's_negotiation', n: '[노사] 노사정 대타협... 파업 철회' },
+        { t: '법과 원칙대로 불법 파업에 대응', i: 2, c: 56, w: ['law', 'pol'], d: { ap: 4, op: -2, as: 4, eth: 5 }, n: '[노사] 원칙 대응... 물류는 지켰다' },
+        { t: '근로시간 유연화를 먼저 입법', i: 3, c: 48, w: ['econ'], d: { ap: 2, op: -5, as: 5, fu: 7, eth: 2 }, n: '[노사] 근로시간 유연화... 노동계 반발' }
+      ] },
+    { id: 'b12', ph: 'president', tag: '⚖️ 개헌', sev: 2, dom: 'as',
+      title: '개헌 논의 — 4년 중임제 카드',
+      body: '임기 말 권력 누수 논의가 나옵니다. 4년 중임제 개헌을 추진하면 국정 동력은 살지만, 국회 동의가 필요합니다.',
+      ch: [
+        { t: '국회 개헌특위 구성과 여야 합의부터', c: 52, w: ['law', 'org'], d: { as: 9, ap: 4, op: 6, eth: 7 }, s: 's_law', n: '[개헌] 개헌특위 구성... 여야 합의 착수' },
+        { t: '국민 발의와 공론화로 아래에서부터', c: 58, w: ['op', 'media'], d: { ap: 5, op: 8, as: 3, eth: 6 }, n: '[개헌] 국민 공론화... 여론 확산' },
+        { t: '지금은 개헌보다 민생 — 논의 보류', c: 64, w: ['admin'], d: { ap: 2, op: 2, as: 3, eth: 4 }, n: '[개헌] 민생 우선... 논의 보류' }
+      ] },
+    { id: 'b13', ph: 'president', tag: '🔎 감찰', sev: 3, dom: 'eth',
+      title: '특별감찰관 임명 — 참모 비리 감시',
+      body: '대통령실 참모의 비리 의혹이 제기됐습니다. 특별감찰관을 임명하면 감시 체계가 서지만, 측근 사정이 시작됩니다.',
+      ch: [
+        { t: '특별감찰관을 즉시 임명하고 독립성 보장', c: 58, w: ['law', 'eth'], d: { eth: 12, op: 7, ap: 4, as: 4 }, s: 's_clean', n: '[감찰] 특별감찰관 임명... 성역 없다' },
+        { t: '감찰 범위를 합의로 정해 임명', c: 56, w: ['org', 'law'], d: { eth: 7, op: 4, as: 6, ap: 2 }, n: '[감찰] 범위 합의 후 임명... 여야 절충' },
+        { t: '임명을 미루고 내부 감사로 마무리', c: 34, w: ['eth'], d: { eth: -10, op: -7, ap: -5 }, n: '[감찰] 임명 보류... 은폐 논란' }
+      ] },
+    { id: 'b14', ph: 'president', tag: '📺 방송', sev: 2, dom: 'eth',
+      title: '공영방송 이사 선임 — 언론개혁 공방',
+      body: '공영방송 이사진 임기가 끝났습니다. 여당은 개혁을, 야당은 장악을 말합니다. 국회 추천 절차가 멈춰 있습니다.',
+      ch: [
+        { t: '국회 추천 절차를 존중해 합의 선임', c: 56, w: ['law', 'org'], d: { as: 8, ap: 3, op: 6, eth: 8 }, n: '[방송] 국회 추천 합의... 독립성 논란 진정' },
+        { t: '공개 공모와 전문가 심사로 투명하게', c: 60, w: ['admin', 'eth'], d: { as: 5, ap: 5, op: 6, eth: 7 }, n: '[방송] 공개 공모... 투명성 확보' },
+        { t: '정부 몫 이사를 임명해 개혁 추진', i: 2, c: 40, w: ['pol'], d: { as: 3, ap: 2, op: -6, eth: 1 }, n: '[방송] 이사 임명 강행... 장악 논란' }
+      ] },
+    { id: 'b15', ph: 'president', tag: '🚗 관세', sev: 3, dom: 'fu',
+      title: '미 관세 협상 — 자동차·반도체 예외',
+      body: '주요국이 자동차·반도체에 고율 관세를 예고했습니다. 정상 통화 카드와 투자 확대 카드 중 무엇을 먼저 쓸지 결정해야 합니다.',
+      ch: [
+        { t: '투자 패키지와 에너지 구매를 앞세워 예외 확보', i: 3, c: 52, w: ['pol', 'econ'], d: { ap: 6, op: 3, as: 6, fu: 5, eth: 3 }, s: 's_negotiation', n: '[관세] 투자·구매 패키지... 관세 예외' },
+        { t: 'WTO 제소와 다자 공조로 원칙 대응', c: 56, w: ['law', 'admin'], d: { ap: 4, op: 6, as: 7, fu: -4, eth: 6 }, n: '[관세] WTO 제소·다자 공조... 원칙 대응' },
+        { t: '업계 지원금과 세제로 충격을 흡수', c: 60, w: ['econ'], d: { ap: 3, op: 3, fu: -12, as: 3 }, n: '[관세] 업계 지원금... 재정 부담' }
+      ] },
+    { id: 'b16', ph: 'president', tag: '🏭 방산', sev: 2, dom: 'fu',
+      title: 'K-방산 수출 — 기술 이전 조건',
+      body: '대형 방산 수출 협상이 막판입니다. 기술 이전 범위를 넓히면 계약은 되지만 핵심 기술이 나갑니다.',
+      ch: [
+        { t: '핵심 기술 보호선을 지키고 조건을 조정', c: 56, w: ['law', 'econ'], d: { as: 7, ap: 4, fu: 6, eth: 6 }, s: 's_negotiation', n: '[방산] 기술 보호선 사수... 계약 성사' },
+        { t: '기술 이전을 늘려 수주를 확정', i: 2, c: 60, w: ['econ'], d: { as: 6, ap: 5, fu: 9, eth: 1 }, n: '[방산] 기술 이전 확대... 대형 수주' },
+        { t: '협상을 다음 정부로 넘긴다', c: 48, w: ['admin'], d: { ap: -4, op: -3, as: -3, fu: 2 }, n: '[방산] 협상 이월... 기회 상실' }
+      ] },
+
+    /* ---------- 국회의원 — 의정 이슈 ---------- */
+    { id: 'b20', ph: 'assembly', tag: '🗣️ 필리버스터', sev: 2, dom: 'op',
+      title: '패스트트랙 충돌 — 필리버스터 마이크',
+      body: '여당이 쟁점 법안을 패스트트랙으로 지정했습니다. 야당은 무제한 토론으로 맞섭니다. 발언자 명단이 돌고 있습니다.',
+      ch: [
+        { t: '필리버스터 발언자로 나서 법안 저지를 이끈다', c: 54, w: ['pol', 'media'], d: { ap: 8, op: 6, as: 2, eth: 3 }, s: 's_speech', n: '[필리버스터] 8시간 토론... 지지층 결집' },
+        { t: '여야 간사 협상으로 쟁점만 분리 처리', c: 58, w: ['as', 'org'], d: { as: 9, ap: 4, op: 4, eth: 6 }, s: 's_negotiation', n: '[패스트트랙] 쟁점 분리 합의... 민생 법안 통과' },
+        { t: '토론 불참하고 지역구 민생에 집중', c: 62, w: ['pol'], d: { ap: -3, op: 4, as: 4, eth: 4 }, n: '[패스트트랙] 토론 불참... 지역 활동' }
+      ] },
+    { id: 'b21', ph: 'assembly', tag: '📂 국감', sev: 2, dom: 'op',
+      title: '국정감사 스타 탄생 — 아니면 설화',
+      body: '국정감사 질의 장면이 실시간 검색어에 올랐습니다. 한 문장이 스타를 만들기도, 설화를 만들기도 합니다.',
+      ch: [
+        { t: '자료로 조목조목 추궁해 신뢰를 쌓는다', c: 60, w: ['admin', 'law'], d: { ap: 7, op: 7, as: 8, eth: 6 }, s: 's_audit', n: '[국감] 자료 기반 추궁... 국감 스타' },
+        { t: '한 방의 명문장으로 여론을 잡는다', c: 54, w: ['media', 'op'], d: { ap: 9, op: 5, as: 2, eth: 1 }, n: '[국감] 명문장 화제... 클립 확산' },
+        { t: '감정이 앞선 발언을 하고 사과한다', c: 38, w: ['pol'], d: { ap: -4, op: -6, as: -2, eth: -3 }, n: '[국감] 실언... 설화' }
+      ] },
+    { id: 'b22', ph: 'assembly', tag: '🧑‍⚖️ 사법', sev: 3, dom: 'as',
+      title: '검사 탄핵·사법개혁 — 표결의 무게',
+      body: '검사 탄핵소추안이 올라왔습니다. 당론은 찬성이지만 법조계와 여론의 반발도 만만치 않습니다.',
+      ch: [
+        { t: '공개 토론을 거쳐 소신대로 표결', c: 56, w: ['law', 'eth'], d: { as: 6, ap: 4, op: 6, eth: 9 }, s: 's_law', n: '[사법] 공개 토론·소신 표결... 원칙 평가' },
+        { t: '당론에 따라 찬성표를 던진다', c: 60, w: ['org'], d: { as: 7, ap: 2, op: -3, eth: -2 }, n: '[사법] 당론 찬성... 강행 처리' },
+        { t: '기권으로 정치적 부담을 피한다', c: 50, w: ['pol'], d: { as: -3, ap: -2, op: -1, eth: 1 }, n: '[사법] 기권... 비판과 옹호 동시에' }
+      ] },
+    { id: 'b23', ph: 'assembly', tag: '🚄 세종', sev: 1, dom: 'as',
+      title: '국회 세종의사당 — 이전 특별법',
+      body: '세종의사당 이전 특별법이 상임위에 걸렸습니다. 수도권 의원과 비수도권 의원의 이해가 정면으로 갈립니다.',
+      ch: [
+        { t: '단계적 이전과 위원회 배분 합의안 마련', c: 60, w: ['org', 'admin'], d: { as: 9, ap: 3, op: 5, eth: 6 }, s: 's_negotiation', n: '[세종] 단계적 이전 합의... 특별법 통과' },
+        { t: '지역 균형 발전 논리로 전면 이전 주장', c: 54, w: ['pol', 'op'], d: { as: 5, ap: 5, op: 6, eth: 5 }, n: '[세종] 전면 이전 주장... 비수도권 환영' },
+        { t: '비용 문제를 들어 반대한다', c: 48, w: ['econ'], d: { as: -2, ap: -2, op: -1, fu: 3, eth: 3 }, n: '[세종] 예산 이유 반대... 수도권 지지' }
+      ] },
+    { id: 'b24', ph: 'assembly', tag: '📣 소환', sev: 2, dom: 'op',
+      title: '국민소환제 논의 — 지역구 반발',
+      body: '국민소환제 도입 법안이 발의됐습니다. 시민단체는 환영하고, 지역 조직은 정치 불안정을 걱정합니다.',
+      ch: [
+        { t: '공청회를 열어 제도 설계를 다듬는다', c: 62, w: ['law', 'org'], d: { as: 7, ap: 3, op: 7, eth: 7 }, s: 's_law', n: '[소환] 공청회... 제도 설계' },
+        { t: '공동 발의에 이름을 올린다', c: 58, w: ['pol', 'op'], d: { ap: 6, op: 6, as: 3, eth: 5 }, n: '[소환] 공동 발의... 시민단체 환영' },
+        { t: '논의를 미루고 지역 민생을 챙긴다', c: 60, w: ['pol'], d: { ap: -2, op: 3, as: 4, eth: 4 }, n: '[소환] 논의 보류... 지역 활동' }
+      ] },
+    { id: 'b25', ph: 'assembly', tag: '🤖 AI', sev: 2, dom: 'as',
+      title: 'AI 기본법 심사 — 산업 진흥 vs 규제',
+      body: 'AI 기본법이 상임위 심사 중입니다. 산업계는 진흥을, 시민사회는 기본권 보호 장치를 요구합니다.',
+      ch: [
+        { t: '고위험 AI 규제와 진흥 지원을 함께 담는다', c: 58, w: ['law', 'admin'], d: { as: 8, ap: 4, op: 6, eth: 7 }, s: 's_law', n: '[AI] 진흥·규제 병기... 균형 평가' },
+        { t: '규제는 최소화하고 속도를 낸다', i: 2, c: 54, w: ['econ'], d: { as: 6, ap: 4, fu: 6, eth: 2 }, n: '[AI] 규제 최소화... 업계 환영' },
+        { t: '기본권 보호 조항을 강화한다', i: -2, c: 56, w: ['law', 'eth'], d: { as: 5, ap: 2, op: 7, eth: 8 }, n: '[AI] 기본권 보호 강화... 시민사회 지지' }
+      ] },
+    { id: 'b26', ph: 'assembly', tag: '🏘️ 지역', sev: 1, dom: 'as',
+      title: '지방소멸 — 폐교와 응급실',
+      body: '지역구에서 초등학교가 문을 닫고 응급실이 야간에 닫힙니다. 주민들이 대책을 요구합니다.',
+      ch: [
+        { t: '특별법 발의로 소멸 위험 지역 패키지 지원', c: 60, w: ['law', 'admin'], d: { as: 8, ap: 6, op: 6, fu: 3, eth: 6 }, s: 's_local', n: '[지역] 소멸 대응 특별법... 주민 환영' },
+        { t: '정부·지자체 합동 간담회를 연다', c: 64, w: ['org'], d: { as: 5, ap: 4, op: 5, eth: 4 }, n: '[지역] 합동 간담회... 대책 협의' },
+        { t: '예산 확보만 챙기고 발언은 아낀다', c: 48, w: ['pol'], d: { as: 3, ap: -2, op: -2, fu: 4, eth: 1 }, n: '[지역] 예산만 확보... 무성의 지적' }
+      ] },
+
+    /* ---------- 당대표 · 장관 ---------- */
+    { id: 'b30', ph: 'leader', tag: '🧭 원내', sev: 2, dom: 'as',
+      title: '원내 전략 회의 — 협치와 투쟁 사이',
+      body: '의원총회에서 두 목소리가 충돌합니다. 협치로 성과를 내자는 쪽과, 투쟁으로 지지층을 결집하자는 쪽입니다.',
+      ch: [
+        { t: '민생 성과 중심의 협치 노선을 관철', c: 58, w: ['org', 'pol'], d: { as: 9, ap: 4, op: 6, eth: 6 }, s: 's_leader', n: '[원내] 협치 노선... 중도층 회복' },
+        { t: '투쟁 노선으로 지지층 결집', c: 54, w: ['pol', 'media'], d: { ap: 7, op: -2, as: 3, eth: 1 }, n: '[원내] 투쟁 노선... 지지층 열광' },
+        { t: '쟁점별로 나눠 이중 전략', c: 56, w: ['org', 'as'], d: { as: 7, ap: 3, op: 3, eth: 4 }, n: '[원내] 이중 전략... 당내 설득' }
+      ] },
+    { id: 'b31', ph: 'leader', tag: '🩺 의료', sev: 3, dom: 'op',
+      title: '의료대란 — 장관 책임 공방',
+      body: '응급실 대란으로 장관 사퇴 요구가 나옵니다. 책임을 지고 물러날지, 수습을 끝까지 책임질지 결정해야 합니다.',
+      ch: [
+        { t: '수습 지휘를 끝까지 맡고 대책을 내놓는다', c: 56, w: ['admin', 'org'], d: { ap: 6, op: 6, as: 7, eth: 7 }, s: 's_admin', n: '[의료] 수습 지휘... 대책 발표' },
+        { t: '병원·의료진과 현장 협의체를 만든다', c: 60, w: ['org', 'eth'], d: { ap: 4, op: 7, as: 5, eth: 6 }, s: 's_negotiation', n: '[의료] 현장 협의체... 갈등 완화' },
+        { t: '책임을 지고 사퇴한다', c: 52, w: ['eth'], d: { ap: -2, op: 2, as: -3, eth: 6 }, n: '[의료] 장관 사퇴... 도리는 지켰다' }
+      ] }
+  ];
+
+  /* ---------- 정치 위기 — sc 로 신분 고정 ---------- */
+  const V19B_CRISIS = [
+    { id: 'bx01', sc: ['president', 'leader'], tag: '🚫 패스트트랙', sev: 3, dom: 'as',
+      title: '패스트트랙 강행 후폭풍 — 국회가 멈췄다',
+      body: '쟁점 법안이 패스트트랙으로 지정되자 야당이 전면 저항에 들어갔습니다. 상임위가 줄줄이 파행입니다.',
+      ch: [
+        { t: '여야 원내대표 영수회담으로 풀어낸다', c: 54, w: ['as', 'org'], d: { as: 9, ap: 4, op: 4, eth: 5 }, s: 's_negotiation', n: '[패스트트랙] 영수회담... 상임위 정상화' },
+        { t: '법적 절차대로 밀어붙인다', c: 46, w: ['law', 'pol'], d: { as: 4, ap: 3, op: -3, eth: 1 }, n: '[패스트트랙] 절차 강행... 대치 장기화' },
+        { t: '쟁점 법안을 일단 철회한다', c: 56, w: ['admin'], d: { as: 3, ap: -3, op: 3, eth: 4 }, n: '[패스트트랙] 법안 철회... 국회 재개' }
+      ] },
+    { id: 'bx02', sc: ['president', 'assembly', 'leader'], tag: '🧾 추경', sev: 2, dom: 'fu',
+      title: '민생지원금 재원 논란 — 나랏빚 경고',
+      body: '민생지원금 재원을 두고 감사원과 국회 예결위가 동시에 경고를 냈습니다. 지급 시점이 흔들립니다.',
+      ch: [
+        { t: '지출 구조조정안을 함께 내놓는다', c: 56, w: ['admin', 'econ'], d: { fu: 6, ap: 4, as: 5, eth: 6 }, n: '[추경] 지출 구조조정 병행... 재정 신뢰' },
+        { t: '국채 발행으로 재원을 마련한다', c: 52, w: ['econ'], d: { ap: 5, op: 4, fu: -9, eth: 2 }, n: '[추경] 국채 발행... 지급 강행' },
+        { t: '지급 규모를 줄여 절충한다', c: 60, w: ['as', 'admin'], d: { as: 6, ap: 1, op: 2, fu: 4, eth: 4 }, n: '[추경] 규모 축소 절충... 통과' }
+      ] },
+    { id: 'bx03', sc: ['president', 'assembly'], tag: '🧓 연금', sev: 2, dom: 'op',
+      title: '연금개혁 반발 — 세대 간 회의',
+      body: '연금개혁안 발표 뒤 청년 단체가 국회 앞에서 반발합니다. 노년층 단체도 소득대체율 하락에 반대합니다.',
+      ch: [
+        { t: '세대별 부담 완화 장치를 보완한다', c: 56, w: ['admin', 'law'], d: { ap: 5, op: 6, as: 6, eth: 7 }, s: 's_admin', n: '[연금] 세대별 보완... 반발 완화' },
+        { t: '공개 토론회로 쟁점을 투명하게 다룬다', c: 60, w: ['eth', 'op'], d: { op: 7, ap: 3, as: 4, eth: 7 }, n: '[연금] 공개 토론... 신뢰 회복' },
+        { t: '예정대로 밀고 나간다', c: 42, w: ['pol'], d: { ap: -6, op: -7, as: 3, eth: 1 }, n: '[연금] 강행... 반발 확산' }
+      ] },
+    { id: 'bx04', sc: ['president', 'leader'], tag: '🩺 의료', sev: 3, dom: 'op',
+      title: '전공의 집단 사직 — 응급실 봉쇄',
+      body: '전공의 사직으로 대형병원 응급실이 순차적으로 닫힙니다. 중증 환자 이송이 지연되고 있습니다.',
+      ch: [
+        { t: '비상진료 체계 가동과 대화 채널 병행', c: 58, w: ['admin', 'org'], d: { ap: 6, op: 6, as: 6, eth: 7 }, s: 's_admin', n: '[의료] 비상진료·대화 병행... 응급실 일부 재개' },
+        { t: '정원 조정 카드를 꺼내 협상 재개', c: 50, w: ['pol', 'org'], d: { ap: 4, op: 8, as: 3, eth: 6 }, s: 's_negotiation', n: '[의료] 정원 조정 협상... 복귀 움직임' },
+        { t: '원칙대로 사직서 수리와 행정 처분', c: 44, w: ['law'], d: { ap: -5, op: -7, as: 2, eth: 3 }, n: '[의료] 원칙 처분... 의료 공백 확대' }
+      ] },
+    { id: 'bx05', sc: ['president', 'assembly'], tag: '👶 저출생', sev: 2, dom: 'fu',
+      title: '저출생 예산 삭감 — 현장은 절박하다',
+      body: '국회 예산 심사에서 돌봄 예산이 삭감됐습니다. 어린이집과 산후조리원이 줄줄이 문을 닫겠다고 합니다.',
+      ch: [
+        { t: '증액 요구와 우선순위 재조정을 이끈다', c: 58, w: ['admin', 'op'], d: { ap: 6, op: 7, fu: -8, as: 6, eth: 7 }, s: 's_budget', n: '[저출생] 돌봄 예산 증액... 현장 안도' },
+        { t: '민간 후원과 지자체 매칭으로 보완', c: 56, w: ['org', 'econ'], d: { ap: 3, op: 5, fu: -2, as: 4, eth: 5 }, n: '[저출생] 민관 보완... 일시적 숨통' },
+        { t: '전체 재정 상황 때문에 삭감을 수용', c: 44, w: ['econ'], d: { ap: -4, op: -6, fu: 5, eth: -1 }, n: '[저출생] 삭감 수용... 현장 반발' }
+      ] },
+    { id: 'bx06', sc: ['president', 'leader'], tag: '🏢 당정', sev: 3, dom: 'as',
+      title: '당청 갈등 — 여당 대표의 공개 비판',
+      body: '여당 대표가 대통령실 인선을 공개 비판했습니다. 당내 의원들이 줄을 서고, 국회 일정이 흔들립니다.',
+      ch: [
+        { t: '직접 만나 갈등을 봉합하고 협의 정례화', c: 56, w: ['org', 'pol'], d: { as: 9, ap: 4, op: 5, eth: 6 }, s: 's_negotiation', n: '[당정] 영수 회동... 갈등 봉합' },
+        { t: '당내 중진을 활용해 중재에 나선다', c: 58, w: ['org'], d: { as: 7, ap: 3, op: 3, eth: 5 }, n: '[당정] 중진 중재... 당내 안정' },
+        { t: '공개 반박으로 주도권을 잡는다', c: 40, w: ['media', 'pol'], d: { as: -4, ap: 4, op: -4, eth: -2 }, n: '[당정] 공개 반박... 갈등 장기화' }
+      ] },
+    { id: 'bx07', sc: ['president', 'assembly', 'leader'], tag: '📺 방송', sev: 2, dom: 'eth',
+      title: '공영방송 장악 논란 — 사장 해임 요구',
+      body: '공영방송 사장 해임 요구안이 올라왔습니다. 언론 단체가 총파업을 예고하고, 국제 언론단체도 성명을 냈습니다.',
+      ch: [
+        { t: '법과 절차대로 이사회 판단에 맡긴다', c: 58, w: ['law', 'eth'], d: { eth: 8, op: 5, as: 6, ap: 2 }, s: 's_clean', n: '[방송] 이사회 판단 존중... 절차 논란 진정' },
+        { t: '공개 청문회를 열어 문제를 검증', c: 60, w: ['eth', 'admin'], d: { eth: 7, op: 6, as: 5, ap: 3 }, s: 's_audit', n: '[방송] 공개 청문회... 검증' },
+        { t: '해임을 강행한다', c: 38, w: ['pol'], d: { eth: -9, op: -7, as: 2, ap: -5 }, n: '[방송] 사장 해임 강행... 장악 비판' }
+      ] },
+    { id: 'bx08', sc: ['assembly', 'leader', 'president'], tag: '🧑‍⚖️ 사법', sev: 3, dom: 'as',
+      title: '검사 탄핵소추 — 법조계 반발',
+      body: '검사 탄핵소추안이 발의됐습니다. 법조계가 정치 보복이라 반발하고, 헌법재판소 부담도 커집니다.',
+      ch: [
+        { t: '공개 토론과 법리 검토를 거쳐 결론', c: 56, w: ['law', 'eth'], d: { as: 6, ap: 3, op: 6, eth: 9 }, s: 's_law', n: '[사법] 법리 검토 후 결론... 설득력' },
+        { t: '다른 개혁 법안과 묶어 패키지 처리', c: 50, w: ['org', 'as'], d: { as: 8, ap: 2, op: 3, eth: 3 }, n: '[사법] 개혁 패키지... 명분 확보' },
+        { t: '소추를 철회하고 재발 방지책으로 전환', c: 54, w: ['admin', 'eth'], d: { as: -3, op: 5, ap: 1, eth: 7 }, n: '[사법] 소추 철회... 법조계 안도' }
+      ] },
+    { id: 'bx09', sc: ['assembly', 'president', 'local'], tag: '🏠 전세사기', sev: 2, dom: 'op',
+      title: '전세사기 피해자 농성 — 국회 앞 천막',
+      body: '피해자들이 국회 앞에 천막을 세우고 밤샘 농성을 시작했습니다. 경매 유예 기간이 곧 끝납니다.',
+      ch: [
+        { t: '피해자 대표와 면담하고 특별법 일정을 약속', c: 60, w: ['op', 'law'], d: { op: 8, ap: 5, as: 5, eth: 7 }, s: 's_law', n: '[전세사기] 피해자 면담... 특별법 일정 합의' },
+        { t: '경매 유예 연장안을 상임위에 올린다', c: 56, w: ['admin', 'as'], d: { as: 7, ap: 4, op: 6, eth: 6 }, n: '[전세사기] 유예 연장안... 상임위 통과' },
+        { t: '정부 책임이라며 농성장을 비판', c: 38, w: ['pol'], d: { op: -8, ap: -3, as: 1, eth: -4 }, n: '[전세사기] 농성 비판... 여론 악화' }
+      ] },
+    { id: 'bx10', sc: ['local', 'assembly', 'president'], tag: '⚡ 전력망', sev: 2, dom: 'op',
+      title: '송전탑 갈등 — 마을이 들고 일어났다',
+      body: '데이터센터 전력망을 위해 송전탑이 마을을 지나야 합니다. 주민들이 보상과 노선 변경을 요구하며 반대합니다.',
+      ch: [
+        { t: '노선 조정과 보상 협의를 주민과 함께', c: 60, w: ['org', 'admin'], d: { op: 7, ap: 5, as: 6, fu: -5, eth: 6 }, n: '[전력망] 노선 조정·보상 합의... 공사 재개' },
+        { t: '공청회와 환경 영향 조사를 먼저', c: 62, w: ['law', 'eth'], d: { op: 6, ap: 3, as: 4, eth: 7 }, n: '[전력망] 공청회... 절차 신뢰' },
+        { t: '국가 사업이라며 강행한다', c: 40, w: ['pol'], d: { op: -7, ap: -4, as: 2, fu: 3, eth: -3 }, n: '[전력망] 강행... 주민 소송' }
+      ] },
+    { id: 'bx11', sc: ['local', 'assembly', 'president'], tag: '🏙️ 지방', sev: 1, dom: 'as',
+      title: '지방소멸 보고서 — 폐교 100곳',
+      body: '올해 폐교가 100곳을 넘었습니다. 지자체는 재정이 없고, 주민들은 마지막 학교만은 남겨 달라고 합니다.',
+      ch: [
+        { t: '폐교 활용과 생활 인구 확대 대책을 낸다', c: 60, w: ['admin', 'pol'], d: { as: 7, ap: 4, op: 5, fu: -4, eth: 6 }, s: 's_local', n: '[지방] 폐교 활용·생활 인구... 대책 발표' },
+        { t: '교육청·지자체 공동 협의체를 만든다', c: 62, w: ['org'], d: { as: 5, ap: 3, op: 4, eth: 4 }, n: '[지방] 공동 협의체... 협의 착수' },
+        { t: '불가피한 통폐합이라며 정리한다', c: 44, w: ['econ'], d: { as: 2, ap: -3, op: -3, fu: 2, eth: -1 }, n: '[지방] 통폐합 정리... 주민 반발' }
+      ] },
+    { id: 'bx12', sc: ['president', 'leader', 'assembly'], tag: '✊ 노동', sev: 3, dom: 'op',
+      title: '총파업 예고 — 물류가 멈춘다',
+      body: '노동계가 총파업을 예고했습니다. 화물 연대가 참여하면 물류가 멈추고 산업 피해가 커집니다.',
+      ch: [
+        { t: '노사정 협의 테이블을 열어 중재에 나선다', c: 54, w: ['org', 'admin'], d: { op: 7, as: 7, ap: 5, eth: 7 }, s: 's_negotiation', n: '[노동] 노사정 협의... 파업 철회' },
+        { t: '긴급 운송 대책과 대체 인력으로 대응', c: 58, w: ['admin', 'org'], d: { ap: 5, as: 5, op: -2, fu: -5, eth: 4 }, n: '[노동] 긴급 운송 대책... 물류 유지' },
+        { t: '법과 원칙대로 엄정 대응', c: 48, w: ['law', 'pol'], d: { ap: 4, op: -5, as: 3, eth: 4 }, n: '[노동] 원칙 대응... 갈등 장기화' }
+      ] },
+    { id: 'bx13', sc: ['assembly', 'president', 'leader'], tag: '🤖 AI', sev: 2, dom: 'as',
+      title: 'AI 규제 공방 — 스타트업과 시민사회',
+      body: 'AI 기본법 조문 하나로 업계와 시민사회가 정면 충돌합니다. 표결 일정이 잡혀 있습니다.',
+      ch: [
+        { t: '고위험 규제와 진흥 지원의 균형안을 만든다', c: 58, w: ['law', 'admin'], d: { as: 8, ap: 4, op: 6, eth: 7 }, s: 's_law', n: '[AI] 균형안 마련... 양측 수용' },
+        { t: '업계 의견을 더 반영해 규제를 낮춘다', c: 54, w: ['econ'], d: { as: 5, ap: 4, fu: 6, eth: 2 }, n: '[AI] 규제 완화... 업계 환영' },
+        { t: '시민사회 요구대로 규제를 강화한다', c: 52, w: ['eth', 'law'], d: { as: 4, ap: 2, op: 7, eth: 8 }, n: '[AI] 규제 강화... 시민사회 지지' }
+      ] }
+  ];
+
   /* ===== 20_core.js ===== */
 (function () {
   'use strict';
@@ -6858,6 +7191,16 @@
   const EFFORT_GAIN = 1.2;     /* 노력 점수 후한 산정 — 같은 능력치·스펙·정책으로 더 많이 인정(+, 페널티는 그대로) */
   const CRISIS_SEV_SOFT = 0.25; /* 위기 강도(sev)가 실패 타격을 키우는 계수 (0.35 → 0.25) */
   const RETIRE_STREAK = 5;       /* 5차 — 연속 불출마·낙선 은퇴 기준 (3 → 5회) */      /* 4차 업데이트 — 모든 선택지·보직·공천·당선 성공률 +5%p */
+  /* v19-08 — 대통령 단계 선택지 실패의 지지율 타격 폭 (최종 -1 ~ -8) */
+  const PRES_FAIL_SUP_SCALE = 0.62;   /* 실패 기본 지지율 손실 계수 */
+  const PRES_FAIL_SUP_MIN = 1;        /* 아무리 가벼운 실패도 지지율 -1은 떨어진다 */
+  const PRES_FAIL_SUP_MAX = 8;        /* 큰 이슈도 -8을 넘지 않는다 */
+  function presFailApproval(raw) {
+    const a = Number(raw) || 0;
+    if (a >= 0) return -PRES_FAIL_SUP_MIN;                        /* 손실 없는 선택지도 최소 -1 */
+    const lose = Math.round((-a) * PRES_FAIL_SUP_SCALE);
+    return -Math.max(PRES_FAIL_SUP_MIN, Math.min(PRES_FAIL_SUP_MAX, lose));
+  }
 
   let state = null;
   let quizSession = null;
@@ -7514,7 +7857,7 @@
     if (!s.legis || typeof s.legis !== 'object') s.legis = { gov: 0, opp: 0, posture: null, midtermDone: false };
     if (typeof s.legis.gov !== 'number') s.legis.gov = 0;
     if (typeof s.legis.opp !== 'number') s.legis.opp = 0;
-    if (s.legis.posture !== '여소야대' && s.legis.posture !== '여대야소') s.legis.posture = null;
+    if (s.legis.posture !== '여소야대' && s.legis.posture !== '여대야소' && s.legis.posture !== '여야 균형') s.legis.posture = null;
     if (typeof s.legis.midtermDone !== 'boolean') s.legis.midtermDone = false;
     if (typeof s.scene !== 'string') s.scene = 'activity';
     if (s.scene === 'outcome' && !s.lastOutcome) s.scene = 'activity';
@@ -7524,9 +7867,9 @@
   /* ---------- 이벤트 목록 ---------- */
   /* v19 — 국회 일정·대통령 권한·정상외교 이벤트를 사건 풀에 합친다 */
   const ALL_EV = [].concat(CAMPUS_EV, MIL_EV, LEAVE_EV, GRAD_EV, PARTY_EV, AIDE_EV, LOCAL_EV, METRO_EV, ASM_EV, LEADER_EV, PRES_EV,
-    ASM_SCHED_EV, PRES_SCHED_EV, PRES_POWER_EV, DIPLO_EV);
-  /* v19 — 군·정계 입문·캠퍼스 보강·대통령 전용 위기까지 포함 */
-  const ALL_CRISIS = [].concat(CRISIS_EV, CRISIS_EV_B, CRISIS_EV_C, CAMPUS_CRISIS, CAMPUS_CRISIS_V19, MIL_CRISIS, ENTRY_CRISIS, PRES_CRISIS_V19);
+    ASM_SCHED_EV, PRES_SCHED_EV, PRES_POWER_EV, DIPLO_EV, V19B_EV);
+  /* v19 — 군·정계 입문·캠퍼스 보강·대통령 전용 위기·v19-08 정치 이슈까지 포함 */
+  const ALL_CRISIS = [].concat(CRISIS_EV, CRISIS_EV_B, CRISIS_EV_C, CAMPUS_CRISIS, CAMPUS_CRISIS_V19, MIL_CRISIS, ENTRY_CRISIS, PRES_CRISIS_V19, V19B_CRISIS);
   /* 신분·직책별 위기 풀 (campus · military · entry · local · assembly · leader · president) */
   registerCrisisScopes(ALL_CRISIS);
 
@@ -7712,6 +8055,11 @@
     Object.keys(dd).forEach(function (k) {
       dd[k] = dd[k] > 0 ? Math.round(dd[k] * GAIN_SCALE) : Math.round(dd[k] * LOSS_SCALE);
     });
+    /* v19-08 — 대통령 단계에서 선택지를 실패하면 최종 지지율 변동은 -1 ~ -8
+       (가벼운 실패도 최소 -1, 큰 이슈는 -5~-8까지) */
+    if (opt.win === false && typeof isPresident === 'function' && isPresident()) {
+      dd.approval = presFailApproval(normD(d).approval);
+    }
     /* 군 복무 현실 고증 — 국회 인맥은 절대 쌓이지 않는다 */
     if (state.stage === 'military') {
       Object.keys(dd).forEach(function (k) {
@@ -8409,6 +8757,20 @@
     $('choicesBox').appendChild(btn);
     return btn;
   }
+  /* v19-08 — 실패 예고 문구: 대통령 단계는 실제 적용될 지지율(-1~-8)을 그대로 보여 준다 */
+  function failHintText(ev, c) {
+    const d = (c && c.f) || defaultFail(ev);
+    if (typeof isPresident === 'function' && isPresident() && typeof presFailApproval === 'function') {
+      const o = previewDelta(d);
+      const ap = presFailApproval(normD(d).approval);
+      const parts = ['지지율 ' + ap];
+      ['opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
+        if (o[k]) parts.push(STAT_LABEL[k] + ' ' + (o[k] > 0 ? '+' : '') + o[k]);
+      });
+      return parts.join(' · ');
+    }
+    return deltaText(d);
+  }
   function addChanceChoice(c, extraHint, onClick) {
     const ev = state.evId ? findEvent(state.evId) : null;
     const info = probOf({ c: c.c, w: c.w, req: c.req, kind: c.kind || 'policy' });
@@ -8419,7 +8781,7 @@
     const hintParts = [];
     if (c.d) hintParts.push('성공: ' + deltaText(c.d));
     if (c.s) hintParts.push('스펙 「' + (SPECS[c.s] ? (SPECS[c.s]||{}).n : c.s) + '」');
-    if (c.c != null && c.c < 90) hintParts.push('실패: ' + deltaText(c.f || defaultFail(ev)));
+    if (c.c != null && c.c < 90) hintParts.push('실패: ' + failHintText(ev, c));
     if (extraHint) hintParts.push(extraHint);
     hintParts.push('확률: ' + probBreakText(info));
     const btn = document.createElement('button');
@@ -8687,7 +9049,8 @@
       btn.className = 'choice-btn';
       btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span>' +
         '<span class="chance-chip ' + chanceClass(info2.p) + '" title="' + probBreakText(info2) + '">성공 ' + info2.p + '%</span></div>' +
-        '<span class="choice-hint">' + (act.hint || '') + ' · 성공: ' + deltaText(act.d) + '<br>' + probBreakText(info2) + '</span>';
+        '<span class="choice-hint">' + (act.hint || '') + ' · 성공: ' + deltaText(act.d) +
+        ' · 실패: 지지율 ' + presFailApproval(normD(act.df || { approval: -3, opinion: -2, ethics: -1 }).approval) + '<br>' + probBreakText(info2) + '</span>';
       btn.addEventListener('click', function () { handleActivity(act, info2); });
       $('choicesBox').appendChild(btn);
     });
@@ -8727,8 +9090,7 @@
     const cls = tag === '진보' ? 'ide-prog' : tag === '보수' ? 'ide-cons' : 'ide-cent';
     return '<span class="ide-tag ' + cls + '">' + tag + '</span>';
   }
-  function plainChanceOf(d) {
-    const o = normD(d);
+  function plainChanceOf(d) {    const o = normD(d);
     let pos = 0, neg = 0;
     ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
       if (o[k] > 0) pos += o[k]; else neg -= o[k];
@@ -8747,7 +9109,9 @@
     const btn = document.createElement('button');
     btn.className = 'choice-btn';
     const hint = '성공: ' + deltaText(c.d) + (c.sp === 'scout' ? ' · 당 스카우트 기회' : '') +
-      '<br>실패: 절반의 효과만 얻고 지지율·도덕성 타격' + (c.i ? ' · 성향 ' + ideoTags(c.i) + (c.i > 0 ? ' +' : ' ') + c.i : '');
+      '<br>실패: ' + ((typeof isPresident === 'function' && isPresident())
+        ? '얻으려던 효과의 절반 + 지지율 ' + presFailApproval(normD(c.d).approval) + ' 하락'
+        : '절반의 효과만 얻고 지지율·도덕성 타격') + (c.i ? ' · 성향 ' + ideoTags(c.i) + (c.i > 0 ? ' +' : ' ') + c.i : '');
     btn.innerHTML = '<div class="row-top"><span>' + ideoTagHtml(c.i) + (i + 1) + '. ' + c.t + '</span>' +
       '<span class="chance-chip ' + chanceClass(p) + '">성공 ' + p + '%</span></div>' +
       '<span class="choice-hint">' + hint + '</span>';
@@ -10054,11 +10418,13 @@
   }
   /* v19-07 — 국정 구도 · 지지율 게이트
      · only:'minority'/'majority' → 여소야대/여대야소 전용
+     · only:'balanced' → v19-08 여야 균형 정국 전용 (협치·조율 이슈)
      · supUnder:N → 지지율 N% 미만에서만 (특검·탄핵·거부권 위기 = 30) */
   function gateOk(e) {
     if (!e) return false;
     if (e.only === 'minority' && legisPosture() !== '여소야대') return false;
     if (e.only === 'majority' && legisPosture() !== '여대야소') return false;
+    if (e.only === 'balanced' && legisPosture() !== '여야 균형') return false;
     if (e.supUnder != null) {
       if (typeof supBelow !== 'function' || !supBelow(e.supUnder)) return false;
     }
@@ -10105,7 +10471,7 @@
       return;
     }
     const ph = phaseOf();
-    /* v19 — 연례 일정·국회 일정·여소야대 전용 이벤트는 정해진 시점에만 따로 띄운다 */
+    /* v19 — 연례 일정·국회 일정·여소야대/여야 균형 전용 이벤트는 정해진 시점에만 따로 띄운다 */
     const eligible = function (e) {
       if (!e || e.ph !== ph) return false;
       if (e.annual || e.qc != null) return false;
@@ -14598,11 +14964,18 @@
        · 연례 국정 일정 · 외교 일정 · 정적 사진 일정 안내
   ========================================================= */
 
-  /* v19-07 — 지지율 기준
-     · 지지율 40% 미만 → 중간 총선에서 여소야대 의석 구도
-     · 지지율 30% 미만 → 법안·예산 페널티 · 특검·탄핵·거부권 위기까지 발생 */
+  /* v19-08 — 지지율 기준 (중간 총선 3단 정국 구도)
+     · 지지율 40% 미만          → 여소야대 (여당 80~144석 · 야당 과반)
+     · 지지율 40% 이상 ~ 60% 미만 → 여야 균형 (여당 146~154석 · 초박빙 150:150 구도)
+     · 지지율 60% 이상          → 여대야소 (여당 160~216석 · 안정 과반)
+     · 지지율 30% 미만          → 여소야대에서 법안·예산 페널티 · 특검·탄핵·거부권 위기까지 발생 */
   const SUP_MINORITY = 40;
+  const SUP_BALANCED = 60;
   const SUP_HARSH = 30;
+  /* 국정 구도 이름 */
+  const POSTURE_MINOR = '여소야대';
+  const POSTURE_BALANCE = '여야 균형';
+  const POSTURE_MAJOR = '여대야소';
 
   const PRES_WEEKS_PER_YEAR = 52;
   const PRES_TERM_WEEKS = PRES_YEARS * PRES_WEEKS_PER_YEAR;   /* 260주 = 5년 단임 */
@@ -14662,40 +15035,59 @@
   }
   function presYearIndex() { return Math.floor(presWeeks() / PRES_WEEKS_PER_YEAR); }
 
-  /* ---------- 여대야소 / 여소야대 ---------- */
+  /* ---------- 여소야대 / 여야 균형 / 여대야소 ---------- */
   function legisSeats() {
     const l = (state && state.legis) || {};
     return { gov: Number(l.gov) || 0, opp: Number(l.opp) || 0 };
   }
+  function postureName(p) {
+    return (p === POSTURE_MINOR || p === POSTURE_BALANCE || p === POSTURE_MAJOR) ? p : null;
+  }
   function legisPosture() {
     if (!isPresident()) return null;
     const l = state.legis || {};
-    if (l.posture === '여소야대' || l.posture === '여대야소') return l.posture;
-    return null;
+    return postureName(l.posture);
   }
+  /* 여야 균형 정국인가 (협치·조율 이슈가 어울리는 상태) */
+  function balancedNow() { return legisPosture() === POSTURE_BALANCE; }
   function legisBadgeText() {
     const p = legisPosture();
     if (!p) return '';
     const s = legisSeats();
     return p + ' ' + s.gov + ':' + s.opp;
   }
-  /* 지지율 40% 미만이면 여당 80~148석(여소야대), 40% 이상이면 152~212석(여대야소) */
+  /* 3단 의석 배분 — 지지율 40% 미만 여소야대(80~144석) / 40~60% 여야 균형(146~154석) / 60% 이상 여대야소(160~216석) */
   function computeSeats(approval) {
     const ap = Math.max(0, Math.min(100, Number(approval) || 0));
     let gov;
     if (ap < SUP_MINORITY) {
-      const t = ap / SUP_MINORITY;                       /* 0 ~ 1 미만 */
-      gov = 80 + Math.round((68 * t) / 2) * 2;
-      gov = Math.max(80, Math.min(148, gov));
+      const t = ap / SUP_MINORITY;                        /* 0 ~ 1 미만 */
+      gov = 80 + Math.round((64 * t) / 2) * 2;
+      gov = Math.max(80, Math.min(144, gov));
+    } else if (ap < SUP_BALANCED) {
+      /* 40% → 146:154 · 50% → 150:150 · 59% → 154:146 (초박빙) */
+      const t = (ap - SUP_MINORITY) / (SUP_BALANCED - SUP_MINORITY);   /* 0 ~ 1 */
+      gov = 146 + Math.round((8 * t) / 2) * 2;
+      gov = Math.max(146, Math.min(154, gov));
     } else {
-      const t = (ap - SUP_MINORITY) / (100 - SUP_MINORITY);
-      gov = 152 + Math.round((60 * t) / 2) * 2;
-      gov = Math.max(152, Math.min(212, gov));
+      const t = (ap - SUP_BALANCED) / (100 - SUP_BALANCED);
+      gov = 160 + Math.round((56 * t) / 2) * 2;
+      gov = Math.max(160, Math.min(216, gov));
     }
     return { gov: gov, opp: 300 - gov };
   }
-  function postureOfSeats(seats) { return seats.gov >= 150 ? '여대야소' : '여소야대'; }
-  function postureOfSup(sup) { return (Number(sup) || 0) < SUP_MINORITY ? '여소야대' : '여대야소'; }
+  function postureOfSeats(seats) {
+    const gov = Number(seats && seats.gov) || 0;
+    if (gov <= 145) return POSTURE_MINOR;
+    if (gov <= 155) return POSTURE_BALANCE;
+    return POSTURE_MAJOR;
+  }
+  function postureOfSup(sup) {
+    const ap = Number(sup) || 0;
+    if (ap < SUP_MINORITY) return POSTURE_MINOR;
+    if (ap < SUP_BALANCED) return POSTURE_BALANCE;
+    return POSTURE_MAJOR;
+  }
   function beginPresidency() {
     if (!state) return null;
     const p = presState();
@@ -14720,7 +15112,7 @@
     if (l.midtermDone) return false;
     return presWeeks() >= MIDTERM_WEEK;
   }
-  /* 4년차 중간 총선 — 지지율 40% 미만이면 여소야대 */
+  /* 4년차 중간 총선 — 3단 정국 구도 (40% 미만 여소야대 · 40~60% 여야 균형 · 60% 이상 여대야소) */
   function runPresidentMidterm() {
     if (!state || !isPresident()) return null;
     const sup = approvalSup();
@@ -14730,17 +15122,25 @@
     syncPresClock();
     const num = 22 + Math.max(0, Math.floor((state.presYears || 0) / 5));
     const news = '[중간선거] 제' + num + '대 국회의원 총선 — 여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석 → ' + posture + ' (지지율 ' + sup + '%)';
-    const summary = posture === '여소야대'
+    const summary = posture === POSTURE_MINOR
       ? '임기 4년차 총선에서 여당이 과반에 실패했습니다(지지율 40% 미만). 법안·예산 통과가 어려워지고, 야당 협치·견제가 본격화됩니다. 지지율이 30% 미만으로 떨어지면 거부권·특검·탄핵 정국까지 열립니다.'
-      : '임기 4년차 총선에서 여당이 과반을 확보했습니다. 국정 동력은 유지되지만 야당의 견제는 계속됩니다.';
-    const d = posture === '여소야대'
+      : posture === POSTURE_BALANCE
+        ? '임기 4년차 총선에서 여야가 초박빙으로 맞섰습니다(지지율 40~60%). 어느 쪽도 단독으로 밀어붙일 수 없어, 법안·예산마다 여야 협치와 조율이 필요해집니다.'
+        : '임기 4년차 총선에서 여당이 과반을 확보했습니다(지지율 60% 이상). 국정 동력은 유지되지만 야당의 견제는 계속됩니다.';
+    const d = posture === POSTURE_MINOR
       ? { as: -6, ap: -4, op: -3, eth: -1 }
-      : { as: 5, ap: 4, op: 3, eth: 2 };
+      : posture === POSTURE_BALANCE
+        ? { as: 2, ap: 1, op: 1, eth: 1 }
+        : { as: 5, ap: 4, op: 3, eth: 2 };
     state.afterOutcome = 'careerTurn';
     if (typeof pushCareerMark === 'function') pushCareerMark('career', '🏛️', '중간 총선 — ' + posture, '여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석');
+    const chapNote = posture === POSTURE_MINOR
+      ? ' — 국정 운영이 어려워집니다'
+      : posture === POSTURE_BALANCE ? ' — 협치 없이는 법안이 멈춥니다' : ' — 국정 동력 확보';
     const ended = applyDeltas(d, news, summary, { kind: 'status' });
-    if (!ended) showChapter('🏛️', 'MIDTERM · 중간 총선', posture + ' 국회 출범', '여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석' + (posture === '여소야대' ? ' — 국정 운영이 어려워집니다' : ''), 2600, posture === '여대야소' ? 'win' : 'career');
-    if (posture === '여소야대' && !harshDue()) setTicker('🏛️ 여소야대 국회 — 지지율 30% 미만이면 거부권·특검·탄핵 정국');
+    if (!ended) showChapter('🏛️', 'MIDTERM · 중간 총선', posture + ' 국회 출범', '여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석' + chapNote, 2600, posture === POSTURE_MAJOR ? 'win' : 'career');
+    if (posture === POSTURE_MINOR && !harshDue()) setTicker('🏛️ 여소야대 국회 — 지지율 30% 미만이면 거부권·특검·탄핵 정국');
+    else if (posture === POSTURE_BALANCE) setTicker('🏛️ 여야 균형 국회 ' + seats.gov + ':' + seats.opp + ' — 협치 없이는 법안·예산이 멈춥니다');
     showSchedule('election', posture);
     return { posture: posture, gov: seats.gov, opp: seats.opp };
   }
@@ -14758,7 +15158,7 @@
       const l = state.legis || {};
       if (!l.midtermDone) {
         const rem = Math.max(0, MIDTERM_WEEK - presWeeks());
-        return { kind: 'general', label: '총선', d: dLabelOf(rem), weeks: rem, years: Math.round(rem / PRES_WEEKS_PER_YEAR * 10) / 10, note: '임기 4년차 중간 총선 · 지지율 40% 미만이면 여소야대' };
+        return { kind: 'general', label: '총선', d: dLabelOf(rem), weeks: rem, years: Math.round(rem / PRES_WEEKS_PER_YEAR * 10) / 10, note: '임기 4년차 중간 총선 · 40% 미만 여소야대 / 40~60% 여야 균형 / 60% 이상 여대야소' };
       }
       const rem = Math.max(0, PRES_TERM_WEEKS - presWeeks());
       return { kind: 'presidential', label: '대선', d: dLabelOf(rem), weeks: rem, years: Math.round(rem / PRES_WEEKS_PER_YEAR * 10) / 10, note: '5년 단임 · 임기 만료' };
@@ -14791,8 +15191,9 @@
     if (kind === 'election') {
       rows.push(['국회의원 · 지방의원', '임기 4년 · 매 4년 총선/지방선거']);
       rows.push(['대통령', '5년 단임 · 5년 주기 대선']);
-      rows.push(['중간 총선', '대통령 임기 4년차 · 지지율 40% 미만이면 여소야대']);
-      rows.push(['거부권·특검·탄핵', '지지율 30% 미만에서 등장']);
+      rows.push(['중간 총선', '대통령 임기 4년차 · 40% 미만 여소야대 · 40~60% 여야 균형 · 60% 이상 여대야소']);
+      rows.push(['여야 균형 정국', '여당 146~154석 초박빙 · 협치·조율 없이는 법안·예산 정체']);
+      rows.push(['거부권·특검·탄핵', '여소야대 + 지지율 30% 미만에서 등장']);
       rows.push(['다음 선거', info.label + ' ' + (info.d || '-') + (info.note ? ' (' + info.note + ')' : '')]);
       if (legisPosture()) rows.push(['국정 구도', legisBadgeText()]);
     } else if (kind === 'assembly') {
@@ -14950,7 +15351,10 @@
     if (lb) {
       const p = legisPosture();
       lb.classList.toggle('hidden', !p);
-      if (p) lb.textContent = legisBadgeText();
+      if (p) {
+        lb.textContent = legisBadgeText();
+        if (lb.setAttribute) lb.setAttribute('data-posture', p);
+      }
     }
   }
   /* ---------- 대통령 1주 / 1달 진행 토글 ---------- */
@@ -15590,6 +15994,14 @@
     eventGateOk: gateOk,
     SUP_MINORITY: SUP_MINORITY,
     SUP_HARSH: SUP_HARSH,
+    SUP_BALANCED: SUP_BALANCED,
+    postureName: postureName,
+    balancedNow: balancedNow,
+    /* ---- v19-08: 정치 이슈 대폭 추가 · 대통령 실패 지지율 폭 ---- */
+    V19B_EV: function () { return V19B_EV; },
+    V19B_CRISIS: function () { return V19B_CRISIS; },
+    presFailApproval: presFailApproval,
+    PRES_FAIL_SUP_MAX: PRES_FAIL_SUP_MAX,
     annualEventDue: annualEventDue,
     asmScheduleDue: asmScheduleDue,
     showSchedule: showSchedule,
