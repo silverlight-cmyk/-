@@ -2300,7 +2300,7 @@
   .outcome-hero[data-result='lose'] .oh-frame { box-shadow: inset 0 0 60px rgba(124, 43, 58, 0.32); }
 
   /* ---------- 1. speech — 교차 스포트라이트 + 황금 음파 링 ---------- */
-  .oh-fx-speech .ohb { opacity: 0.8; transform-origin: 50% 0; animation: ohBeamSway 5.6s ease-in-out infinite alternate; }
+  .oh-fx-speech .ohb { mix-blend-mode: screen; opacity: 0.8; transform-origin: 50% 0; animation: ohBeamSway 5.6s ease-in-out infinite alternate; }
   .oh-fx-speech .b2 { animation-delay: 1.2s; }
   .oh-fx-speech .ohr .r {
     stroke: #ffe8ab; stroke-width: 1.6; opacity: 0;
@@ -2346,7 +2346,7 @@
   .oh-fx-military .sw { stroke: none; }
   .oh-fx-military .blip { fill: #c7f9d8; stroke: none; animation: ohBlink 2.4s steps(1, end) infinite; }
   .oh-fx-military .b2 { animation-delay: 1.2s; }
-  .oh-fx-military .ohsrch polygon { stroke: none; opacity: 0.5; transform-origin: 50% 100%; animation: ohSearch 6s ease-in-out infinite; }
+  .oh-fx-military .ohsrch polygon { stroke: none; mix-blend-mode: screen; opacity: 0.5; transform-origin: 50% 100%; animation: ohSearch 6s ease-in-out infinite; }
   .oh-fx-military .hex { stroke: #9be8b1; stroke-width: 1.3; opacity: 0.75; animation: ohUnitPulse 3.4s ease-in-out infinite; }
   .oh-fx-military .hex2 { stroke: rgba(155, 232, 177, 0.6); stroke-width: 1.1; }
 
@@ -2354,7 +2354,7 @@
   .oh-fx-assembly .dm { fill: rgba(255, 255, 255, 0.14); stroke: #f3e2b7; stroke-width: 1.3; }
   .oh-fx-assembly .dmb { stroke: #f3e2b7; stroke-width: 1.6; }
   .oh-fx-assembly .col { stroke: rgba(243, 226, 183, 0.8); stroke-width: 1.2; }
-  .oh-fx-assembly .ry { stroke: rgba(255, 246, 214, 0.55); stroke-width: 2.6; opacity: 0.3; animation: ohRayPulse 4.4s ease-in-out infinite; }
+  .oh-fx-assembly .ry { stroke: rgba(255, 246, 214, 0.55); stroke-width: 2.6; mix-blend-mode: screen; opacity: 0.3; animation: ohRayPulse 4.4s ease-in-out infinite; }
   .oh-fx-assembly .y2 { animation-delay: 0.6s; }
   .oh-fx-assembly .y3 { animation-delay: 1.2s; }
   .oh-fx-assembly .y4 { animation-delay: 1.8s; }
@@ -2580,7 +2580,7 @@
     stroke-linecap: round; stroke-linejoin: round;
     vector-effect: non-scaling-stroke;
   }
-  .chap-seq .sq-ray path { stroke: rgba(255, 248, 220, 0.55); stroke-width: 2.2; opacity: 0.3; animation: ohRayPulse 4.2s ease-in-out infinite; }
+  .chap-seq .sq-ray path { stroke: rgba(255, 248, 220, 0.55); stroke-width: 2.2; mix-blend-mode: screen; opacity: 0.3; animation: ohRayPulse 4.2s ease-in-out infinite; }
   .chap-seq .sq-petal { fill: rgba(255, 214, 226, 0.9); stroke: none; opacity: 0; animation: ohPetFall 6.4s linear infinite; }
   .chap-seq .sq-petal:nth-child(2) { animation-delay: 1.1s; }
   .chap-seq .sq-petal:nth-child(3) { animation-delay: 2.3s; }
