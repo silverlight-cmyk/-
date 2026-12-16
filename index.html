@@ -10896,7 +10896,7 @@
       return (s.mil && s.mil.served % 2 === 1) ? 'military_guard' : 'military_march';
     }
     if (s.stage === 'grad') return 'grad_library';
-    if (s.stage === 'ngo') return s.scene === 'ngoExit' ? 'assembly_hall' : 'campus_megaphone';
+    if (s.stage === 'ngo') return s.scene === 'ngoExit' ? 'assembly_hall' : 'local_meet';
     if (s.scene === 'election') return 'election_rally';
     if (s.scene === 'phys' || s.scene === 'enlist') return 'military_guard';
     if (s.scene === 'scout' || s.scene === 'partyJoin') return 'party_join';
