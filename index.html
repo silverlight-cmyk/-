@@ -3040,6 +3040,7 @@
     --ticker-bg: #132238;
     --ticker-text: #F3EFE3;
     --party: #1D3557;
+    --party-strong: #223D63;
     --party-soft: rgba(29, 53, 87, 0.08);
     --party-accent: #132238;
     --ink: #132238;
@@ -3072,6 +3073,7 @@
       --ticker-bg: #070D16;
       --ticker-text: #ECE7DA;
       --party: #C8B176;
+      --party-strong: #DCC794;
       --party-soft: rgba(200, 177, 118, 0.12);
       --party-accent: #E4D3A6;
       --ink: #070D16;
@@ -3089,7 +3091,7 @@
   }
   /* 상단 속보 바 — 딥네이비 + 골드 */
   .ticker {
-    background: linear-gradient(90deg, #132238 0%, #1D3557 62%, #132238 100%);
+    background: linear-gradient(90deg, var(--ticker-bg, #132238) 0%, var(--party-accent, #1D3557) 62%, var(--ticker-bg, #132238) 100%);
     color: var(--ticker-text);
     border-bottom: 1px solid rgba(184, 146, 74, 0.34);
     letter-spacing: -0.01em;
@@ -3146,7 +3148,7 @@
   .choice-btn .choice-hint { color: var(--text-sub); }
   /* 버튼 */
   .btn-primary {
-    background: linear-gradient(135deg, #1D3557 0%, #132238 100%);
+    background: linear-gradient(135deg, var(--party-strong, #223D63) 0%, var(--party-accent, #132238) 100%);
     color: #FBF8F1;
     box-shadow: 0 8px 20px rgba(19, 34, 56, 0.24);
     border: 1px solid rgba(184, 146, 74, 0.4);
@@ -3173,8 +3175,8 @@
   }
   .nav-btn { border-radius: 16px; color: var(--text-sub); }
   .nav-btn.active {
-    color: #F6E3A1;
-    background: linear-gradient(135deg, #1D3557 0%, #132238 100%);
+    color: #FFF7E4;
+    background: linear-gradient(135deg, var(--party-strong, #223D63) 0%, var(--party-accent, #132238) 100%);
     box-shadow: 0 6px 14px rgba(19, 34, 56, 0.28);
   }
   .nav-btn.active::before { display: none; }
@@ -3199,7 +3201,8 @@
     transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
   }
   .seg-btn.active {
-    color: #F6E3A1; background: linear-gradient(135deg, #1D3557 0%, #132238 100%);
+    color: #FFF7E4;
+    background: linear-gradient(135deg, var(--party-strong, #223D63) 0%, var(--party-accent, #132238) 100%);
     border-color: rgba(184, 146, 74, 0.5);
     box-shadow: 0 6px 16px rgba(19, 34, 56, 0.22);
   }
@@ -6089,9 +6092,11 @@
   function shadeHex(a, t) {
     return t < 0 ? mixHex(a, '#0A1016', -t) : mixHex(a, '#FFFFFF', t);
   }
+  /* 정당 시그니처 색은 그대로 살린다 — 크림 바탕에서 촌스럽지 않게
+     채도만 살짝 낮추고(0.14) 조금 깊게(0.10) 만들어 프리미엄 톤에 얹는다 */
   function refinePartyColor(hex) {
-    const muted = mixHex(hex, '#5C6472', 0.34);   /* 채도 낮추기 */
-    return mixHex(muted, '#1D3557', 0.4);          /* 네이비에 스며들게 */
+    const soft = mixHex(hex, '#6B6F78', 0.14);
+    return mixHex(soft, '#0E1622', 0.1);
   }
   function applyPartyTheme(pid, flash) {
     const root = document.documentElement;
@@ -6099,22 +6104,25 @@
     if (p) {
       /* v11 — 정당 원색을 네이비·골드 톤에 맞춰 정제한다 (과한 원색 금지) */
       const ref = refinePartyColor(p.color);
+      const strong = shadeHex(ref, -0.16);
+      const deep = shadeHex(ref, -0.42);
       root.style.setProperty('--party', ref);
-      root.style.setProperty('--party-soft', hexToRgba(ref, 0.1));
-      root.style.setProperty('--party-accent', shadeHex(ref, -0.22));
-      root.style.setProperty('--party-glow', hexToRgba(ref, 0.14));
-      root.style.setProperty('--party-tint', hexToRgba(ref, 0.07));
-      root.style.setProperty('--party-line', hexToRgba(ref, 0.4));
+      root.style.setProperty('--party-strong', strong);
+      root.style.setProperty('--party-soft', hexToRgba(ref, 0.12));
+      root.style.setProperty('--party-accent', deep);
+      root.style.setProperty('--party-glow', hexToRgba(ref, 0.18));
+      root.style.setProperty('--party-tint', hexToRgba(ref, 0.08));
+      root.style.setProperty('--party-line', hexToRgba(ref, 0.44));
       root.style.setProperty('--primary', 'var(--ink-2)');
-      root.style.setProperty('--primary-soft', hexToRgba(ref, 0.08));
-      root.style.setProperty('--accent', ref);
-      root.style.setProperty('--ticker-bg', '#132238');
+      root.style.setProperty('--primary-soft', hexToRgba(ref, 0.1));
+      root.style.setProperty('--accent', deep);
+      root.style.setProperty('--ticker-bg', deep);
       if (flash) {
         fxFlash(ref);
         fxBadge(p.name + ' 입당 — 당 색이 테마에 스며듭니다', 'gain');
       }
     } else {
-      ['--party', '--party-soft', '--party-accent', '--party-glow', '--party-tint', '--party-line',
+      ['--party', '--party-strong', '--party-soft', '--party-accent', '--party-glow', '--party-tint', '--party-line',
         '--primary', '--primary-soft', '--accent', '--ticker-bg'].forEach(function (k) {
         root.style.removeProperty(k);
       });
