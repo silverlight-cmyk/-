@@ -4154,11 +4154,11 @@
     <p class="modal-text" style="margin-bottom:10px;">대통령 임기를 주 단위로 즐기는 모드와 실제 대한민국 정치 일정이 들어왔습니다.</p>
     <ul class="update-list">
       <li><b>🇰🇷 대통령 하이라이트 — 1주 / 1달 진행</b> — 대통령이 되면 임기 시계가 <b>「대통령 n년차 m월 k주」</b>로 흐릅니다. 홈 상단에서 <b>[1주씩 진행] ↔ [1달씩 진행]</b>을 바꿔, 5년 임기를 촘촘히 또는 빠르게 보낼 수 있습니다.</li>
-      <li><b>🏛️ 여소야대 중간 총선</b> — 임기 4년차 총선에서 지지율이 낮으면 <b>여소야대</b> 국회가 들어섭니다. 홈·여론 탭에 <b>여대야소 / 여소야대</b> 배지가 뜨고, 법안·예산 통과 확률이 떨어지며 거부권·야당 협치·특검·탄핵 압박 이벤트가 열립니다.</li>
+      <li><b>🏛️ 여소야대 중간 총선</b> — 임기 4년차 총선에서 <b>지지율 40% 미만</b>이면 <b>여소야대</b> 국회가 들어섭니다(40% 이상은 여대야소). 홈·여론 탭에 <b>여대야소 / 여소야대</b> 배지가 뜨고 야당 견제가 본격화됩니다. <b>법안·예산 페널티</b>와 <b>거부권·특검·탄핵 정국</b>은 지지율이 <b>30% 미만</b>으로 떨어졌을 때만 열립니다.</li>
       <li><b>🧭 신분별 위기 완전 분리</b> — 대학생은 학사경고·기숙사·총학 감사·동아리 예산 같은 <b>캠퍼스 위기</b>만, 군 복무 중에는 부대·훈련·경계·병영생활 같은 <b>군 위기</b>만 겪습니다. 정계 입문 뒤에는 보좌관·지방의원·국회의원·당대표·대통령 <b>직급에 맞는 정치·국정 위기</b>만 나옵니다.</li>
       <li><b>📅 실제 선거 주기(4년 / 5년) + 일정 사진</b> — 국회의원·지방의원은 4년, 대통령은 5년 단임. 다음 선거까지 <b>D-N년</b>을 상단 배지와 프로필에 표시하고, 선거·국회·외교 일정 안내는 <b>정적 일정 사진</b>으로 보여 줍니다.</li>
       <li><b>📜 국회의원 실제 일정</b> — 가을 국정감사, 예산안 법정 시한(12/2), 대정부질문, 상임위 법안 심사, 인사청문회, 불체포·면책특권 이슈가 이벤트로 등장합니다.</li>
-      <li><b>🛡️ 대통령 실제 권한</b> — 취임식·신년 기자회견·광복절 경축사·국회 시정연설과 함께 <b>재의요구권(거부권)·장관 임명권·국군통수권·사면권</b>, 특검·탄핵 국면을 직접 결정합니다.</li>
+      <li><b>🛡️ 대통령 실제 권한</b> — 취임식·신년 기자회견·광복절 경축사·국회 시정연설과 함께 <b>장관 임명권·국군통수권·사면권</b>을 직접 결정하고, 지지율 <b>30% 미만</b>에서는 <b>재의요구권(거부권)·특검·탄핵 정국</b>이 이어집니다.</li>
       <li><b>🌏 외교 정상회담</b> — 한미·한일·한중 정상회담, G7·APEC 다자회의, 북핵·미사일 도발, 반도체·자동차 관세 갈등, 재외국민 보호가 임기 중 이벤트로 이어집니다.</li>
       <li><b>저장 기록</b> — 이전에 저장한 슬롯·백업 기록은 그대로 이어집니다.</li>
     </ul>
@@ -6079,7 +6079,7 @@
 
   /* ---------- 대통령 전용 위기 (국정·특검·탄핵·여소야대) ---------- */
   const PRES_CRISIS_V19 = [
-    { id: 'pv01', tag: '🔎 특검', sev: 3, dom: 'eth', title: '특검 수용 요구 — 야당과 여론의 압박',
+    { id: 'pv01', tag: '🔎 특검', sev: 3, dom: 'eth', supUnder: 30, title: '특검 수용 요구 — 야당과 여론의 압박',
       body: '측근 비리 의혹으로 특검 요구가 거세집니다. 수용하면 국정 동력이 흔들리고, 거부하면 \"은폐\" 프레임이 붙습니다.',
       ch: [
         { t: '특검을 전격 수용하고 수사에 협조', i: 0, c: 54, w: ['law', 'eth'], d: { eth: 12, op: 6, ap: -3, as: 2 }, s: 's_clean', n: '[특검] 대통령, 특검 전격 수용... \"성역 없다\"' },
@@ -6091,7 +6091,7 @@
         { t: '국회와 직접 협상해 쟁점 법안으로 돌파', i: 0, c: 44, w: ['as', 'pol'], d: { as: 10, ap: 3, op: 3, eth: 2 }, n: '[탄핵] 대통령, 국회 협상... 소추안 보류' },
         { t: '대국민 담화로 정면 돌파', i: 0, c: 48, w: ['media', 'op'], d: { op: 7, ap: 4, as: -3 }, n: '[탄핵] 대국민 담화... 여론 반전 시도' },
         { t: '당에 맡기고 침묵', i: 0, c: 34, w: ['pol'], d: { as: -6, op: -5, eth: -3 }, n: '[탄핵] 침묵... \"책임 회피\" 비판' }
-      ], only: 'minority' },
+      ], only: 'minority', supUnder: 30 },
     { id: 'pv03', tag: '💰 예산', sev: 3, dom: 'fu', title: '예산안 강행처리 vs 협치 — 법정 시한 임박',
       body: '예산안 법정 시한이 코앞인데 야당이 대폭 삭감안을 들고 나왔습니다. 여소야대에서는 표가 부족합니다.',
       ch: [
@@ -6134,7 +6134,7 @@
         { t: '현 체제 유지하고 점진 개혁', i: 0, c: 64, w: ['admin'], d: { as: 5, ap: 1, op: 1, fu: 2 }, n: '[국방] 점진 개혁... 군 안정' },
         { t: '외부 전문가 검증 후 결정', i: 0, c: 58, w: ['admin', 'law'], d: { as: 4, op: 4, eth: 5 }, n: '[국방] 외부 검증... 신중한 결정' }
       ] },
-    { id: 'pv09', tag: '🚫 거부권', sev: 2, dom: 'as', title: '거부권 행사 후폭풍 — 재의요구권 카드',
+    { id: 'pv09', tag: '🚫 거부권', sev: 2, dom: 'as', supUnder: 30, title: '거부권 행사 후폭풍 — 재의요구권 카드',
       body: '국회가 통과시킨 법안을 두고 재의요구권(거부권) 행사 여부를 결정해야 합니다.',
       ch: [
         { t: '거부권을 행사하고 국민에게 설명', i: 0, c: 50, w: ['law', 'pol'], d: { as: 4, ap: 3, op: -3, eth: 3 }, n: '[거부권] 재의요구권 행사... \"위헌 소지\"' },
@@ -6709,7 +6709,7 @@
 
   /* ---------- 대통령 헌법상 권한 ---------- */
   const PRES_POWER_EV = [
-    { id: 'pw01', ph: 'president', tag: '🚫 재의요구권', sched: 'assembly', sev: 3,
+    { id: 'pw01', ph: 'president', tag: '🚫 재의요구권', sched: 'assembly', sev: 3, supUnder: 30,
       title: '재의요구권(거부권) 행사 — 국회 통과 법안',
       body: '야당 주도로 통과된 법안이 정부로 넘어왔습니다. 재의요구권을 쓰면 국회 재표결로 가고, 정치적 부담이 큽니다.',
       ch: [
@@ -6741,7 +6741,7 @@
         { t: '정치인까지 폭넓게 포함', i: 0, c: 32, w: ['eth'], d: { ap: -6, op: -6, as: 4, eth: -12 }, n: '[사면] 정치인 포함 사면... 특혜 논란' },
         { t: '정치인은 제외하고 숙려', i: 0, c: 64, w: ['eth', 'admin'], d: { ap: 3, op: 3, as: -2, eth: 5 }, n: '[사면] 정치인 제외... \\"신중한 결정\\"' }
       ] },
-    { id: 'pw05', ph: 'president', tag: '🔎 특검', sched: 'assembly', sev: 3,
+    { id: 'pw05', ph: 'president', tag: '🔎 특검', sched: 'assembly', sev: 3, supUnder: 30,
       title: '특검법 거부 vs 수용 — 국회 압박',
       body: '야당이 특검법을 단독 처리했습니다. 거부권을 쓰면 \\"내란·은폐\\" 프레임이, 수용하면 국정 동력 상실이 기다립니다.',
       ch: [
@@ -6749,7 +6749,7 @@
         { t: '거부권을 행사하고 법리로 맞선다', i: 0, c: 38, w: ['law', 'pol'], d: { eth: -10, op: -8, as: 4, ap: -2 }, n: '[특검] 거부권 행사... \\"은폐\\" 규탄' },
         { t: '여야 합의로 특검 범위를 좁힌다', i: 0, c: 48, w: ['org', 'as'], d: { eth: 6, op: 4, as: 6 }, n: '[특검] 여야 합의 특검... 범위 축소' }
       ] },
-    { id: 'pw06', ph: 'president', tag: '⚖️ 탄핵 정국', sched: 'assembly', sev: 3, only: 'minority',
+    { id: 'pw06', ph: 'president', tag: '⚖️ 탄핵 정국', sched: 'assembly', sev: 3, only: 'minority', supUnder: 30,
       title: '탄핵소추 정국 — 여소야대 국회의 칼날',
       body: '여소야대 국회에서 탄핵소추 논의가 본격화됐습니다. 야당 원내대표가 표 단속에 들어갔습니다.',
       ch: [
@@ -7092,9 +7092,10 @@
     if (state && state.mil && state.mil.done) rawParts.push({ k: '병역', raw: 2 });
     if (state && state.stage === 'campus') rawParts.push({ k: '캠퍼스', raw: 4 });
     if (state && state.expertRecruit && (kind === 'nominate' || kind === 'election')) rawParts.push({ k: '인재영입 가산', raw: 8 });
-    /* v19 — 여소야대 국회에서는 대통령의 법안·예산·인선 통과가 어려워진다 */
+    /* v19-07 — 여소야대 국회 + 지지율 30% 미만일 때만 법안·예산·인선 페널티 */
     if (typeof isPresident === 'function' && isPresident() && typeof legisPosture === 'function' &&
-      legisPosture() === '여소야대' && (kind === 'policy' || kind === 'appoint' || kind === 'nominate')) {
+      legisPosture() === '여소야대' && typeof harshDue === 'function' && harshDue() &&
+      (kind === 'policy' || kind === 'appoint' || kind === 'nominate')) {
       rawParts.push({ k: '여소야대 국회', raw: -9 });
     }
 
@@ -10051,18 +10052,26 @@
     if (state.rank >= 3) return 'local';
     return 'entry';
   }
+  /* v19-07 — 국정 구도 · 지지율 게이트
+     · only:'minority'/'majority' → 여소야대/여대야소 전용
+     · supUnder:N → 지지율 N% 미만에서만 (특검·탄핵·거부권 위기 = 30) */
+  function gateOk(e) {
+    if (!e) return false;
+    if (e.only === 'minority' && legisPosture() !== '여소야대') return false;
+    if (e.only === 'majority' && legisPosture() !== '여대야소') return false;
+    if (e.supUnder != null) {
+      if (typeof supBelow !== 'function' || !supBelow(e.supUnder)) return false;
+    }
+    return true;
+  }
   function crisisPoolFor() {
     /* 대학생 → 캠퍼스 위기, 군 복무 → 군 위기, 정계 입문 이후 → 직급별 정치·국정 위기만.
        신분이 다른 위기는 절대로 섞이지 않는다. */
     const key = crisisScopeKey();
     const list = (typeof CRISIS_BY_SCOPE !== 'undefined' && CRISIS_BY_SCOPE[key]) ? CRISIS_BY_SCOPE[key] : null;
     if (list && list.length) {
-      /* 여소야대·여대야소 전용 위기는 국정 구도에 맞을 때만 */
-      return list.filter(function (e) {
-        if (e.only === 'minority') return legisPosture() === '여소야대';
-        if (e.only === 'majority') return legisPosture() === '여대야소';
-        return true;
-      });
+      /* 여소야대·여대야소 전용 위기 · 지지율 조건 위기만 */
+      return list.filter(gateOk);
     }
     return (state && state.stage === 'campus') ? CAMPUS_CRISIS : ALL_CRISIS;
   }
@@ -10100,8 +10109,7 @@
     const eligible = function (e) {
       if (!e || e.ph !== ph) return false;
       if (e.annual || e.qc != null) return false;
-      if (e.only === 'minority' && legisPosture() !== '여소야대') return false;
-      if (e.only === 'majority' && legisPosture() !== '여대야소') return false;
+      if (!gateOk(e)) return false;
       return eventAvailable(e);
     };
     let pool = ALL_EV.filter(function (e) { return eligible(e) && !state.usedEv[e.id]; });
@@ -14590,6 +14598,12 @@
        · 연례 국정 일정 · 외교 일정 · 정적 사진 일정 안내
   ========================================================= */
 
+  /* v19-07 — 지지율 기준
+     · 지지율 40% 미만 → 중간 총선에서 여소야대 의석 구도
+     · 지지율 30% 미만 → 법안·예산 페널티 · 특검·탄핵·거부권 위기까지 발생 */
+  const SUP_MINORITY = 40;
+  const SUP_HARSH = 30;
+
   const PRES_WEEKS_PER_YEAR = 52;
   const PRES_TERM_WEEKS = PRES_YEARS * PRES_WEEKS_PER_YEAR;   /* 260주 = 5년 단임 */
   const MIDTERM_WEEK = ELECTION_EVERY * PRES_WEEKS_PER_YEAR;  /* 208주 = 4년차 총선 */
@@ -14600,6 +14614,14 @@
   function isPresident() {
     return !!state && state.stage === 'career' && state.rank === 7;
   }
+  /* 현재 지지율(0~100) */
+  function approvalSup() {
+    const ap = state && state.stats ? state.stats.approval : 0;
+    return Math.max(0, Math.min(100, Number(ap) || 0));
+  }
+  function supBelow(n) { return approvalSup() < Number(n); }
+  /* 특검·탄핵·거부권 위기 · 법안·예산 페널티는 지지율 30% 미만에서만 */
+  function harshDue() { return isPresident() && supBelow(SUP_HARSH); }
   function presState() {
     if (!state) return { weeks: 0, speed: PACE_MONTH, qAcc: 0 };
     if (!state.pres || typeof state.pres !== 'object') state.pres = { weeks: 0, speed: PACE_MONTH, qAcc: 0 };
@@ -14657,15 +14679,23 @@
     const s = legisSeats();
     return p + ' ' + s.gov + ':' + s.opp;
   }
+  /* 지지율 40% 미만이면 여당 80~148석(여소야대), 40% 이상이면 152~212석(여대야소) */
   function computeSeats(approval) {
     const ap = Math.max(0, Math.min(100, Number(approval) || 0));
-    const share = Math.max(0.28, Math.min(0.66, 0.30 + ap * 0.0050));
-    let gov = Math.round(300 * share);
-    gov = Math.round(gov / 2) * 2;
-    gov = Math.max(80, Math.min(212, gov));
+    let gov;
+    if (ap < SUP_MINORITY) {
+      const t = ap / SUP_MINORITY;                       /* 0 ~ 1 미만 */
+      gov = 80 + Math.round((68 * t) / 2) * 2;
+      gov = Math.max(80, Math.min(148, gov));
+    } else {
+      const t = (ap - SUP_MINORITY) / (100 - SUP_MINORITY);
+      gov = 152 + Math.round((60 * t) / 2) * 2;
+      gov = Math.max(152, Math.min(212, gov));
+    }
     return { gov: gov, opp: 300 - gov };
   }
   function postureOfSeats(seats) { return seats.gov >= 150 ? '여대야소' : '여소야대'; }
+  function postureOfSup(sup) { return (Number(sup) || 0) < SUP_MINORITY ? '여소야대' : '여대야소'; }
   function beginPresidency() {
     if (!state) return null;
     const p = presState();
@@ -14673,9 +14703,9 @@
     p.qAcc = 0;
     p.speed = p.speed === PACE_WEEK ? PACE_WEEK : PACE_MONTH;
     state.presYears = 0;
-    const seats = computeSeats(state.stats.approval);
+    const seats = computeSeats(approvalSup());
     state.legis = {
-      gov: seats.gov, opp: seats.opp, posture: postureOfSeats(seats),
+      gov: seats.gov, opp: seats.opp, posture: postureOfSup(approvalSup()),
       midtermDone: false, at: 0, since: 0
     };
     state.flags = state.flags || {};
@@ -14690,17 +14720,18 @@
     if (l.midtermDone) return false;
     return presWeeks() >= MIDTERM_WEEK;
   }
-  /* 4년차 중간 총선 — 지지율이 낮으면 여소야대 */
+  /* 4년차 중간 총선 — 지지율 40% 미만이면 여소야대 */
   function runPresidentMidterm() {
     if (!state || !isPresident()) return null;
-    const seats = computeSeats(state.stats.approval);
-    const posture = postureOfSeats(seats);
+    const sup = approvalSup();
+    const seats = computeSeats(sup);
+    const posture = postureOfSup(sup);
     state.legis = { gov: seats.gov, opp: seats.opp, posture: posture, midtermDone: true, at: presWeeks(), since: presWeeks() };
     syncPresClock();
     const num = 22 + Math.max(0, Math.floor((state.presYears || 0) / 5));
-    const news = '[중간선거] 제' + num + '대 국회의원 총선 — 여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석 → ' + posture;
+    const news = '[중간선거] 제' + num + '대 국회의원 총선 — 여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석 → ' + posture + ' (지지율 ' + sup + '%)';
     const summary = posture === '여소야대'
-      ? '임기 4년차 총선에서 여당이 과반에 실패했습니다. 법안·예산 통과가 어려워지고, 거부권·야당 협치·특검·탄핵 압박이 본격화됩니다.'
+      ? '임기 4년차 총선에서 여당이 과반에 실패했습니다(지지율 40% 미만). 법안·예산 통과가 어려워지고, 야당 협치·견제가 본격화됩니다. 지지율이 30% 미만으로 떨어지면 거부권·특검·탄핵 정국까지 열립니다.'
       : '임기 4년차 총선에서 여당이 과반을 확보했습니다. 국정 동력은 유지되지만 야당의 견제는 계속됩니다.';
     const d = posture === '여소야대'
       ? { as: -6, ap: -4, op: -3, eth: -1 }
@@ -14709,6 +14740,7 @@
     if (typeof pushCareerMark === 'function') pushCareerMark('career', '🏛️', '중간 총선 — ' + posture, '여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석');
     const ended = applyDeltas(d, news, summary, { kind: 'status' });
     if (!ended) showChapter('🏛️', 'MIDTERM · 중간 총선', posture + ' 국회 출범', '여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석' + (posture === '여소야대' ? ' — 국정 운영이 어려워집니다' : ''), 2600, posture === '여대야소' ? 'win' : 'career');
+    if (posture === '여소야대' && !harshDue()) setTicker('🏛️ 여소야대 국회 — 지지율 30% 미만이면 거부권·특검·탄핵 정국');
     showSchedule('election', posture);
     return { posture: posture, gov: seats.gov, opp: seats.opp };
   }
@@ -14726,7 +14758,7 @@
       const l = state.legis || {};
       if (!l.midtermDone) {
         const rem = Math.max(0, MIDTERM_WEEK - presWeeks());
-        return { kind: 'general', label: '총선', d: dLabelOf(rem), weeks: rem, years: Math.round(rem / PRES_WEEKS_PER_YEAR * 10) / 10, note: '임기 4년차 중간 총선' };
+        return { kind: 'general', label: '총선', d: dLabelOf(rem), weeks: rem, years: Math.round(rem / PRES_WEEKS_PER_YEAR * 10) / 10, note: '임기 4년차 중간 총선 · 지지율 40% 미만이면 여소야대' };
       }
       const rem = Math.max(0, PRES_TERM_WEEKS - presWeeks());
       return { kind: 'presidential', label: '대선', d: dLabelOf(rem), weeks: rem, years: Math.round(rem / PRES_WEEKS_PER_YEAR * 10) / 10, note: '5년 단임 · 임기 만료' };
@@ -14759,6 +14791,8 @@
     if (kind === 'election') {
       rows.push(['국회의원 · 지방의원', '임기 4년 · 매 4년 총선/지방선거']);
       rows.push(['대통령', '5년 단임 · 5년 주기 대선']);
+      rows.push(['중간 총선', '대통령 임기 4년차 · 지지율 40% 미만이면 여소야대']);
+      rows.push(['거부권·특검·탄핵', '지지율 30% 미만에서 등장']);
       rows.push(['다음 선거', info.label + ' ' + (info.d || '-') + (info.note ? ' (' + info.note + ')' : '')]);
       if (legisPosture()) rows.push(['국정 구도', legisBadgeText()]);
     } else if (kind === 'assembly') {
@@ -15549,6 +15583,13 @@
     legisSeats: legisSeats,
     computeSeats: computeSeats,
     postureOfSeats: postureOfSeats,
+    postureOfSup: postureOfSup,
+    approvalSup: approvalSup,
+    supBelow: supBelow,
+    harshDue: harshDue,
+    eventGateOk: gateOk,
+    SUP_MINORITY: SUP_MINORITY,
+    SUP_HARSH: SUP_HARSH,
     annualEventDue: annualEventDue,
     asmScheduleDue: asmScheduleDue,
     showSchedule: showSchedule,
