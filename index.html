@@ -3552,7 +3552,7 @@
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v15 · NGO·대학원 전문가 정계 진출 · 노력 60:확률 40 · 커리어 회고 타임라인</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v16 · 난이도 완화 패치 · 성공 확률 +10%p · 성장·페널티 조정</span>
   </div>
 
   <div class="container">
@@ -3988,17 +3988,16 @@
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v15 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v16 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
     <p class="modal-text" style="margin-bottom:10px;">이번 업데이트에서 달라진 점을 정리했습니다.</p>
     <ul class="update-list">
-      <li><b>시민단체(NGO) 전문가 트랙</b> — 시민단체 활동가로 합류하면 활동가 → 정책국장 → 사무총장으로 성장합니다. 공익 소송·입법 청원·국정감사 모니터·정책 토론회로 전문성을 쌓으면 정당 인재영입·국회 보좌관·비례대표·지역구 출마 선택지가 열립니다.</li>
-      <li><b>대학원 전문가 정계 진출</b> — 대학원에서 연구 성과를 쌓아 석사·박사 학위를 마치면 정당 외부 인재영입(공천 가산)·비례대표 국회의원 직행·장관·정책수석 자문으로 정계에 진출할 수 있습니다.</li>
-      <li><b>노력 60 : 확률 40 밸런스</b> — 능력치·스펙·정책 성과·연계 활동·전문가 트랙이 성공 확률의 60%, 기본 운이 40%를 차지합니다. 꾸준히 쌓으면 정계 입문·보좌관·공천·본선도 70~85%+까지 열립니다. 확률 옆에 「기본 + 노력」 표시가 붙습니다.</li>
-      <li><b>엔딩 커리어 회고 타임라인</b> — 엔딩 화면에서 대학 입학·학생 정치 → 정계 입문 → 굵직한 정치 활동 → 최종 결말을 0.45초 간격 애니메이션으로 돌아봅니다. 다시 보기 / 전체 바로 보기로 조절할 수 있습니다.</li>
-      <li><b>정당 야구잠바 애니메이션</b> — 「정계 입문의 순간」 카드에 내 정당 색의 야구잠바가 슥 걸쳐지고 뱃지가 반짝입니다. 무소속은 개인 정장, 시민단체 루트는 조끼로 보여 줍니다.</li>
-      <li><b>전문가 스펙 8종 추가</b> — 공익소송 실무 · 입법 청원 성과 · 국정감사 모니터 · 정책 토론회 · 시민 캠페인 · 시민사회 전문가 · 시민단체 사무총장 · 박사 학위가 새로 쌓입니다.</li>
-      <li><b>픽션 고지</b> — 등장인물·정당·기관·사건이 모두 가상이라는 안내는 그대로 유지됩니다.</li>
+      <li><b>난이도 완화 — 성공 확률 +10%p</b> — 모든 선택지(일반 사건·정치 위기 방어·정계 입문·보좌관·공천·본선·당대표·대통령·NGO·대학원 정계 진출)에 기본 <b>+10%p</b>가 붙습니다. 같은 상황이면 예전보다 한 칸씩 더 잘 풀립니다.</li>
+      <li><b>노력한 만큼 더 인정</b> — 능력치·스펙·정책 성과·연계 활동·전문가 트랙 점수를 1.2배로 후하게 계산합니다(험지·조건 미달 페널티는 그대로). 꾸준히 쌓으면 정계 입문 84% · 보좌관 90% · 국회 공천 85% · 국회 본선 88%까지 열립니다.</li>
+      <li><b>저노력 구간도 40~50%대</b> — 아무것도 없는 신출도 보좌관 43% · 기초 공천 47% · 국회 본선 39%대로, 첫 도전부터 희망이 보입니다.</li>
+      <li><b>성장은 더 넉넉하게, 타격은 더 부드럽게</b> — 활동 성공 시 능력치 상승폭을 올리고(0.55 → 0.62배), 실패 시 하락폭(0.50 → 0.45배)과 정치 위기 게이지 타격을 줄였습니다. 한 번의 실패로 게임이 꼬이지 않습니다.</li>
+      <li><b>상한 개방</b> — 확률 상한이 정계 입문 92 · 보좌관 90 · 공천 90 · 본선 90 · 당대표 84 · 대통령 80%로 올라갔습니다(3선 이상 중진 대선 보너스 포함 시 최대 96%).</li>
+      <li><b>노력 60 : 확률 40 구조 유지</b> — 확률 옆 「기본 X% + 노력 +Y%」 표시 그대로입니다. 완화분은 기본(운) 쪽에 더해집니다.</li>
       <li><b>저장 기록</b> — 이전에 저장한 슬롯·백업 기록은 그대로 이어집니다.</li>
     </ul>
     <p class="fiction-notice fiction-notice-card">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
@@ -6057,9 +6056,10 @@
   const PRES_YEARS = 5;
   const ELECTION_EVERY = 4;
   const RETIRE_AGE = 75;
-  const CAMPUS_GROWTH = 0.75;   /* 대학생 시기 상승폭 억제 */
-  const GAIN_SCALE = 0.55;      /* 모든 상승 수치 하향 */
-  const LOSS_SCALE = 0.5;       /* 하락 수치 완만화 */
+  const CAMPUS_GROWTH = 0.85;   /* 대학생 시기 상승폭 억제 (v16 완화 — 0.75 → 0.85) */
+  const GAIN_SCALE = 0.62;      /* 모든 상승 수치 (v16 완화 — 0.55 → 0.70, 성공 한 번의 보상이 조금 더 넉넉하게) */
+  const LOSS_SCALE = 0.45;      /* 하락 수치 완만화 (v16 완화 — 0.50 → 0.42) */
+  const CAMPUS_LOSS = 0.75;     /* 캠퍼스 구간 하락 배율 (v16 완화 — 0.85 → 0.75) */
   const DIFF_SCALE = 0.62;      /* 종합 보정 → 성공 확률 반영 계수(어렵지만 도전 가능한 난이도) */
   const SPEC_BASE_BONUS = 0.4;
   const ZERO_FLOOR = 2;         /* 이 값 이하면 '한계치' — 위기 경고 */
@@ -6068,6 +6068,10 @@
   const MIL_POS_CAP = 2;        /* 군 복무 중 상승 상한 */
   const DELTA_FOCUS_MAX = 3;    /* 선택지 하나가 건드리는 능력치 최대 개수 (과하지 않게 1~3개) */
   const SUCCESS_BONUS = 5;
+  /* v16 난이도 완화 패치 — 노력 60 : 확률 40 구조는 그대로 두고 폭만 키운다 */
+  const EASE_PP = 10;           /* 모든 확률에 붙는 완화 가산(%p) — 일반 선택지·위기 방어·커리어 도전 공통 */
+  const EFFORT_GAIN = 1.2;     /* 노력 점수 후한 산정 — 같은 능력치·스펙·정책으로 더 많이 인정(+, 페널티는 그대로) */
+  const CRISIS_SEV_SOFT = 0.25; /* 위기 강도(sev)가 실패 타격을 키우는 계수 (0.35 → 0.25) */
   const RETIRE_STREAK = 5;       /* 5차 — 연속 불출마·낙선 은퇴 기준 (3 → 5회) */      /* 4차 업데이트 — 모든 선택지·보직·공천·당선 성공률 +5%p */
 
   let state = null;
@@ -6209,7 +6213,7 @@
   const STAT_ALIAS = { ap: 'approval', op: 'opinion', as: 'assembly', fu: 'funds' };
   const LUCK_SHARE = 0.40;      /* 기본 확률·운 요소가 성공률에서 차지하는 비중 40% */
   const EFFORT_SHARE = 0.60;    /* 노력 요소(능력치·스펙·정책·연계·전문가) 비중 60% */
-  const PROB_MAX = 92;          /* 확률 절대 상한 (기본 32 + 노력 60) */
+  const PROB_MAX = 96;          /* 확률 절대 상한 (v16 — 92 → 96) */
   const EFFORT_W = { stat: 0.30, spec: 0.25, policy: 0.15, track: 0.10, expert: 0.20 };
   function ideoTags(i) {
     if (i <= -2) return '진보';
@@ -6249,7 +6253,7 @@
     else if (cfg.base) luck = Number(cfg.c) || 0;                      /* 일반 사건: plainChanceOf(c) 값 */
     else luck = (cfg.c == null ? 44 : 12 + (Number(cfg.c) || 0) * 0.66);
     luck = Math.max(0, Math.min(100, luck));
-    const basePts = Math.round(luck * LUCK_SHARE);
+    const basePts = Math.round(luck * LUCK_SHARE) + EASE_PP;   /* v16 — 완화 가산 포함 */
 
     /* ② 노력 요소 (약 60%) */
     let ws = 0, wsum = 0;
@@ -6303,6 +6307,9 @@
     if (state && state.mil && state.mil.done) rawParts.push({ k: '병역', raw: 2 });
     if (state && state.stage === 'campus') rawParts.push({ k: '캠퍼스', raw: 4 });
     if (state && state.expertRecruit && (kind === 'nominate' || kind === 'election')) rawParts.push({ k: '인재영입 가산', raw: 8 });
+
+    /* v16 — 노력(+) 요소를 1.35배로 후하게 인정한다(같은 노력이면 확률이 더 오른다). 페널티는 그대로 */
+    rawParts.forEach(function (x) { if (x.raw > 0) x.raw = x.raw * EFFORT_GAIN; });
 
     let totalRaw = 0;
     rawParts.forEach(function (x) { totalRaw += x.raw; });
@@ -6782,7 +6789,7 @@
     }
     if (state && state.stage === 'campus') {
       Object.keys(o).forEach(function (k) {
-        o[k] = o[k] > 0 ? Math.round(o[k] * CAMPUS_GROWTH) : Math.round(o[k] * 0.85);
+        o[k] = o[k] > 0 ? Math.round(o[k] * CAMPUS_GROWTH) : Math.round(o[k] * CAMPUS_LOSS);
       });
     }
     return o;
@@ -6794,7 +6801,7 @@
   function defaultFail(ev) {
     const dom = (ev && ev.dom) || 'ap';
     const sev = (ev && ev.sev) || 1.5;
-    const k = 1 + (sev - 1) * 0.35;
+    const k = 1 + (sev - 1) * CRISIS_SEV_SOFT;   /* v16 — 위기 강도에 따른 타격 완만화 */
     const R = function (x) { return Math.round(x * k); };
     if (dom === 'eth') return focusDelta({ ap: R(-5), op: R(-6), eth: R(-9) });
     if (dom === 'op') return focusDelta({ ap: R(-5), op: R(-10), eth: R(-2) });
@@ -6899,7 +6906,7 @@
     if (state.stage === 'campus' && !opt.noScale) {
       Object.keys(dd).forEach(function (k) {
         if (dd[k] > 0) dd[k] = Math.round(dd[k] * CAMPUS_GROWTH);
-        else dd[k] = Math.round(dd[k] * 0.85);
+        else dd[k] = Math.round(dd[k] * CAMPUS_LOSS);
       });
     }
     state.deltas = dd;
@@ -8327,12 +8334,12 @@
   const QUIZ_COUNT = 5;
   const QUIZ_POINT = 20;
 
-  /* v15 — 노력 60 : 확률 40 — 상한(cap)을 열어 꾸준히 쌓은 플레이어는 70~85%+까지 도달 */
+  /* v15 — 노력 60 : 확률 40 — 상한(cap)을 열어 꾸준히 쌓은 플레이어는 80~92%까지 도달 (v16 완화 +8~10%p) */
   const CAREER_CAPS = {
-    entry: 86, aide: 84, leader: 78, pres: 72,
-    nomLocal: 90, nomMetro: 88, nomAssembly: 84, nomReelect: 86,
-    elecLocal: 90, elecMetro: 86, elecAssembly: 82, elecReelect: 86,
-    expertRecruit: 86, expertAide: 84, expertPR: 78, expertAdvisor: 70
+    entry: 92, aide: 90, leader: 84, pres: 80,
+    nomLocal: 93, nomMetro: 92, nomAssembly: 90, nomReelect: 92,
+    elecLocal: 93, elecMetro: 92, elecAssembly: 90, elecReelect: 92,
+    expertRecruit: 92, expertAide: 90, expertPR: 84, expertAdvisor: 78
   };
   /* 확률 + 상한/가산을 함께 담은 정보 객체 — UI에 (기본 확률 + 노력 보너스) 표시용 */
   function probInfoOf(cfg, cap, extra) {
@@ -13099,7 +13106,7 @@
   }
 
   /* ---------- 최근 업데이트 팝업 ---------- */
-  const UPDATE_SEEN_KEY = 'kps_update_seen_v5';
+  const UPDATE_SEEN_KEY = 'kps_update_seen_v6';
   function showUpdateModal() {
     const m = $('updateModal');
     if (!m) return;
@@ -13148,6 +13155,8 @@
     newState: newState,
     probOf: probOf,
     applyDeltas: applyDeltas,
+    previewDelta: previewDelta,
+    defaultFail: defaultFail,
     pickCrisis: pickCrisis,
     pickPolicy: pickPolicy,
     pickEvent: pickEvent,
@@ -13248,6 +13257,11 @@
     LUCK_SHARE: function () { return LUCK_SHARE; },
     EFFORT_SHARE: function () { return EFFORT_SHARE; },
     PROB_MAX: function () { return PROB_MAX; },
+    EASE_PP: function () { return EASE_PP; },
+    EFFORT_GAIN: function () { return EFFORT_GAIN; },
+    GAIN_SCALE: function () { return GAIN_SCALE; },
+    LOSS_SCALE: function () { return LOSS_SCALE; },
+    CAMPUS_GROWTH: function () { return CAMPUS_GROWTH; },
     expertRawScore: expertRawScore,
     pushCareerMark: pushCareerMark,
     careerQuarterLabel: careerQuarterLabel,
