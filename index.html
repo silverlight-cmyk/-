@@ -707,17 +707,27 @@
     75% { opacity: 1; transform: translate(-50%, -56%) scale(1); }
     100% { opacity: 0; transform: translate(-50%, -80%) scale(0.98); }
   }
+  /* v13 — 당선·낙선 결과도 하단 탭바 위 컴팩트 배너로 (결과 클립·카드를 가리지 않게) */
   .fx-vote {
-    position: absolute; left: 50%; top: 32%;
-    transform: translate(-50%, -50%);
-    padding: 16px 22px; border-radius: 18px; text-align: center;
-    background: rgba(2,6,23,0.9); border: 2px solid rgba(255,255,255,0.2);
-    color: #fff; animation: fxPop 2.6s cubic-bezier(0.2,0.9,0.3,1.1) forwards;
+    position: absolute; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 0);
+    padding: 9px 15px 8px; border-radius: 13px; text-align: center;
+    min-width: 132px; max-width: calc(100vw - 32px); box-sizing: border-box;
+    background: rgba(15,23,42,0.94); border: 1.5px solid rgba(255,255,255,0.22);
+    color: #fff; animation: fxVoteUp 2.6s cubic-bezier(0.2,0.9,0.3,1.1) forwards;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.38);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   }
-  .fx-vote .big { font-size: 22px; font-weight: 900; letter-spacing: -0.4px; }
-  .fx-vote .small { font-size: 12px; opacity: 0.85; margin-top: 4px; }
-  .fx-vote.win { border-color: #34d399; box-shadow: 0 0 0 6px rgba(52,211,153,0.18); }
-  .fx-vote.lose { border-color: #f87171; box-shadow: 0 0 0 6px rgba(248,113,113,0.18); }
+  .fx-vote .big { font-size: 14.5px; font-weight: 900; letter-spacing: 0.01em; line-height: 1.2; }
+  .fx-vote .small { font-size: 11px; font-weight: 700; opacity: 0.82; margin-top: 3px; letter-spacing: 0.01em; }
+  .fx-vote.win { border-color: #34d399; box-shadow: 0 12px 30px rgba(0,0,0,0.38), 0 0 0 3px rgba(52,211,153,0.18); }
+  .fx-vote.lose { border-color: #f87171; box-shadow: 0 12px 30px rgba(0,0,0,0.38), 0 0 0 3px rgba(248,113,113,0.18); }
+  @keyframes fxVoteUp {
+    0% { opacity: 0; transform: translate(-50%, 18px) scale(0.9); }
+    14% { opacity: 1; transform: translate(-50%, 0) scale(1.02); }
+    76% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -8px) scale(0.99); }
+  }
   .crisis-alert {
     position: fixed; left: 0; right: 0; top: 0; z-index: 320;
     background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
@@ -2738,6 +2748,23 @@
   .chap-seq .sq-scale .tick { stroke: rgba(210, 240, 255, 0.55); stroke-width: 1.2; }
   .chap-seq .sq-scale .arm { stroke: rgba(246, 227, 161, 0.9); stroke-width: 2; transform-origin: 100% 50%; animation: ohLaurelSway 3.6s ease-in-out infinite; }
   .chap-seq .sq-cross { stroke: rgba(255, 150, 160, 0.85); stroke-width: 2.4; }
+  /* v13 — 졸업식(학위수여) 전용 모티프: 학사모 던지기 + 학위증 */
+  .chap-seq .sq-capup { opacity: 0; animation: ohCapToss 5.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+  .chap-seq .sq-capup .brd { fill: rgba(16, 22, 34, 0.55); stroke: rgba(255, 244, 214, 0.92); stroke-width: 1.7; }
+  .chap-seq .sq-capup .bnd { fill: rgba(16, 22, 34, 0.34); stroke: rgba(255, 244, 214, 0.82); stroke-width: 1.4; }
+  .chap-seq .sq-capup .tl { stroke: rgba(246, 227, 161, 0.95); stroke-width: 1.8; }
+  .chap-seq .sq-capup .btn { fill: rgba(246, 227, 161, 0.95); stroke: none; }
+  .chap-seq .sq-capup .tuft { fill: rgba(246, 227, 161, 0.9); stroke: none; }
+  .chap-seq .sq-gconf > .gcf { opacity: 0; animation: ohBurst 4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+  .chap-seq .sq-gconf .gcf rect { fill: #f6e3a1; stroke: none; }
+  .chap-seq .sq-gconf .gcf:nth-child(2) { animation-delay: 0.25s; }
+  .chap-seq .sq-gconf .gcf:nth-child(3) { animation-delay: 0.5s; }
+  .chap-seq .sq-gconf .gcf:nth-child(4) { animation-delay: 0.75s; }
+  .chap-seq .sq-gconf .gcf:nth-child(5) { animation-delay: 1s; }
+  .chap-seq .sq-gconf .gcf:nth-child(6) { animation-delay: 0.4s; }
+  .chap-seq .sq-dipl { opacity: 0; animation: ohBadgeIn 5.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s infinite; }
+  .chap-seq .sq-dipl .rl { fill: rgba(255, 255, 255, 0.9); stroke: rgba(216, 226, 240, 0.9); stroke-width: 1; }
+  .chap-seq .sq-dipl .rb { stroke: #d1495b; stroke-width: 2; }
   /* 넓은 화면에서도 모티프가 과하게 커지지 않게 축소 */
   @media (min-width: 720px) {
     .chap-seq .chap-seq-in { transform: scale(0.55); transform-origin: 50% 50%; }
@@ -2750,6 +2777,14 @@
   @keyframes ohTagSwing {
     0%, 100% { transform: rotate(-6deg); }
     50% { transform: rotate(6deg); }
+  }
+  /* v13 — 학사모 던지기: 아래에서 톡 튀어올라 공중에 머물다 흩어진다 */
+  @keyframes ohCapToss {
+    0% { opacity: 0; transform: translateY(30px) rotate(-12deg) scale(0.86); }
+    18% { opacity: 1; transform: translateY(6px) rotate(-4deg) scale(0.98); }
+    34% { opacity: 1; transform: translateY(-6px) rotate(2deg) scale(1.02); }
+    78% { opacity: 1; transform: translateY(-12px) rotate(6deg) scale(1); }
+    100% { opacity: 0; transform: translateY(-20px) rotate(10deg) scale(1.02); }
   }
   @keyframes ohBadgeIn {
     0% { opacity: 0; transform: translateY(-14px) scale(0.9); }
@@ -3421,7 +3456,7 @@
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v12 · 군 복무·캠퍼스 선택지별 클립 세분화 · 클립 27종 HD 화질 · 선택지 최대 5개 · 세로형 히어로</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v13 · 졸업식 전용 애니메이션 · 졸업 후 진로 모색(무직) 분기 · 당선·낙선 배너 하단 이동</span>
   </div>
 
   <div class="container">
@@ -3852,17 +3887,17 @@
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v12 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v13 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
     <p class="modal-text" style="margin-bottom:10px;">이번 업데이트에서 달라진 점을 정리했습니다.</p>
     <ul class="update-list">
-      <li><b>군 복무 애니메이션 세분화</b> — 편지 쓰기·체력 단련·군내 공부·부대 일과(행정병·생활관)가 각각 전용 클립으로 재생됩니다. 눈 내리는 행군 클립은 훈련·유격·사격에만 쓰입니다.</li>
-      <li><b>캠퍼스·활동 클립 확장</b> — 학보 취재, 봉사·시민단체, 집회·시위, 강의·세미나, 자격증·고사, 보좌관·인턴 장면까지 클립 27종으로 나눠 선택지 내용과 어긋나지 않게 맞췄습니다.</li>
-      <li><b>클립 화질 HD</b> — 모든 클립을 640px(첫 화면 720×1280) 해상도로 다시 인코딩해 흐릿함을 줄였습니다.</li>
-      <li><b>첫 화면 세로형 히어로</b> — 국회의사당과 태극기 영상을 핸드폰 세로 비율(9:16)로 새로 제작해 좌우가 잘리지 않습니다.</li>
-      <li><b>선택지 최대 5개</b> — 한 분기에 보이는 선택지를 5개로 줄이고, 연계 활동을 우선하되 분기마다 다른 조합이 나옵니다.</li>
-      <li><b>컷신 강화</b> — 대입 고사는 시험지 클립, 병무청 신체검사는 검진 클립, 훈련소 입대는 군 클립으로 바뀌고, 자동 닫힘을 2.8초로 늘려 여유롭게 봅니다.</li>
-      <li><b>프로필 생성 화면 정리</b> — 성별 버튼 아래 안내 문구를 없애 화면을 깔끔하게 했습니다.</li>
+      <li><b>졸업식 전용 애니메이션</b> — 입학 컷신과 같은 영상이 나오던 문제를 고쳐, 학사모를 힘껏 던지는 졸업식 장면(학위증·꽃다발)이 대학 졸업·대학원 졸업 컷신에서 재생됩니다.</li>
+      <li><b>졸업 축하 반복 제거</b> — 졸업 후 정당 입당에 실패해도 축하 화면으로 되돌아가지 않습니다. 졸업 축하는 최초 1회만 나옵니다.</li>
+      <li><b>졸업 후 진로 모색(무직)</b> — 입당에 실패하면 신분이 「무직 · 정치 지망생」으로 바뀌고, 정당·국회 입문 재도전 / 시민단체(NGO) 활동 / 기초의원 도전 / 대학원 진학 / 일반 취업 중에서 고를 수 있습니다.</li>
+      <li><b>시민단체 합류 루트 추가</b> — 시민단체 정책위원으로 합류하면 「시민단체 활동」 스펙과 인맥·도덕성이 올라 다음 정계 입문 확률이 높아집니다.</li>
+      <li><b>당선·낙선 알림을 하단으로</b> — 결과 배너가 화면 가운데를 가리지 않고 하단 탭바 위에 컴팩트하게 뜹니다. 결과 클립과 카드를 가리지 않습니다.</li>
+      <li><b>안내 문구 정리</b> — 정계 은퇴 기준을 현재 규칙(연속 5회)에 맞춰 고치고, 졸업 화면의 옛 안내 문구를 자연스럽게 다듬었습니다.</li>
+      <li><b>클립 28종</b> — 졸업식 클립이 더해져 애니메이션 클립이 28종(720px HD)이 됐습니다. 저장·백업 기록은 그대로 이어집니다.</li>
     </ul>
     <button class="btn-primary" id="btnUpdateOk" style="margin-top:14px;">확인하고 시작하기</button>
   </div>
@@ -4045,6 +4080,7 @@
      정적 참조가 있어야 clips/ 파일이 페이지와 함께 배포·패키징된다(화면에는 표시되지 않음). -->
 <div class="clip-manifest" hidden aria-hidden="true">
   <img src="clips/campus.webp" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="clips/grad.webp" alt="" width="1" height="1" loading="lazy" decoding="async">
   <img src="clips/military.webp" alt="" width="1" height="1" loading="lazy" decoding="async">
   <img src="clips/discharge.webp" alt="" width="1" height="1" loading="lazy" decoding="async">
   <img src="clips/aide.webp" alt="" width="1" height="1" loading="lazy" decoding="async">
@@ -6267,7 +6303,9 @@
     career: { accent: '#a855f7' },
     party: { accent: '#3b82f6' },
     military: { accent: '#34d399' },
-    grad: { accent: '#60a5fa' }
+    grad: { accent: '#60a5fa' },
+    /* v13 — 졸업식(학위수여) 전용 컷신 종류: 클립 clips/grad.webp */
+    graduate: { accent: '#60a5fa' }
   };
   /* 아이콘 · 배지 · 제목 · 설명 + 전체 화면 컷신(탭 또는 타이머로 닫힘) */
   /* 챕터 컷신 자동 닫힘 상한 — v12에서 1.5초 → 2.8초 (클립 감상 시간 확보) */
@@ -6404,6 +6442,8 @@
       region: region || defaultRegion(),
       nsu: nsu || 0,
       stage: 'campus', grade: 1, term: 0, q: 0, leave: false, graduated: false,
+      /* v13 — 졸업 축하 1회 플래그 · 졸업 후 무직·진로 모색 상태 */
+      gradCeremony: false, jobSeeking: false,
       mil: { active: false, served: 0, done: false, deferred: false, delayUsed: false, delayCount: 0, delayMonths: 0, kind: null, unit: null, exam: null, exempt: false, retest: false, rot: 0 }, 
       tracks: { society: 0, council: 0, press: 0 }, electBoost: 0,
       news: [], hist: [],
@@ -6756,6 +6796,7 @@
   ========================================================= */
   function rankLabel() {
     if (state.stage === 'campus') {
+      if (state.jobSeeking) return '무직 · 정치 지망생';
       if (state.graduated) return '졸업생';
       if (state.leave) return '휴학 중 · ' + state.grade + '학년';
       return termLabel(state.grade, state.term);
@@ -6773,6 +6814,7 @@
     return '군휴학 중 · ' + milRankOf(served).name;
   }
   function campusGoal() {
+    if (state.jobSeeking) return '졸업 후 진로 모색 · 재도전할 수 있습니다';
     if (state.graduated) return '다음 목표: 정계 커리어 시작';
     if (state.leave) return '복학하면 학년이 다시 올라갑니다';
     if (state.grade === 1) return '1학년: 기반 다지기 · 스펙은 무제한';
@@ -7614,7 +7656,7 @@
     setSceneText('🗳️ 선거의 해', officeName(kind) + ' 선거 — 출마하시겠습니까?',
       state.name + '님, 만 ' + calcAge() + '세. ' + state.turn + '년차 선거입니다. ' +
       (noParty ? '무소속은 공천 심사 없이 본선에 나가지만 조직력이 약합니다.' : '먼저 당 공천 심사를 통과해야 본선에 나갈 수 있습니다.') +
-      ' 불출마하면 연속 실패가 1회 쌓입니다(3회 연속 시 정계 은퇴).');
+      ' 불출마하면 연속 실패가 1회 쌓입니다(' + RETIRE_STREAK + '회 연속 시 정계 은퇴).');
     showChance('🗳️ ' + (noParty ? '본선 당선 확률' : '공천 확률 ' + nom + '% → 본선 당선 확률') + ' <strong>' + p + '%</strong>' +
       ' <span style="color:var(--text-sub)">(지지율 ' + state.stats.approval + ' · 인맥 ' + state.stats.assembly + ' · 자금 ' + state.stats.funds + ' · 정당 적합 ' + (partyFit() >= 0 ? '+' : '') + partyFit() + ' · 지역 ' + (regionFit() >= 0 ? '+' : '') + regionFit() + ' · 정책 ' + state.policyBonus + '%)</span>');
     addChoice('<div class="row-top"><span>🗳️ 출마한다</span><span class="chance-chip ' + chanceClass(p) + '">본선 ' + p + '%</span></div>',
@@ -8954,7 +8996,7 @@
     if (state.gradYears >= 4) {
       state.scene = 'gradExit';
       saveState(); renderPlay();
-      showChapter('🔬', 'CHAPTER · 대학원 졸업', '전문가의 길 완주', '4년의 연구 생활이 끝났습니다. 이제 어디로 갈지정할 차례입니다.', 2600, 'grad');
+      showChapter('🔬', 'CHAPTER · 대학원 졸업', '전문가의 길 완주', '4년의 연구 생활이 끝났습니다. 이제 어디로 갈지 정할 차례입니다.', 2600, 'graduate');
       return;
     }
     pickEvent();
@@ -9000,6 +9042,7 @@
     state.lastOutcome = null;
     if (a === 'careerTurn') { advanceCareerTurn(); return; }
     if (a === 'gradTurn') { advanceGradTurn(); return; }
+    if (a === 'jobSeek') { openJobSeek(); return; }
     if (a === 'graduate') { graduate(); return; }
     if (a === 'scene') { saveState(); renderPlay(); return; }
     advanceQuarter();
@@ -9130,14 +9173,43 @@
     showChapter('🎖️', 'CHAPTER · 만기전역', social ? '사회복무요원 복무 만료!' : '병장 만기전역!', '스펙 「병역 이행」 획득. 이제 캠퍼스로 복학합니다.', 2600, 'military');
   }
   function graduate() {
+    /* v13 — 졸업 축하 컷신은 최초 1회만. 입당 실패로 돌아와도 다시 띄우지 않는다 */
+    const firstTime = !state.gradCeremony;
     state.graduated = true;
     state.grade = 4;
     state.term = 3;
     state.entryFails = 0;
     state.scene = 'graduate';
     state.deltas = null;
+    state.gradCeremony = true;
     saveState(); renderPlay();
-    showChapter('🎓', 'CHAPTER · 학위수여식', '졸업을 축하합니다', '이제 대학생이 아니라 정치인입니다. 정계 입문 방식을 고르세요.', 2400, 'grad');
+    if (firstTime) {
+      showChapter('🎓', 'CHAPTER · 학위수여식', '졸업을 축하합니다', '학위를 받았습니다. 이제 정계 입문 루트를 고를 차례입니다.', 2400, 'graduate');
+    }
+  }
+  /*--------------------
+    졸업 후 진로 모색(무직) — 입당 실패로 돌아온 턴
+    졸업 축하를 반복하지 않고, 무직 · 정치 지망생 상태로 다음 선택지를 준다
+  --------------------*/
+  function openJobSeek() {
+    if (!state) return;
+    state.scene = 'graduate';
+    state.jobSeeking = true;
+    state.deltas = null;
+    state.lastOutcome = null;
+    state.specEvents = [];
+    saveState();
+    renderPlay();
+  }
+  /* 시민단체(NGO) 활동 · 정책 연구원 합류 — 인맥·도덕성을 쌓아 재도전 확률을 올린다 */
+  function joinCivic() {
+    if (!state) return;
+    if ((state.specs || []).indexOf('s_civic') === -1) addSpec('s_civic');
+    state.jobSeeking = true;
+    state.afterOutcome = 'jobSeek';
+    applyDeltas({ approval: 3, opinion: 3, assembly: 4, funds: -1, ethics: 4 },
+      '[시민단체] ' + state.name + ', 시민단체 정책위원으로 합류 — 현장에서 재기',
+      '시민단체 활동으로 인맥 +4 · 지지율 +3 · 도덕성 +4. 정계 입문 재도전 확률이 올라갑니다.');
   }
   function renderMilitaryScene() {
     const unit = unitOf(state.mil.unit);
@@ -9213,20 +9285,28 @@
       }
     }
   }
+  /* 졸업 후 화면 — 최초 1회는 학위수여식, 그 뒤(입당 실패 후)는 무직·진로 모색 */
   function renderGraduateScene() {
     const p = partyEntryProb();
-    setSceneText('🎓 학위수여식', state.name + '님, 졸업을 축하합니다',
-      '대학생은 국회 4급 보좌관이 될 수 없습니다. 정당 청년위원·비서, 지방의회 직행, 대학원, 취업 중에서 선택해야 합니다. (정계 입문 성공 확률 ' + p + '%)');
+    const seeking = !!state.jobSeeking;
+    if (seeking) {
+      setSceneText('🧭 졸업 후 진로 모색', state.name + '님, 이제 어디로 갈까요?',
+        '졸업은 끝났지만 아직 소속이 없습니다(무직 · 정치 지망생). 정당·국회 입문에 다시 도전하거나, 시민단체 활동으로 인맥을 쌓거나, 기초의원·대학원·일반 취업 중에서 고르세요. (정계 입문 성공 확률 ' + p + '%)');
+    } else {
+      setSceneText('🎓 학위수여식', state.name + '님, 졸업을 축하합니다',
+        '이제 본격적으로 정계 입문 루트를 선택할 차례입니다. 정당 청년위원·비서, 시민단체, 지방의회 직행, 대학원, 취업 중에서 고르세요. (정계 입문 성공 확률 ' + p + '%)');
+    }
     showChance('🎯 정계 입문 확률: <strong>' + p + '%</strong> <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 여론 ' + state.stats.opinion + ' · 스펙 ' + state.specs.length + '개 · 스카우트 ' + (state.scout ? 'O' : 'X') + ' · 정당 ' + partyName() + ')</span>');
     if (state.entryFails < 3) {
-      addChoice('🏛️ 정당 청년위원 · 국회 비서로 정계 입문', '성공 확률 ' + p + '% · 실패 3회 시 진로 변경 (현재 ' + state.entryFails + '회 실패)', attemptPartyEntry);
-      addChoice('🗳️ 지방의회(기초의원) 직행 도전', '공천 ' + nominationProb('local') + '% → 본선 ' + electionProb('local') + '%', attemptLocalDirect);
+      addChoice('🏛️ 정당 청년위원 · 국회 비서로 정계 입문', '성공 확률 ' + p + '% · 실패 3회 시 다른 진로 권장 (현재 ' + state.entryFails + '회 실패)', attemptPartyEntry);
     } else {
       const note = document.createElement('p');
       note.className = 'council-pick';
-      note.textContent = '정계 입문 3수 실패 — 이제 대학원 진학 아니면 취업입니다.';
+      note.textContent = '정계 입문 3수 실패 — 시민단체·대학원·기초의원·취업으로 진로를 바꿔 보세요.';
       $('choicesBox').appendChild(note);
     }
+    addChoice('📣 시민단체(NGO) 활동 · 정책 연구원 합류', '인맥·도덕성 상승 → 정계 입문 확률 ↑', joinCivic);
+    addChoice('🗳️ 지방의회(기초의원) 도전', '공천 ' + nominationProb('local') + '% → 본선 ' + electionProb('local') + '%', attemptLocalDirect);
     addChoice('🎓 대학원 진학 — 전문가 루트', '교수·연구원·정책전문가 (4년 후 진로 결정)', startGrad);
     addChoice('🏢 일반 취업 — 정치의 꿈은 접다', '현실 엔딩', function () { finishGame('give_up'); });
   }
@@ -9272,10 +9352,12 @@
       return;
     }
     state.entryFails += 1;
-    state.afterOutcome = 'graduate';
+    /* v13 — 실패하면 졸업 축하로 되돌리지 않고 무직 · 진로 모색 상태로 넘긴다 */
+    state.jobSeeking = true;
+    state.afterOutcome = 'jobSeek';
     applyDeltas({ approval: -3, opinion: -2, assembly: -2, funds: -3 },
       '[고배] 정계 입문 불발... (' + p + '% 확률 실패 · ' + state.entryFails + '수)',
-      '인맥과 지지율을 더 쌓아 재도전하세요. 3수 실패 시 진로를 바꿔야 합니다.');
+      '인맥과 지지율을 더 쌓아 재도전하거나, 시민단체·기초의원·대학원·일반 취업으로 진로를 바꿀 수 있습니다.');
   }
   function attemptLocalDirect() {
     if (!state.party) { openPartySelect('entry'); return; }
@@ -9287,6 +9369,7 @@
     state.turn = 0;
     state.scene = 'outcome';
     state.deltas = null;
+    state.jobSeeking = false;   /* 진로 모색 종료 — 대학원생 신분으로 */
     state.lastOutcome = {
       news: '[진학] ' + state.name + ', 대학원 진학 — 전문가의 길',
       summary: '4년간 연구와 논문, 정책 분석을 쌓습니다. 마지막에 교수·연구원 또는 정치권 복귀를 선택합니다.',
@@ -9308,7 +9391,8 @@
       if (Math.random() * 100 >= nom) {
         state.strike += 1;
         if (state.strike >= RETIRE_STREAK) { finishGame('retire_dry'); return; }
-        state.afterOutcome = state.stage === 'graduate' ? 'graduate' : 'careerTurn';
+        state.afterOutcome = (state.graduated && state.stage === 'campus') ? 'jobSeek' : 'careerTurn';
+        if (state.afterOutcome === 'jobSeek') state.jobSeeking = true;
         applyDeltas({ approval: -3, opinion: -2, assembly: -3, funds: -4, ethics: -1 },
           '[컷오프] ' + partyName() + ' 공천 심사 탈락... (' + nom + '% 벽 · 연속 ' + state.strike + '회)',
           '공천을 받지 못했습니다. 인맥·도덕성·조직력을 더 쌓아야 합니다.');
@@ -9346,10 +9430,11 @@
     fxVote(false, '낙선', '득표율 ' + share + '% · 예상 ' + p + '%');
     if (state.strike >= RETIRE_STREAK) { setTicker('[은퇴] ' + RETIRE_STREAK + '연속 낙선·불출마... ' + state.name + ', 정계 은퇴'); finishGame('retire_dry'); return; }
     if (state.losses >= 8) { setTicker('[은퇴] 통산 ' + state.losses + '패... ' + state.name + ', 정계 은퇴'); finishGame('retire_losses'); return; }
-    state.afterOutcome = state.stage === 'graduate' ? 'graduate' : 'careerTurn';
+    state.afterOutcome = (state.graduated && state.stage === 'campus') ? 'jobSeek' : 'careerTurn';
+    if (state.afterOutcome === 'jobSeek') state.jobSeeking = true;
     applyDeltas({ approval: -6, opinion: -5, assembly: -3, funds: -8, ethics: -1 },
       '[낙선] ' + officeName(kind) + ' 낙선... (득표율 ' + share + '% · 통산 ' + state.losses + '패)',
-      '자금 -8 · 지지율 -6. 연속 3회 실패하면 정계 은퇴입니다.', { win: false });
+      '자금 -8 · 지지율 -6. 연속 ' + RETIRE_STREAK + '회 실패하면 정계 은퇴입니다.', { win: false });
   }
   function passElection() {
     state.strike += 1;
@@ -9357,7 +9442,7 @@
     state.afterOutcome = 'careerTurn';
     applyDeltas({ approval: 1, opinion: -1, assembly: 0, funds: 6 },
       '[불출마] ' + state.name + ', 이번 선거 불출마 선언 (연속 ' + state.strike + '회)',
-      '지역구는 아쉬워하지만 자금을 아꼈습니다. 연속 3회 불출마면 정계 은퇴입니다.');
+      '지역구는 아쉬워하지만 자금을 아꼈습니다. 연속 ' + RETIRE_STREAK + '회 불출마면 정계 은퇴입니다.');
   }
   function runLeaderRace() {
     const p = leaderProb();
@@ -10191,7 +10276,7 @@
     if (kind === 'win') return 'president_address';
     if (kind === 'military') return 'military_discharge';
     if (kind === 'party') return 'party_join';
-    if (kind === 'grad') return 'campus_blossom';
+    if (kind === 'grad' || kind === 'graduate') return 'campus_blossom';
     if (kind === 'career') return 'aide_night';
     return 'chapter';
   }
@@ -10416,7 +10501,7 @@
     if (kind === 'party') return partyLogoHtml(state && state.party ? state.party : 'indep', 46);
     if (kind === 'military') return unitLogoHtml((state && state.mil && state.mil.unit) ? state.mil.unit : 'u_tiger', 46);
     if (kind === 'win') return CINE_CREST.win;
-    if (kind === 'grad') return CINE_CREST.grad;
+    if (kind === 'grad' || kind === 'graduate') return CINE_CREST.grad;
     if (kind === 'career') return CINE_CREST.career;
     return CINE_CREST.chapter;
   }
@@ -10428,6 +10513,7 @@
   /* ---------- 챕터별 전용 컷신 시퀀스 + 애니메이션 클립 (v9) ---------- */
   const CINE_SEQ = {
     admit:     { ko: '입학 · 캠퍼스', clip: 'campus' },
+    grad:      { ko: '졸업 · 학위수여', clip: 'grad' },
     enlist:    { ko: '입대 · 복무',   clip: 'military' },
     exam:      { ko: '대입 고사',     clip: 'exam' },
     physical:  { ko: '신체검사',      clip: 'mil_exam' },
@@ -10442,6 +10528,8 @@
   };
   function chapSeqOf(icon, kind, moodId) {
     const ic = String(icon || '');
+    /* v13 — 졸업식(학위수여·대학원 졸업)은 입학과 다른 전용 클립(clips/grad.webp)을 쓴다 */
+    if (kind === 'graduate') return 'grad';
     if (ic.indexOf('🇰🇷') >= 0) return 'inaug';
     if (ic.indexOf('📝') >= 0) return 'exam';
     if (ic.indexOf('🩺') >= 0) return 'physical';
@@ -10487,6 +10575,28 @@
           '<ellipse class="sq-petal p5" cx="150" cy="8" rx="4" ry="2"/>' +
         '</g>' +
         '<circle class="sq-glow" cx="160" cy="118" r="54"/>';
+    } else if (k === 'grad') {
+      /* 졸업식 — 학사모 던지기 + 학위증 · 꽃다발 · 축하 꽃잎 */
+      body = '<g class="sq-capup"><g transform="translate(160,74)">' +
+          '<path class="brd" d="M-40 0 0-17 40 0 0 17z"/>' +
+          '<path class="bnd" d="M-21 8v13c0 4.6 9.4 8 21 8s21-3.4 21-8V8"/>' +
+          '<path class="tl" d="M0 0 7 23"/><circle class="btn" cx="0" cy="0" r="2.8"/>' +
+          '<ellipse class="tuft" cx="7" cy="26" rx="3.4" ry="4.6"/>' +
+        '</g></g>' +
+        '<g class="sq-ray"><path d="M160 118 104 10"/><path d="M160 118 216 10"/><path d="M160 118 34 50"/><path d="M160 118 286 50"/></g>' +
+        '<g class="sq-gconf">' +
+          '<g class="gcf" style="--dx:-64px;--dy:-50px;--rot:240deg"><g transform="translate(160,104) rotate(14)"><rect x="-2.6" y="-4" width="5.2" height="8" rx="1.2"/></g></g>' +
+          '<g class="gcf" style="--dx:62px;--dy:-56px;--rot:-230deg"><g transform="translate(160,104) rotate(-20)"><rect x="-2.6" y="-4" width="5.2" height="8" rx="1.2"/></g></g>' +
+          '<g class="gcf" style="--dx:-88px;--dy:12px;--rot:300deg"><g transform="translate(160,104) rotate(44)"><rect x="-2.4" y="-3.6" width="4.8" height="7.2" rx="1.1"/></g></g>' +
+          '<g class="gcf" style="--dx:86px;--dy:18px;--rot:-290deg"><g transform="translate(160,104) rotate(6)"><rect x="-2.4" y="-3.6" width="4.8" height="7.2" rx="1.1"/></g></g>' +
+          '<g class="gcf" style="--dx:34px;--dy:-76px;--rot:200deg"><g transform="translate(160,104) rotate(60)"><rect x="-2.2" y="-3.4" width="4.4" height="6.8" rx="1.1"/></g></g>' +
+          '<g class="gcf" style="--dx:-40px;--dy:-78px;--rot:-180deg"><g transform="translate(160,104) rotate(-52)"><rect x="-2.2" y="-3.4" width="4.4" height="6.8" rx="1.1"/></g></g>' +
+        '</g>' +
+        '<g class="sq-dipl"><g transform="translate(66,166) rotate(-10)">' +
+          '<rect class="rl" x="-27" y="-8" width="54" height="16" rx="8"/>' +
+          '<path class="rb" d="M-6-8v16M6-8v16"/>' +
+        '</g></g>' +
+        '<circle class="sq-ring" cx="160" cy="110" r="48"/>';
     } else if (k === 'enlist') {
       body = '<g class="sq-dogtag t1"><g transform="translate(92,54) rotate(-14)"><rect x="-8" y="-11" width="16" height="22" rx="3"/><circle cx="0" cy="-5" r="1.8"/></g></g>' +
         '<g class="sq-dogtag t2"><g transform="translate(238,44) rotate(12)"><rect x="-8" y="-11" width="16" height="22" rx="3"/><circle cx="0" cy="-5" r="1.8"/></g></g>' +
@@ -10944,6 +11054,7 @@
   function rankTextOf(st) {
     if (!st) return '—';
     if (st.stage === 'campus') {
+      if (st.jobSeeking) return '무직 · 정치 지망생';
       if (st.graduated) return '졸업생';
       if (st.leave) return '휴학 중 · ' + (st.grade || 1) + '학년';
       return termLabel(st.grade || 1, st.term || 0);
@@ -10955,7 +11066,7 @@
   }
   function rankShortOf(st) {
     if (!st) return '—';
-    if (st.stage === 'campus') return '대학생';
+    if (st.stage === 'campus') return st.jobSeeking ? '무직 · 정치 지망생' : '대학생';
     if (st.stage === 'military') return '군 복무';
     if (st.stage === 'grad') return '대학원생';
     if (st.rank === 5) return '국회의원 ' + termName(st.terms || 1);
@@ -12095,6 +12206,13 @@
     advanceQuarter: advanceQuarter,
     advanceCareerTurn: advanceCareerTurn,
     nextStep: nextStep,
+    /* v13 — 졸업 축하 1회 · 졸업 후 무직·진로 모색 */
+    graduate: graduate,
+    openJobSeek: openJobSeek,
+    joinCivic: joinCivic,
+    attemptPartyEntry: attemptPartyEntry,
+    renderGraduateScene: renderGraduateScene,
+    rankLabel: rankLabel,
     runElection: runElection,
     runAppointment: runAppointment,
     handleChanceChoice: handleChanceChoice,
