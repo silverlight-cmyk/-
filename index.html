@@ -11972,23 +11972,16 @@
     const ta = $('fbText');
     if (ta) ta.value = msg;
     const href = 'prompt:' + encodeURIComponent(msg);
-    let opened = false;
     try {
+      /* 앱(미니앱)은 스크립트의 location 이동을 막고 파일에 쓴 <a href> 만 연다.
+         그래서 prompt: 링크를 앵커로 만들어 클릭한다. */
       const a = document.createElement('a');
       a.setAttribute('href', href);
       a.style.display = 'none';
       if (document.body && document.body.appendChild) document.body.appendChild(a);
       a.click();
       if (a.parentNode) a.parentNode.removeChild(a);
-      opened = true;
-    } catch (e) { opened = false; }
-    if (!opened) {
-      try {
-        if (typeof location !== 'undefined' && location && typeof location.assign === 'function') {
-          location.assign(href);
-        }
-      } catch (e2) { /* 앱 밖에서는 복사용 텍스트로 대체 */ }
-    }
+    } catch (e) { /* 앱 밖에서는 아래 복사용 텍스트로 대체 */ }
     const note = $('fbNote');
     if (note) note.textContent = '팡팡에게 보낼 내용을 준비했습니다. 앱에서 열리지 않으면 위 내용을 복사해 채팅에 붙여 주세요.';
     return p;
