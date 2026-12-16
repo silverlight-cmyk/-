@@ -1809,13 +1809,246 @@
     .save-btn { font-size: 11px; }
   }
 
+  /* =====================================================================
+     4차 업데이트 (17종) — 업데이트 팝업 · 결과 배지 · 3개 대학 · 상점 ·
+     정당 로고 · 임명장/당선증 · 신체검사 · 군부대 로고
+  ===================================================================== */
+  /* 이름 필수 표시 */
+  .req-mark {
+    display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 6px;
+    background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 900;
+    vertical-align: middle;
+  }
+  .field-error {
+    margin: 6px 0 0; font-size: 12px; font-weight: 800; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid rgba(220,38,38,0.28);
+    border-radius: 10px; padding: 7px 10px;
+  }
+
+  /* 최근 업데이트 팝업 */
+  .update-modal-card { position: relative; }
+  .modal-x {
+    position: absolute; top: 10px; right: 10px; width: 34px; height: 34px;
+    border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text-sub); font-size: 15px; font-weight: 900; line-height: 1;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-x:active { transform: scale(0.94); }
+  .update-list {
+    margin: 4px 0 0; padding-left: 4px; list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .update-list li {
+    font-size: 12.5px; line-height: 1.62; color: var(--text-sub);
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 9px 11px;
+  }
+  .update-list li b { color: var(--text); }
+
+  /* 결과 배지 — 성공 / 실패 확실히 구분 */
+  .outcome-flag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 19px; font-weight: 900; letter-spacing: -0.3px;
+    padding: 9px 16px; border-radius: 14px; margin: 0 0 10px;
+    border: 2px solid transparent; animation: flagPop 0.42s cubic-bezier(.2,1.5,.4,1) both;
+  }
+  .outcome-flag.win { background: #dcfce7; color: #047857; border-color: #10b981; box-shadow: 0 6px 18px rgba(16,185,129,0.22); }
+  .outcome-flag.lose { background: #fee2e2; color: #b91c1c; border-color: #ef4444; box-shadow: 0 6px 18px rgba(239,68,68,0.22); }
+  .outcome-flag.neutral { background: var(--surface-2); color: var(--text-sub); border-color: var(--border); }
+  @keyframes flagPop { from { transform: scale(0.82); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .outcome-box.win { background: linear-gradient(180deg, #f0fdf4 0%, var(--surface) 60%); border-left: 5px solid var(--green); }
+  .outcome-box.lose { background: linear-gradient(180deg, #fef2f2 0%, var(--surface) 60%); border-left: 5px solid var(--accent); }
+  .outcome-box.neutral { border-left: 5px solid var(--border); }
+
+  /* 대입 — 3개 대학 확률 전형 */
+  .admit-list { display: flex; flex-direction: column; gap: 7px; margin: 4px 0 14px; }
+  .admit-row {
+    display: flex; align-items: center; gap: 9px; padding: 9px 11px;
+    border: 1.5px solid var(--border); border-radius: 13px; background: var(--surface-2);
+  }
+  .admit-row.pass { border-color: #10b981; background: #f0fdf4; }
+  .admit-row.fail { border-color: #fecaca; background: #fef2f2; }
+  .ar-tier {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 9px; display: flex;
+    align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #fff;
+    background: #64748b;
+  }
+  .ar-tier.tS { background: #b91c1c; }
+  .ar-tier.tA { background: #c2410c; }
+  .ar-tier.tB { background: #1d4ed8; }
+  .ar-tier.tC { background: #0f766e; }
+  .ar-tier.tD { background: #6d28d9; }
+  .ar-tier.tE { background: #475569; }
+  .ar-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .ar-name { font-size: 13px; font-weight: 900; color: var(--text); }
+  .ar-desc { font-size: 10.5px; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ar-prob { flex: 0 0 auto; font-size: 10.5px; color: var(--text-sub); text-align: right; }
+  .ar-prob b { display: block; font-size: 14px; color: var(--text); }
+  .ar-state { flex: 0 0 auto; font-size: 11px; font-weight: 900; white-space: nowrap; }
+  .admit-row.pass .ar-state { color: #047857; }
+  .admit-row.fail .ar-state { color: #b91c1c; }
+  .admit-note { margin: 2px 0 0; font-size: 11px; color: var(--text-sub); }
+
+  /* 아이템 상점 */
+  .shop-card { margin-top: 12px; }
+  .shop-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .shop-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 11px;
+    border: 1.5px solid var(--border); border-radius: 14px; background: var(--surface-2);
+  }
+  .shop-item.owned { border-color: #10b981; background: #f0fdf4; }
+  .shop-item.poor { opacity: 0.72; }
+  .si-ic { flex: 0 0 auto; font-size: 22px; width: 30px; text-align: center; }
+  .si-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .si-name { font-size: 13px; font-weight: 900; color: var(--text); }
+  .si-eff { font-size: 11px; font-weight: 800; color: var(--green); }
+  .si-eff i { font-style: normal; color: var(--text-sub); font-weight: 700; }
+  .si-desc { font-size: 10.5px; color: var(--text-sub); line-height: 1.4; }
+  .si-act { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .si-buy {
+    border: none; border-radius: 10px; padding: 8px 10px; font-family: inherit;
+    font-size: 11.5px; font-weight: 900; color: #fff; cursor: pointer;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--party-accent, #1e3a8a) 100%);
+    white-space: nowrap;
+  }
+  .si-buy:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+  .si-buy:active:not(:disabled) { transform: scale(0.96); }
+  .si-owned { font-size: 11.5px; font-weight: 900; color: var(--green); }
+  .si-poor { font-size: 9.5px; font-weight: 800; color: var(--accent); }
+
+  /* 선택지 자금 비용 */
+  .cost-tag {
+    display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 7px;
+    background: #fef3c7; color: #92400e; font-size: 10.5px; font-weight: 900;
+  }
+  .cost-tag.poor { background: #fee2e2; color: #b91c1c; }
+  .choice-btn.choice-locked {
+    opacity: 0.55; cursor: not-allowed; background: repeating-linear-gradient(135deg, #f8fafc 0 8px, #f1f5f9 8px 16px);
+  }
+
+  /* 정당 로고 · 가입비 */
+  .party-logo { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .party-logo svg { display: block; width: 100%; height: 100%; }
+  .fee-badge {
+    display: block; margin-top: 3px; padding: 2px 7px; border-radius: 7px;
+    background: #fee2e2; color: #b91c1c; font-size: 10px; font-weight: 900;
+  }
+  .party-pick.disabled { opacity: 0.6; }
+
+  /* 임명장 · 당선증 수여 모션 */
+  .cert-overlay {
+    position: fixed; inset: 0; z-index: 92; display: none;
+    align-items: center; justify-content: center; padding: 18px;
+    background: radial-gradient(circle at 50% 40%, rgba(15,23,42,0.72), rgba(2,6,23,0.92));
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  }
+  .cert-overlay.open { display: flex; animation: certFade 0.3s ease both; }
+  @keyframes certFade { from { opacity: 0; } to { opacity: 1; } }
+  .cert-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .cert-card {
+    position: relative; width: min(320px, 86vw); padding: 26px 20px 20px;
+    border-radius: 8px; text-align: center; overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 0%, #fffdf3 0%, #fff8e3 55%, #fdf0cd 100%);
+    border: 2px solid #d4a017;
+    box-shadow: 0 0 0 4px #fffdf5 inset, 0 0 0 5px #d4a017 inset, 0 26px 60px rgba(0,0,0,0.55);
+    transform-origin: 50% 60%;
+    animation: certIn 0.62s cubic-bezier(.16,1.1,.3,1) both;
+  }
+  @keyframes certIn {
+    0% { transform: perspective(900px) rotateX(38deg) scale(0.72) translateY(36px); opacity: 0; }
+    60% { transform: perspective(900px) rotateX(-4deg) scale(1.03) translateY(0); opacity: 1; }
+    100% { transform: perspective(900px) rotateX(0) scale(1); opacity: 1; }
+  }
+  .cert-ribbon {
+    position: absolute; left: 0; right: 0; top: 0; height: 7px;
+    background: linear-gradient(90deg, var(--cert-color, #b91c1c) 0%, #d4a017 50%, var(--cert-color, #b91c1c) 100%);
+    background-size: 220% 100%; animation: ribbonSweep 2.4s linear infinite;
+  }
+  @keyframes ribbonSweep { from { background-position: 0 0; } to { background-position: 220% 0; } }
+  .cert-logo { display: flex; justify-content: center; margin-bottom: 4px; animation: logoPop 0.55s 0.16s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes logoPop { from { transform: scale(0.4) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+  .cert-kind {
+    display: block; font-size: 11px; font-weight: 900; letter-spacing: 7px;
+    color: #b45309; margin: 6px 0 8px; text-indent: 7px;
+  }
+  .cert-title { margin: 0 0 6px; font-size: 19px; font-weight: 900; color: #422006; letter-spacing: -0.4px; line-height: 1.35; }
+  .cert-sub { margin: 0 0 12px; font-size: 11.5px; color: #6b4b12; line-height: 1.5; }
+  .cert-name {
+    font-size: 25px; font-weight: 900; color: #1c1917; letter-spacing: 2px;
+    margin: 8px 0 4px; padding-bottom: 6px;
+    border-bottom: 1.5px dashed rgba(180,83,9,0.45); display: inline-block; min-width: 120px;
+  }
+  .cert-party-line { margin: 8px 0 4px; font-size: 11px; font-weight: 900; color: var(--cert-color, #b91c1c); }
+  .cert-meta { margin: 0; font-size: 9.5px; color: #7c6a45; letter-spacing: 1px; }
+  .cert-meta span { margin: 0 4px; }
+  .cert-seal {
+    position: absolute; right: 14px; bottom: 12px; width: 52px; height: 52px;
+    border-radius: 50%; border: 3px double #b91c1c; color: #b91c1c;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 900; letter-spacing: 1px;
+    transform: rotate(-12deg); opacity: 0.88;
+    animation: sealPop 0.42s 0.55s cubic-bezier(.2,2,.4,1) both;
+  }
+  @keyframes sealPop { 0% { transform: scale(2.4) rotate(-30deg); opacity: 0; } 70% { transform: scale(0.92) rotate(-10deg); opacity: 0.95; } 100% { transform: scale(1) rotate(-12deg); opacity: 0.88; } }
+  .cert-tap { font-size: 11px; color: rgba(248,250,252,0.75); letter-spacing: 0.4px; }
+
+  /* 병무청 신체검사 */
+  .phys-wrap { display: flex; gap: 12px; align-items: flex-start; }
+  .phys-body { flex: 1 1 auto; min-width: 0; }
+  .phys-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .phys-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 54px; padding: 6px 10px; border-radius: 12px;
+    font-size: 17px; font-weight: 900; color: #fff; background: #475569;
+    box-shadow: 0 6px 16px rgba(15,23,42,0.22);
+  }
+  .phys-badge.g1, .phys-badge.g2, .phys-badge.g3 { background: linear-gradient(135deg, #15803d, #22c55e); }
+  .phys-badge.g4 { background: linear-gradient(135deg, #1d4ed8, #3b82f6); }
+  .phys-badge.g5, .phys-badge.g6 { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+  .phys-badge.g7 { background: linear-gradient(135deg, #b45309, #f59e0b); }
+  .phys-desc { font-size: 12.5px; font-weight: 900; color: var(--text); }
+  .phys-unit { font-size: 11px; color: var(--text-sub); margin-bottom: 7px; }
+  .phys-table { display: flex; flex-direction: column; gap: 3px; }
+  .phys-row {
+    display: flex; align-items: center; gap: 8px; padding: 4px 8px;
+    border-radius: 8px; background: var(--surface-2); font-size: 11px; color: var(--text-sub);
+  }
+  .phys-row.on { background: #dcfce7; color: #065f46; font-weight: 900; box-shadow: inset 0 0 0 1.5px #34d399; }
+  .pr-g { flex: 0 0 32px; font-weight: 900; }
+  .pr-k { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pr-p { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+
+  /* 가상 군부대 · 사회복무기관 */
+  .unit-logo { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .unit-logo svg { display: block; width: 100%; height: 100%; }
+  .unit-banner {
+    display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+    border-radius: 13px; background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+    border: 1.5px solid var(--border);
+  }
+  .ub-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .ub-body b { font-size: 12.5px; color: var(--text); }
+  .ub-body span { font-size: 10.5px; color: var(--text-sub); }
+  .ub-term { flex: 0 0 auto; font-size: 11px; font-weight: 900; color: var(--primary); }
+
+  @media (max-width: 420px) {
+    .si-desc { display: none; }
+    .ar-desc { display: none; }
+    .phys-wrap { gap: 8px; }
+    .cert-name { font-size: 21px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cert-card, .cert-logo, .cert-seal, .cert-ribbon, .outcome-flag { animation: none !important; }
+  }
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v5 — 대입 성적만큼 능력치 10~40 배분 · 스펙 무제한 · 미션 16종 · 정치 위기 108건 · 하단 탭 바</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v5 · 4차 업데이트 — 대입 5문항·3개 대학 확률 전형 · 아이템 상점 · 정당 로고 · 병역 신체검사 7등급</span>
   </div>
 
   <div class="container">
@@ -1823,7 +2056,10 @@
     <div id="screenStart" class="card">
       <div class="top-actions" style="margin-bottom: 10px;">
         <span style="font-size:12px;font-weight:800;color:var(--primary);">🇰🇷 대한민국 정치 시뮬레이터 v5</span>
-        <button class="btn-secondary" id="btnOpenDexFromStart">🏆 엔딩 도감 (<span id="dexCountStart">0</span>/<span id="dexTotal">0</span>)</button>
+        <span style="display:flex;gap:6px;">
+          <button class="btn-secondary" id="btnOpenUpdates">🆕 최근 업데이트</button>
+          <button class="btn-secondary" id="btnOpenDexFromStart">🏆 엔딩 도감 (<span id="dexCountStart">0</span>/<span id="dexTotal">0</span>)</button>
+        </span>
       </div>
       <img src="hero-taegeuk.png" alt="여의도 서바이벌 태극기 배너" class="hero-banner">
       <h1 class="title-main">여의도 서바이벌</h1>
@@ -1850,10 +2086,11 @@
       </div>
       <h2 class="event-title">정치인의 첫 프로필</h2>
       <p class="subtitle" style="margin-bottom:10px;">이름·성별·출신 지역을 정합니다. 출신 지역의 정치 성향이 이후 모든 선거의 텃밭/험지로 작용합니다.</p>
-      <p class="mini-note" style="margin:0 0 14px;font-weight:800;">📝 위 시험을 바탕으로 초기 능력치(10~40)와 대학이 정해집니다.</p>
+      <p class="mini-note" style="margin:0 0 14px;font-weight:800;">📝 본 대입 고사 이후, 대학이 선택되며 이에 맞게 게임 초기 능력치가 결정됩니다</p>
 
-      <label class="field-label" for="inputName">이름</label>
+      <label class="field-label" for="inputName">이름 <span class="req-mark">필수</span></label>
       <input id="inputName" class="text-input" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="off" spellcheck="false">
+      <p class="field-error hidden" id="nameError">이름은 필수 입력 항목입니다</p>
 
       <label class="field-label" style="margin-top:14px;">성별</label>
       <div class="gender-row">
@@ -1877,14 +2114,14 @@
     <div id="screenQuiz" class="card hidden">
       <div class="top-actions" style="margin-bottom:8px;">
         <span class="pill pill-normal" style="margin:0;">📝 대입 정치·시사 상식 고사</span>
-        <span class="quiz-progress" id="quizProgress">1 / 10</span>
+        <span class="quiz-progress" id="quizProgress">1 / 5</span>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <span class="quiz-timer" id="quizScoreLive">현재 0점</span>
         <span class="quiz-timer" id="quizRound">1회 응시</span>
       </div>
       <h2 class="event-title" id="quizQuestion"></h2>
-      <p class="subtitle" id="quizSub" style="margin-bottom:12px;">문항당 10점, 10문항 = 100점. 위 시험을 바탕으로 초기 능력치(10~40)와 대학이 정해집니다.</p>
+      <p class="subtitle" id="quizSub" style="margin-bottom:12px;">문항당 20점, 5문항 = 100점. 본 대입 고사 이후, 대학이 선택되며 이에 맞게 게임 초기 능력치가 결정됩니다.</p>
       <div class="choices" id="quizChoices"></div>
       <div id="quizFeedback" class="outcome-box hidden" style="margin-top:12px;margin-bottom:0;">
         <p class="outcome-headline" id="quizFbHead"></p>
@@ -1901,9 +2138,11 @@
         <div class="score-univ" id="scoreUniv"></div>
         <p class="score-sub" id="scoreSub"></p>
       </div>
+      <div class="admit-list" id="admitList"></div>
       <div class="result-actions">
         <button class="btn-primary" id="btnEnterUniv">🎓 대학 들어가기</button>
         <button class="btn-ghost" id="btnRetake">📚 재수하기</button>
+        <button class="btn-ghost hidden" id="btnDowngrade">⬇️ 하향 지원 — 다른 대학 진학</button>
       </div>
       <p class="mini-note" id="retakeNote">재수하면 나이 +1세, 응시 횟수 +1. n수도 가능합니다.</p>
       <details style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:12px;">
@@ -1953,6 +2192,7 @@
         <div class="card" id="eventCard">
           <div id="outcomeSection" class="hidden">
             <div class="outcome-box" id="outcomeBox">
+              <div class="outcome-flag neutral" id="outcomeFlag">📌 진행</div>
               <p class="outcome-headline" id="outcomeHeadline"></p>
               <p class="outcome-desc" id="outcomeDesc"></p>
               <div class="mini-kv" id="outcomeKv"></div>
@@ -2057,6 +2297,16 @@
           <div class="tab-progress"><div class="tab-progress-fill" id="tabSpecFill"></div></div>
           <div class="spec-card-list" id="tabSpecList"></div>
         </div>
+
+        <!-- 🛍️ 아이템 상점 — 자금 활용 ① (능력치 최대 2개 상승) -->
+        <div class="card shop-card" id="shopCard">
+          <div class="top-actions tab-head">
+            <h3 class="tab-title">🛍️ 아이템 상점</h3>
+            <span class="tab-count" id="shopFunds">💰 자금 0</span>
+          </div>
+          <p class="tab-summary">자금으로 아이템을 사서 능력치를 올립니다. 아이템 하나가 올리는 능력치는 <b>최대 2개</b>, 아이템은 각각 한 번만 살 수 있습니다. 자금이 모자라면 버튼이 잠깁니다.</p>
+          <div class="shop-grid" id="shopList"></div>
+        </div>
       </div>
 
       <!-- 🎯 미션 탭 — 16종 진행바 + 달성/미달성 목록 -->
@@ -2118,6 +2368,46 @@
     <span class="nv-ic">🏆</span><span class="nv-tx">도감</span>
   </button>
 </nav>
+
+<!-- 임명장 · 당선증 · 입당 확인서 — 정당 로고와 함께 수여 모션 -->
+<div class="cert-overlay" id="certOverlay">
+  <div class="cert-stage">
+    <div class="cert-card">
+      <span class="cert-ribbon" aria-hidden="true"></span>
+      <span class="cert-seal">인</span>
+      <div class="cert-logo" id="certLogo"></div>
+      <span class="cert-kind" id="certKind">임명장</span>
+      <h2 class="cert-title" id="certTitle"></h2>
+      <p class="cert-sub" id="certSub"></p>
+      <div class="cert-name" id="certName"></div>
+      <p class="cert-party-line" id="certParty"></p>
+      <p class="cert-meta"><span id="certNo"></span><span id="certDate"></span></p>
+    </div>
+    <span class="cert-tap">화면을 탭하면 닫힙니다</span>
+  </div>
+</div>
+
+<!-- 최근 업데이트 내용 팝업 (시작 화면) -->
+<div class="modal-backdrop" id="updateModal">
+  <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
+    <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
+    <span class="pill pill-vip" style="margin:0 0 8px;">🆕 4차 업데이트</span>
+    <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
+    <p class="modal-text" style="margin-bottom:10px;">이번 업데이트에서 달라진 점을 정리했습니다.</p>
+    <ul class="update-list">
+      <li><b>🎓 대입 개편</b> — 시사 상식 고사 <b>5문항(문항당 20점)</b>, 지원 3개 대학을 성적 기반 확률로 판정. 성적이 낮으면 재수·하향 지원.</li>
+      <li><b>🛍️ 아이템 상점</b> — 🏅 스펙 탭에서 자금으로 스피치 아카데미·정장·네트워킹 모임 등을 구매(능력치 최대 2개 상승).</li>
+      <li><b>💰 돈이 드는 선택지</b> — 총학 홍보비·자격증 응시료·학원 수강·정당 가입비·당비. 자금이 모자라면 선택지가 잠깁니다.</li>
+      <li><b>📈 성공률 +5%p</b> — 일반 선택지·공천·본선·보직·당선 확률을 모두 5%p 올렸습니다.</li>
+      <li><b>✅ / ❌ 결과 구분</b> — 선택 결과가 성공인지 실패인지 큰 배지와 색으로 즉시 구분됩니다.</li>
+      <li><b>🏛️ 정당 로고 · 수여식</b> — 정당별 로고를 새로 만들고, 입당·당선 시 임명장·당선증 모션이 뜹니다.</li>
+      <li><b>🪖 병역 고증</b> — 대학생 만 27세·대학원생 만 28세까지 유예, 입영 연기 통산 2년(최대 5회). 신체검사는 실제 통계(1급 24.7% … 7급 3.3%)로 판정하고, 4급은 사회복무요원, 5·6급은 병역면제입니다.</li>
+      <li><b>🎓 캠퍼스 전용 이슈</b> — 대학생 때는 학식·등록금·총학·취업·알바·기숙사 이슈만 나옵니다.</li>
+      <li><b>🖼️ 태극기 교정</b> — 시작 화면 태극기를 실제 태극기 규격(건·감·리·곤)으로 다시 제작했습니다.</li>
+    </ul>
+    <button class="btn-primary" id="btnUpdateOk" style="margin-top:14px;">확인하고 시작하기</button>
+  </div>
+</div>
 
 <!-- 챕터 오버레이 — 진로·신분·보직이 바뀔 때마다 챕터 전환 연출 -->
 <div class="chapter-overlay" id="chapterOverlay">
@@ -2540,7 +2830,7 @@
   const MISSIONS = [
     { id: 'm_campus', ic: '🎓', n: '캠퍼스의 첫발', d: '대학에 입학해 첫 분기를 맞는다', chk: function (s) { return s.stage === 'campus' || s.stage === 'military' || !!s.graduated; } },
     { id: 'm_council', ic: '👑', n: '학생 자치의 별', d: '총학생회장에 당선된다', chk: function (s) { return !!(s.council && s.council.pres); } },
-    { id: 'm_mil', ic: '🎖️', n: '국방의 의무', d: '만기전역한다', chk: function (s) { return !!(s.mil && s.mil.done); } },
+    { id: 'm_mil', ic: '🎖️', n: '국방의 의무', d: '만기전역한다', chk: function (s) { return !!(s.mil && s.mil.done && !s.mil.exempt); } },
     { id: 'm_scout', ic: '🏛️', n: '정당의 부름', d: '엘리트 스카우트 제안을 수락한다', chk: function (s) { return !!s.scout; } },
     { id: 'm_party', ic: '🪪', n: '첫 당적', d: '정당에 가입한다', chk: function (s) { return !!s.party; } },
     { id: 'm_aide', ic: '💼', n: '여의도 입성', d: '국회 4급 보좌관에 임용된다', chk: function (s) { return s.rank >= 2; } },
@@ -2631,14 +2921,15 @@
       { t: '🏆 전국 대학생 정책 공모전', c: 48, w: ['study', 'admin'], d: { ap: 4, op: 5, as: 3, fu: -3, eth: 5 }, pol: 1.2, s: 's_contest', n: '[공모전] {n}, 청년정책 공모전 본선 진출... 심사위원 주목' },
       { t: '🏛️ 국회·공공기관 서포터즈', c: 55, w: ['pol', 'as'], d: { ap: 3, op: 2, as: 7, fu: -2, eth: 1 }, s: 's_intern', n: '[서포터즈] {n}, 국회 서포터즈 활동 보고서 우수상' },
       { t: '📚 전공 심화 세미나', terms: [0, 2], d: { ap: 0, op: 1, as: 3, fu: 0, eth: 5 }, s: 's_report', n: '[수업] {n}, 전공 세미나 발표로 교수 추천서 확보' },
-      { t: '📣 총학생회 선거 출마', special: 'council', terms: [0, 2] },
+      { t: '📣 총학생회 선거 출마', special: 'council', cost: 8, terms: [0, 2] },
       { t: '💼 방학 알바 풀가동', terms: [1, 3], d: { ap: -1, op: 0, as: 0, fu: 12, eth: -2 }, n: '[생활] {n}, 방학 두 달 알바로 생활비 전액 자체 충당' },
       { t: '🤝 지역구 봉사·환경 정화', terms: [1, 3], d: { ap: 4, op: 4, as: 1, fu: -1, eth: 5 }, s: 's_volunteer', n: '[봉사] {n}, 지역 하천 정화활동... 주민들이 이름을 알아보기 시작' },
       { t: '🏛️ 국회 보좌진 방학 인턴', terms: [1, 3], c: 40, w: ['admin', 'as'], d: { ap: 2, op: 2, as: 8, fu: 4, eth: 1 }, s: 's_aide', n: '[인턴] {n}, 국회 보좌진 인턴으로 국정감사 준비 실무 경험' }
     ],
     3: [
       { t: '⚖️ 로스쿨 LEET 집중 준비', c: 38, w: ['study'], req: ['s_gpa'], d: { ap: 0, op: 1, as: 3, fu: -4, eth: 8 }, s: 's_leet', pol: 0.8, n: '[스터디] {n}, LEET 언어이해·추리논증 반복 학습' },
-      { t: '📜 자격증 취득 (토익·한국사)', c: 68, w: ['study'], d: { ap: 1, op: 1, as: 2, fu: -3, eth: 5 }, s: 's_toeic', n: '[스펙] {n}, 토익·한국사 자격증 동시 취득' },
+      { t: '📜 자격증 취득 (토익·한국사)', cost: 4, c: 68, w: ['study'], d: { ap: 1, op: 1, as: 2, fu: -3, eth: 5 }, s: 's_toeic', n: '[스펙] {n}, 토익·한국사 자격증 동시 취득' },
+      { t: '🏫 취업·고시 학원 수강', cost: 6, c: 62, w: ['study'], d: { ap: 0, op: 1, as: 2, fu: -2, eth: 6 }, s: 's_toeic', n: '[학원] {n}, 학원 강의로 문제 풀이 감각 장악' },
       { t: '🧑‍💼 정당 청년위원회 활동', c: 46, w: ['pol', 'org'], d: { ap: 4, op: 3, as: 8, fu: -2, eth: 1 }, s: 's_youth', n: '[정당] {n}, 당 청년위원회 회의에서 청년정책 발제' },
       { t: '📹 시사 유튜브 채널 운영', c: 52, w: ['media'], d: { ap: 7, op: 5, as: 2, fu: 3, eth: -1 }, s: 's_tube', n: '[유튜브] {n}의 시사 채널 구독자 5천 돌파... 숏폼 확산' },
       { t: '📄 학부 논문·정책 연구', terms: [0, 2], c: 55, w: ['study', 'admin'], d: { ap: 0, op: 2, as: 3, fu: -1, eth: 5 }, pol: 0.8, s: 's_thesis', n: '[연구] {n}, 학부 논문 세미나 최우수 발표' },
@@ -3537,6 +3828,99 @@
       ] }
   ];
 
+  /* ===== 12d_campus_crisis.js ===== */
+  /* =========================================================
+     5-b. 캠퍼스 전용 위기 — 대학생 신분(campus)에서는 여의도 정치 이슈가
+     뜬금없이 나오지 않도록 별도 풀에서만 뽑는다.
+     (학식·등록금·총학·취업·알바·기숙사·논문·안전 등 캠퍼스 생활 이슈)
+  ========================================================= */
+  const CAMPUS_CRISIS = [
+    { id: 'xc01', tag: '🍚 캠퍼스', sev: 1, dom: 'ap', title: '학식 가격 500원 인상 — 학생회는 침묵 중',
+      body: '학생식당 위탁업체가 학식 가격을 500원 올렸습니다. 총학생회는 "학교와 협의 중"이라는 문자 한 줄만 보냈고, 학생들은 단체 채팅방에서 분노하고 있습니다.',
+      ch: [
+        { t: '총학 이름으로 긴급 간담회를 열고 가격 철회 요구', i: -2, c: 62, w: ['org', 'op'], d: { ap: 6, op: 5, as: 3, fu: -1, eth: 3 }, s: 's_council', n: '[학식] {n}, 학식 인상 철회 이끌어내... 학생들 "해냈다"' },
+        { t: '설문으로 학생 의견을 모아 데이터로 협상', i: 0, c: 58, w: ['study', 'admin'], d: { ap: 4, op: 6, as: 2, fu: 0, eth: 4 }, s: 's_report', n: '[학식] 설문 1,200명 응답... 데이터로 협상 테이블 차려' },
+        { t: '물가 인상은 불가피하다며 학교 입장을 설명', i: 2, c: 46, w: ['org', 'as'], d: { ap: -2, op: -3, as: 3, fu: 1, eth: -1 }, n: '[학식] "불가피하다" 설명... 학생회 신뢰가 흔들' }
+      ] },
+    { id: 'xc02', tag: '📝 등록금', sev: 2, dom: 'fu', title: '등록금 심의위원회 — 학생 대표에게 자료를 줄 것인가',
+      body: '등록금 심의위원회에 학생 대표로 들어갔습니다. 학교는 "예산 자료는 대외비"라며 서류를 가려 줍니다. 학생과 학부모는 자료 공개를 요구합니다.',
+      ch: [
+        { t: '자료 공개를 요구하며 심의위 불참을 선언', i: -2, c: 52, w: ['org', 'media'], d: { ap: 7, op: 5, as: 1, fu: -2, eth: 5 }, s: 's_clean', n: '[등록금] 자료 공개 요구... "깜깜이 심의 거부"' },
+        { t: '공개된 범위 안에서 인상률 삭감안을 제시', i: 0, c: 60, w: ['econ', 'admin'], d: { ap: 4, op: 3, as: 3, fu: -1, eth: 3 }, s: 's_budget', n: '[등록금] 인상률 1.5%p 삭감안 통과... 절충 성과' },
+        { t: '학교 안대로 동의하고 장학금 확대를 약속받는다', i: 2, c: 66, w: ['as', 'org'], d: { ap: -2, op: -2, as: 4, fu: 2, eth: -1 }, n: '[등록금] 인상 동의... 장학금 확대 약속만 남아' }
+      ] },
+    { id: 'xc03', tag: '🎓 졸업', sev: 1, dom: 'ap', title: '졸업 요건 갑자기 변경 — 4학년만 피해',
+      body: '학교가 졸업 논문 요건을 학기 시작 직전에 바꿨습니다. 4학년 학생들이 "한 학기 더 다니라"는 통보를 받고 학사과 앞에 모였습니다.',
+      ch: [
+        { t: '학생 대표로 학장실을 찾아 요건 유예를 요구', i: -1, c: 60, w: ['org', 'pol'], d: { ap: 5, op: 5, as: 3, fu: -1, eth: 3 }, n: '[졸업] 요건 유예 이끌어내... 4학년들 "구했다"' },
+        { t: '규정집 원문을 찾아 근거로 이의신청', i: 0, c: 56, w: ['law', 'study'], d: { ap: 3, op: 4, as: 2, fu: 0, eth: 5 }, s: 's_doc', n: '[졸업] 규정집 근거로 이의신청... 학사과 재검토' },
+        { t: '조용히 요건을 채우고 아무 말도 하지 않는다', i: 1, c: 70, w: ['study'], d: { ap: 1, op: 0, as: 1, fu: 0, eth: 1 }, n: '[졸업] 조용히 요건 채우기... "왜 말 안 했냐" 원성' }
+      ] },
+    { id: 'xc04', tag: '💼 취업', sev: 2, dom: 'op', title: '선배가 추천한 인턴 — 보증금을 요구했다',
+      body: '취업 준비생 사이에서 유명한 선배가 "내가 추천하면 붙는다"며 인턴 자리를 제안했습니다. 조건은 보증금 50만 원이었습니다.',
+      ch: [
+        { t: '학교 취업센터에 제보하고 공식 경로로 지원', i: -1, c: 66, w: ['admin', 'eth'], d: { ap: 2, op: 4, as: 3, fu: 0, eth: 6 }, s: 's_integrity', n: '[취업] 취업센터 제보... 유사 피해 8명 확인' },
+        { t: '보증금을 걸고 일단 자리를 잡는다', i: 2, c: 34, w: ['econ'], d: { ap: 3, as: 4, fu: -8, eth: -4 }, f: { fu: -10, eth: -8, op: -3 }, n: '[취업] 보증금 건 인턴 시작... "돈 준 사람만 붙는다"' },
+        { t: '선배에게 직접 사실 확인을 요구', i: 0, c: 52, w: ['op', 'pol'], d: { ap: 2, op: 3, as: 2, fu: 1, eth: 3 }, n: '[취업] 선배에게 직접 확인... "오해였다" 해명' }
+      ] },
+    { id: 'xc05', tag: '🏖️ 알바', sev: 1, dom: 'fu', title: '편의점 알바 — 두 달치 임금이 아직',
+      body: '여름방학 내내 일한 편의점에서 두 달치 임금이 들어오지 않았습니다. 사장은 "본사 정산이 늦다"고만 합니다.',
+      ch: [
+        { t: '노동청에 진정서를 내고 증거를 정리', i: -1, c: 64, w: ['law', 'admin'], d: { ap: 2, op: 3, as: 1, fu: 6, eth: 4 }, s: 's_doc', n: '[알바] 노동청 진정... 밀린 임금 전액 회수' },
+        { t: '동료 알바생들과 함께 사장과 단체 교섭', i: -2, c: 56, w: ['org', 'op'], d: { ap: 4, op: 4, as: 2, fu: 4, eth: 3 }, s: 's_union', n: '[알바] 동료들과 단체 교섭... 임금 지급 약속' },
+        { t: '그냥 포기하고 다음 알바를 구한다', i: 1, c: 72, w: ['econ'], d: { ap: 0, op: -1, as: 0, fu: -2, eth: 0 }, n: '[알바] 임금 포기... "시간이 아깝다"' }
+      ] },
+    { id: 'xc06', tag: '🗳️ 총학', sev: 2, dom: 'eth', title: '총학 선거 개표소 — 표가 바뀌었다',
+      body: '개표 참관인으로 들어간 개표소에서 투표함 하나의 봉인이 뜯겨 있는 것을 발견했습니다. 상대 후보 측 관계자가 그 자리에 있었습니다.',
+      ch: [
+        { t: '즉시 선거관리위원회에 이의를 제기하고 개표 중단', i: -1, c: 52, w: ['law', 'eth'], d: { ap: 6, op: 5, as: 3, fu: -1, eth: 6 }, s: 's_clean', n: '[총학] 개표 이의 제기... 재선거 결정' },
+        { t: '증거 사진을 확보해 학생 전체에 공개', i: -2, c: 44, w: ['media', 'op'], d: { ap: 8, op: 4, as: -2, fu: -2, eth: 3 }, s: 's_sns', n: '[총학] 개표소 사진 공개... 캠퍼스 전체가 술렁' },
+        { t: '조용히 넘기고 상대와 담판을 짓는다', i: 1, c: 40, w: ['as', 'org'], d: { ap: 1, op: -2, as: 5, fu: 3, eth: -6 }, n: '[총학] 비공개 담판... "거래했다" 소문' }
+      ] },
+    { id: 'xc07', tag: '📄 논문', sev: 2, dom: 'eth', title: '학부 논문 표절 의혹 — 지도교수가 눈감아 줬다',
+      body: '논문 표절 검사에서 35% 유사도가 나왔습니다. 지도교수는 "학부 논문이 다 그렇다"며 그냥 넘기라고 합니다.',
+      ch: [
+        { t: '스스로 밝히고 논문 전체를 다시 쓴다', i: 0, c: 58, w: ['study', 'eth'], d: { ap: 0, op: 2, as: 2, fu: -2, eth: 10 }, s: 's_thesis', n: '[논문] 자진 재작성... "정직한 학자" 평가' },
+        { t: '출처 표기만 보강해 다시 제출', i: 1, c: 64, w: ['study', 'admin'], d: { ap: 1, op: 1, as: 2, fu: 0, eth: 3 }, n: '[논문] 출처 보강 제출... 통과' },
+        { t: '교수 말대로 그대로 제출한다', i: 2, c: 74, w: ['study'], d: { ap: 1, op: 0, as: 2, fu: 0, eth: -5 }, n: '[논문] 그대로 제출... "표절" 소문이 남음' }
+      ] },
+    { id: 'xc08', tag: '🎤 특강', sev: 1, dom: 'op', title: '초청 특강 — 연사가 학생을 비하했다',
+      body: '취업 특강 연사가 "지방대생은 노력이 부족하다"고 말했습니다. 강당이 얼어붙었고 학생들이 하나둘 자리를 떴습니다.',
+      ch: [
+        { t: '마이크를 잡고 공개 사과를 요구', i: -2, c: 60, w: ['media', 'op'], d: { ap: 5, op: 6, as: 1, fu: -1, eth: 3 }, s: 's_speech', n: '[특강] 연사 공개 사과... 학생들 박수' },
+        { t: '학생 대표로 학교에 재발 방지를 요구', i: -1, c: 64, w: ['org', 'admin'], d: { ap: 3, op: 4, as: 3, fu: 0, eth: 4 }, s: 's_council', n: '[특강] 재발 방지 협약... 초청 심사 강화' },
+        { t: '특강은 그대로 진행하고 뒤에서 항의', i: 1, c: 48, w: ['pol'], d: { ap: -1, op: -2, as: 2, fu: 1, eth: -1 }, n: '[특강] 강행... "학생 대표가 뭘 했나" 비판' }
+      ] },
+    { id: 'xc09', tag: '🏠 기숙사', sev: 1, dom: 'ap', title: '기숙사 배정 명단 — 순번이 뒤바뀌었다',
+      body: '기숙사 배정 결과, 서류상 순번이 더 뒤인 학생이 배정받고 나는 탈락했습니다. 그 학생은 학생처 직원의 조카였습니다.',
+      ch: [
+        { t: '배정 기준과 명단 공개를 요구', i: -1, c: 62, w: ['law', 'admin'], d: { ap: 4, op: 5, as: 3, fu: 0, eth: 5 }, s: 's_integrity', n: '[기숙사] 배정 명단 공개... 특혜 3건 확인' },
+        { t: '익명 게시판에 문제를 제기', i: -2, c: 50, w: ['media', 'op'], d: { ap: 3, op: 3, as: 1, fu: 0, eth: 2 }, n: '[기숙사] 게시글이 확산... 학생처 해명 요구' },
+        { t: '그냥 자취방을 구한다', i: 1, c: 70, w: ['econ'], d: { ap: 0, op: 0, as: 0, fu: -6, eth: 1 }, n: '[기숙사] 자취방 계약... 월세 부담 시작' }
+      ] },
+    { id: 'xc10', tag: '📱 게시판', sev: 2, dom: 'eth', title: '익명 게시판 신상털이 — 내 이름이 올라갔다',
+      body: '익명 게시판에 "학생회비 횡령범"이라는 제목으로 내 이름·학과·사진이 올라왔습니다. 사실이 아닙니다.',
+      ch: [
+        { t: '글 삭제 요청 후 법적 대응을 예고', i: 0, c: 58, w: ['law', 'media'], d: { ap: 3, op: 8, as: 3, fu: -3, eth: 6 }, s: 's_law', n: '[게시판] 허위글 삭제·법적 대응... "명예 회복"' },
+        { t: '회계 장부를 전부 공개해 의혹을 반박', i: -1, c: 64, w: ['admin', 'eth'], d: { ap: 5, op: 6, as: 2, fu: -1, eth: 8 }, s: 's_integrity', n: '[게시판] 회계 장부 전면 공개... 의혹 종결' },
+        { t: '무시하고 넘긴다', i: 2, c: 66, w: ['eth'], d: { ap: -2, op: -4, as: 0, fu: 1, eth: 1 }, n: '[게시판] 무대응... 소문이 오래 감' }
+      ] },
+    { id: 'xc11', tag: '🎯 취업', sev: 2, dom: 'eth', title: '취업 특혜 제안 — 교수의 연구실 인맥',
+      body: '한 교수가 "내가 써 주면 대기업 인사팀에 바로 간다"며 다른 학생의 스펙을 대신 내라고 제안했습니다.',
+      ch: [
+        { t: '거절하고 정식 절차로만 지원', i: 0, c: 68, w: ['eth', 'admin'], d: { ap: 2, op: 2, as: 2, fu: 1, eth: 9 }, s: 's_clean', n: '[취업] 정식 절차 지원... 서류 통과' },
+        { t: '제안을 받아들이고 그 자리를 잡는다', i: 2, c: 36, w: ['econ', 'as'], d: { ap: 3, as: 5, fu: 4, eth: -12 }, f: { eth: -16, op: -6, fu: -6 }, n: '[취업] 인맥으로 자리 확보... "특혜" 소문' },
+        { t: '제안을 기록해 두고 학교에 신고', i: -1, c: 50, w: ['law', 'eth'], d: { ap: 2, op: 4, as: 1, fu: 0, eth: 7 }, s: 's_integrity', n: '[취업] 특혜 제안 신고... 감사위 조사 착수' }
+      ] },
+    { id: 'xc12', tag: '🚨 안전', sev: 2, dom: 'ap', title: '실험실 안전사고 — 조교는 "보고하지 말자"',
+      body: '야간 실험 중 시약이 넘어져 동료가 화상을 입었습니다. 조교는 "보고하면 실험실이 폐쇄된다"며 조용히 넘기자고 합니다.',
+      ch: [
+        { t: '즉시 119에 신고하고 안전관리자에게 보고', i: -1, c: 66, w: ['admin', 'eth'], d: { ap: 3, op: 5, as: 3, fu: -2, eth: 8 }, s: 's_clean', n: '[안전] 즉시 신고... 동료 무사, 안전 점검 실시' },
+        { t: '동료를 먼저 병원에 데려가고 사후 보고', i: 0, c: 60, w: ['org', 'op'], d: { ap: 2, op: 6, as: 2, fu: -1, eth: 5 }, n: '[안전] 동료 먼저 병원... "사람이 먼저"' },
+        { t: '조교 말대로 조용히 처리한다', i: 2, c: 44, w: ['as'], d: { ap: -2, op: -3, as: 3, fu: 2, eth: -9 }, f: { eth: -12, op: -5, as: -2 }, n: '[안전] 은폐 시도... 뒤늦게 드러남' }
+      ] }
+  ];
+
   /* ===== 13_events.js ===== */
   /* =========================================================
      6. 기존 v4 사건 카드 (캠퍼스·군대·휴학·대학원·정당·보좌관·지방의회·국회·지도부·대통령)
@@ -3714,6 +4098,191 @@
     {"id": "pr10", "ph": "president", "tag": "📊 지지율", "title": "임기 중반 — 지지율 반등 카드", "body": "국정 지지율이 중반 위기를 맞았습니다. 반등을 위해 무엇을 걸어야 할까요.", "ch": [{"t": "민생 투어와 현장 소통", "i": 0, "d": {"ap": 8, "op": 8, "as": 3, "fu": -5, "eth": 6}, "n": "[국정] 민생 투어... \"현장 대통령\""}, {"t": "대규모 정책 발표로 전환점", "i": 0, "d": {"ap": 6, "op": 4, "as": 4, "fu": -8, "eth": 3}, "n": "[국정] 대규모 정책 발표... 기대감"}, {"t": "국회와 협치 성과 만들기", "i": 0, "d": {"ap": 4, "op": 5, "as": 9, "fu": -2, "eth": 6}, "n": "[국정] 여야 협치 성과... 중도층 회복"}]}
   ];
 
+  /* ===== 13b_shop.js ===== */
+  /* =========================================================
+     6-b. 4차 업데이트 데이터 —
+        · 아이템 상점(자금 활용 ①)           SHOP_ITEMS
+        · 정당 로고(SVG)                    PARTY_LOGO / partyLogoHtml
+        · 대입 3개 대학 확률 전형             UNIV_ADMIT_CUT / univCandidates
+        · 병무청 신체검사 확률 분포(실제 통계) PHYSICAL_EXAM
+        · 가상 군부대 · 사회복무기관 로고      MIL_UNITS / unitLogoHtml
+        · 입영 연기 법정 한도                  ENLIST_LIMIT
+  ========================================================= */
+
+  /* ---------- 아이템 상점 ---------- */
+  /* 한 아이템이 올리는 능력치는 최대 2개 (d 의 키 개수 ≤ 2) */
+  const SHOP_ITEMS = [
+    { id: 'it_image', ic: '🏋️', n: '이미지 트레이닝', price: 8, d: { approval: 2, ethics: 1 },
+      desc: '표정·자세·목소리 코칭 4회. 첫인상이 바뀝니다.' },
+    { id: 'it_weekly', ic: '📰', n: '시사 주간지 구독', price: 10, d: { opinion: 4, assembly: 1 },
+      desc: '주요 일간지·주간지를 묶어 읽습니다. 여론의 흐름을 먼저 읽습니다.' },
+    { id: 'it_suit', ic: '👔', n: '맞춤 정장', price: 14, d: { approval: 3, ethics: 2 },
+      desc: '인터뷰·유세용 맞춤 정장. 단정한 이미지는 표심에도 남습니다.' },
+    { id: 'it_sns', ic: '📱', n: 'SNS 광고 패키지', price: 16, d: { opinion: 4, approval: 2 },
+      desc: '지역 타깃 광고 2주 집행. 짧은 영상이 가장 멀리 갑니다.' },
+    { id: 'it_speech', ic: '🎤', n: '스피치 아카데미', price: 18, d: { approval: 5, opinion: 3 },
+      desc: '발성·논리·즉답 훈련 6주. 연설과 토론이 달라집니다.' },
+    { id: 'it_legal', ic: '⚖️', n: '법률 자문 키트', price: 20, d: { ethics: 4, assembly: 2 },
+      desc: '선거법·의혹 대응 매뉴얼과 상시 자문 계약.' },
+    { id: 'it_poll', ic: '📊', n: '여론조사 데이터팩', price: 22, d: { opinion: 5, approval: 2 },
+      desc: '지역구 여론조사 원자료. 표심의 지형을 숫자로 봅니다.' },
+    { id: 'it_bus', ic: '🚌', n: '유세버스 하루 임대', price: 24, d: { approval: 4, opinion: 2 },
+      desc: '음향·조명 완비 유세차량. 한 번의 유세가 세 배가 됩니다.' },
+    { id: 'it_network', ic: '🤝', n: '보좌관 네트워킹 모임', price: 26, d: { assembly: 6, approval: 2 },
+      desc: '여의도 보좌진·당직자 정기 모임 회원권.' },
+    { id: 'it_brief', ic: '📚', n: '정책 브리핑 클럽', price: 28, d: { assembly: 4, ethics: 3 },
+      desc: '국책연구원·전문가 정책 살롱 연간 회원.' },
+    { id: 'it_audit', ic: '🧾', n: '회계 컨설팅', price: 15, d: { ethics: 3, assembly: 1 },
+      desc: '후원금·회계 장부를 미리 정리해 의혹을 막습니다.' }
+  ];
+
+  /* ---------- 정당 로고 (SVG) ---------- */
+  /* 각 정당의 상징색과 성향을 도형으로 표현 — 외부 이미지 없이 인라인 SVG */
+  const PARTY_LOGO = {
+    /* 보수 · 기둥: 방패 안의 기둥 세 개 */
+    pillar: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="1" y="1" width="46" height="46" rx="13" fill="#E11D48"/>' +
+      '<path d="M24 6 41 13v11c0 9.4-7.2 15.4-17 18-9.8-2.6-17-8.6-17-18V13z" fill="#fff" opacity="0.16"/>' +
+      '<rect x="14" y="13" width="5.4" height="19" rx="1" fill="#fff"/>' +
+      '<rect x="21.3" y="13" width="5.4" height="19" rx="1" fill="#fff" opacity="0.78"/>' +
+      '<rect x="28.6" y="13" width="5.4" height="19" rx="1" fill="#fff" opacity="0.56"/>' +
+      '<rect x="11" y="34" width="26" height="4" rx="2" fill="#fff"/>' +
+      '</svg>',
+    /* 진보 · 함께: 원 안에서 마주 잡은 두 손 */
+    together: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' +
+      '<circle cx="24" cy="24" r="23" fill="#1D4ED8"/>' +
+      '<path d="M9 30c4.2-8.6 10-13 15-13s10.8 4.4 15 13" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/>' +
+      '<circle cx="24" cy="15.5" r="4.4" fill="#fff"/>' +
+      '<path d="M15 34h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.75"/>' +
+      '</svg>',
+    /* 중도 · 새물결: 세 갈래 물결 */
+    wave: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="1" y="1" width="46" height="46" rx="13" fill="#EA580C"/>' +
+      '<path d="M6 30c3.6-5.4 7.4-5.4 11 0s7.4 5.4 11 0 7.4-5.4 11 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>' +
+      '<path d="M6 21c3.6-5.4 7.4-5.4 11 0s7.4 5.4 11 0 7.4-5.4 11 0" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity="0.7"/>' +
+      '<circle cx="24" cy="11" r="3" fill="#fff"/>' +
+      '</svg>',
+    /* 제3지대 · 녹색: 잎 */
+    green: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="1" y="1" width="46" height="46" rx="13" fill="#059669"/>' +
+      '<path d="M35 8C20 9 10 16 10 27c0 6 4.4 10.5 10.4 10.5C32 37.5 37 24 35 8z" fill="#fff" opacity="0.95"/>' +
+      '<path d="M15 34c3-8 9-14 17-18" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>',
+    /* 무소속: 빈 고리 */
+    indep: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">' +
+      '<circle cx="24" cy="24" r="20" fill="none" stroke="#475569" stroke-width="4"/>' +
+      '<circle cx="24" cy="24" r="6" fill="#475569"/>' +
+      '</svg>'
+  };
+  function partyLogoHtml(pid, size) {
+    const svg = PARTY_LOGO[pid] || PARTY_LOGO.indep;
+    const s = size || 28;
+    return '<span class="party-logo" style="width:' + s + 'px;height:' + s + 'px;">' +
+      svg.replace('<svg ', '<svg width="' + s + '" height="' + s + '" ') + '</span>';
+  }
+
+  /* ---------- 대입 3개 대학 확률 전형 ---------- */
+  /* 대학별 합격선(점수) — 합격선에서 약 48%, 1점당 완만하게 오르는 로지스틱 곡선 */
+  const UNIV_ADMIT_CUT = { S: 88, A: 78, B: 66, C: 54, D: 42, E: 30 };
+  /* 성적 구간 → 지원 3개 대학의 시작 티어 (S·A·B / A·B·C / … / C·D·E) */
+  const UNIV_BAND = [90, 80, 68, 56, 44, 0];
+  function admissionProb(tierId, score) {
+    const cut = UNIV_ADMIT_CUT[tierId];
+    if (cut == null) return 2;
+    const s = Math.max(0, Math.min(100, score));
+    const p = 96 / (1 + Math.exp(-(s - cut) / 6));
+    return Math.max(2, Math.min(96, Math.round(p)));
+  }
+  function univCandidates(score) {
+    const s = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
+    let idx = 0;
+    for (let i = 0; i < UNIV_BAND.length; i++) if (s >= UNIV_BAND[i]) { idx = i; break; }
+    const start = Math.max(0, Math.min(UNIV_TIERS.length - 3, idx - 1));
+    return [UNIV_TIERS[start], UNIV_TIERS[start + 1], UNIV_TIERS[start + 2]].map(function (t) {
+      return { tier: t, prob: admissionProb(t.id, s) };
+    });
+  }
+
+  /* ---------- 병무청 신체검사 — 실제 통계 분포 ---------- */
+  const PHYSICAL_EXAM = [
+    { g: 1, label: '1급', kind: 'active', pct: 24.7, desc: '현역 입영 대상' },
+    { g: 2, label: '2급', kind: 'active', pct: 31.9, desc: '현역 입영 대상' },
+    { g: 3, label: '3급', kind: 'active', pct: 30.2, desc: '현역 입영 대상' },
+    { g: 4, label: '4급', kind: 'social', pct: 7.4, desc: '보충역 — 사회복무요원' },
+    { g: 5, label: '5급', kind: 'exempt', pct: 2.2, desc: '전시근로역 — 군 복무 없음' },
+    { g: 6, label: '6급', kind: 'exempt', pct: 0.3, desc: '병역면제' },
+    { g: 7, label: '7급', kind: 'retest', pct: 3.3, desc: '재신체검사 대상' }
+  ];
+  function rollPhysicalExam() {
+    let x = Math.random() * 100, acc = 0;
+    for (let i = 0; i < PHYSICAL_EXAM.length; i++) {
+      acc += PHYSICAL_EXAM[i].pct;
+      if (x < acc) return PHYSICAL_EXAM[i];
+    }
+    return PHYSICAL_EXAM[2];
+  }
+  function examOf(grade) {
+    for (let i = 0; i < PHYSICAL_EXAM.length; i++) if (PHYSICAL_EXAM[i].g === grade) return PHYSICAL_EXAM[i];
+    return null;
+  }
+
+  /* ---------- 입영 연기 법정 한도 ---------- */
+  const ENLIST_LIMIT = {
+    campusAge: 27,      /* 대학생: 만 27세까지 입영 연기 */
+    gradAge: 28,        /* 대학원 진학: 만 28세까지 */
+    delayMax: 5,        /* 일반 입영일자 연기 최대 5회 */
+    delayMonthsMax: 24  /* 통산 2년 */
+  };
+  const DELAY_MONTHS_PER = 6;   /* 연기 1회 = 6개월 */
+
+  /* ---------- 가상 군부대 · 사회복무기관 로고 ---------- */
+  const MIL_UNITS = [
+    { id: 'u_tiger', kind: 'active', name: '제3보병사단 「백호부대」', color: '#166534', motto: '산을 넘어 조국을 지킨다' },
+    { id: 'u_dragon', kind: 'active', name: '제7보병사단 「청룡부대」', color: '#1E3A8A', motto: '적을 보면 먼저 달린다' },
+    { id: 'u_marine', kind: 'active', name: '제1해병사단 「상륙부대」', color: '#065F46', motto: '귀신도 잡는다' },
+    { id: 'u_social', kind: 'social', name: '사회복무요원 · 지역복지센터', color: '#0369A1', motto: '돌봄이 곧 복무' }
+  ];
+  const MIL_UNIT_LOGO = {
+    /* 백호: 방패 위에 호랑이 이빨(삼각) */
+    u_tiger: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+      '<path d="M32 3 57 12v20c0 15-11 24-25 29C18 56 7 47 7 32V12z" fill="#166534"/>' +
+      '<path d="M32 8 52 15v17c0 12.6-9 20.6-20 25-11-4.4-20-12.4-20-25V15z" fill="#F0FDF4" opacity="0.16"/>' +
+      '<path d="M18 24l6 12 6-9 6 9 6-12" fill="none" stroke="#FDE68A" stroke-width="3.2" stroke-linejoin="round"/>' +
+      '<path d="M22 43h20" stroke="#FDE68A" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<circle cx="25" cy="33" r="2.2" fill="#FDE68A"/><circle cx="39" cy="33" r="2.2" fill="#FDE68A"/>' +
+      '</svg>',
+    /* 청룡: 방패 위 용의 물결 */
+    u_dragon: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+      '<path d="M32 3 57 12v20c0 15-11 24-25 29C18 56 7 47 7 32V12z" fill="#1E3A8A"/>' +
+      '<path d="M16 34c5-8 10-8 15 0s10 8 15 0" fill="none" stroke="#93C5FD" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M16 25c5-8 10-8 15 0s10 8 15 0" fill="none" stroke="#BFDBFE" stroke-width="3.4" stroke-linecap="round" opacity="0.8"/>' +
+      '<circle cx="44" cy="44" r="3" fill="#FDE68A"/>' +
+      '</svg>',
+    /* 해병: 닻과 파도 */
+    u_marine: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+      '<circle cx="32" cy="32" r="27" fill="#065F46"/>' +
+      '<circle cx="32" cy="32" r="22" fill="none" stroke="#A7F3D0" stroke-width="2"/>' +
+      '<path d="M32 16v26M24 24h16M22 38c0 8 4.6 12 10 12s10-4 10-12" fill="none" stroke="#F0FDF4" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<circle cx="32" cy="16" r="3" fill="#F0FDF4"/>' +
+      '</svg>',
+    /* 사회복무: 두 손과 하트 */
+    u_social: '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="4" y="4" width="56" height="56" rx="16" fill="#0369A1"/>' +
+      '<path d="M32 44c-9-6-14-11-14-17a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 6-5 11-14 17z" fill="#F0F9FF" opacity="0.92"/>' +
+      '<path d="M12 50c6-4 10-4 16 0s10 4 16 0 6-4 8-2" fill="none" stroke="#7DD3FC" stroke-width="2.6" stroke-linecap="round"/>' +
+      '</svg>'
+  };
+  function unitLogoHtml(id, size) {
+    const svg = MIL_UNIT_LOGO[id] || MIL_UNIT_LOGO.u_tiger;
+    const s = size || 44;
+    return '<span class="unit-logo" style="width:' + s + 'px;height:' + s + 'px;">' +
+      svg.replace('<svg ', '<svg width="' + s + '" height="' + s + '" ') + '</span>';
+  }
+  function unitOf(id) {
+    for (let i = 0; i < MIL_UNITS.length; i++) if (MIL_UNITS[i].id === id) return MIL_UNITS[i];
+    return null;
+  }
+
   /* ===== 20_core.js ===== */
 (function () {
   'use strict';
@@ -3738,6 +4307,7 @@
   const CAREER_FLOOR = 12;      /* 정계 입문 시 최소 정치 기반 */
   const MIL_POS_CAP = 2;        /* 군 복무 중 상승 상한 */
   const DELTA_FOCUS_MAX = 3;    /* 선택지 하나가 건드리는 능력치 최대 개수 (과하지 않게 1~3개) */
+  const SUCCESS_BONUS = 5;      /* 4차 업데이트 — 모든 선택지·보직·공천·당선 성공률 +5%p */
 
   let state = null;
   let quizSession = null;
@@ -3937,8 +4507,9 @@
     const scaled = Math.round(total * DIFF_SCALE);
     bonus.forEach(function (x) { parts.push({ k: x.k, v: Math.round(x.v * DIFF_SCALE * 10) / 10 }); });
 
-    let p = base + scaled;
+    let p = base + scaled + SUCCESS_BONUS;
     p = Math.max(2, Math.min(88, Math.round(p)));
+    parts.unshift({ k: '상향', v: SUCCESS_BONUS });
     parts.unshift({ k: '기본', v: base });
     return { p: p, parts: parts };
   }
@@ -3954,14 +4525,31 @@
     layer.appendChild(d);
     setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1000);
   }
-  function fxBadge(text, kind) {
+  /* 토스트는 큐로 하나씩 — 여러 개가 겹쳐 뜨지 않는다(미션 중복 해금 겹침 오류 수정) */
+  let toastQueue = [];
+  let toastBusy = false;
+  function runToastQueue() {
     const layer = $('fxLayer');
     if (!layer) return;
+    if (!toastQueue.length) { toastBusy = false; return; }
+    toastBusy = true;
+    const item = toastQueue.shift();
     const d = document.createElement('div');
-    d.className = 'fx-badge ' + (kind === 'loss' ? 'loss' : 'gain');
-    d.textContent = text;
+    d.className = 'fx-badge ' + item.kind;
+    d.textContent = item.text;
+    d.setAttribute('data-toast', '1');
     layer.appendChild(d);
-    setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1600);
+    setTimeout(function () {
+      if (d.parentNode) d.parentNode.removeChild(d);
+      toastBusy = false;
+      runToastQueue();
+    }, 1500);
+  }
+  function fxBadge(text, kind) {
+    if (!text) return;
+    toastQueue.push({ text: text, kind: kind === 'loss' ? 'loss' : 'gain' });
+    if (toastQueue.length > 6) toastQueue = toastQueue.slice(-6);
+    if (!toastBusy) runToastQueue();
   }
   function fxVote(win, big, small) {
     const layer = $('fxLayer');
@@ -4074,6 +4662,39 @@
     if (chapTimer) clearTimeout(chapTimer);
     chapTimer = setTimeout(function () { ov.classList.remove('open'); }, durationMs || 2200);
   }
+  /* ---------- 임명장 · 당선증 · 입당 확인서 ---------- */
+  /* 정당 로고와 함께 수여 모션 — 입당·당선·임용 순간에 박진감을 준다 */
+  let certTimer = null;
+  function certKindLabel(kind) {
+    if (kind === 'win') return '당 선 증';
+    if (kind === 'join') return '입 당 확 인 서';
+    return '임 명 장';
+  }
+  function showCertificate(kind, pid, title, sub) {
+    const ov = $('certOverlay');
+    if (!ov) return;
+    const p = partyOf(pid);
+    const co = $('chapterOverlay');
+    if (co) co.classList.remove('open');
+    $('certKind').textContent = certKindLabel(kind);
+    $('certTitle').textContent = title || '';
+    $('certSub').textContent = sub || '';
+    $('certLogo').innerHTML = partyLogoHtml(pid, 60);
+    $('certParty').textContent = p ? p.name + ' · ' + (p.tags || []).join(' ') : '무소속';
+    $('certName').textContent = state ? state.name : '';
+    $('certNo').textContent = (p ? p.short : '무소속') + '-No.' + String(1000 + Math.floor(Math.random() * 9000));
+    $('certDate').textContent = '대한민국 · ' + new Date().getFullYear();
+    ov.className = 'cert-overlay k-' + (kind || 'appoint');
+    ov.classList.add('open');
+    if (ov.style && typeof ov.style.setProperty === 'function') ov.style.setProperty('--cert-color', p ? p.color : '#475569');
+    if (certTimer) clearTimeout(certTimer);
+    certTimer = setTimeout(function () { ov.classList.remove('open'); }, 5200);
+  }
+  function hideCertificate() {
+    const ov = $('certOverlay');
+    if (ov) ov.classList.remove('open');
+    if (certTimer) clearTimeout(certTimer);
+  }
   function updateDexCount() {
     const a = $('dexCountStart'), b = $('dexTotal');
     if (a) a.textContent = String(unlockedEndings.length);
@@ -4140,9 +4761,10 @@
       region: region || defaultRegion(),
       nsu: nsu || 0,
       stage: 'campus', grade: 1, term: 0, q: 0, leave: false, graduated: false,
-      mil: { active: false, served: 0, done: false, deferred: false, delayUsed: false },
+      mil: { active: false, served: 0, done: false, deferred: false, delayUsed: false, delayCount: 0, delayMonths: 0, kind: null, unit: null, exam: null, exempt: false, retest: false }, 
       council: { tried: false, pres: false, pledgeId: null, stratId: null },
-      scout: false, scoutParty: null,
+      items: [], univApplied: false,
+      scout: false, scoutParty: null, scoutOffer: null,
       specs: [], ideo: 0, party: null,
       rank: 0, terms: 0, losses: 0, wins: 0, strike: 0, presYears: 0, gradYears: 0, turn: 0, entryFails: 0,
       policyBonus: 0, policies: 0,
@@ -4174,6 +4796,14 @@
     if (!s.counters || typeof s.counters !== 'object') s.counters = { crisisWon: 0 };
     if (typeof s.counters.crisisWon !== 'number') s.counters.crisisWon = 0;
     if (!s.mil || typeof s.mil !== 'object') s.mil = { active: false, served: 0, done: false, deferred: false, delayUsed: false };
+    ['delayCount', 'delayMonths'].forEach(function (k) { if (typeof s.mil[k] !== 'number') s.mil[k] = 0; });
+    if (s.mil.kind == null) s.mil.kind = null;
+    if (s.mil.unit == null) s.mil.unit = null;
+    if (s.mil.exam == null) s.mil.exam = null;
+    if (typeof s.mil.exempt !== 'boolean') s.mil.exempt = false;
+    if (typeof s.mil.retest !== 'boolean') s.mil.retest = false;
+    if (!Array.isArray(s.items)) s.items = [];
+    if (s.scoutOffer === undefined) s.scoutOffer = null;
     if (!s.council || typeof s.council !== 'object') s.council = { tried: false, pres: false };
     if (!s.region || typeof s.region !== 'object' || typeof s.region.dist !== 'string') s.region = defaultRegion();
     if (!s.usedEv || typeof s.usedEv !== 'object') s.usedEv = {};
@@ -4185,7 +4815,7 @@
 
   /* ---------- 이벤트 목록 ---------- */
   const ALL_EV = [].concat(CAMPUS_EV, MIL_EV, LEAVE_EV, GRAD_EV, PARTY_EV, AIDE_EV, LOCAL_EV, METRO_EV, ASM_EV, LEADER_EV, PRES_EV);
-  const ALL_CRISIS = [].concat(CRISIS_EV, CRISIS_EV_B, CRISIS_EV_C);
+  const ALL_CRISIS = [].concat(CRISIS_EV, CRISIS_EV_B, CRISIS_EV_C, CAMPUS_CRISIS);
 
   /* ---------- 선택지 델타 정리 — 관련 능력치만 (1~3개) ---------- */
   /* 선택지 하나가 5개 게이지를 한꾸번에 건드리지 않게, 영향이 큰 능력치만 남긴다.
@@ -4348,6 +4978,7 @@
     const fresh = [];
     MISSIONS.forEach(function (m) {
       if (missionDone(m.id)) return;
+      if (fresh.indexOf(m) !== -1) return;
       let ok = false;
       try { ok = !!m.chk(state); } catch (e) { ok = false; }
       if (ok) { unlockedMissions.push(m.id); fresh.push(m); }
@@ -4398,7 +5029,17 @@
     let sum = summary || '';
     const danger = zeroDangerKeys();
     if (danger.length) sum += ' ⚠️ ' + danger.map(function (k) { return STAT_LABEL[k]; }).join('·') + ' 한계 — 다음 분기까지 회복하지 못하면 위기 엔딩입니다.';
-    state.lastOutcome = { news: news, summary: sum, deltas: dd, specEvents: state.specEvents.slice() };
+    /* 성공/실패 표시 — opt.win 이 없으면 증감 부호로 판정, 상태 변화는 중립 */
+    let winFlag = null;
+    if (opt.win === true) winFlag = true;
+    else if (opt.win === false) winFlag = false;
+    else if (opt.kind !== 'status') {
+      let pos = 0, neg = 0;
+      Object.keys(dd).forEach(function (k) { if (dd[k] > 0) pos += dd[k]; else neg -= dd[k]; });
+      if (pos > neg) winFlag = true;
+      else if (neg > pos) winFlag = false;
+    }
+    state.lastOutcome = { news: news, summary: sum, deltas: dd, specEvents: state.specEvents.slice(), win: winFlag, kind: opt.kind || null };
     state.scene = 'outcome';
     state.specEvents = [];
     saveState();
@@ -4614,7 +5255,30 @@
     if (fill) fill.style.width = Math.round((state.specs.length / Math.max(1, total)) * 100) + '%';
     const cnt = $('tabSpecCount');
     if (cnt) cnt.textContent = state.specs.length + ' / ' + total;
+    renderShop();
     updateSpecCount();
+  }
+  /* 🛍️ 아이템 상점 — 자금으로 능력치·성공 확률을 산다 (능력치 최대 2개) */
+  function renderShop() {
+    const box = $('shopList');
+    if (!box || !state) return;
+    const funds = state.stats.funds || 0;
+    const cnt = $('shopFunds');
+    if (cnt) cnt.textContent = '💰 자금 ' + funds;
+    box.innerHTML = SHOP_ITEMS.map(function (it) {
+      const owned = (state.items || []).indexOf(it.id) !== -1;
+      const poor = funds < it.price;
+      const eff = Object.keys(it.d).map(function (k) { return STAT_LABEL[k] + ' +' + it.d[k]; }).join(' · ');
+      return '<div class="shop-item' + (owned ? ' owned' : '') + (poor && !owned ? ' poor' : '') + '" data-item="' + it.id + '">' +
+        '<span class="si-ic">' + it.ic + '</span>' +
+        '<span class="si-body"><span class="si-name">' + it.n + '</span>' +
+        '<span class="si-eff">' + eff + ' <i>(능력치 ' + Object.keys(it.d).length + '개)</i></span>' +
+        '<span class="si-desc">' + it.desc + '</span></span>' +
+        '<span class="si-act">' + (owned ? '<span class="si-owned">✓ 보유</span>' :
+          '<button class="si-buy" data-buy="' + it.id + '"' + (poor ? ' disabled' : '') + '>' + it.price + ' 자금</button>' +
+          (poor ? '<span class="si-poor">' + (it.price - funds) + ' 부족</span>' : '')) +
+        '</span></div>';
+    }).join('');
   }
 
   /* 미션 해금 — 모달과 🎯 미션 탭이 같은 렌더러를 쓴다 */
@@ -4889,6 +5553,14 @@
     box.classList.add('hidden');
     box.innerHTML = '';
     if (outcomeOn) {
+      /* 4차 — 성공/실패를 색·배지·라벨로 확실히 구분 */
+      const flag = $('outcomeFlag');
+      if (flag) {
+        const wv = state.lastOutcome.win;
+        flag.className = 'outcome-flag';
+        flag.classList.add(wv === true ? 'win' : wv === false ? 'lose' : 'neutral');
+        flag.textContent = wv === true ? '✅ 성공' : wv === false ? '❌ 실패' : '📌 진행';
+      }
       $('outcomeHeadline').textContent = '📺 ' + state.lastOutcome.news;
       $('outcomeDesc').textContent = state.lastOutcome.summary || '';
       const kv = [];
@@ -4907,9 +5579,10 @@
       $('outcomeKv').innerHTML = kv.join('');
       $('btnNextTurn').textContent = outcomeNextLabel();
       const ob = $('outcomeBox');
-      ob.classList.remove('win', 'lose');
+      ob.classList.remove('win', 'lose', 'neutral');
       if (state.lastOutcome.win === true) ob.classList.add('win');
-      if (state.lastOutcome.win === false) ob.classList.add('lose');
+      else if (state.lastOutcome.win === false) ob.classList.add('lose');
+      else ob.classList.add('neutral');
     } else {
       renderScene();
     }
@@ -4957,6 +5630,7 @@
     if (sc === 'election') { renderElectionScene(); return; }
     if (sc === 'policy') { renderPolicyScene(); return; }
     if (sc === 'enlist') { renderEnlistScene(); return; }
+    if (sc === 'phys') { renderPhysScene(); return; }
     if (sc === 'graduate') { renderGraduateScene(); return; }
     if (sc === 'gradExit') { renderGradExitScene(); return; }
     if (sc === 'scout') { renderScoutScene(); return; }
@@ -4982,9 +5656,30 @@
       if (a.terms && a.terms.indexOf(state.term) === -1) return false;
       return true;
     });
-    if (state.grade >= 3) list.push({ t: '🏖️ 휴학하기', hint: '학년은 멈추고 나이만 흐릅니다', special: 'leave' });
-    if (state.grade === 4 && state.term === 3) list.push({ t: '🎓 졸업하기', hint: '학위수여식 → 정계 입문 선택', special: 'graduate' });
+    /* 4차 — "휴학하기" 중복 제거: 학년 활동 풀에 이미 있으면 다시 넣지 않는다 */
+    const hasLeave = list.some(function (a) { return a.special === 'leave'; });
+    if (state.grade >= 3 && !hasLeave) list.push({ t: '🏖️ 휴학하기', hint: '학년은 멈추고 나이만 흐릅니다', special: 'leave' });
+    if (state.grade === 4 && state.term === 3 && !list.some(function (a) { return a.special === 'graduate'; })) {
+      list.push({ t: '🎓 졸업하기', hint: '학위수여식 → 정계 입문 선택', special: 'graduate' });
+    }
     return list;
+  }
+  /* 선택지 자금 비용 — 부족하면 선택지 자체를 잠근다 */
+  function costTagHtml(cost) {
+    const funds = state ? (state.stats.funds || 0) : 0;
+    if (!cost) return '';
+    if (funds < cost) return '<span class="cost-tag poor">💰 자금 부족 — 필요 ' + cost + ' · 보유 ' + funds + '</span>';
+    return '<span class="cost-tag">💰 자금 -' + cost + ' (보유 ' + funds + ')</span>';
+  }
+  function lockChoiceForCost(btn, cost) {
+    if (!btn || !cost) return false;
+    const funds = state ? (state.stats.funds || 0) : 0;
+    if (funds >= cost) return false;
+    btn.innerHTML = btn.innerHTML + costTagHtml(cost);
+    btn.disabled = true;
+    btn.classList.add('choice-locked');
+    btn.setAttribute('data-locked', '1');
+    return true;
   }
   function renderActivityScene() {
     const acts = currentActivities();
@@ -4992,11 +5687,12 @@
     if (state.leave) setSceneText('🏖️ 휴학 · ' + t.icon + ' ' + t.label, '휴학생의 분기 — 무엇에 올인할까요?', quarterFlavor());
     else setSceneText(t.icon + ' ' + termLabel(state.grade, state.term), termLabel(state.grade, state.term) + ' — 이번 분기의 선택', quarterFlavor());
     if (state.grade === 4 && !state.leave) {
-      showChance('🎓 정계 입문 확률 <strong>' + partyEntryProb() + '%</strong> <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 스펙 ' + state.specs.length + '개 · 스카우트 ' + (state.scout ? 'O' : 'X') + ')</span>');
+      showChance('🎓 정계 입문 확률 <strong>' + partyEntryProb() + '%</strong> <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 스펙 ' + state.specs.length + '개 · 스카우트 ' + (state.scout ? 'O' : 'X') + ' · 💰 자금 ' + state.stats.funds + ')</span>');
     }
     acts.forEach(function (act, i) {
       if (act.special) {
-        addChoice((i + 1) + '. ' + act.t, act.hint || '', function () { handleActivity(act); });
+        const btn0 = addChoice((i + 1) + '. ' + act.t, (act.hint || '') + (act.cost ? ' · 자금 -' + act.cost : ''), function () { handleActivity(act); });
+        lockChoiceForCost(btn0, act.cost);
         return;
       }
       if (act.c != null) {
@@ -5004,11 +5700,13 @@
         const btn = document.createElement('button');
         btn.className = 'choice-btn';
         btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span><span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>' +
-          '<span class="choice-hint">성공: ' + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + (act.req && !hasSpec(act.req[0]) ? ' · 조건 미달 페널티' : '') + '</span>';
+          '<span class="choice-hint">성공: ' + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + (act.req && !hasSpec(act.req[0]) ? ' · 조건 미달 페널티' : '') + costTagHtml(act.cost) + '</span>';
         btn.addEventListener('click', function () { handleActivity(act, info); });
         $('choicesBox').appendChild(btn);
+        lockChoiceForCost(btn, act.cost);
       } else {
-        addChoice((i + 1) + '. ' + act.t, deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : ''), function () { handleActivity(act); });
+        const btn2 = addChoice((i + 1) + '. ' + act.t, deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + costTagHtml(act.cost), function () { handleActivity(act); });
+        lockChoiceForCost(btn2, act.cost);
       }
     });
   }
@@ -5203,6 +5901,10 @@
   /* =========================================================
      커리어 확률 — 대한민국 현실 난이도
   ========================================================= */
+  /* 대입 고사 — 4차 업데이트: 5문항 × 20점 = 100점 */
+  const QUIZ_COUNT = 5;
+  const QUIZ_POINT = 20;
+
   function partyEntryProb() {
     return Math.min(55, probOf({ c: 30, w: ['assembly', 'approval', 'op'], kind: 'appoint' }).p);
   }
@@ -5350,25 +6052,25 @@
   }
   function readCreateName() {
     const raw = ($('inputName').value || '').trim();
-    pending.name = raw ? raw.slice(0, 12) : '홍길동';
+    pending.name = raw ? raw.slice(0, 12) : '';
     pending.region = currentRegionPick();
     return pending.name;
   }
 
   function startQuiz() {
-    const shuffled = QUIZ_POOL.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 10);
-    quizSession = { questions: shuffled, idx: 0, score: 0, logs: [], round: (pending.nsu || 0) + 1 };
+    const shuffled = QUIZ_POOL.slice().sort(function () { return Math.random() - 0.5; }).slice(0, QUIZ_COUNT);
+    quizSession = { questions: shuffled, idx: 0, score: 0, logs: [], round: (pending.nsu || 0) + 1, admission: null };
     showScreen('quiz');
     const sub = $('quizSub');
-    if (sub) sub.textContent = pending.name + '님, 문항당 10점 · 10문항 = 100점. 점수에 따라 합격 대학이 달라집니다.';
+    if (sub) sub.textContent = pending.name + '님, 문항당 ' + QUIZ_POINT + '점 · ' + QUIZ_COUNT + '문항 = 100점. 본 대입 고사 이후, 대학이 선택되며 이에 맞게 게임 초기 능력치가 결정됩니다.';
     const round = $('quizRound');
     if (round) round.textContent = (pending.nsu ? pending.nsu + '수' : '1회') + ' 응시';
     renderQuizQuestion();
-    showChapter('📝', 'CHAPTER 1 · 대입 시험', '대입 정치·시사 상식 고사', pending.name + '님의 정치 감각을 10문항으로 시험합니다.', 2000, 'chapter');
+    showChapter('📝', 'CHAPTER 1 · 대입 시험', '대입 정치·시사 상식 고사', pending.name + '님의 정치 감각을 ' + QUIZ_COUNT + '문항으로 시험합니다.', 2000, 'chapter');
   }
   function renderQuizQuestion() {
     const q = quizSession.questions[quizSession.idx];
-    $('quizProgress').textContent = (quizSession.idx + 1) + ' / 10';
+    $('quizProgress').textContent = (quizSession.idx + 1) + ' / ' + QUIZ_COUNT;
     $('quizScoreLive').textContent = '현재 ' + quizSession.score + '점';
     $('quizQuestion').textContent = q.q;
     $('quizFeedback').classList.add('hidden');
@@ -5385,33 +6087,67 @@
   function handleQuizAnswer(pick) {
     const q = quizSession.questions[quizSession.idx];
     const right = pick === q.a;
-    if (right) { quizSession.score += 10; }
+    if (right) { quizSession.score += QUIZ_POINT; }
     quizSession.logs.push({ q: q.q, picked: q.o[pick], answer: q.o[q.a], exp: q.e, right: right });
     document.querySelectorAll('#quizChoices .choice-btn').forEach(function (b) { b.disabled = true; b.style.opacity = '0.6'; });
     $('quizScoreLive').textContent = '현재 ' + quizSession.score + '점';
     $('quizFeedback').classList.remove('hidden');
-    $('quizFbHead').textContent = right ? '⭕ 정답입니다! (+10점 · 누적 ' + quizSession.score + '점)' : '❌ 아쉽네요! 정답은 ' + (q.a + 1) + '번 (' + q.o[q.a] + ')';
+    $('quizFbHead').textContent = right ? '⭕ 정답입니다! (+' + QUIZ_POINT + '점 · 누적 ' + quizSession.score + '점)' : '❌ 아쉽네요! 정답은 ' + (q.a + 1) + '번 (' + q.o[q.a] + ')';
     $('quizFbDesc').textContent = q.e;
-    $('btnQuizNext').textContent = quizSession.idx < 9 ? '다음 문제 →' : '채점 결과 보기 →';
+    $('btnQuizNext').textContent = quizSession.idx < QUIZ_COUNT - 1 ? '다음 문제 →' : '채점 결과 보기 →';
   }
   function nextQuiz() {
     quizSession.idx += 1;
-    if (quizSession.idx < 10) { renderQuizQuestion(); return; }
+    if (quizSession.idx < QUIZ_COUNT) { renderQuizQuestion(); return; }
     showResult();
   }
   function tierOfScore(score) {
     for (let i = 0; i < UNIV_TIERS.length; i++) if (score >= UNIV_TIERS[i].min) return UNIV_TIERS[i];
     return UNIV_TIERS[UNIV_TIERS.length - 1];
   }
+  /* 3개 대학 확률 전형 — 성적이 높으면 최상위 대학 합격 확률↑, 너무 낮으면 입학 자체가 어렵다 */
+  function runAdmissionRoll(score) {
+    const s = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
+    const cands = univCandidates(s);
+    const rows = [];
+    let admitted = null;
+    cands.forEach(function (c, i) {
+      let win = Math.random() * 100 < c.prob;
+      if (i === 0 && s >= 96) win = true;      /* 수석권 성적은 최상위 대학 확정 합격 */
+      rows.push({ tier: c.tier, prob: c.prob, win: win });
+      if (win && !admitted) admitted = c.tier;
+    });
+    return { score: s, rows: rows, admitted: admitted, downgraded: false };
+  }
+  function renderAdmitList(adm) {
+    const box = $('admitList');
+    if (!box) return;
+    box.innerHTML = adm.rows.map(function (row) {
+      return '<div class="admit-row ' + (row.win ? 'pass' : 'fail') + '">' +
+        '<span class="ar-tier t' + row.tier.id + '">' + row.tier.id + '</span>' +
+        '<span class="ar-body"><span class="ar-name">' + row.tier.name + '</span>' +
+        '<span class="ar-desc">' + row.tier.desc + '</span></span>' +
+        '<span class="ar-prob">합격률 <b>' + row.prob + '%</b></span>' +
+        '<span class="ar-state">' + (row.win ? '✅ 합격' : '❌ 불합격') + '</span>' +
+        '</div>';
+    }).join('') +
+      '<p class="admit-note">지원한 3개 대학에 차례로 확률 판정합니다 — 첫 합격 대학으로 진학합니다.</p>';
+  }
   function showResult() {
     showScreen('result');
     const score = quizSession.score;
-    const tier = tierOfScore(score);
+    if (!quizSession.admission) quizSession.admission = runAdmissionRoll(score);
+    const adm = quizSession.admission;
+    const tier = adm.admitted || univCandidates(score)[univCandidates(score).length - 1].tier;
     $('resultBadge').textContent = '📊 채점 결과 · ' + quizSession.round + '회 응시';
     $('scoreBig').innerHTML = score + '<small>점</small>';
-    $('scoreUniv').textContent = score + '점으로 ' + tier.name + ' 합격!';
-    $('scoreSub').textContent = tier.desc + ' (대학 보정 +' + tier.bonus + ')' +
-      ' · 이 성적·대학이면 초기 능력치 평균 ' + statsAverage(initialStats(score, tier.id, null)) + ' (10~40 배분)';
+    $('scoreUniv').textContent = adm.admitted
+      ? score + '점으로 ' + adm.admitted.name + ' 합격!'
+      : score + '점 · 3개 대학 전형 모두 불합격';
+    $('scoreSub').textContent = adm.admitted
+      ? adm.admitted.desc + ' (대학 보정 +' + adm.admitted.bonus + ') · 초기 능력치 평균 ' + statsAverage(initialStats(score, adm.admitted.id, null)) + ' (10~40 배분)'
+      : '합격선에 미달했습니다. 재수로 성적을 올리거나, 하향 지원으로 다른 대학을 택할 수 있습니다.';
+    renderAdmitList(adm);
     const rn = $('retakeNote');
     if (rn) rn.textContent = '재수하면 나이 +1세, 응시 횟수 +1. 지금은 ' + (20 + (pending.nsu || 0)) + '세 · 재수 ' + (pending.nsu || 0) + '회. n수도 가능합니다.';
     const list = $('quizReviewList');
@@ -5424,10 +6160,20 @@
         '<div class="a">해설: ' + log.exp + '</div>';
       list.appendChild(div);
     });
-    setTicker('[입시속보] ' + pending.name + '님, ' + score + '점으로 ' + tier.name + ' 합격! 재수 버튼으로 다시 도전할 수 있습니다.');
-    $('btnEnterUniv').textContent = '🎓 ' + tier.name + ' 들어가기';
+    setTicker('[입시속보] ' + pending.name + '님, ' + score + '점 — ' + (adm.admitted ? adm.admitted.name + ' 합격!' : '전형 불합격 · 재수/하향 지원 가능'));
+    $('btnEnterUniv').textContent = adm.admitted ? '🎓 ' + adm.admitted.name + ' 들어가기' : '🎓 하향 지원으로 진학하기';
+    const down = $('btnDowngrade');
+    if (down) down.classList.toggle('hidden', !!adm.admitted);
     $('btnRetake').textContent = '📚 재수하기 (나이 +1)';
-    fxVote(score >= 76, score + '점', tier.name + ' 합격');
+    fxVote(!!adm.admitted, score + '점', adm.admitted ? adm.admitted.name + ' 합격' : '전형 불합격');
+  }
+  /* 전형 불합격 → 하향 지원(가장 낮은 후보 대학으로 진학) */
+  function downgradeAdmission() {
+    if (!quizSession || !quizSession.admission) return;
+    const cands = univCandidates(quizSession.score);
+    quizSession.admission.admitted = cands[cands.length - 1].tier;
+    quizSession.admission.downgraded = true;
+    showResult();
   }
   function retakeExam() {
     pending.nsu = (pending.nsu || 0) + 1;
@@ -5437,9 +6183,11 @@
   }
   function showMajorSelect() {
     showScreen('major');
-    const tier = tierOfScore(quizSession.score);
+    const adm = quizSession.admission || runAdmissionRoll(quizSession.score);
+    const cands = univCandidates(quizSession.score);
+    const tier = adm.admitted || cands[cands.length - 1].tier;
     pending.tier = tier;
-    $('univTierBadge').textContent = '🎯 ' + quizSession.score + '점 · ' + tier.id + '티어';
+    $('univTierBadge').textContent = '🎯 ' + quizSession.score + '점 · ' + tier.id + '티어' + (adm.downgraded ? ' · 하향 지원' : '');
     $('univResultTitle').textContent = quizSession.score + '점으로 ' + tier.name + ' 합격!';
     $('univResultDesc').textContent = tier.desc + ' · 이 성적·대학으로 초기 능력치 평균 ' + statsAverage(initialStats(quizSession.score, tier.id, null)) + ' (모든 게이지 10~40 배분)';
     setTicker('[입학] ' + pending.name + '님, ' + tier.name + ' 입학 확정! 전공 선택 중...');
@@ -5526,37 +6274,61 @@
   /* =========================================================
      정당 가입 · 스카우트
   ========================================================= */
+  /* 정당 가입비 — 정당에 몸을 담는 데도 돈이 든다 */
+  const PARTY_FEE = 3;
   function openPartySelect(ctx) {
     partyCtx = ctx || 'entry';
     const list = $('partyList');
     list.innerHTML = '';
-    $('partyModalTag').textContent = ctx === 'scout' ? '📞 스카우트 제안' : '🏛️ 정당 가입';
-    $('partyModalTitle').textContent = ctx === 'scout' ? '어느 당의 제안을 받을까' : '어느 당에 몸을 담을까';
-    $('partyModalText').textContent = ctx === 'scout'
-      ? '성향이 맞는 정당에서 먼저 손을 내밀었습니다. 수락하면 그 정당의 상징색으로 사이트 테마가 바뀝니다.'
-      : '정당을 고르면 상단바·버튼·배지가 그 정당의 상징색으로 즉시 바뀝니다. 성향이 맞아야 공천과 텃밭 보너스를 받습니다.';
-    PARTIES.forEach(function (p) {
+    const scoutOnly = ctx === 'scout';
+    $('partyModalTag').textContent = scoutOnly ? '📞 스카우트 제안' : '🏛️ 정당 가입';
+    $('partyModalTitle').textContent = scoutOnly ? '연락이 온 정당만 수락할 수 있습니다' : '어느 당에 몸을 담을까';
+    $('partyModalText').textContent = scoutOnly
+      ? '영입 제안을 받은 정당입니다. 다른 정당은 선택할 수 없습니다 — 수락하면 그 정당의 상징색으로 테마가 바뀝니다.'
+      : '정당을 고르면 상단바·버튼·배지가 그 정당의 상징색으로 즉시 바뀝니다. 가입비 ' + PARTY_FEE + '가 듭니다.';
+    const offerId = state.scoutOffer || (scoutDraft ? scoutDraft.id : null);
+    const pool = scoutOnly
+      ? PARTIES.filter(function (p) { return p.id === offerId; })
+      : PARTIES;
+    const poor = !scoutOnly && (state.stats.funds || 0) < PARTY_FEE;
+    pool.forEach(function (p) {
       const fit = p.id === 'indep' ? 0 : Math.round(Math.max(-10, Math.min(14, 14 - Math.abs(state.ideo - p.ideo) * 0.22)));
       const btn = document.createElement('button');
-      btn.className = 'party-pick';
+      btn.className = 'party-pick' + (poor ? ' disabled' : '');
+      btn.setAttribute('data-party', p.id);
       btn.style.setProperty('--pcolor', p.color);
-      btn.innerHTML = '<span class="swatch" style="background:' + p.color + '">' + p.icon + '</span>' +
+      btn.innerHTML = partyLogoHtml(p.id, 34) +
         '<span style="flex:1;min-width:0;"><span class="pname">' + p.name + '</span><br><span class="pdesc">' + p.desc + '</span></span>' +
-        '<span class="fit-badge' + (fit < 0 ? ' bad' : '') + '">적합 ' + (fit > 0 ? '+' : '') + fit + '</span>';
-      btn.addEventListener('click', function () { joinParty(p.id); });
+        '<span class="fit-badge' + (fit < 0 ? ' bad' : '') + '">적합 ' + (fit > 0 ? '+' : '') + fit + '</span>' +
+        (poor ? '<span class="fee-badge">가입비 ' + PARTY_FEE + ' 부족</span>' : '');
+      btn.addEventListener('click', function () {
+        if (poor) { fxBadge('정당 가입비 ' + PARTY_FEE + ' 필요 — 자금 부족', 'loss'); return; }
+        joinParty(p.id);
+      });
       list.appendChild(btn);
     });
     const later = $('btnPartyLater');
-    later.textContent = ctx === 'scout' ? '제안을 거절한다' : (ctx === 'switch' ? '취소' : '나중에 결정');
+    later.textContent = scoutOnly ? '제안을 거절한다' : (ctx === 'switch' ? '취소' : '나중에 결정');
     $('partyModal').classList.add('open');
   }
   function joinParty(id) {
+    if (partyCtx === 'scout' && state.scoutOffer && id !== state.scoutOffer) {
+      fxBadge('연락이 온 정당만 입당할 수 있습니다', 'loss');
+      return;
+    }
+    const fee = partyCtx === 'scout' ? 0 : PARTY_FEE;
+    if (fee && (state.stats.funds || 0) < fee) {
+      fxBadge('정당 가입비 ' + fee + ' 필요 — 자금 부족', 'loss');
+      return;
+    }
+    if (fee) state.stats.funds = clamp(state.stats.funds - fee);
     state.party = id;
     applyPartyTheme(id, true);
     $('partyModal').classList.remove('open');
     const p = partyOf(id);
     fxVote(true, p.icon + ' ' + p.name + ' 입당', '사이트 테마가 ' + p.name + ' 색으로 바뀌었습니다');
     setTicker('[' + p.name + '] ' + state.name + ', ' + p.name + ' 입당 — 이념 적합도 ' + (partyFit() >= 0 ? '+' : '') + partyFit());
+    showCertificate('join', id, p.name + ' 입당', '당원증 발급 번호 ' + (1000 + Math.floor(Math.random() * 8999)));
     if (partyCtx === 'scout') {
       state.scout = true;
       state.scoutParty = id;
@@ -5603,10 +6375,11 @@
   function renderScoutScene() {
     const p = scoutPartyFor();
     scoutDraft = p;
+    state.scoutOffer = p.id;   /* 연락이 온 정당만 입당할 수 있다 */
     setSceneText('📞 당 스카우트', p.icon + ' ' + p.name + '에서 연락이 왔습니다', '');
     $('eventBody').textContent = state.name + '님의 이념 좌표(' + state.ideo + ')와 캠퍼스 이력(스펙 ' + state.specs.length + '개' + (state.council.pres ? ' · 총학생회장' : '') + ')을 본 ' + p.name + ' 인재위원회가 영입을 제안했습니다. 수락하면 당 소속으로 정계에 입문하고, 사이트 테마가 ' + p.name + ' 색으로 바뀝니다.';
     showChance('🎯 제안 정당: <strong>' + p.name + '</strong> · 이념 적합도 <strong>' + (partyFit0For(p) >= 0 ? '+' : '') + partyFit0For(p) + '</strong> <span style="color:var(--text-sub)">(' + p.tags.join('·') + ' · ' + p.desc + ')</span>');
-    addChoice('📞 제안 수락 — ' + p.name + ' 입당', '스펙 「엘리트 스카우트」 · 인맥 +8 · 지지율 +4 · 테마 변신', function () {
+    addChoice('📞 제안 수락 — ' + p.name + ' 입당', '스펙 「엘리트 스카우트」 · 인맥 +8 · 지지율 +4 · 테마 변신 (제안 온 정당만 가능)', function () {
       partyCtx = 'scout';
       state.party = null;
       openPartySelect('scout');
@@ -5640,18 +6413,23 @@
   ========================================================= */
   function handleActivity(act, info) {
     if (!act) return;
-    if (act.special === 'council') { openCouncil(); return; }
+    if (act.special === 'council') { openCouncil(); return; }   /* 홍보비는 openCouncil/투표 단계에서 처리 */
+    if (act.cost && (state.stats.funds || 0) < act.cost) {
+      fxBadge('💰 자금 부족 — 필요 ' + act.cost + ' · 보유 ' + (state.stats.funds || 0), 'loss');
+      return;
+    }
+    if (act.cost) state.stats.funds = clamp((state.stats.funds || 0) - act.cost);
     if (act.special === 'leave') {
       state.leave = true;
       state.afterOutcome = 'quarter';
-      applyDeltas({ funds: -2 }, '[학적] ' + state.name + '님 휴학 신청 완료', '학년이 멈추고 나이만 흐릅니다. 휴학 중에는 알바·고시·정치활동에 집중할 수 있습니다.');
+      applyDeltas({ funds: -2 }, '[학적] ' + state.name + '님 휴학 신청 완료', '학년이 멈추고 나이만 흐릅니다. 휴학 중에는 알바·고시·정치활동에 집중할 수 있습니다.', { kind: 'status' });
       showChapter('🏖️', 'STATUS · 휴학', '휴학 — 잠시 벗어난 캠퍼스', state.name + '님, 학년은 멈추고 시간만 흐릅니다.', 1800, 'chapter');
       return;
     }
     if (act.special === 'return') {
       state.leave = false;
       state.afterOutcome = 'quarter';
-      applyDeltas({ approval: 2, assembly: 1, ethics: 2 }, '[학적] ' + state.name + '님 복학 완료', '복학이 승인됐습니다. 이번 분기부터 학년이 다시 올라갑니다.');
+      applyDeltas({ approval: 2, assembly: 1, ethics: 2 }, '[학적] ' + state.name + '님 복학 완료', '복학이 승인됐습니다. 이번 분기부터 학년이 다시 올라갑니다.', { kind: 'status' });
       showChapter('🎒', 'STATUS · 복학', '복학 — 캠퍼스 복귀', '다시 강의실로 돌아왔습니다. 이번 학기부터 학년이 올라갑니다.', 1800, 'grad');
       return;
     }
@@ -5663,7 +6441,7 @@
       const win = Math.random() * 100 < p;
       if (win) {
         if (act.s) addSpec(act.s);
-        applyDeltas(act.d, fmt(act.n), '성공 확률 ' + p + '% → 성공. ' + deltaText(act.d), { policy: act.pol });
+        applyDeltas(act.d, fmt(act.n), '성공 확률 ' + p + '% → 성공. ' + deltaText(act.d) + (act.cost ? ' · 자금 -' + act.cost : ''), { policy: act.pol, win: true });
       } else {
         const failD = act.df || { approval: -3, opinion: -2, ethics: -1 };
         applyDeltas(failD, '[실패] ' + state.name + '님, ' + act.t.replace(/^[^\s]+\s/, '') + '에서 고배... (' + p + '% 도전 실패)',
@@ -5672,7 +6450,7 @@
       return;
     }
     if (act.s && Math.random() < 0.55) addSpec(act.s);
-    applyDeltas(act.d, fmt(act.n), deltaText(act.d));
+    applyDeltas(act.d, fmt(act.n), deltaText(act.d) + (act.cost ? ' · 자금 -' + act.cost : ''), { kind: 'status' });
   }
 
   function handlePlainChoice(ev, c, prob) {
@@ -5725,6 +6503,55 @@
   }
 
   /* =========================================================
+     아이템 상점 — 자금 활용 ①
+  ========================================================= */
+  function shopItemOf(id) {
+    for (let i = 0; i < SHOP_ITEMS.length; i++) if (SHOP_ITEMS[i].id === id) return SHOP_ITEMS[i];
+    return null;
+  }
+  function ownsItem(id) { return !!state && (state.items || []).indexOf(id) !== -1; }
+  function canBuyItem(id) {
+    const it = shopItemOf(id);
+    if (!it || !state || ownsItem(id)) return false;
+    return (state.stats.funds || 0) >= it.price;
+  }
+  function itemEffectText(it) {
+    return Object.keys(it.d).map(function (k) { return STAT_LABEL[k] + ' +' + it.d[k]; }).join(' · ');
+  }
+  function buyItem(id) {
+    const it = shopItemOf(id);
+    if (!it || !state) return false;
+    if (ownsItem(id)) { fxBadge('이미 보유한 아이템입니다', 'loss'); return false; }
+    const funds = state.stats.funds || 0;
+    if (funds < it.price) {
+      fxBadge('💰 자금 부족 — ' + (it.price - funds) + ' 더 필요합니다', 'loss');
+      return false;
+    }
+    state.stats.funds = clamp(funds - it.price);
+    const applied = {};
+    Object.keys(it.d).forEach(function (k) {
+      applied[k] = it.d[k];
+      state.stats[k] = clamp((state.stats[k] || 0) + it.d[k]);
+    });
+    state.items.push(id);
+    state.deltas = applied;
+    state.specEvents = [];
+    fxBadge('🛍️ ' + it.n + ' 구매 — ' + itemEffectText(it), 'gain');
+    setTicker('[상점] ' + state.name + '님 ' + it.n + ' 구매 — ' + itemEffectText(it) + ' (자금 -' + it.price + ')');
+    checkMissions();
+    saveState();
+    renderStatus();
+    renderSpecPanel();
+    return true;
+  }
+  /* 정당 당비 — 매 분기 자동 차감 (정당 가입자) */
+  function payPartyDues() {
+    if (!state || !state.party || state.party === 'indep') return 0;
+    state.stats.funds = clamp((state.stats.funds || 0) - 1);
+    return 1;
+  }
+
+  /* =========================================================
      이벤트 선택 · 위기
   ========================================================= */
   function phaseOf() {
@@ -5739,14 +6566,19 @@
     if (e.g && state.stage === 'campus' && e.g.indexOf(state.grade) === -1) return false;
     return true;
   }
+  function crisisPoolFor() {
+    /* 대학생 신분에서는 캠퍼스·청년·총학·취업·고시·생활 이슈만 — 여의도 정치는 차단 */
+    return (state && state.stage === 'campus') ? CAMPUS_CRISIS : ALL_CRISIS;
+  }
   function pickCrisis() {
     const weak = ['ethics', 'funds', 'opinion', 'approval', 'assembly'].filter(function (k) {
       return state.stats[k] <= 20;
     });
-    let pool = ALL_CRISIS.filter(function (e) { return !state.usedEv['c:' + e.id]; });
+    const source = crisisPoolFor();
+    let pool = source.filter(function (e) { return !state.usedEv['c:' + e.id]; });
     if (!pool.length) {
-      ALL_CRISIS.forEach(function (e) { delete state.usedEv['c:' + e.id]; });
-      pool = ALL_CRISIS.slice();
+      source.forEach(function (e) { delete state.usedEv['c:' + e.id]; });
+      pool = source.slice();
     }
     if (weak.length && Math.random() < 0.72) {
       const k = pickFrom(weak);
@@ -5796,9 +6628,32 @@
   /* =========================================================
      분기 · 연도 진행
   ========================================================= */
+  /* ---------- 병역 — 현행법 기준 입영 연기 ---------- */
+  /* 대학생 만 27세 · 대학원생 만 28세까지 유예, 일반 입영일자 연기는 통산 2년(최대 5회) */
+  function enlistAgeLimit() {
+    if (!state) return ENLIST_LIMIT.campusAge;
+    return state.stage === 'grad' ? ENLIST_LIMIT.gradAge : ENLIST_LIMIT.campusAge;
+  }
+  function delayLeftMonths() {
+    return Math.max(0, ENLIST_LIMIT.delayMonthsMax - ((state && state.mil && state.mil.delayMonths) || 0));
+  }
+  function delayLeftCount() {
+    return Math.max(0, ENLIST_LIMIT.delayMax - ((state && state.mil && state.mil.delayCount) || 0));
+  }
+  function canDelayMore() {
+    if (!state) return false;
+    return delayLeftCount() > 0 && delayLeftMonths() > 0 && calcAge() < enlistAgeLimit();
+  }
+  function enlistForced() {
+    if (!state) return false;
+    if (calcAge() >= enlistAgeLimit()) return true;
+    return delayLeftMonths() <= 0;
+  }
   function needsEnlist() {
     if (!state || state.gender !== 'male') return false;
-    if (state.mil.done || state.mil.active) return false;
+    if (state.mil.done || state.mil.active || state.mil.exempt) return false;
+    if (state.mil.retest) return true;
+    if (state.stage === 'grad') return state.gradYears >= 1 && !state.mil.deferred;
     if (state.grade === 2 && !state.mil.deferred) return true;
     if (state.grade === 3 && state.mil.deferred) return true;
     return false;
@@ -5825,6 +6680,7 @@
     }
     state.q += 1;
     if (state.stage === 'campus') state.stats.funds = clamp(state.stats.funds + 2);
+    payPartyDues();
     state.term += 1;
     if (state.term > 3) {
       state.term = 0;
@@ -5833,7 +6689,11 @@
         if (state.grade > 4) { graduate(); return; }
       }
     }
-    if (needsEnlist()) { state.scene = 'enlist'; saveState(); renderPlay(); return; }
+    if (needsEnlist()) {
+      state.scene = 'enlist';
+      if (enlistForced()) state.flags.forcedEnlist = true;
+      saveState(); renderPlay(); return;
+    }
     rollQuarterScene();
     saveState(); renderPlay();
   }
@@ -5845,6 +6705,7 @@
     state.q += 4;
     state.gradYears += 1;
     state.stats.funds = clamp(state.stats.funds + 1);
+    payPartyDues();
     const gEnd = checkCrisisEnd();
     if (gEnd) { finishGame(gEnd); return; }
     if (state.gradYears >= 4) {
@@ -5863,6 +6724,7 @@
     state.turn += 1;
     state.q += 4;
     if (state.rank >= 1) state.stats.funds = clamp(state.stats.funds + 3);
+    payPartyDues();
     /* 매턴 자동 하락은 두지 않는다 — 하락은 실패·위기로만 */
     if (state.rank >= 4) {
       state.stats.approval = clamp(state.stats.approval - 1);
@@ -5903,39 +6765,126 @@
   /* =========================================================
      군 입대 · 전역 · 졸업 · 대학원
   ========================================================= */
-  function startMilitary() {
+  function startMilitary(kind) {
+    const k = kind === 'social' ? 'social' : 'active';
     state.mil.active = true;
     state.mil.deferred = false;
     state.mil.served = 0;
+    state.mil.kind = k;
+    state.mil.exam = null;
+    state.mil.retest = false;
+    state.mil.unit = k === 'social' ? 'u_social' : (state.mil.unit && state.mil.unit !== 'u_social' ? state.mil.unit : pickFrom(['u_tiger', 'u_dragon', 'u_marine']));
+    state.flags.forcedEnlist = false;
     state.stage = 'military';
     state.scene = 'military';
     state.deltas = null;
+    const unit = unitOf(state.mil.unit);
     saveState(); renderPlay();
-    showChapter('🪖', 'CHAPTER · 국방의 의무', '입대 — 훈련소 입소', state.name + '님, 6분기 복무가 시작됩니다. 학기 표기는 「군휴학 중」입니다.', 2400, 'military');
+    showChapter('🪖', k === 'social' ? 'CHAPTER · 사회복무' : 'CHAPTER · 국방의 의무',
+      k === 'social' ? '사회복무요원 복무 시작' : '입대 — 훈련소 입소',
+      state.name + '님, ' + MIL_SERVICE + '분기 복무가 시작됩니다' + (unit ? ' · ' + unit.name : '') + '. 학기 표기는 「군휴학 중」입니다.', 2400, 'military');
   }
   function deferMilitary() {
+    if (calcAge() >= ENLIST_LIMIT.campusAge) {
+      fxBadge('만 ' + ENLIST_LIMIT.campusAge + '세를 넘어 학업 유예가 불가능합니다', 'loss');
+      forceEnlistNow();
+      return;
+    }
     state.mil.deferred = true;
     state.afterOutcome = 'quarter';
-    applyDeltas({ approval: 2, ethics: -2 }, '[병무] ' + state.name + '님 입영 유예 신청... "학업 마치고 입대"', '2학년이 끝나면 더는 미룰 수 없습니다.');
+    applyDeltas({ approval: 2, ethics: -2 }, '[병무] ' + state.name + '님 입영 유예 신청... "학업 마치고 입대"',
+      '학업을 마칠 때까지 유예합니다 — 대학생은 만 ' + ENLIST_LIMIT.campusAge + '세, 대학원생은 만 ' + ENLIST_LIMIT.gradAge + '세가 되면 강제 입영입니다.', { kind: 'status' });
   }
   function delayMilitary() {
-    state.mil.delayUsed = true;
+    if (!canDelayMore()) {
+      fxBadge('연기 한도 초과 — 더는 미룰 수 없습니다', 'loss');
+      forceEnlistNow();
+      return;
+    }
+    state.mil.delayCount = (state.mil.delayCount || 0) + 1;
+    state.mil.delayMonths = (state.mil.delayMonths || 0) + DELAY_MONTHS_PER;
     state.afterOutcome = 'quarter';
-    applyDeltas({ approval: -4, opinion: -3, ethics: -8, funds: -2 }, '[병무] ' + state.name + '님 입영 연기 재신청... "특혜" 지적', '한 번 더 미뤘지만 도덕성 -8 · 지지율 -4.');
+    applyDeltas({ approval: -2, opinion: -1, ethics: -4, funds: -2 },
+      '[병무] ' + state.name + '님 입영일자 연기 ' + state.mil.delayCount + '회... 통산 ' + state.mil.delayMonths + '개월',
+      '연기는 통산 2년(최대 5회)까지만 가능합니다. 남은 연기 ' + delayLeftCount() + '회 · ' + delayLeftMonths() + '개월.',
+      { kind: 'status' });
+  }
+  /* 연기 한도를 넘기면 강제 입대 — 선택 없이 신체검사부터 */
+  function forceEnlistNow() {
+    state.flags.forcedEnlist = true;
+    startPhysicalExam();
+  }
+  /* 신체검사 — 실제 통계 분포로 판정 */
+  function startPhysicalExam() {
+    state.mil.exam = rollPhysicalExam();
+    /* 판정에 맞는 부대·기관 배치 (현역: 가상 부대 중 하나 / 보충역: 사회복무기관) */
+    if (state.mil.exam.kind === 'social') state.mil.unit = 'u_social';
+    else if (state.mil.exam.kind === 'active') state.mil.unit = state.mil.unit || pickFrom(['u_tiger', 'u_dragon', 'u_marine']);
+    else state.mil.unit = null;
+    state.scene = 'phys';
+    state.deltas = null;
+    state.lastOutcome = null;
+    saveState(); renderPlay();
+    showChapter('🩺', 'MMA · 병무청', '신체검사 판정', '판정 결과에 따라 현역 · 사회복무요원 · 병역면제가 갈립니다.', 2000, 'military');
+  }
+  /* 재신체검사(7급) — 다음 분기에 다시 판정 */
+  function applyRetest() {
+    state.mil.exam = null;
+    state.mil.retest = true;
+    state.scene = 'outcome';
+    state.afterOutcome = 'quarter';
+    state.lastOutcome = {
+      news: '[병무] ' + state.name + '님 7급 재신체검사 대상 — 다음 분기 재검',
+      summary: '질병·심신장애 정도를 다시 확인합니다. 재검에서도 판정이 나지 않으면 추가 검사로 이어집니다.',
+      deltas: null, win: null
+    };
+    saveState(); renderPlay();
+  }
+  /* 5·6급 — 병역면제(전시근로역·면제) */
+  function applyExemption() {
+    const ex = state.mil.exam || { label: '5급', desc: '전시근로역' };
+    state.mil.done = true;
+    state.mil.exempt = true;
+    state.mil.retest = false;
+    state.mil.kind = 'exempt';
+    state.mil.unit = null;
+    state.mil.exam = null;
+    state.flags.forcedEnlist = false;
+    state.scene = 'outcome';
+    state.afterOutcome = 'quarter';
+    state.stats.opinion = clamp((state.stats.opinion || 0) + 1);
+    state.deltas = { approval: 0, opinion: 1, assembly: 0, funds: 0, ethics: 0 };
+    state.lastOutcome = {
+      news: '[병무] ' + state.name + '님 ' + ex.label + ' 판정 — 병역면제 (군 복무 없음)',
+      summary: ex.desc + ' 판정으로 군 복무 의무가 면제되었습니다. 그 시간을 캠퍼스 정치와 스펙에 쓸 수 있습니다.',
+      deltas: state.deltas, win: null
+    };
+    setTicker('[병무] ' + state.name + ', ' + ex.label + ' 판정 — 병역면제');
+    saveState(); renderPlay();
+    showChapter('🕊️', 'MMA · 병역면제', ex.label + ' 판정 — 병역면제', '군 복무 없이 캠퍼스로 돌아갑니다.', 2400, 'military');
+  }
+  function confirmPhysicalExam() {
+    const ex = state.mil.exam;
+    if (!ex) { startPhysicalExam(); return; }
+    if (ex.kind === 'active') { startMilitary('active'); return; }
+    if (ex.kind === 'social') { startMilitary('social'); return; }
+    if (ex.kind === 'exempt') { applyExemption(); return; }
+    applyRetest();
   }
   function discharge() {
+    const social = state.mil.kind === 'social';
     state.mil.active = false;
     state.mil.done = true;
     state.stage = 'campus';
     state.scene = 'activity';
-    /* 군 생활은 국회 인맥을 만들지 않는다 — 도덕성·여론만 미미하게 */
-    state.stats.ethics = clamp(state.stats.ethics + 4);
+    /* 군·사회복무 생활은 국회 인맥을 만들지 않는다 — 도덕성·여론만 미미하게 */
+    state.stats.ethics = clamp(state.stats.ethics + (social ? 5 : 4));
     state.stats.opinion = clamp(state.stats.opinion + 1);
     addSpec('s_mil');
-    state.deltas = { approval: 0, opinion: 1, assembly: 0, funds: 0, ethics: 4 };
-    setTicker('[전역] ' + state.name + ' 병장 만기전역! 도덕성 +4 · 여론 +1 · 국회 인맥 +0');
+    state.deltas = { approval: 0, opinion: 1, assembly: 0, funds: 0, ethics: social ? 5 : 4 };
+    setTicker('[전역] ' + state.name + (social ? ' 사회복무요원 복무 만료! 도덕성 +5 · 여론 +1 · 국회 인맥 +0' : ' 병장 만기전역! 도덕성 +4 · 여론 +1 · 국회 인맥 +0'));
     saveState(); renderPlay();
-    showChapter('🎖️', 'CHAPTER · 만기전역', '병장 만기전역!', '스펙 「병역 이행」 획득. 이제 캠퍼스로 복학합니다.', 2600, 'military');
+    showChapter('🎖️', 'CHAPTER · 만기전역', social ? '사회복무요원 복무 만료!' : '병장 만기전역!', '스펙 「병역 이행」 획득. 이제 캠퍼스로 복학합니다.', 2600, 'military');
   }
   function graduate() {
     state.graduated = true;
@@ -5948,18 +6897,71 @@
     showChapter('🎓', 'CHAPTER · 학위수여식', '졸업을 축하합니다', '이제 대학생이 아니라 정치인입니다. 정계 입문 방식을 고르세요.', 2400, 'grad');
   }
   function renderMilitaryScene() {
-    setSceneText('🪖 군휴학 중 · ' + (state.mil.served + 1) + '분기 복무', '군 생활 — 이번 분기의 선택',
+    const unit = unitOf(state.mil.unit);
+    const social = state.mil.kind === 'social';
+    setSceneText('🪖 ' + (social ? '사회복무 중' : '군휴학 중') + ' · ' + (state.mil.served + 1) + '분기 복무',
+      (social ? '사회복무요원 복무 — 이번 분기의 선택' : '군 생활 — 이번 분기의 선택'),
       state.name + '님은 ' + (state.mil.served + 1) + '/' + MIL_SERVICE + '분기 복무 중입니다. 전역까지 ' + Math.max(0, MIL_SERVICE - state.mil.served - 1) + '분기. 복무 중에도 스펙 하나는 쌓을 수 있습니다.');
+    if (unit) {
+      showChance('<div class="unit-banner">' + unitLogoHtml(unit.id, 46) +
+        '<div class="ub-body"><b>' + unit.name + '</b><span>' + unit.motto + '</span></div>' +
+        '<span class="ub-term">' + Math.min(MIL_SERVICE, state.mil.served + 1) + ' / ' + MIL_SERVICE + '분기</span></div>');
+    }
     MIL_ACTIVITIES.forEach(function (act, i) {
       addChoice((i + 1) + '. ' + act.t, deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : ''), function () { handleActivity(act); });
     });
   }
+  /* 신체검사 결과 화면 — 7단계 판정 확률표 + 부대/기관 로고 */
+  function renderPhysScene() {
+    const ex = state.mil.exam;
+    if (!ex) { startPhysicalExam(); return; }
+    const unit = state.mil.unit ? unitOf(state.mil.unit) : null;
+    setSceneText('🩺 병무청 신체검사', '판정 결과 — ' + ex.label + ' · ' + ex.desc,
+      state.name + '님의 신체검사 판정입니다. 아래 확률표는 실제 병역 판정 통계 분포입니다.');
+    const rows = PHYSICAL_EXAM.map(function (e) {
+      return '<div class="phys-row' + (e.g === ex.g ? ' on' : '') + '">' +
+        '<span class="pr-g">' + e.label + '</span>' +
+        '<span class="pr-k">' + e.desc + '</span>' +
+        '<span class="pr-p">' + e.pct.toFixed(1) + '%</span></div>';
+    }).join('');
+    showChance('<div class="phys-wrap">' +
+      (unit ? unitLogoHtml(unit.id, 58) : '') +
+      '<div class="phys-body">' +
+        '<div class="phys-head"><span class="phys-badge g' + ex.g + '">' + ex.label + '</span>' +
+        '<span class="phys-desc">' + ex.desc + '</span></div>' +
+        (unit ? '<div class="phys-unit">배치 ' + (ex.kind === 'social' ? '기관' : '부대') + ' · <b>' + unit.name + '</b></div>' : '') +
+        '<div class="phys-table">' + rows + '</div>' +
+      '</div></div>');
+    if (ex.kind === 'active') {
+      addChoice('🪖 현역 입영 — ' + MIL_SERVICE + '분기 복무', '전역 시 도덕성 +4 · 여론 +1 · 국회 인맥 +0 · 스펙 「병역 이행」', function () { confirmPhysicalExam(); });
+    } else if (ex.kind === 'social') {
+      addChoice('🟦 사회복무요원 복무 — ' + MIL_SERVICE + '분기', '보충역 근무 루트 · 도덕성 +5 · 여론 +1 · 국회 인맥 +0', function () { confirmPhysicalExam(); });
+    } else if (ex.kind === 'exempt') {
+      addChoice('🕊️ 병역면제 확인 — 복무 없음', '군 복무 의무 면제 · 여론 +1 · 캠퍼스로 바로 복귀', function () { confirmPhysicalExam(); });
+    } else {
+      addChoice('🔁 재신체검사 접수 (다음 분기 재검)', '재검 판정 · 다음 분기에 다시 신체검사', function () { confirmPhysicalExam(); });
+    }
+  }
   function renderEnlistScene() {
-    setSceneText('🪖 병무청 등기우편', '입영통지서가 도착했습니다',
-      state.name + '님(남성)에게 입영통지서가 배달됐습니다. 복무 기간 6분기(1년 6개월). 그동안 학기 표기는 「군휴학 중」이 되고, 전역 후 ' + state.grade + '학년으로 복학합니다.');
-    addChoice('🪖 지금 입대한다', '6분기 복무 · 전역 시 도덕성 +4 · 여론 +1 · 국회 인맥 +0 · 스펙 「병역 이행」', startMilitary);
-    if (!state.mil.deferred) addChoice('⏳ 1년 유예 — 2학년을 마치고 입대', '지지율 +2 · 도덕성 -2', deferMilitary);
-    else if (!state.mil.delayUsed) addChoice('📄 입영 연기 재신청', '도덕성 -8 · 지지율 -4 · 한 번만 가능', delayMilitary);
+    const forced = !!state.flags.forcedEnlist || enlistForced();
+    const limit = enlistAgeLimit();
+    setSceneText(forced ? '🪖 병무청 · 강제 입영 통지' : '🪖 병무청 등기우편',
+      forced ? '연기 한도 초과 — 강제 입영 통지서' : '입영통지서가 도착했습니다',
+      state.name + '님(남성), 만 ' + calcAge() + '세. ' + (forced ? '연기 한도를 넘겨 더는 미룰 수 없습니다. ' : '') +
+      '신체검사 판정에 따라 현역 · 사회복무요원 · 병역면제가 정해지고, 복무는 ' + MIL_SERVICE + '분기(1년 6개월)입니다. 학기 표기는 「군휴학 중」입니다.');
+    showChance('⚖️ 병역법 기준 — 대학생 만 ' + ENLIST_LIMIT.campusAge + '세 · 대학원생 만 ' + ENLIST_LIMIT.gradAge + '세까지 유예 · ' +
+      '입영일자 연기 통산 ' + ENLIST_LIMIT.delayMonthsMax + '개월(최대 ' + ENLIST_LIMIT.delayMax + '회) · ' +
+      '<b>사용 ' + (state.mil.delayCount || 0) + '회 / ' + (state.mil.delayMonths || 0) + '개월</b>' +
+      (forced ? ' <span style="color:var(--accent);font-weight:900">강제 입영</span>' : ''));
+    addChoice('🪖 지금 입대한다', '신체검사 판정 → 복무 · 전역 시 도덕성 보너스 · 스펙 「병역 이행」', startPhysicalExam);
+    if (!forced) {
+      if (!state.mil.deferred && calcAge() < limit) {
+        addChoice('⏳ 학업 유예 — 졸업까지 입영 연기', '지지율 +2 · 도덕성 -2 · 만 ' + ENLIST_LIMIT.campusAge + '세가 되면 강제 입영', deferMilitary);
+      }
+      if (canDelayMore()) {
+        addChoice('📄 입영일자 연기 신청 (' + DELAY_MONTHS_PER + '개월)', '남은 연기 ' + delayLeftCount() + '회 · ' + delayLeftMonths() + '개월 · 도덕성 -4 · 지지율 -2', delayMilitary);
+      }
+    }
   }
   function renderGraduateScene() {
     const p = partyEntryProb();
@@ -6086,6 +7088,7 @@
         '[당선] ' + state.name + ', ' + officeName(kind) + ' 당선! (득표율 ' + share + '%)' + (upset ? ' — 험지 극복!' : ''),
         officeName(kind) + '에 당선됐습니다.' + (upset ? ' 반대 성향 지역에서 이겨낸 값진 승리입니다. 지지율 보너스 +6.' : ' 다음 단계가 열립니다.'), { win: true });
       if (!ok) showChapter('🗳️', 'ELECTION · 당선', title, '주민의 선택을 받았습니다!', 2400, 'win');
+      showCertificate('win', state.party, title, officeName(kind) + ' · 득표율 ' + share + '%');
       return;
     }
     state.losses += 1;
@@ -6118,6 +7121,7 @@
         '[당선] ' + state.name + ', ' + partyName() + ' 당대표 경선 승리! (' + p + '%)',
         '이제 당을 이끄는 자리입니다. 만 40세 이상이면 대선에 도전할 수 있습니다.', { win: true });
       if (!ok) showChapter('⚖️', 'NEW CAREER · 당대표', '당대표 취임!', '당권을 잡았습니다. 다음은 대권입니다.', 2400, 'win');
+      showCertificate('win', state.party, partyName() + ' 당대표 당선', '경선 승리 · 성공 확률 ' + p + '%');
       return;
     }
     state.losses += 1;
@@ -6140,6 +7144,7 @@
         const ok = applyDeltas({ approval: 2, opinion: 2, assembly: 6, funds: 4, ethics: 1 },
           '[임용] ' + state.name + ', 국회 4급 보좌관 임용! (' + a.prob + '%)', '여의도 실무를 시작합니다. 다음은 지방선거입니다.', { win: true });
         if (!ok) showChapter('💼', 'NEW CAREER · 여의도', '국회 4급 보좌관 임용!', '이제 국회 안에서 일합니다.', 2400, 'career');
+        showCertificate('appoint', state.party, '국회 4급 보좌관 임명', '임용 심사 통과 · 성공 확률 ' + a.prob + '%');
         return;
       }
       state.afterOutcome = 'careerTurn';
@@ -6160,6 +7165,7 @@
         const ok = applyDeltas({ approval: 6, opinion: 5, assembly: 4, funds: -12, ethics: 2 },
           '[당선] ' + state.name + ', 대한민국 대통령 당선! (' + a.prob + '%)', '5년 단임 임기가 시작됩니다. 완주하면 명예 퇴임 엔딩!', { win: true });
         if (!ok) showChapter('🇰🇷', 'PRESIDENT', '대한민국 대통령 취임!', '5년 단임 임기를 완주하면 명예 퇴임입니다.', 3000, 'win');
+        showCertificate('win', state.party, '대한민국 대통령 당선', '득표율 1위 · 임기 5년 단임');
         return;
       }
       state.losses += 1;
@@ -6195,7 +7201,15 @@
     const info = probOf({ c: 24 + chem * 8, w: ['approval', 'op', 'org'], kind: 'council' });
     return { prob: info.p, parts: info.parts, chem: chem * 8, label: chem >= 3 ? '최상' : chem === 2 ? '좋음' : '무난' };
   }
+  /* 총학 선거 — 홍보지·전단지·간식사업 등 실제로 돈이 드는 비용 */
+  const COUNCIL_COST = 8;
+  const COUNCIL_STRAT_COST = { viral: 0, field: 4, org: 2 };
+  function councilCostOf(stratId) { return COUNCIL_COST + (COUNCIL_STRAT_COST[stratId] || 0); }
   function openCouncil() {
+    if ((state.stats.funds || 0) < COUNCIL_COST) {
+      fxBadge('💰 총학 선거 홍보비 ' + COUNCIL_COST + ' 필요 — 자금 부족', 'loss');
+      return;
+    }
     councilDraft = { pledgeId: null, stratId: null, stage: 'pledge', result: null };
     $('councilModal').classList.add('open');
     renderCouncil();
@@ -6250,7 +7264,8 @@
       const pr = councilProb(councilDraft.pledgeId, councilDraft.stratId);
       const info = document.createElement('p');
       info.className = 'council-pick';
-      info.textContent = '공약: ' + councilName(COUNCIL_PLEDGES, councilDraft.pledgeId) + ' · 전략: ' + councilName(COUNCIL_STRATS, councilDraft.stratId);
+      info.textContent = '공약: ' + councilName(COUNCIL_PLEDGES, councilDraft.pledgeId) + ' · 전략: ' + councilName(COUNCIL_STRATS, councilDraft.stratId) +
+        ' · 홍보비 ' + councilCostOf(councilDraft.stratId) + ' (보유 ' + (state.stats.funds || 0) + ')';
       body.appendChild(info);
       probBox.classList.remove('hidden');
       probBox.innerHTML = '<span class="chem-badge">궁합 ' + pr.label + ' (+' + pr.chem + '%)</span>' +
@@ -6278,6 +7293,12 @@
   }
   function runCouncilElection() {
     if (!councilDraft) return;
+    const cost = councilCostOf(councilDraft.stratId);
+    if ((state.stats.funds || 0) < cost) {
+      fxBadge('💰 홍보비 ' + cost + ' 필요 — 자금 부족', 'loss');
+      return;
+    }
+    state.stats.funds = clamp((state.stats.funds || 0) - cost);
     const pr = councilProb(councilDraft.pledgeId, councilDraft.stratId);
     const won = Math.random() * 100 < pr.prob;
     const share = clamp(Math.round(pr.prob + (won ? 4 + Math.random() * 9 : -6 - Math.random() * 12)));
@@ -6303,6 +7324,7 @@
     if (ended) { councilDraft = null; $('councilModal').classList.remove('open'); return; }
     renderCouncil();
     if (won) showChapter('📣', 'CHAPTER · 총학생회', '총학생회장 당선!', '캠퍼스를 제패했습니다. 여의도가 당신을 주목합니다.', 2400, 'win');
+    if (won) showCertificate('win', state.party, state.univName + ' 총학생회장 당선', '예상 ' + pr.prob + '% → 득표 ' + share + '%');
   }
 
   /* =========================================================
@@ -7056,14 +8078,23 @@
         $('btnCreateStart').click();
       }
     });
+    $('inputName').addEventListener('input', function () {
+      const err = $('nameError');
+      if (err && String(($('inputName').value || '')).trim()) err.classList.add('hidden');
+    });
     $('btnCreateStart').addEventListener('click', function () {
+      if (!validateName()) return;   /* 이름 미입력 시 게임 시작 불가 */
       readCreateName();
       if (pending.mode === 'admission') startQuiz();
       else startDirectMode(pending.mode);
     });
     $('btnStartQuiz').addEventListener('click', function () { openCreate('admission'); });
     $('btnQuizNext').addEventListener('click', nextQuiz);
-    $('btnEnterUniv').addEventListener('click', showMajorSelect);
+    $('btnEnterUniv').addEventListener('click', function () {
+      if (quizSession && quizSession.admission && !quizSession.admission.admitted) downgradeAdmission();
+      showMajorSelect();
+    });
+    $('btnDowngrade').addEventListener('click', function () { downgradeAdmission(); });
     $('btnRetake').addEventListener('click', retakeExam);
     $('btnNextTurn').addEventListener('click', nextStep);
     $('btnPromote').addEventListener('click', runAppointment);
@@ -7109,10 +8140,63 @@
     $('btnOpenDexFromStart').addEventListener('click', openDex);
     $('btnOpenDexFromEnd').addEventListener('click', openDex);
     $('btnDexClose').addEventListener('click', function () { $('dexModal').classList.remove('open'); });
+    /* 최근 업데이트 팝업 */
+    const uClose = $('btnUpdateClose');
+    if (uClose) uClose.addEventListener('click', closeUpdateModal);
+    const uOk = $('btnUpdateOk');
+    if (uOk) uOk.addEventListener('click', closeUpdateModal);
+    const uOpen = $('btnOpenUpdates');
+    if (uOpen) uOpen.addEventListener('click', showUpdateModal);
     $('chapterOverlay').addEventListener('click', function () {
       if (chapTimer) clearTimeout(chapTimer);
       $('chapterOverlay').classList.remove('open');
     });
+    /* 임명장·당선증 오버레이는 탭으로 닫힘 */
+    const certOv = $('certOverlay');
+    if (certOv) certOv.addEventListener('click', hideCertificate);
+    /* 상점 — 동적 버튼은 위임으로 처리 */
+    const shopBox = $('shopList');
+    if (shopBox) shopBox.addEventListener('click', function (ev) {
+      const t = ev && ev.target;
+      if (!t || typeof t.getAttribute !== 'function') return;
+      const id = t.getAttribute('data-buy');
+      if (id) buyItem(id);
+    });
+  }
+
+  /* 이름 필수 입력 검사 — 비어 있으면 안내 + 입력 포커스 */
+  function validateName() {
+    const input = $('inputName');
+    const raw = input ? String(input.value || '').trim() : '';
+    const err = $('nameError');
+    if (!raw) {
+      if (err) { err.textContent = '이름은 필수 입력 항목입니다'; err.classList.remove('hidden'); }
+      if (input && typeof input.focus === 'function') input.focus();
+      fxBadge('이름은 필수 입력 항목입니다', 'loss');
+      return false;
+    }
+    if (err) err.classList.add('hidden');
+    return true;
+  }
+
+  /* ---------- 최근 업데이트 팝업 ---------- */
+  const UPDATE_SEEN_KEY = 'kps_update_seen_v4';
+  function showUpdateModal() {
+    const m = $('updateModal');
+    if (!m) return;
+    m.classList.add('open');
+  }
+  function closeUpdateModal() {
+    const m = $('updateModal');
+    if (m) m.classList.remove('open');
+    try { localStorage.setItem(UPDATE_SEEN_KEY, '1'); } catch (e) {}
+  }
+  function updateModalOpen() {
+    const m = $('updateModal');
+    return !!m && m.classList.contains('open');
+  }
+  function updateSeen() {
+    try { return localStorage.getItem(UPDATE_SEEN_KEY) === '1'; } catch (e) { return false; }
   }
 
   function init() {
@@ -7133,6 +8217,7 @@
     } else {
       state = null;
       showScreen('start');
+      if (!updateSeen()) showUpdateModal();
     }
   }
 
@@ -7227,7 +8312,54 @@
     REGION_GROUPS: function () { return REGION_GROUPS; },
     currentRegion: function () { return currentRegionPick(); },
     selectRegionGroup: selectRegionGroup,
-    selectRegion: selectRegion
+    selectRegion: selectRegion,
+
+    /* ---- 4차 업데이트 (17종) 검증용 ---- */
+    SUCCESS_BONUS: function () { return SUCCESS_BONUS; },
+    QUIZ_COUNT: function () { return QUIZ_COUNT; },
+    QUIZ_POINT: function () { return QUIZ_POINT; },
+    quizSession: function () { return quizSession; },
+    admission: function () { return quizSession ? quizSession.admission : null; },
+    runAdmissionRoll: runAdmissionRoll,
+    univCandidates: univCandidates,
+    admissionProb: admissionProb,
+    downgradeAdmission: downgradeAdmission,
+    currentActivities: currentActivities,
+    renderShop: renderShop,
+    SHOP_ITEMS: function () { return SHOP_ITEMS; },
+    buyItem: buyItem,
+    canBuyItem: canBuyItem,
+    ownsItem: ownsItem,
+    PARTY_LOGO: function () { return PARTY_LOGO; },
+    partyLogoHtml: partyLogoHtml,
+    showCertificate: showCertificate,
+    hideCertificate: hideCertificate,
+    PHYSICAL_EXAM: function () { return PHYSICAL_EXAM; },
+    rollPhysicalExam: rollPhysicalExam,
+    startPhysicalExam: startPhysicalExam,
+    confirmPhysicalExam: confirmPhysicalExam,
+    startMilitary: startMilitary,
+    MIL_UNITS: function () { return MIL_UNITS; },
+    unitLogoHtml: unitLogoHtml,
+    enlistAgeLimit: enlistAgeLimit,
+    canDelayMore: canDelayMore,
+    delayLeftCount: delayLeftCount,
+    delayLeftMonths: delayLeftMonths,
+    delayMilitary: delayMilitary,
+    deferMilitary: deferMilitary,
+    enlistForced: enlistForced,
+    CAMPUS_CRISIS: function () { return CAMPUS_CRISIS; },
+    crisisPoolFor: crisisPoolFor,
+    councilCostOf: councilCostOf,
+    joinParty: joinParty,
+    openPartySelect: openPartySelect,
+    payPartyDues: payPartyDues,
+    showUpdateModal: showUpdateModal,
+    closeUpdateModal: closeUpdateModal,
+    updateModalOpen: updateModalOpen,
+    validateName: validateName,
+    fxBadge: fxBadge,
+    showResult: showResult
   };
 
   bindUI();
