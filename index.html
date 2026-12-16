@@ -4694,6 +4694,17 @@
     if (certTimer) clearTimeout(certTimer);
     certTimer = setTimeout(function () { ov.classList.remove('open'); }, 5200);
   }
+  /* 모달(총학 선거 결과 등) 뒤로 가려지지 않도록, 모달을 닫은 뒤에 수여식을 띄운다 */
+  let pendingCert = null;
+  function queueCertificate(kind, pid, title, sub) {
+    pendingCert = { kind: kind, pid: pid, title: title, sub: sub };
+  }
+  function flushCertificate() {
+    if (!pendingCert) return;
+    const c = pendingCert;
+    pendingCert = null;
+    showCertificate(c.kind, c.pid, c.title, c.sub);
+  }
   function hideCertificate() {
     const ov = $('certOverlay');
     if (ov) ov.classList.remove('open');
@@ -5861,7 +5872,7 @@
     if (state.stage === 'military') return 'military';
     if (state.stage === 'grad') return 'grad';
     const sc = state.scene;
-    if (sc === 'enlist') return 'military';
+    if (sc === 'enlist' || sc === 'phys') return 'military';
     if (sc === 'graduate' || sc === 'gradExit') return 'grad';
     if (sc === 'election') return 'election';
     if (sc === 'scout' || sc === 'partyJoin') return 'party';
@@ -7329,7 +7340,7 @@
     if (ended) { councilDraft = null; $('councilModal').classList.remove('open'); return; }
     renderCouncil();
     if (won) showChapter('📣', 'CHAPTER · 총학생회', '총학생회장 당선!', '캠퍼스를 제패했습니다. 여의도가 당신을 주목합니다.', 2400, 'win');
-    if (won) showCertificate('win', state.party, state.univName + ' 총학생회장 당선', '예상 ' + pr.prob + '% → 득표 ' + share + '%');
+    if (won) queueCertificate('win', state.party, state.univName + ' 총학생회장 당선', '예상 ' + pr.prob + '% → 득표 ' + share + '%');
   }
 
   /* =========================================================
@@ -8107,6 +8118,7 @@
       $('councilModal').classList.remove('open');
       councilDraft = null;
       renderPlay();
+      flushCertificate();
     });
     $('btnPartyLater').addEventListener('click', function () {
       $('partyModal').classList.remove('open');
