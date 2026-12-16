@@ -2272,6 +2272,15 @@
   .choice-btn.choice-track { border-left: 3px solid var(--emerald); }
   .choice-btn.choice-track:active { background: rgba(15, 122, 90, 0.07); }
 
+  /* 퀴즈 정답/오답 — 이모티콘 대신 정제 배지 */
+  .qf-badge {
+    display: inline-block; font: 900 9.5px/1 'Inter', 'Pretendard', sans-serif;
+    letter-spacing: 0.12em; padding: 4px 6px; border-radius: 5px; margin-right: 4px;
+    vertical-align: middle;
+  }
+  .qf-badge.ok { color: var(--emerald-deep); background: rgba(15, 122, 90, 0.12); border: 1px solid rgba(15, 122, 90, 0.3); }
+  .qf-badge.no { color: var(--burgundy); background: rgba(124, 43, 58, 0.1); border: 1px solid rgba(124, 43, 58, 0.28); }
+
 </style>
 </head>
 <body>
@@ -3174,7 +3183,7 @@
     public_hatred: { title: '🙅 여론 이반 · 대중 불호 은퇴', desc: '여론이 극도로 악화되었습니다. 방송에 나오면 비난이 쏟아지고, 결국 정계에서 발을 빼야 했습니다.' },
     scandal: { title: '📰 도덕성 붕괴 · 스캔들 은퇴', desc: '연이은 의혹으로 도덕성이 바닥났습니다. 검찰 조사 끝에 정계 은퇴를 선언했습니다.' },
     impeach: { title: '⚖️ 국회 탄핵 가결', desc: '국회 장악력을 완전히 잃으며 탄핵 소추안이 본회의를 통과했습니다. 헌정 사상 가장 짧은 임기였습니다.' },
-    retire_dry: { title: '🚪 3연속 불출마·낙선 · 정계 은퇴', desc: '세 번 연속 선거에서 승리하지 못했습니다. 당은 더 이상 공천을 주지 않았고, 정계 은퇴를 선언했습니다.' },
+    retire_dry: { title: '5연속 불출마·낙선 · 정계 은퇴', desc: '다섯 번 연속 선거에서 승리하지 못했습니다. 당은 더 이상 공천을 주지 않았고, 정계 은퇴를 선언했습니다.' },
     retire_losses: { title: '📉 통산 8패 · 누적 패배 은퇴', desc: '통산 여덟 번의 선거에서 패했습니다. 패배의 기록이 쌓여 정치 생명이 다했습니다.' },
     give_up: { title: '🍂 현실 엔딩 — 정치의 꿈은 접었음~', desc: '정계 입문의 벽을 넘지 못하고 일반 취업을 택했습니다. 여의도 대신 평범하지만 안정된 삶, 그것도 나쁘지 않습니다.' },
     expert: { title: '🎓 분야 전문가 엔딩 — 교수·연구원', desc: '대학원에서 쌓은 전문성으로 학계와 정책 연구의 길을 걸었습니다. 정치인은 아니지만 법과 정책의 전문가로 인정받았습니다.' },
@@ -6181,7 +6190,7 @@
     }
     acts.forEach(function (act, i) {
       if (act.special) {
-        const btn0 = addChoice((i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">연계 +' + trackBonusOf(act.track) + '%p</span>' : ''),
+        const btn0 = addChoice((i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">' + (trackCount(act.track) ? '연계 +' + trackBonusOf(act.track) + '%p' : '연계 시작') + '</span>' : ''),
           act.hint || '', function () { handleActivity(act); }, act.track ? 'choice-track' : '');
         annotateCost(btn0, act.cost);
         return;
@@ -6191,7 +6200,7 @@
         const info = probOf({ c: act.c, w: act.w, req: act.req, kind: 'policy', track: tCount });
         const btn = document.createElement('button');
         btn.className = 'choice-btn' + (act.track ? ' choice-track' : '');
-        btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">연계 +' + trackBonusOf(act.track) + '%p</span>' : '') + '</span><span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>' +
+        btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">' + (trackCount(act.track) ? '연계 +' + trackBonusOf(act.track) + '%p' : '연계 시작') + '</span>' : '') + '</span><span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>' +
           '<span class="choice-hint">성공: ' + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + (act.req && !hasSpec(act.req[0]) ? ' · 조건 미달 페널티' : '') + '</span>';
         btn.addEventListener('click', function () {
           if (typeof pixRememberChoice === 'function') pixRememberChoice(act.t + ' ' + (act.track || ''));
@@ -6200,7 +6209,7 @@
         $('choicesBox').appendChild(btn);
         annotateCost(btn, act.cost);
       } else {
-        const btn2 = addChoice((i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">연계 +' + trackBonusOf(act.track) + '%p</span>' : ''),
+        const btn2 = addChoice((i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">' + (trackCount(act.track) ? '연계 +' + trackBonusOf(act.track) + '%p' : '연계 시작') + '</span>' : ''),
           (act.track ? act.hint + ' · ' : '') + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : ''),
           function () { handleActivity(act); }, act.track ? 'choice-track' : '');
         annotateCost(btn2, act.cost);
@@ -6620,7 +6629,9 @@
     document.querySelectorAll('#quizChoices .choice-btn').forEach(function (b) { b.disabled = true; b.style.opacity = '0.6'; });
     $('quizScoreLive').textContent = '현재 ' + quizSession.score + '점';
     $('quizFeedback').classList.remove('hidden');
-    $('quizFbHead').textContent = right ? '⭕ 정답입니다! (+' + QUIZ_POINT + '점 · 누적 ' + quizSession.score + '점)' : '❌ 아쉽네요! 정답은 ' + (q.a + 1) + '번 (' + q.o[q.a] + ')';
+    $('quizFbHead').innerHTML = right
+      ? '<span class="qf-badge ok">CORRECT</span> 정답입니다! (+' + QUIZ_POINT + '점 · 누적 ' + quizSession.score + '점)'
+      : '<span class="qf-badge no">WRONG</span> 아쉽네요! 정답은 ' + (q.a + 1) + '번 (' + q.o[q.a] + ')';
     $('quizFbDesc').textContent = q.e;
     $('btnQuizNext').textContent = quizSession.idx < QUIZ_COUNT - 1 ? '다음 문제 →' : '채점 결과 보기 →';
   }
@@ -6702,7 +6713,7 @@
     quizSession.logs.forEach(function (log, idx) {
       const div = document.createElement('div');
       div.className = 'review-item';
-      div.innerHTML = '<div class="q">' + (log.right ? '⭕' : '❌') + ' Q' + (idx + 1) + '. ' + log.q + '</div>' +
+      div.innerHTML = '<div class="q"><span class="qf-badge ' + (log.right ? 'ok' : 'no') + '">' + (log.right ? 'O' : 'X') + '</span> Q' + (idx + 1) + '. ' + log.q + '</div>' +
         '<div class="a">내 선택: ' + log.picked + ' · <strong>정답: ' + log.answer + '</strong></div>' +
         '<div class="a">해설: ' + log.exp + '</div>';
       list.appendChild(div);
@@ -7031,7 +7042,7 @@
       a.track = id;
       a.gradeStep = grade;
       a.trackCount = trackCount(id);
-      a.hint = '연계 ' + t.name + ' ' + grade + '단계 · 보너스 +' + trackBonusOf(id) + '%p';
+      a.hint = '연계 ' + t.name + ' ' + grade + '단계' + (trackCount(id) ? ' · 보너스 +' + trackBonusOf(id) + '%p' : ' · 다음 학년 +3%p');
       out.push(a);
     });
     return out;
