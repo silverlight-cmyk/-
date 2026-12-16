@@ -1354,9 +1354,11 @@
   }
   .chap-char {
     height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: 50% 100%; display: block;
-    -webkit-mask-image: radial-gradient(112% 94% at 50% 48%, #000 54%, rgba(0, 0, 0, 0.7) 76%, transparent 94%);
-    mask-image: radial-gradient(112% 94% at 50% 48%, #000 54%, rgba(0, 0, 0, 0.7) 76%, transparent 94%);
-    filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.55));
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.62), 0 0 0 6px rgba(255, 255, 255, 0.05),
+      inset 0 0 40px rgba(0, 0, 0, 0.25);
+    filter: saturate(0.97) brightness(0.96);
     animation: chapCharIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
   }
   .chap-aura {
@@ -1366,7 +1368,7 @@
     filter: blur(12px); opacity: 0.42; animation: chapAura 3.6s ease-in-out 0.24s infinite;
   }
   .chap-emblem {
-    position: absolute; right: 2%; top: 4%; z-index: 3;
+    position: absolute; right: 4%; bottom: 9%; z-index: 3;
     width: 50px; height: 50px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
     background: rgba(6, 12, 22, 0.6); border: 1px solid rgba(255, 255, 255, 0.32);
@@ -8537,7 +8539,7 @@
   function pixSceneFor(icon, kind) {
     const ic = String(icon || '');
     if (ic.indexOf('🎖') >= 0 || ic.indexOf('🪖') >= 0) return 'military_discharge';
-    if (ic.indexOf('🎓') >= 0) return 'campus_blossom';
+    if (ic.indexOf('🎓') >= 0 || ic.indexOf('🏛') >= 0) return 'campus_blossom';
     if (ic.indexOf('📞') >= 0 || ic.indexOf('🪪') >= 0) return 'party_join';
     if (ic.indexOf('🗳') >= 0 || ic.indexOf('🇰🇷') >= 0) return 'president_address';
     if (ic.indexOf('💼') >= 0) return 'aide_night';
@@ -8547,7 +8549,7 @@
     if (kind === 'win') return 'president_address';
     if (kind === 'military') return 'military_discharge';
     if (kind === 'party') return 'party_join';
-    if (kind === 'grad') return 'grad_library';
+    if (kind === 'grad') return 'campus_blossom';
     if (kind === 'career') return 'aide_night';
     return 'chapter';
   }
@@ -9771,6 +9773,7 @@
       state = null;
       saveState();
       applyPartyTheme(null);
+      setTicker('여의도 서바이벌 v5 · 6차 업데이트 — 시네마틱 전환 컷신 · 하이엔드 성장 캐릭터 12종 · 상황 무드 바 · 결과 성장 카드');
       showScreen('start');
     });
     $('btnRestartFromEnd').addEventListener('click', function () {
