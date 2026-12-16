@@ -2540,8 +2540,9 @@
     100% { opacity: 1; transform: scale(1); }
   }
   /* 같은 클립이 연속으로 나올 때의 변주 — 크롭 위치와 줌 방향만 바꾼다 */
-  .oh-clip.v-b { object-position: 50% 46%; animation-name: ohClipInB; }
-  .oh-clip.v-c { object-position: 38% 16%; animation-name: ohClipInC; }
+  /* v21 — 변주는 줌/이동만 바꾸고 세로 크롭(object-position)은 클립별 얼굴 초점(인라인 style)을 그대로 따른다 — 얼굴 잘림 방지 */
+  .oh-clip.v-b { animation-name: ohClipInB; }
+  .oh-clip.v-c { animation-name: ohClipInC; }
   @keyframes ohClipInB {
     0% { opacity: 0; transform: scale(1.16) translateY(1.5%); }
     100% { opacity: 1; transform: scale(1); }
@@ -3385,9 +3386,7 @@
   .kr-dokdo:hover .kr-dokdo-isle { filter: brightness(1.12) saturate(1.08); }
   .kr-dokdo.is-pick .kr-dokdo-isle { stroke: var(--gold); stroke-width: 0.6; filter: brightness(1.12); }
   .kr-dokdo-dot { fill: rgba(255, 255, 255, 0.85); pointer-events: none; }
-  .kr-idle-note rect { fill: rgba(19, 34, 56, 0.08); }
-  .kr-idle-note text { font: 800 2.9px 'Pretendard', sans-serif; fill: rgba(19, 34, 56, 0.6); letter-spacing: 0.1px; }
-  .kr-map.is-idle .kr-region { opacity: 0.94; }
+  /* v21 — 정계 입문 전 지도 위 회색 안내 바 제거(지도만 깔끔하게) */
   .kr-region:hover { filter: brightness(1.08) saturate(1.06); }
   .kr-region.is-pick { stroke: var(--gold); stroke-width: 1.6; filter: brightness(1.1); }
   .kr-region.is-home { stroke: #B8924A; stroke-width: 1.2; stroke-dasharray: 2 1.4; }
@@ -3757,13 +3756,58 @@
     .reco-text { font-size: 12px; margin-bottom: 12px; }
   }
 
+  /* =========================================================
+     v21 — 신분별 프로필 배경 · 정당 야구잠바 스프라이트 · 스펙 탭 팁
+  ========================================================= */
+  .hh-photo, .gcard-photo {
+    position: relative;
+    background-size: cover; background-position: 50% 42%; background-repeat: no-repeat;
+  }
+  .hh-photo.has-bg, .gcard-photo.has-bg { background-color: #132238; }
+  .hh-photo.has-bg img, .gcard-photo.has-bg img { filter: drop-shadow(0 3px 5px rgba(6, 12, 22, 0.45)); }
+  .hh-photo .pj-sprite, .gcard-photo .pj-sprite {
+    position: absolute; inset: 2px; display: none; pointer-events: none;
+    background-repeat: no-repeat; background-size: 1200% auto; background-position: 0 0;
+    filter: drop-shadow(0 3px 5px rgba(6, 12, 22, 0.45));
+  }
+  .gcard-photo .pj-sprite { inset: 4px; }
+
+  /* 스펙 탭 — 아이템 구매 팁 배너 (자연스러운 골드-크림 톤) */
+  .spec-tip {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 12px; padding: 11px 13px;
+    border-radius: 14px;
+    border: 1px solid rgba(184, 146, 74, 0.45);
+    background: linear-gradient(135deg, rgba(246, 227, 161, 0.34), rgba(255, 255, 255, 0.62));
+    box-shadow: 0 6px 18px rgba(184, 146, 74, 0.12), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  }
+  .spec-tip-ic {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #F6E3A1; background: linear-gradient(160deg, #223D63, #132238);
+    border: 1px solid rgba(184, 146, 74, 0.55);
+    box-shadow: 0 4px 10px rgba(19, 34, 56, 0.22);
+  }
+  .spec-tip-ic svg { width: 19px; height: 19px; display: block; }
+  .spec-tip-tx { font-size: 11.5px; line-height: 1.58; color: var(--text-sub); font-weight: 700; word-break: keep-all; }
+  .spec-tip-tx b { color: var(--ink-2, #1D3557); font-weight: 900; }
+  .spec-tip-tx em { font-style: normal; color: var(--gold-deep, #8C6C2F); font-weight: 900; }
+  @media (prefers-color-scheme: dark) {
+    .spec-tip { background: linear-gradient(135deg, rgba(184, 146, 74, 0.22), rgba(255, 255, 255, 0.04)); border-color: rgba(200, 177, 118, 0.45); }
+    .spec-tip-tx b { color: var(--text); }
+    .spec-tip-tx em { color: #E4D3A6; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hh-photo .pj-sprite, .gcard-photo .pj-sprite { transition: none !important; }
+  }
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v19-08 · 중간 총선 3단 정국(여소야대·여야 균형·여대야소) · 대통령 실패는 지지율 -1~-8 · 정치 이슈 38종 추가</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v21 · 영상 화질 대폭 상향 · 상황 일러스트 10종 추가 · 신분별 프로필 배경 · 정당 야구잠바 · 대학 입학 happy 컷신</span>
   </div>
 
   <div class="container">
@@ -3893,7 +3937,7 @@
       <div class="tab-view" id="tabHome">
         <div class="card status-card" id="statusCard">
           <div class="hero-head" id="growthChip">
-            <span class="hh-photo"><img id="growthImg" alt="현재 성장 캐릭터" width="300" height="450" decoding="async"></span>
+            <span class="hh-photo" id="growthPhoto"><img id="growthImg" alt="현재 성장 캐릭터" width="300" height="450" decoding="async"><i class="pj-sprite" id="growthJacket" aria-hidden="true"></i></span>
             <span class="hh-body">
               <span class="hh-kicker" id="growthKicker">STAGE 1 · MALE</span>
               <span class="hh-rank">
@@ -3965,7 +4009,7 @@
             <span class="gcard-stage" id="gStageLabel">STAGE 1 · 신입생</span>
           </div>
           <div class="gcard-body">
-            <div class="gcard-photo"><img id="charBig" alt="성장 캐릭터" width="132" height="132"></div>
+            <div class="gcard-photo" id="charPhoto"><img id="charBig" alt="성장 캐릭터" width="132" height="132"><i class="pj-sprite" id="charJacket" aria-hidden="true"></i></div>
             <div class="gcard-info">
               <div class="gcard-name" id="charTitle">대입 · 신입생</div>
               <p class="gcard-desc" id="charDesc"></p>
@@ -4059,6 +4103,14 @@
           <p class="tab-summary" id="tabSpecSummary"></p>
           <div class="tab-progress"><div class="tab-progress-fill" id="tabSpecFill"></div></div>
           <div class="spec-card-list" id="tabSpecList"></div>
+        </div>
+
+        <!-- v21 — 스펙 탭 아이템 구매 팁 배너 (커스텀 SVG 전구) -->
+        <div class="spec-tip" id="specTip" role="note">
+          <span class="spec-tip-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.1a6.4 6.4 0 0 0-4 11.3c.5.4.9 1 .9 1.7v.4h6.2v-.4c0-.7.4-1.3.9-1.7A6.4 6.4 0 0 0 12 3.1z"/><path d="M9.4 19h5.2M10.4 21.4h3.2"/></svg>
+          </span>
+          <span class="spec-tip-tx"><b>능력치 업그레이드 가능!</b> 보유 자금으로 아래 <em>아이템 상점</em>에서 아이템을 구매하면 <em>능력치</em>와 <em>당선 확률</em>을 바로 올릴 수 있어요.</span>
         </div>
 
         <!-- 🛍️ 아이템 상점 — 자금 활용 ① (능력치 최대 2개 상승) -->
@@ -4238,19 +4290,17 @@
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v19-08 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v21 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
-    <p class="modal-text" style="margin-bottom:10px;">중간 총선이 3단 정국으로 갈리고, 대통령의 실패가 무거워졌습니다. 정치 이슈 38종이 새로 들어왔습니다.</p>
+    <p class="modal-text" style="margin-bottom:10px;">영상이 선명해지고, 상황 일러스트 10종과 신분별 프로필 배경, 정당 야구잠바가 새로 들어왔습니다.</p>
     <ul class="update-list">
-      <li><b>⚖️ 중간 총선 3단 정국</b> — 임기 4년차 총선에서 <b>지지율 40% 미만</b>이면 <b>여소야대</b>(여당 80~144석), <b>40~60%</b>면 <b>여야 균형</b>(146~154석 · 150:150 초박빙), <b>60% 이상</b>이면 <b>여대야소</b>(160~216석) 국회가 들어섭니다. 홈·여론 탭 배지와 일정 안내가 세 구도로 바뀌고, <b>여야 균형</b>에서는 협치·조율 이슈가 따로 등장합니다. <b>법안·예산 페널티</b>와 <b>거부권·특검·탄핵 정국</b>은 그대로 <b>여소야대 + 지지율 30% 미만</b>에서만 열립니다.</li>
-      <li><b>📉 대통령의 실패는 지지율 -1~-8</b> — 대통령이 된 뒤 선택지에 실패하면 지지율이 <b>최소 -1, 최대 -8</b> 떨어집니다. 가벼운 실수도 그냥 넘어가지 않고, 큰 이슈에서 무너지면 한 번에 -8까지 빠집니다.</li>
-      <li><b>🗞️ 정치 이슈 38종 추가</b> — 여야 협치·필리버스터·추경과 민생지원금·전세사기·국민연금·의대 정원·AI 반도체 전력망·저출생·당정 갈등·국감 스타와 설화·공영방송·관세 협상·지방소멸·청년 주거·노사정·개헌·검사 탄핵·세종의사당까지, 대통령·국회의원·당대표 신분에 맞는 이슈가 쏟아집니다.</li>
-      <li><b>🇰🇷 대통령 하이라이트 — 1주 / 1달 진행</b> — 대통령이 되면 임기 시계가 <b>「대통령 n년차 m월 k주」</b>로 흐릅니다. 홈 상단에서 <b>[1주씩 진행] ↔ [1달씩 진행]</b>을 바꿔, 5년 임기를 촘촘히 또는 빠르게 보낼 수 있습니다.</li>
-      <li><b>🧭 신분별 위기 완전 분리</b> — 대학생은 학사경고·기숙사·총학 감사·동아리 예산 같은 <b>캠퍼스 위기</b>만, 군 복무 중에는 부대·훈련·경계·병영생활 같은 <b>군 위기</b>만 겪습니다. 정계 입문 뒤에는 보좌관·지방의원·국회의원·당대표·대통령 <b>직급에 맞는 정치·국정 위기</b>만 나옵니다.</li>
-      <li><b>📅 실제 선거 주기(4년 / 5년) + 일정 사진</b> — 국회의원·지방의원은 4년, 대통령은 5년 단임. 다음 선거까지 <b>D-N년</b>을 상단 배지와 프로필에 표시하고, 선거·국회·외교 일정 안내는 <b>정적 일정 사진</b>으로 보여 줍니다.</li>
-      <li><b>📜 국회의원 실제 일정</b> — 가을 국정감사, 예산안 법정 시한(12/2), 대정부질문, 상임위 법안 심사, 인사청문회, 불체포·면책특권 이슈가 이벤트로 등장합니다.</li>
-      <li><b>🛡️ 대통령 실제 권한</b> — 취임식·신년 기자회견·광복절 경축사·국회 시정연설과 함께 <b>장관 임명권·국군통수권·사면권</b>을 직접 결정하고, 지지율 <b>30% 미만</b>에서는 <b>재의요구권(거부권)·특검·탄핵 정국</b>이 이어집니다.</li>
-      <li><b>🌏 외교 정상회담</b> — 한미·한일·한중 정상회담, G7·APEC 다자회의, 북핵·미사일 도발, 반도체·자동차 관세 갈등, 재외국민 보호가 임기 중 이벤트로 이어집니다.</li>
+      <li><b>🎬 영상 화질 대폭 상향</b> — 모든 시네마틱 클립을 12fps · 고화질로 다시 인코딩하고, 결과 카드에서 인물의 얼굴이 잘리지 않도록 클립마다 초점 위치를 맞췄습니다.</li>
+      <li><b>🎓 대학 입학 컷신 — 행복한 느낌</b> — 벚꽃 아래 햇살 가득한 캠퍼스에서 웃으며 설레는 신입생 클립으로 교체했습니다.</li>
+      <li><b>🖼️ 상황 일러스트 10종 추가</b> — 캠퍼스 도서관·축제, 군 내무반, 국회 상임위원회, 기자회견장, 방송국 토론 스튜디오, 거리 유세, 청와대, 시민사회 광장, 국제 정상회담장이 새로 등장합니다.</li>
+      <li><b>👤 신분별 프로필 배경</b> — 프로필·상단 아바타의 인물 뒤 배경이 대학생은 캠퍼스, 군 복무는 군부대, 시민단체는 시민광장, 정치인은 의회, 대통령은 청와대로 바뀝니다.</li>
+      <li><b>🧥 정당 야구잠바</b> — 정당에 입당한 정치인(보좌관·지방의원·국회의원·당대표)은 해당 정당 컬러의 야구잠바를 입고 등장합니다.</li>
+      <li><b>💡 스펙 탭 아이템 구매 팁</b> — 스펙 탭에 아이템 상점 안내 배너를 달았습니다. 보유 자금으로 능력치와 당선 확률을 바로 올릴 수 있어요.</li>
+      <li><b>🗺️ 지지도 지도 정리</b> — 정계 입문 전 지도 위에 뜨던 회색 안내 바를 없애 지도만 깔끔하게 보입니다.</li>
       <li><b>저장 기록</b> — 이전에 저장한 슬롯·백업 기록은 그대로 이어집니다.</li>
     </ul>
     <p class="fiction-notice fiction-notice-card">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
@@ -4258,7 +4308,6 @@
   </div>
 </div>
 
-<!-- PC 접속 시 모바일 추천 팝업 — 넓은 화면(PC)에서만 뜬다 (JS: isPCPopupScreen) -->
 <div class="modal-backdrop reco-backdrop" id="mobileRecoModal" aria-hidden="true">
   <div class="modal-card reco-card" role="dialog" aria-modal="true" aria-labelledby="recoTitle" aria-describedby="recoText">
     <button class="modal-x reco-x" id="btnRecoClose" type="button" aria-label="닫기">
@@ -4443,6 +4492,8 @@
   <img src="chars/stage5-f.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
   <img src="chars/stage6-m.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
   <img src="chars/stage6-f.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="chars/party-jacket-a.webp" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="chars/party-jacket-b.webp" alt="" width="1" height="1" loading="lazy" decoding="async">
 </div>
 
 <!-- 선거 벽보용 투명 배경 누끼 정적 참조 (chars-cutout/ 12종) — 엔딩 포스터 캔버스가 그린다.
@@ -4479,6 +4530,16 @@
   <img src="scenes/schedule-election.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
   <img src="scenes/schedule-assembly.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
   <img src="scenes/schedule-summit.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/campus_lib.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/campus_fest.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/mil_barracks.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/assembly_committee.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/press_brief.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/broadcast.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/street_campaign.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/bluehouse.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/ngo_square.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
+  <img src="scenes/summit_hall.jpg" alt="" width="1" height="1" loading="lazy" decoding="async">
 </div>
 
 <!-- 애니메이션 클립 정적 참조 — 움직이는 컷신·결과 카드(clips/*.webp).
@@ -7744,7 +7805,8 @@
     career: { accent: '#a855f7' },
     party: { accent: '#3b82f6' },
     military: { accent: '#34d399' },
-    grad: { accent: '#60a5fa' },
+    /* v21 — 대학 입학: 벚꽃 핑크로 밝고 설레는 톤 */
+    grad: { accent: '#f9a8d4' },
     /* v13 — 졸업식(학위수여) 전용 컷신 종류: 클립 clips/grad.webp */
     graduate: { accent: '#60a5fa' },
     /* v17 — 입당 실패(심사 불발) 컷신: 붉은 톤 */
@@ -8718,6 +8780,66 @@
     lose: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6"/></svg>',
     neutral: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>'
   };
+  /* ---------- v21 — 신분별 프로필 배경 · 정당 야구잠바 스프라이트 ---------- */
+  /* 프로필·상단 아바타에 쓰는 누끼(PNG, 투명 배경) 캐릭터 경로 */
+  function profileCharSrc(stage, gender) {
+    const st = Math.max(1, Math.min(6, Math.round(Number(stage) || 1)));
+    const g = (gender || (state && state.gender) || 'male') === 'female' ? 'f' : 'm';
+    return 'chars-cutout/stage' + st + '-' + g + '.png';
+  }
+  /* 정당 야구잠바 스프라이트 시트 (정당 2개 × 6칸 = 12칸)
+     칸 순서: [stage4-m, stage4-f, stage5-m, stage5-f, stage6-m, stage6-f] */
+  const PARTY_JACKET = {
+    pillar:   { sheet: 'chars/party-jacket-a.webp', base: 0 },
+    together: { sheet: 'chars/party-jacket-a.webp', base: 6 },
+    wave:     { sheet: 'chars/party-jacket-b.webp', base: 0 },
+    green:    { sheet: 'chars/party-jacket-b.webp', base: 6 }
+  };
+  /* 지금 보여 줄 캐릭터가 '정당 소속 정치인'이면 야구잠바 칸을 돌려준다 */
+  function partyJacketPick(stageNum) {
+    if (!state || state.stage !== 'career') return null;
+    const rank = Number(state.rank) || 0;
+    if (rank < 1 || rank >= 7) return null;             /* 대통령·무직은 정장 유지 */
+    if (!state.party || state.party === 'indep') return null;
+    const meta = PARTY_JACKET[state.party];
+    if (!meta) return null;
+    const cur = growthStage(state);
+    const st = Number(stageNum) || cur;
+    if (st !== cur || st < 4) return null;
+    const idx = meta.base + (st - 4) * 2 + (state.gender === 'female' ? 1 : 0);
+    return { sheet: meta.sheet, idx: idx, party: state.party };
+  }
+  function applyProfileVisual(photoEl, imgEl, spriteEl, stageNum) {
+    if (!photoEl || !imgEl) return;
+    const st = Math.max(1, Math.min(6, Math.round(Number(stageNum) || 1)));
+    const bgKey = profileBgKey(st);
+    const bgPath = (typeof SCENE_IMG !== 'undefined' && SCENE_IMG[bgKey]) ? SCENE_IMG[bgKey] : 'scenes/campus.jpg';
+    photoEl.style.backgroundImage = 'url("' + bgPath + '")';
+    if (photoEl.classList) photoEl.classList.add('has-bg');
+    if (photoEl.setAttribute) photoEl.setAttribute('data-profile-bg', bgKey);
+    const jk = partyJacketPick(st);
+    if (jk && spriteEl) {
+      imgEl.style.visibility = 'hidden';
+      spriteEl.style.display = 'block';
+      spriteEl.style.backgroundImage = 'url("' + jk.sheet + '")';
+      spriteEl.style.backgroundPosition = (jk.idx * (100 / 11)).toFixed(2) + '% 0%';
+      if (spriteEl.setAttribute) {
+        spriteEl.setAttribute('data-party', jk.party);
+        spriteEl.setAttribute('data-jacket-idx', String(jk.idx));
+        spriteEl.setAttribute('aria-label', '정당 야구잠바 착용');
+      }
+      if (photoEl.setAttribute) photoEl.setAttribute('data-jacket', jk.party);
+    } else {
+      imgEl.style.visibility = '';
+      if (spriteEl) {
+        spriteEl.style.display = 'none';
+        spriteEl.style.backgroundImage = '';
+        if (spriteEl.setAttribute) { spriteEl.setAttribute('data-party', ''); spriteEl.setAttribute('data-jacket-idx', ''); }
+      }
+      if (photoEl.removeAttribute) photoEl.removeAttribute('data-jacket');
+    }
+  }
+
   /* ---------- 6차 — 성장 캐릭터 UI (프로필 카드 · 과거 단계 열람 · 미래 ? 잠금) ---------- */
   let growthViewStage = 0, growthViewCur = 0;
   function renderGrowthUI() {
@@ -8733,9 +8855,10 @@
     const curMeta = CHAR_STAGES[cur - 1] || CHAR_STAGES[0];
     const genderLabel = state.gender === 'female' ? 'FEMALE' : 'MALE';
 
-    /* 통합 상단 헤더 — 항상 현재 단계 캐릭터 */
+    /* 통합 상단 헤더 — 항상 현재 단계 캐릭터 (v21: 신분 배경 + 정당 야구잠바) */
     const img = $('growthImg');
-    if (img) { img.src = charSrc(cur, state.gender); img.alt = curMeta.label + ' 캐릭터'; }
+    if (img) { img.src = profileCharSrc(cur, state.gender); img.alt = curMeta.label + ' 캐릭터'; }
+    applyProfileVisual($('growthPhoto'), img, $('growthJacket'), cur);
     const kick = $('growthKicker');
     if (kick) kick.textContent = 'STAGE ' + cur + ' · ' + genderLabel;
     const dots = $('growthDots');
@@ -8749,9 +8872,10 @@
       }
     }
 
-    /* 프로필 성장 카드 — 선택한(과거) 단계를 보여준다 */
+    /* 프로필 성장 카드 — 선택한(과거) 단계를 보여준다 (v21: 배경 + 야구잠바) */
     const big = $('charBig');
-    if (big) { big.src = charSrc(st, state.gender); big.alt = meta.label + ' 성장 캐릭터'; }
+    if (big) { big.src = profileCharSrc(st, state.gender); big.alt = meta.label + ' 성장 캐릭터'; }
+    applyProfileVisual($('charPhoto'), big, $('charJacket'), st);
     const stageLbl = $('gStageLabel');
     if (stageLbl) {
       stageLbl.textContent = 'STAGE ' + st + ' · ' + meta.short + (st === cur ? ' · 현재' : ' · 과거 기록');
@@ -9277,6 +9401,8 @@
      상황별 씬 일러스트 — AI 생성 배경 이미지 (scenes/*.jpg, 768×336)
      이벤트 태그·위기 여부·현재 직급/신분으로 테마를 자동 매칭한다.
      6차 — 일러스트 위에는 입자/카메라 모션을 얹지 않는다(원본 그대로 선명하게).
+     v21 — 상황 일러스트 10종 추가(도서관·축제·내무반·상임위·브리핑룸·방송 스튜디오·
+            거리 유세·청와대·시민광장·정상회담장) + 프로필 배경 키.
   ========================================================= */
   const SCENE_LABEL = {
     campus: '🎓 캠퍼스 · 야경',
@@ -9289,7 +9415,17 @@
     president: '🇰🇷 대통령 집무실',
     diplomacy: '🌐 외교 무대 · 정상회담',
     grad: '🔬 대학원 · 법학 도서관',
-    party: '🏳️ 정당 당사 · 입당식'
+    party: '🏳️ 정당 당사 · 입당식',
+    campus_lib: '📚 캠퍼스 도서관 · 시험 기간',
+    campus_fest: '🌸 캠퍼스 축제 · 봄',
+    mil_barracks: '🛏️ 군 내무반 · 생활관',
+    assembly_committee: '🏛️ 국회 상임위원회 · 회의실',
+    press_brief: '🎤 기자회견장 · 브리핑룸',
+    broadcast: '📺 방송국 토론 스튜디오',
+    street_campaign: '📢 거리 유세 · 선거 캠프',
+    bluehouse: '🇰🇷 청와대 · 대통령 집무실',
+    ngo_square: '📣 시민사회 광장 · 시민 강연',
+    summit_hall: '🌐 국제 정상회담장 · 컨퍼런스 홀'
   };
 
   /* 씬별 이미지 경로 — index.html 옆 scenes/ 폴더 (가로 768px, 16:7) */
@@ -9304,7 +9440,17 @@
     president: 'scenes/president.jpg',
     diplomacy: 'scenes/diplomacy.jpg',
     grad: 'scenes/grad.jpg',
-    party: 'scenes/party.jpg'
+    party: 'scenes/party.jpg',
+    campus_lib: 'scenes/campus_lib.jpg',
+    campus_fest: 'scenes/campus_fest.jpg',
+    mil_barracks: 'scenes/mil_barracks.jpg',
+    assembly_committee: 'scenes/assembly_committee.jpg',
+    press_brief: 'scenes/press_brief.jpg',
+    broadcast: 'scenes/broadcast.jpg',
+    street_campaign: 'scenes/street_campaign.jpg',
+    bluehouse: 'scenes/bluehouse.jpg',
+    ngo_square: 'scenes/ngo_square.jpg',
+    summit_hall: 'scenes/summit_hall.jpg'
   };
 
   /* 이미지 대체 텍스트 (로딩 실패·스크린리더 대비) */
@@ -9319,32 +9465,75 @@
     president: '태극기가 걸린 대통령 집무실',
     diplomacy: '만국기가 걸린 국제 정상회담 회의장',
     grad: '법학 도서관의 법전과 정의의 저울',
-    party: '정당 중앙당사 대강당과 무대 조명'
+    party: '정당 중앙당사 대강당과 무대 조명',
+    campus_lib: '밤늦게까지 불 켜진 대학 도서관 열람실',
+    campus_fest: '벚꽃 아래 축제 천막과 무대가 열린 봄 캠퍼스',
+    mil_barracks: '이층 침대와 사물함이 놓인 군 내무반 생활관',
+    assembly_committee: '마이크와 의사봉이 놓인 국회 상임위원회 회의실',
+    press_brief: '카메라 플래시가 터지는 기자회견장 브리핑룸',
+    broadcast: '조명과 카메라가 둘러싼 방송국 토론 스튜디오',
+    street_campaign: '유세차와 현수막, 지지자들로 붐비는 거리 유세',
+    bluehouse: '푸른 기와와 정원이 어우러진 청와대 본관',
+    ngo_square: '강연 무대와 시민들이 모인 시민사회 광장',
+    summit_hall: '만국기와 원탁이 놓인 국제 정상회담장'
+  };
+
+  /* v21 — 프로필·상단 아바타 뒤에 깔리는 신분별 배경 (scenes 키) */
+  const PROFILE_BG = {
+    freshman: 'campus_fest',   /* 대학생 1~2학년 — 대학교 캠퍼스 */
+    campus: 'campus_lib',      /* 고학년·대학원 — 도서관 있는 캠퍼스 */
+    military: 'mil_barracks',  /* 군 복무 — 군부대 내무반 */
+    ngo: 'ngo_square',         /* 시민단체 — 시민사회 광장 */
+    aide: 'aide',              /* 보좌관 — 여의도 보좌관실 */
+    local: 'local',            /* 지방의원 — 지방의회 */
+    assembly: 'assembly_committee',  /* 국회의원·당대표 — 의회 안 */
+    president: 'bluehouse'     /* 대통령 — 청와대 집무실 */
   };
 
   /* 지금 장면에 맞는 일러스트 테마 고르기 */
   function sceneArtPick() {
     if (!state) return 'campus';
-    if (state.stage === 'military') return 'military';
-    if (state.stage === 'grad') return 'grad';
-    if (state.stage === 'ngo') return state.scene === 'ngoExit' ? 'assembly' : 'local';
+    const evNow = state.evId ? findEvent(state.evId) : null;
+    const evLabel = evNow ? (String(evNow.tag || '') + ' ' + String(evNow.title || '') + ' ' + String(evNow.title_short || '')) : '';
+    const inEvent = !!evNow && (state.scene === 'event' || state.scene === 'policy');
+    if (state.stage === 'military') {
+      /* v21 — 군 생활 이슈는 내무반 일러스트로 */
+      if (inEvent && /내무반|생활관|훈련|일과|전우|불침번|행정반|경계|작전|후임|선임과|막사|영내/.test(evLabel)) return 'mil_barracks';
+      return 'military';
+    }
+    if (state.stage === 'grad') {
+      if (inEvent && /도서관|논문|연구|세미나|학회|조교|시험|장학|학위/.test(evLabel)) return 'campus_lib';
+      return 'grad';
+    }
+    if (state.stage === 'ngo') return state.scene === 'ngoExit' ? 'assembly' : 'ngo_square';
     const sc = state.scene;
     if (sc === 'enlist' || sc === 'phys') return 'military';
     if (sc === 'graduate' || sc === 'gradExit') return 'grad';
     if (sc === 'election') return 'election';
     if (sc === 'scout' || sc === 'partyJoin') return 'party';
-    const ev = state.evId ? findEvent(state.evId) : null;
+    const ev = evNow;
     if (ev && (sc === 'event' || sc === 'policy')) {
       /* v19 — 일정 이벤트는 위기 기자회견장 대신 일정에 맞는 장면을 쓴다 */
-      if (ev.sched === 'summit') return 'diplomacy';
-      if (ev.sched === 'assembly') return 'assembly';
+      if (ev.sched === 'summit') return 'summit_hall';
+      if (ev.sched === 'assembly') return 'assembly_committee';
       if (ev.annual) return state.rank === 7 ? 'president' : 'assembly';
-      const label = String(ev.tag || '') + ' ' + String(ev.title || '') + ' ' + String(ev.title_short || '');
+      const label = evLabel;
       if (/^x[0-9]/.test(String(ev.id || '')) || ev.sev >= 2 || /위기|긴급|탄핵|의혹|논란|스캔들|고발|압수수색/.test(label)) return 'crisis';
       /* v19-08 — 국내 협치·여야·의정 이슈는 정상회담장이 아니라 국회로 */
       if (/협치|여야|원내|필리버스터|패스트트랙|의정|국정감사|국감/.test(label)) return 'assembly';
       if (/외교|정상|통상|협상|정상회담|대사|유엔/.test(label)) return 'diplomacy';
       if (ev.dom === 'fu' && /자금|후원|회계/.test(label)) return 'crisis';
+      /* v21 — 신규 상황 일러스트 매칭 */
+      if (/방송|토론회|토론|인터뷰|출연|대담|좌담/.test(label)) return 'broadcast';
+      if (/기자회견|브리핑|기자간담회|논평|성명서/.test(label)) return 'press_brief';
+      if (/유세|선거운동|선거 캠프|캠프 합류|유세차|벽보|현수막|거리 유세|재보궐/.test(label)) return 'street_campaign';
+      if (/청와대|집무실|수석|장관회의|국무회의|국무회의/.test(label)) return 'bluehouse';
+      if (/시민단체|시민사회|NGO|공청회|시민광장|연대/.test(label)) return 'ngo_square';
+      if (/상임위|위원회|청문회|법안|입법|개정안|예산안|예산 심의|표결|본회의|의사봉/.test(label)) return 'assembly_committee';
+      if (state.stage === 'campus' || state.stage === 'grad') {
+        if (/도서관|시험|기말|중간|학점|공부|과제|자격증|토익|LEET|로스쿨|고시/.test(label)) return 'campus_lib';
+        if (/축제|동아리|MT|총학|학생회|신입생|오리엔테이션|가요제|체육대회|대동제/.test(label)) return 'campus_fest';
+      }
     }
     if (state.stage === 'campus') return 'campus';
     if (state.rank === 7) return 'president';
@@ -9352,6 +9541,33 @@
     if (state.rank === 3 || state.rank === 4) return 'local';
     if (state.rank >= 1) return 'aide';
     return 'campus';
+  }
+
+  /* v21 — 현재 신분(state)에 맞는 프로필 배경 씬 키 */
+  function profileBgKey(stageNum) {
+    if (!state) return 'freshman';
+    const cur = (typeof growthStage === 'function') ? growthStage(state) : 1;
+    const st = Number(stageNum) || cur;
+    /* 과거 단계 열람(현재보다 낮은 단계) — 단계 번호로 배경을 고른다 */
+    if (st < cur) {
+      if (st === 1) return PROFILE_BG.freshman;
+      if (st === 2) return PROFILE_BG.campus;
+      if (st === 3) return PROFILE_BG.military;
+      if (st === 4) return PROFILE_BG.aide;
+      if (st === 5) return PROFILE_BG.assembly;
+      return PROFILE_BG.assembly;
+    }
+    if (state.stage === 'military') return PROFILE_BG.military;
+    if (state.stage === 'grad') return PROFILE_BG.campus;
+    if (state.stage === 'ngo') return PROFILE_BG.ngo;
+    if (state.stage === 'campus') return (state.grade <= 2 && !(state.council && state.council.pres)) ? PROFILE_BG.freshman : PROFILE_BG.campus;
+    if (state.stage === 'career') {
+      if (state.rank >= 7) return PROFILE_BG.president;
+      if (state.rank >= 5) return PROFILE_BG.assembly;
+      if (state.rank >= 3) return PROFILE_BG.local;
+      if (state.rank >= 1) return PROFILE_BG.aide;
+    }
+    return PROFILE_BG.freshman;
   }
 
   /* 씬 이미지가 그대로 남아 있으면 다시 그리지 않는다(깜빡임·재요청 방지) */
@@ -10080,7 +10296,7 @@
     saveState();
     applyPartyTheme(null);
     renderPlay();
-    showChapter(tier.id === 'S' ? '🏛️' : '🎓', 'CHAPTER 2 · 대학 입학', tier.name + ' 입학!', pending.name + '님, ' + (20 + (pending.nsu || 0)) + '세 새내기로 캠퍼스 정치를 시작합니다.', 2600, 'grad');
+    showChapter(tier.id === 'S' ? '🏛️' : '🎓', 'CHAPTER 2 · 대학 입학', tier.name + ' 입학!', pending.name + '님, 축하합니다! ' + (20 + (pending.nsu || 0)) + '세 새내기로 설레는 캠퍼스 생활을 시작합니다.', 2600, 'grad');
   }
   function startDirectMode(mode) {
     const name = pending.name || '홍길동';
@@ -12641,6 +12857,35 @@
     if (clip) pixLastClip = clip;
     return { cat: c, result: kind, clip: clip, variant: variant, ko: ko, kicker: kicker };
   }
+  /* v21 — 클립별 '얼굴 중심' 세로 위치(클립 높이에 대한 비율, 0~1).
+     결과 카드(16:10 프레임)와 컷신(전체 화면)에서 object-position 을 계산해
+     언제나 얼굴이 화면 한가운데 안전하게 들어오도록 한다. */
+  const CLIP_FOCUS = {
+    campus: 0.49, grad: 0.30, military: 0.30, discharge: 0.32, aide: 0.30,
+    election: 0.35, president: 0.37, policy: 0.33, crisis: 0.33, speech: 0.32,
+    study: 0.37, campaign: 0.33, finance: 0.35, diplomacy: 0.36, negotiation: 0.36,
+    rest: 0.36, defeat: 0.30, mil_letter: 0.42, mil_fitness: 0.52, mil_study: 0.50,
+    mil_duty: 0.41, mil_exam: 0.40, press: 0.35, volunteer: 0.36, protest: 0.33,
+    lecture: 0.35, exam: 0.37, hero: 0.45
+  };
+  const OH_CLIP_ASPECT = 16 / 10;      /* 결과 카드 프레임 비율 */
+  const CHAP_CLIP_ASPECT = 16 / 9;     /* 넓은 화면의 컷신 프레임 비율(세로 화면에서는 높이가 꽉 차 y는 쓰이지 않는다) */
+  function clipFocusOf(clip) {
+    const c = CLIP_FOCUS[clip];
+    return (typeof c === 'number') ? c : 0.35;
+  }
+  /* object-fit: cover 프레임에서 초점(얼굴 중심 c)을 가운데에 두는 object-position y% 계산 */
+  function clipObjectPos(clip, frameAspect) {
+    const c = clipFocusOf(clip);
+    const ar = frameAspect || OH_CLIP_ASPECT;
+    /* 클립은 3:4 세로(또는 hero 9:16) — 프레임이 가로로 넓으면 세로가 잘린다 */
+    const imgAr = (clip === 'hero') ? (9 / 16) : (3 / 4);
+    /* 프레임이 이미지보다 가로로 넓으면(ar > imgAr) 세로가 잘린다 — 보이는 세로 비율 = imgAr / ar */
+    const visible = Math.min(1, imgAr / ar);
+    if (visible >= 1) return 50;
+    const p = (c - visible / 2) / (1 - visible);
+    return Math.round(Math.max(0, Math.min(1, p)) * 100);
+  }
   function outcomeHeroHtml(moodId, result, cat, plan) {
     const m = cineMood(moodId);
     const p = plan || cineClipPlan(cat, result);
@@ -12648,7 +12893,8 @@
        정지 캐릭터 포스터는 결과 카드에 올리지 않는다(홈 헤더·프로필·컷신에서만 사용). */
     const scene = p.clip
       ? '<img class="oh-clip v-' + p.variant + '" src="clips/' + p.clip + '.webp" alt="' + p.ko + ' 시네마틱 클립"' +
-        ' width="400" height="711" decoding="async" draggable="false">'
+        ' style="object-position:50% ' + clipObjectPos(p.clip, OH_CLIP_ASPECT) + '%"' +
+        ' width="720" height="960" decoding="async" draggable="false">'
       : '<img class="oh-bg" src="' + cineSceneImg(m.sc) + '" alt="' + cineSceneAlt(m.sc) + '"' +
         ' width="768" height="336" decoding="async" draggable="false">';
     return '<div class="oh-frame">' + scene +
@@ -12725,6 +12971,8 @@
     const ic = String(icon || '');
     /* v13 — 졸업식(학위수여·대학원 졸업)은 입학과 다른 전용 클립(clips/grad.webp)을 쓴다 */
     if (kind === 'graduate') return 'grad';
+    /* v21 — 대학 입학(kind 'grad')은 아이콘이 🏛️(S티어)여도 언제나 행복한 입학 클립 */
+    if (kind === 'grad' && (ic.indexOf('🎓') >= 0 || ic.indexOf('🏛') >= 0 || ic === '')) return 'admit';
     if (ic.indexOf('🇰🇷') >= 0) return 'inaug';
     if (ic.indexOf('📝') >= 0) return 'exam';
     if (ic.indexOf('🩺') >= 0) return 'physical';
@@ -12753,7 +13001,8 @@
   function chapClipOf(seq) { return (CINE_SEQ[seq] && CINE_SEQ[seq].clip) || ''; }
   function chapClipHtml(clip) {
     return '<img class="chap-clip" src="clips/' + clip + '.webp" alt="시네마틱 컷신 클립"' +
-      ' width="400" height="711" decoding="async" draggable="false">';
+      ' style="object-position:50% ' + clipObjectPos(clip, CHAP_CLIP_ASPECT) + '%"' +
+      ' width="720" height="960" decoding="async" draggable="false">';
   }
   /* 챕터 전용 SVG 모션 레이어 — 클립 위에 얹혀 장면의 성격을 강조한다 */
   function chapSeqSvg(seq) {
@@ -13104,7 +13353,7 @@
     const v = regionSupport('dokdo');
     const st = heatOf(v);
     const picked = opinionPick === 'dokdo' ? ' is-pick' : '';
-    const label = mapActive() ? ('독도 지지도 ' + v + '% · 경북·동해권 연동') : '독도 — 정계 입문 전 0%';
+    const label = mapActive() ? ('독도 지지도 ' + v + '% · 경북·동해권 연동') : '독도 지지도 0%';
     return '<g class="kr-isles">' +
         /* 울릉도 — 독도 서쪽의 디딤섬 */
         '<path class="kr-ulleung" d="M86.6,50.9 C87.1,49.6 88.2,49.4 88.7,50.2 C89.1,50.9 88.6,51.9 87.7,52.0 C87.0,52.0 86.4,51.6 86.6,50.9 Z" aria-label="울릉도"></path>' +
@@ -13129,16 +13378,14 @@
       const st = heatOf(v);
       const picked = opinionPick === r.k ? ' is-pick' : '';
       const home = homeKey === r.k ? ' is-home' : '';
-      const label = active ? (r.n + ' 지지도 ' + v + '%') : (r.n + ' — 정계 입문 전 0%');
+      const label = active ? (r.n + ' 지지도 ' + v + '%') : (r.n + ' 지지도 0%');
       g += '<path class="kr-region' + picked + home + '" data-k="' + r.k + '" d="' + r.d + '" fill="' + st.fill + '" ' +
         'stroke="#FBF8F1" stroke-width="0.55" role="button" tabindex="0" aria-label="' + label + '"><title>' + label + '</title></path>';
     });
-    const notice = active ? '' :
-      '<g class="kr-idle-note"><rect x="16" y="75" width="68" height="9.6" rx="4.8"></rect>' +
-      '<text x="50" y="81.6" text-anchor="middle">정계 입문 전 · 지역 지지도 0%</text></g>';
-    return '<svg class="kr-map' + (active ? '' : ' is-idle') + '" viewBox="' + KOREA_VIEW + '" role="img" aria-label="지지도 지도 — 대한민국 17개 시·도와 독도 지지도">' +
+    /* v21 — 정계 입문 전에도 지도만 깔끔하게 보이도록 회색 안내 바를 없앤다 */
+    return '<svg class="kr-map" viewBox="' + KOREA_VIEW + '" role="img" aria-label="지지도 지도 — 대한민국 17개 시·도와 독도 지지도">' +
       '<g class="kr-paths">' + g + '</g>' +
-      dokdoSvgHtml() + notice +
+      dokdoSvgHtml() +
       '<text class="kr-sea" x="8" y="96">서해</text><text class="kr-sea" x="82" y="86">동해</text><text class="kr-sea" x="24" y="106">남해</text>' +
       '</svg>';
   }
@@ -13152,12 +13399,11 @@
     const diff = v - (s.approval || 0);
     const delta = mapDeltaOf(key);
     const deltaTx = delta === null ? '' : (delta === 0 ? ' · 전 분기와 같음' : ' · 전 분기 ' + (delta > 0 ? '+' : '') + delta + '%p');
-    const idle = mapActive() ? '' : '<p class="kr-note">아직 정계 입문 전입니다. 대학생·군 복무·대학원·NGO 단계에서는 지역 지지도가 0%로 시작하고, 정당 입당과 정치 활동이 쌓이면 지역별 지지도가 살아납니다.</p>';
     return '<div class="kr-detail-head"><b>' + meta.name + '</b>' +
         '<span class="kr-chip">' + lean + ' · ' + (meta.ideo > 0 ? '+' : '') + meta.ideo + '</span></div>' +
       '<div class="kr-bar"><div class="kr-bar-fill" style="width:' + v + '%"></div></div>' +
       '<div class="kr-detail-num"><b>' + v + '%</b><span>지지도 · 전국 평균 대비 ' + (diff >= 0 ? '+' : '') + diff + '%p' + deltaTx + '</span></div>' +
-      '<p class="kr-note">' + meta.note + '</p>' + idle;
+      '<p class="kr-note">' + meta.note + '</p>';
   }
 
   /* ---------- 추이 차트 ---------- */
@@ -13228,7 +13474,7 @@
     const mapEl = $('krMapWrap');
     if (mapEl) mapEl.innerHTML = koreaMapHtml();
     const note = $('opinionMapNote');
-    if (note) note.textContent = mapActive() ? ('전국 평균 ' + avg + '%') : '정계 입문 전 0%';
+    if (note) note.textContent = mapActive() ? ('전국 평균 ' + avg + '%') : '';
     /* v19 — 여론 탭에도 다음 선거 D-day와 여대야소/여소야대 국정 구도 배지 */
     const forge = $('opinionForge');
     if (forge) {
@@ -15831,7 +16077,7 @@
   }
 
   /* ---------- 최근 업데이트 팝업 ---------- */
-  const UPDATE_SEEN_KEY = 'kps_update_seen_v8';
+  const UPDATE_SEEN_KEY = 'kps_update_seen_v9';
   function showUpdateModal() {
     const m = $('updateModal');
     if (!m) return;
@@ -16036,6 +16282,8 @@
     showScreen: showScreen,
     showChapter: showChapter,
     sceneArtPick: sceneArtPick,
+    profileBgKey: profileBgKey,
+    PROFILE_BG: function () { return PROFILE_BG; },
     MISSIONS: function () { return MISSIONS; },
     missionStats: missionStats,
     missionDone: missionDone,
@@ -16152,6 +16400,8 @@
     milRoundActs: milRoundActs,
     LEAVE_ACTIVITIES: function () { return LEAVE_ACTIVITIES; },
     SCENE_THEMES: function () { return Object.keys(SCENE_IMG); },
+    SCENE_IMG: function () { return SCENE_IMG; },
+    SCENE_ALT: function () { return SCENE_ALT; },
     SCENE_LABEL: function () { return SCENE_LABEL; },
     applyPartyTheme: applyPartyTheme,
     focusDelta: focusDelta,
@@ -16262,6 +16512,8 @@
     /* ---- 9차: 결과 카드 12종 시네마틱 · 클립 컷신 · 커스텀 아이콘 ---- */
     CINE_CAT: function () { return CINE_CAT; },
     CINE_SEQ: function () { return CINE_SEQ; },
+    CLIP_FOCUS: function () { return CLIP_FOCUS; },
+    clipObjectPos: clipObjectPos,
     chapSeqOf: chapSeqOf,
     MAX_CHOICES: function () { return MAX_CHOICES; },
     capActivities: capActivities,
@@ -16303,6 +16555,10 @@
     charMeta: charMeta,
     CHAR_STAGES: function () { return CHAR_STAGES; },
     charSrc: charSrc,
+    profileCharSrc: profileCharSrc,
+    partyJacketPick: partyJacketPick,
+    PARTY_JACKET: function () { return PARTY_JACKET; },
+    applyProfileVisual: applyProfileVisual,
     CAMPUS_TRACKS: function () { return CAMPUS_TRACKS; },
     trackActivities: trackActivities,
     trackCount: trackCount,
