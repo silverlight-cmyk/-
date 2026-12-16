@@ -13491,6 +13491,14 @@
       else tagLine = test;
     });
     if (tagLine) tagLines.push(tagLine);
+    if (tagLines.length === 2 && tagLines[1].indexOf('  ') < 0) {
+      /* 마지막 줄에 태그가 하나만 남으면 앞 줄에서 하나 내려 2+2 균형으로 */
+      const parts = tagLines[0].split('  ');
+      if (parts.length >= 3) {
+        tagLines[1] = parts.pop() + '  ' + tagLines[1];
+        tagLines[0] = parts.join('  ');
+      }
+    }
     tagLines.slice(0, 2).forEach(function (line, i) {
       ctx.fillText(line, leftX, tagTop + 42 + i * 40);
     });
@@ -13501,7 +13509,7 @@
       const targetH = 760;
       const ratio = Math.min(targetH / img.height, 470 / img.width);
       const dw = img.width * ratio, dh = img.height * ratio;
-      const dx = 700 - dw / 2;
+      const dx = 665 - dw / 2;
       const dy = bandTop + 6 - dh;
       ctx.save();
       ctx.shadowColor = 'rgba(15,36,71,0.14)';
@@ -13522,7 +13530,7 @@
     }
 
     /* ⑨ 빨간 원형 도장 */
-    const sx = W - 104, sy = 878, sr = 78;
+    const sx = W - 96, sy = 908, sr = 76;
     ctx.save();
     ctx.translate(sx, sy);
     ctx.rotate(-12 * Math.PI / 180);
