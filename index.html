@@ -2873,10 +2873,12 @@
      10차 — 첫 화면 풀스크린 시네마틱 타이틀 (clips/hero.webp)
   ========================================================= */
   .start-screen {
-    position: fixed; inset: 0; z-index: 60; overflow: hidden;
+    position: fixed; inset: 0; z-index: 60; overflow-x: hidden; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     display: flex; flex-direction: column;
     min-height: 100vh; min-height: 100dvh;
-    padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 16px);
+    /* 미니앱 하단 탭바(약 72px)와 홈 인디케이터를 비켜 준다 */
+    padding: calc(env(safe-area-inset-top) + 14px) 20px calc(env(safe-area-inset-bottom) + 72px);
     background: #05090f; color: #f8fafc;
     animation: startFade 0.6s ease both;
   }
@@ -3272,7 +3274,7 @@
               <button class="btn-secondary save-btn" id="btnBackupCopy">📋 코드 복사</button>
               <button class="btn-secondary save-btn" id="btnBackupFile">📄 파일로 저장</button>
             </div>
-            <textarea class="save-code" id="backupCodeBox" spellcheck="false" autocomplete="off" placeholder="백업 코드(KPS5:...)를 여기에 붙여넣고 [📥 코드로 복원]을 누르세요"></textarea>
+            <textarea class="save-code" id="backupCodeBox" spellcheck="false" autocomplete="off" placeholder="백업 코드(KPS5:...)를 여기에 붙여넣고 [코드로 복원]을 누르세요"></textarea>
             <div class="save-btn-row">
               <button class="btn-secondary save-btn" id="btnImportPaste">📥 코드로 복원</button>
               <button class="btn-secondary save-btn" id="btnImportFile">📁 파일 불러오기</button>
