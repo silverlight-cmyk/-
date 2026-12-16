@@ -7009,9 +7009,13 @@
       return termLabel(state.grade, state.term);
     }
     if (state.stage === 'military') return milRankBadgeText();
-    if (state.stage === 'grad') return '대학원 ' + (state.gradYears + 1) + '년차' + ((state.gradExp || 0) > 0 ? ' · 성과 ' + state.gradExp : '');
+    if (state.stage === 'grad') {
+      if (state.scene === 'gradExit') return '대학원 졸업 · ' + ((state.specs || []).indexOf('s_phd') !== -1 ? '박사' : '석사');
+      return '대학원 ' + (state.gradYears + 1) + '년차' + ((state.gradExp || 0) > 0 ? ' · 성과 ' + state.gradExp : '');
+    }
     if (state.stage === 'ngo') {
       const lvl = (typeof NGO_LEVELS !== 'undefined' && NGO_LEVELS[state.ngoLevel || 1]) || { short: '활동가' };
+      if (state.scene === 'ngoExit') return '시민사회 전문가 · ' + lvl.short;
       return '시민단체 ' + lvl.short + ' · ' + Math.max(1, state.ngoYears || 1) + '년차';
     }
     if (state.rank === 5) return '국회의원 · ' + termName(state.terms);
@@ -12578,7 +12582,9 @@
       const tk = Math.max(st.tracks.society || 0, st.tracks.council || 0, st.tracks.press || 0);
       if (tk > 0) chip1.push('🤝 연계 활동 ' + tk + '단계');
     }
-    const studentSpecs = retroTopSpecs(st, 4).filter(function (t) { return /공익소송|입법 청원|국정감사|정책 토론회|시민 캠페인|시민사회|사무총장|박사/.test(t) === false; }).slice(0, 2);
+    const studentSpecs = (st.specs || []).map(function (id) { return SPECS[id]; })
+      .filter(function (sp) { return sp && sp.t >= 2 && (sp.tag === 'study' || sp.tag === 'media' || sp.tag === 'law' || sp.tag === 'admin'); })
+      .slice(0, 2).map(function (sp) { return sp.ic + ' ' + sp.n; });
     studentSpecs.forEach(function (t) { chip1.push(t); });
     const studentNotes = marks.filter(function (m) { return m.kind === 'student'; }).map(function (m) { return m.t; }).slice(0, 3);
     const step1 = {
@@ -12701,7 +12707,7 @@
         '<circle class="jk-spark s2" cx="22" cy="44" r="2.4" fill="#f6e3a1"/>' +
         '<circle class="jk-spark s3" cx="84" cy="38" r="2" fill="#FFFFFF"/>' +
       '</svg>' +
-      '<span class="rj-badge">' + (party ? party.icon + ' ' + party.name + ' 야구잠바' : '🧥 정당 야구잠바') + '</span>' +
+      '<span class="rj-badge">' + (party ? party.icon + ' ' + party.short + ' 야구잠바' : '🧥 정당 야구잠바') + '</span>' +
     '</div>';
   }
 
