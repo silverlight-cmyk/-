@@ -8103,6 +8103,7 @@
     if (/봉사|복지|민원|주민|환경|간담회/.test(L)) return 'local_meet';
     if (/군|입대|훈련|전역/.test(L)) return 'military_march';
     if (/사회복무|복무요원/.test(L)) return 'social_service';
+    if (/통학|버스|셔틀|노선/.test(L)) return 'campus_clock';
     if (/강의|수업|교수|학점|출석/.test(L)) return 'campus_lecture';
     if (/시험|고사|중간|기말/.test(L)) return 'campus_exam';
     if (/자격증|토익|LEET|로스쿨|모의고사/.test(L)) return 'campus_cert';
@@ -8166,6 +8167,10 @@
     if (/토론|경선|전당대회/.test(t)) return 'party_debate';
     if (/국정|재난|안보|비상/.test(t)) return 'pres_crisis';
     if (/복무|봉사|기관/.test(t)) return 'social_service';
+    if (/통학|버스|셔틀|노선|등하교/.test(t)) return 'campus_clock';
+    if (/서명|항의|시위|농성|집회/.test(t)) return 'campus_poster';
+    if (/수용|협의|조율|중재|절충/.test(t)) return 'aide_negotiation';
+    if (/기숙사|생활관|시설/.test(t)) return 'campus_club';
     return 'chapter';
   }
   /* 아이콘/종류 → 모티프 (챕터 전환) */
@@ -9051,7 +9056,8 @@
   function pixRememberChoice(text) { pixLastChoice = String(text == null ? '' : text).replace(/<[^>]+>/g, ' ').slice(0, 120); }
   function pixPlayChoiceResult(choiceText, ok) {
     const src = String(choiceText || pixLastChoice || '');
-    let id = src ? pixForChoice(src) : (pixSceneId || 'chapter');
+    let id = src ? pixForChoice(src) : '';
+    if (!id || id === 'chapter') id = pixSceneId || 'chapter';
     if (ok === true && (id === 'crisis_alert' || id === 'crisis_press')) id = 'growth';
     const el = typeof document !== 'undefined' ? document.getElementById('outcomePix') : null;
     pixAttr(el, 'data-pix', id);
