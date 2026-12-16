@@ -8302,6 +8302,23 @@
     if (dim) g.globalAlpha = 1;
   }
 
+  /* 원경 — 겹친 산 실루엣 */
+  function pxDrawHills(g, m) {
+    if (m.sky === 'hall' || m.sky === 'ash') return;
+    const base = PX_HORIZON - 2;
+    const layers = [
+      { c: 'rgba(58,44,74,0.55)', amp: 9, step: 14, off: 0 },
+      { c: 'rgba(44,34,58,0.7)', amp: 6, step: 9, off: 5 }
+    ];
+    layers.forEach(function (L, li) {
+      for (let x = 0; x < PX_W; x += L.step) {
+        const hh = 4 + Math.round(L.amp * (0.5 + 0.5 * Math.sin((x + L.off * 13) / (L.step * 1.7))));
+        pxRect(g, L.c, x, base - hh - li * 2, L.step, hh + 2 + li * 2);
+      }
+    });
+    pxRect(g, 'rgba(255,248,240,0.10)', 0, base - 4, PX_W, 2);
+  }
+
   /* ---------- 배경 소품 ---------- */
   const PX_PROPS = {
     none: function () {},
@@ -8933,7 +8950,9 @@
       const tr = PIX_TARGETS[k];
       if (!tr || !tr.el) return;
       if (!tr.el.getAttribute || tr.el.getAttribute('data-pix-on') !== '1') return;
-      if (pxDrawFrame(tr.el, tr.id(), tr.stage(), tr.pose ? tr.pose() : 'idle', t)) any = true;
+      try {
+        if (pxDrawFrame(tr.el, tr.id(), tr.stage(), tr.pose ? tr.pose() : 'idle', t)) any = true;
+      } catch (e) { /* 한 모티프 오류가 전체 루프를 멈추지 않게 */ }
     });
     if (any && typeof requestAnimationFrame === 'function') {
       setTimeout(function () { requestAnimationFrame(pixTick); }, 33);
