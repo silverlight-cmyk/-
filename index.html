@@ -2169,7 +2169,9 @@
     border-radius: 12px; overflow: hidden; margin-bottom: 10px;
     border: 1px solid var(--line-soft); box-shadow: 0 8px 22px rgba(16, 26, 24, 0.12);
   }
-  .outcome-pix { max-height: 132px; object-fit: cover; }
+  .outcome-pixwrap { max-width: 236px; }
+  .outcome-pix { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .scene-pixbar.hidden { display: none; }
 
   /* ---------- 정제된 결과 배지 ---------- */
   .outcome-flag {
@@ -2276,7 +2278,7 @@
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v5 · 4차 업데이트 — 대입 5문항·3개 대학 확률 전형 · 아이템 상점 · 정당 로고 · 병역 신체검사 7등급</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v5 · 5차 대개편 — 로파이 픽셀아트 11종 · 픽셀 애니메이션 48모티프 · 성장 캐릭터 6단계 · 1~4학년 연계 활동</span>
   </div>
 
   <div class="container">
@@ -6026,6 +6028,8 @@
     const outcomeOn = state.scene === 'outcome' && !!state.lastOutcome;
     $('outcomeSection').classList.toggle('hidden', !outcomeOn);
     $('questionSection').classList.toggle('hidden', outcomeOn);
+    const spBar = $('scenePixBar');
+    if (spBar) spBar.classList.toggle('hidden', outcomeOn);
     $('choicesBox').innerHTML = '';
     const box = $('entryChanceBox');
     box.classList.add('hidden');
@@ -8287,6 +8291,23 @@
     if (scaleTint) g.globalAlpha = 1;
   }
 
+  function pxDrawHills(g, m) {
+    if (m.sky === 'hall' || m.sky === 'ash') return;
+    const base = PX_HORIZON - 2;
+    const layers = [
+      { c: 'rgba(58,44,74,0.55)', amp: 9, step: 14, off: 0 },
+      { c: 'rgba(44,34,58,0.7)', amp: 6, step: 9, off: 5 }
+    ];
+    layers.forEach(function (L, li) {
+      for (let x = 0; x < PX_W; x += L.step) {
+        const hh = 4 + Math.round(L.amp * (0.5 + 0.5 * Math.sin((x + L.off * 13) / (L.step * 1.7))));
+        pxRect(g, L.c, x, base - hh - li * 2, L.step, hh + 2 + li * 2);
+      }
+    });
+    /* 먼 눈 덮인 능선 */
+    pxRect(g, 'rgba(255,248,240,0.10)', 0, base - 4, PX_W, 2);
+  }
+
   /* ---------- 배경 소품 ---------- */
   const PX_PROPS = {
     none: function () {},
@@ -8844,6 +8865,8 @@
         if ((Math.floor(t * 1.5) + i) % 9 !== 0) pxRect(g, 'rgba(255,248,235,0.5)', sx, sy, 1, 1);
       }
     }
+    /* 원경 — 겹친 산 실루엣(모티프 위에 공통으로 깔리는 깊이감) */
+    pxDrawHills(g, m);
     (PX_PROPS[m.prop] || PX_PROPS.none)(g, t, m);
     /* 땅 */
     pxRect(g, '#efe9df', 0, PX_HORIZON, PX_W, PX_H - PX_HORIZON);
