@@ -1937,7 +1937,7 @@
 
   /* 임명장 · 당선증 수여 모션 */
   .cert-overlay {
-    position: fixed; inset: 0; z-index: 92; display: none;
+    position: fixed; inset: 0; z-index: 260; display: none;
     align-items: center; justify-content: center; padding: 18px;
     background: radial-gradient(circle at 50% 40%, rgba(15,23,42,0.72), rgba(2,6,23,0.92));
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
@@ -1982,6 +1982,7 @@
   .cert-party-line { margin: 8px 0 4px; font-size: 11px; font-weight: 900; color: var(--cert-color, #b91c1c); }
   .cert-meta { margin: 0; font-size: 9.5px; color: #7c6a45; letter-spacing: 1px; }
   .cert-meta span { margin: 0 4px; }
+  .cert-meta span + span::before { content: '·'; margin-right: 6px; }
   .cert-seal {
     position: absolute; right: 14px; bottom: 12px; width: 52px; height: 52px;
     border-radius: 50%; border: 3px double #b91c1c; color: #b91c1c;
@@ -4648,6 +4649,9 @@
   function showChapter(icon, badge, title, sub, durationMs, kind) {
     const ov = $('chapterOverlay');
     if (!ov) return;
+    /* 임명장·당선증 수여식이 떠 있으면 챕터 연출로 덮지 않는다 */
+    const certNow = $('certOverlay');
+    if (certNow && certNow.classList.contains('open')) return;
     const k = CHAP_KIND[kind] || CHAP_KIND.chapter;
     $('chapIcon').textContent = icon;
     $('chapBadge').textContent = badge;
@@ -5275,7 +5279,7 @@
         '<span class="si-eff">' + eff + ' <i>(능력치 ' + Object.keys(it.d).length + '개)</i></span>' +
         '<span class="si-desc">' + it.desc + '</span></span>' +
         '<span class="si-act">' + (owned ? '<span class="si-owned">✓ 보유</span>' :
-          '<button class="si-buy" data-buy="' + it.id + '"' + (poor ? ' disabled' : '') + '>' + it.price + ' 자금</button>' +
+          '<button class="si-buy" data-buy="' + it.id + '"' + (poor ? ' disabled' : '') + '>💰 ' + it.price + '</button>' +
           (poor ? '<span class="si-poor">' + (it.price - funds) + ' 부족</span>' : '')) +
         '</span></div>';
     }).join('');
@@ -6162,6 +6166,7 @@
     });
     setTicker('[입시속보] ' + pending.name + '님, ' + score + '점 — ' + (adm.admitted ? adm.admitted.name + ' 합격!' : '전형 불합격 · 재수/하향 지원 가능'));
     $('btnEnterUniv').textContent = adm.admitted ? '🎓 ' + adm.admitted.name + ' 들어가기' : '🎓 하향 지원으로 진학하기';
+    $('btnEnterUniv').classList.toggle('hidden', !adm.admitted);
     const down = $('btnDowngrade');
     if (down) down.classList.toggle('hidden', !!adm.admitted);
     $('btnRetake').textContent = '📚 재수하기 (나이 +1)';
