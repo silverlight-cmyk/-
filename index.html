@@ -12262,6 +12262,8 @@
     if (ev.annual) return /기자회견|담화|연설/.test(L) ? 'president_address' : 'president_office';
     if (/^x/.test(String(ev.id || '')) || ev.sev >= 2 || /위기|탄핵|의혹|논란|스캔들|고발|압수수색|폭로|구속|수사/.test(L)) return 'crisis_alert';
     if (/기자회견|해명|사과|브리핑/.test(L)) return 'crisis_press';
+    /* v19-08 — 국내 협치·여야·의정 이슈는 정상회담 무드가 아니라 국회 무드로 */
+    if (/협치|여야|원내|필리버스터|패스트트랙/.test(L)) return 'assembly_hall';
     if (/외교|정상|통상|협상|대사|유엔|조약/.test(L)) return 'diplomacy_summit';
     if (/국정감사|감사|청문|추궁/.test(L)) return 'assembly_audit';
     if (/유세|공천|투표|개표|출마|선거/.test(L)) return 'election_rally';
