@@ -9110,7 +9110,7 @@
     btn.className = 'choice-btn';
     const hint = '성공: ' + deltaText(c.d) + (c.sp === 'scout' ? ' · 당 스카우트 기회' : '') +
       '<br>실패: ' + ((typeof isPresident === 'function' && isPresident())
-        ? '얻으려던 효과의 절반 + 지지율 ' + presFailApproval(normD(c.d).approval) + ' 하락'
+        ? '얻으려던 효과의 절반 + 지지율 -1~-8 하락'
         : '절반의 효과만 얻고 지지율·도덕성 타격') + (c.i ? ' · 성향 ' + ideoTags(c.i) + (c.i > 0 ? ' +' : ' ') + c.i : '');
     btn.innerHTML = '<div class="row-top"><span>' + ideoTagHtml(c.i) + (i + 1) + '. ' + c.t + '</span>' +
       '<span class="chance-chip ' + chanceClass(p) + '">성공 ' + p + '%</span></div>' +
