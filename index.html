@@ -6751,17 +6751,28 @@
     const eb = electionBoost();
     return Math.min(cap + eb, probOf({ c: base, w: ['assembly', 'eth', 'org'], kind: 'nominate' }).p + eb);
   }
+  /* 7차 — 재선 프리미엄: 현직(재선·연임) 도전은 당선 확률 +10%p 이상 */
+  const REELECT_BONUS = 10;
+  /* 7차 — 3선 이상 중진은 대선에서 유의미한 가산 (3선 +10%p, 4선 +13, 5선 +16) */
+  function presidentVeteranBonus() {
+    const t = (state && state.terms) || 0;
+    if (t < 3) return 0;
+    return Math.min(16, 10 + (t - 3) * 3);
+  }
   function electionProb(kind) {
     const base = { local: 16, metro: 9, assembly: 4, reelect: 7 }[kind] || 8;
     const cap = { local: 59, metro: 45, assembly: 35, reelect: 41 }[kind] || 45;
     const eb = electionBoost();
-    return Math.min(cap + eb, probOf({ c: base, w: ['approval', 'op', 'as', 'fu'], kind: 'election' }).p + eb);
+    /* 현직 재선 도전이면 상한·실확률 모두 +10%p */
+    const re = (kind === 'reelect') ? REELECT_BONUS : 0;
+    return Math.min(cap + eb + re, probOf({ c: base, w: ['approval', 'op', 'as', 'fu'], kind: 'election' }).p + eb + re);
   }
   function leaderProb() {
     return Math.min(45, probOf({ c: 8, w: ['assembly', 'pol', 'org'], kind: 'appoint' }).p);
   }
   function presProb() {
-    return Math.min(21, probOf({ c: 2, w: ['approval', 'op', 'as', 'fu'], kind: 'appoint' }).p);
+    /* 7차 — 상한 50% · 3선 이상 중진 보너스 */
+    return Math.min(50, probOf({ c: 2, w: ['approval', 'op', 'as', 'fu'], kind: 'appoint' }).p + presidentVeteranBonus());
   }
   function nextOfficeKind() {
     if (state.rank <= 2) return 'local';
@@ -9888,6 +9899,8 @@
     nominationProb: nominationProb,
     aideProb: aideProb,
     presProb: presProb,
+    REELECT_BONUS: function () { return REELECT_BONUS; },
+    presidentVeteranBonus: presidentVeteranBonus,
     leaderProb: leaderProb,
     partyEntryProb: partyEntryProb,
     addSpec: addSpec,
