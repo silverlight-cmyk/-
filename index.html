@@ -3236,10 +3236,10 @@
   .kr-detail-num b { font-family: 'Bodoni Moda', 'Hahmlet', serif; font-size: 26px; color: #F6E3A1; letter-spacing: -0.02em; }
   .kr-detail-num span { font-size: 11px; color: rgba(243, 239, 227, 0.72); font-weight: 700; }
   .kr-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.6; color: rgba(243, 239, 227, 0.82); }
-  .kr-legend { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+  .kr-legend { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
   .kr-legend-bar {
     flex: 1 1 auto; height: 6px; border-radius: 999px;
-    background: linear-gradient(90deg, #EDE7D8 0%, #DDCEA9 22%, #C6A76A 40%, #7C6A45 58%, #2C4166 76%, #132238 100%);
+    background: linear-gradient(90deg, #EDE7D8 0%, #E3D6B6 18%, #D2B87F 34%, #B79755 50%, #7C6A45 66%, #3C5273 82%, #16273F 100%);
     border: 1px solid var(--border);
   }
   .kr-legend-lb { font-size: 10px; font-weight: 800; color: var(--text-sub); }
@@ -3301,6 +3301,13 @@
     font-family: 'Hahmlet', 'Pretendard', serif;
   }
   .news-body { margin: 0; padding: 0 12px 12px; font-size: 11.8px; line-height: 1.62; color: var(--text-sub); }
+
+  /* 이념 좌표 — 차분한 네이비↔크림 그라데이션 */
+  .ideo-track {
+    background: linear-gradient(90deg, #2C5A82 0%, #8C9AA8 46%, #C9BEA2 54%, #9A6B4A 100%);
+    box-shadow: inset 0 1px 2px rgba(19, 34, 56, 0.18);
+  }
+  .ideo-knob { background: #FAF8F3; border: 2px solid var(--gold-deep); box-shadow: 0 3px 10px rgba(19, 34, 56, 0.28); }
 
 </style>
 </head>
@@ -10418,11 +10425,12 @@
   }
   const HEAT_STEPS = [
     { min: 0,  fill: '#EDE7D8', ink: '#5c6472' },
-    { min: 22, fill: '#DDCEA9', ink: '#4a4132' },
-    { min: 38, fill: '#C6A76A', ink: '#2f2718' },
-    { min: 54, fill: '#7C6A45', ink: '#FBF8F1' },
-    { min: 70, fill: '#2C4166', ink: '#FBF8F1' },
-    { min: 84, fill: '#132238', ink: '#F6E3A1' }
+    { min: 34, fill: '#E3D6B6', ink: '#4a4132' },
+    { min: 45, fill: '#D2B87F', ink: '#3a3020' },
+    { min: 53, fill: '#B79755', ink: '#FBF8F1' },
+    { min: 60, fill: '#7C6A45', ink: '#FBF8F1' },
+    { min: 67, fill: '#3C5273', ink: '#FBF8F1' },
+    { min: 74, fill: '#16273F', ink: '#F6E3A1' }
   ];
   function heatOf(v) {
     let step = HEAT_STEPS[0];
