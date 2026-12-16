@@ -6972,6 +6972,7 @@
   ========================================================= */
   function handleActivity(act, info) {
     if (!act) return;
+    if (typeof pixRememberChoice === 'function') pixRememberChoice(String(act.t || '') + ' ' + String(act.n || '') + ' ' + (act.track || ''));
     if (act.special === 'council') {
       if (act.track) trackStep(act.track);
       openCouncil();
@@ -7082,6 +7083,7 @@
   }
 
   function handlePlainChoice(ev, c, prob) {
+    if (typeof pixRememberChoice === 'function') pixRememberChoice(String((c && c.t) || '') + ' ' + String((ev && ev.title) || ''));
     const p = (typeof prob === 'number') ? prob : plainChanceOf(c.d);
     const win = Math.random() * 100 < p;
     state.afterOutcome = state.stage === 'grad' ? 'gradTurn' : (state.stage === 'career' ? 'careerTurn' : 'quarter');
@@ -7099,6 +7101,7 @@
   }
 
   function handleChanceChoice(ev, c, info) {
+    if (typeof pixRememberChoice === 'function') pixRememberChoice(String((c && c.t) || '') + ' ' + String((ev && ev.title) || ''));
     const p = info.p;
     const win = Math.random() * 100 < p;
     state.afterOutcome = state.stage === 'grad' ? 'gradTurn' : (state.stage === 'career' ? 'careerTurn' : 'quarter');
@@ -7118,6 +7121,7 @@
   }
 
   function handlePolicyChoice(ev, c, info) {
+    if (typeof pixRememberChoice === 'function') pixRememberChoice(String((c && c.t) || '') + ' ' + String((ev && ev.title) || ''));
     const p = info.p;
     const win = Math.random() * 100 < p;
     state.afterOutcome = state.stage === 'career' ? 'careerTurn' : 'gradTurn';
@@ -10216,6 +10220,7 @@
     pixPlayChoiceResult: pixPlayChoiceResult,
     pixPlayOutcome: pixPlayOutcome,
     pixRememberChoice: pixRememberChoice,
+    pixLastChoice: function () { return pixLastChoice; },
     pixCaption: pixSceneCaption,
     pixDrawFrame: pxDrawFrame,
     growthStage: growthStage,
