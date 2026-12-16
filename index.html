@@ -2255,7 +2255,15 @@
     -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
     animation: ohRise 0.66s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .oh-char { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block; }
+  .oh-char {
+    width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; display: block;
+    filter: saturate(0.97) brightness(0.97);
+  }
+  .oh-portrait::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(to top, rgba(6, 12, 22, 0.34) 0%, rgba(6, 12, 22, 0.04) 26%, rgba(6, 12, 22, 0) 52%);
+    box-shadow: inset 0 0 30px rgba(6, 12, 22, 0.34);
+  }
   /* 캐릭터 카드 광택 스윕 */
   .oh-sheen {
     position: absolute; inset: -10% -60%;
@@ -2482,6 +2490,79 @@
   }
   .qf-badge.ok { color: var(--emerald-deep); background: rgba(15, 122, 90, 0.12); border: 1px solid rgba(15, 122, 90, 0.3); }
   .qf-badge.no { color: var(--burgundy); background: rgba(124, 43, 58, 0.1); border: 1px solid rgba(124, 43, 58, 0.28); }
+  /* =========================================================
+     6차 — 업데이트 점검 잠금 오버레이 (maintenance.json)
+  ========================================================= */
+  .maint-overlay {
+    position: fixed; inset: 0; z-index: 900;
+    display: none; align-items: center; justify-content: center;
+    padding: 26px; text-align: center; color: #f8fafc;
+    background:
+      radial-gradient(circle at 50% 30%, rgba(246, 227, 161, 0.12) 0%, rgba(0, 0, 0, 0) 58%),
+      linear-gradient(160deg, #070c14 0%, #0f1626 52%, #070c14 100%);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .maint-overlay.open { display: flex; animation: maintFade 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .maint-card {
+    position: relative; width: min(88vw, 360px);
+    padding: 26px 22px 22px; border-radius: 20px;
+    border: 1px solid rgba(246, 227, 161, 0.32);
+    background: linear-gradient(180deg, rgba(20, 30, 46, 0.94), rgba(8, 13, 22, 0.96));
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(255, 255, 255, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: maintCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .maint-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 52px; height: 52px; margin-bottom: 12px; border-radius: 50%;
+    color: #f6e3a1; border: 1px solid rgba(246, 227, 161, 0.4);
+    background: radial-gradient(circle, rgba(246, 227, 161, 0.16), transparent 70%);
+  }
+  .maint-mark svg { width: 26px; height: 26px; animation: maintSpin 9s linear infinite; }
+  .maint-kicker {
+    display: block; font: 900 9px/1 'Inter', 'Pretendard', sans-serif;
+    letter-spacing: 0.32em; color: #f6e3a1; opacity: 0.85; margin-bottom: 9px;
+  }
+  .maint-title { font-size: 19px; font-weight: 900; margin: 0 0 9px; line-height: 1.35; letter-spacing: -0.3px; }
+  .maint-msg { font-size: 12.5px; line-height: 1.6; color: #cbd5e1; margin: 0 0 14px; word-break: keep-all; }
+  .maint-eta { font: 800 10.5px/1 'Inter', 'Pretendard', sans-serif; letter-spacing: 0.06em; color: rgba(246, 227, 161, 0.9); margin-bottom: 8px; }
+  .maint-eta:empty { display: none; }
+  .maint-bar {
+    position: relative; height: 3px; border-radius: 999px; overflow: hidden;
+    background: rgba(255, 255, 255, 0.1); margin: 0 0 10px;
+  }
+  .maint-bar i {
+    display: block; height: 100%; width: 100%;
+    background: linear-gradient(90deg, #f6e3a1, #e0b45c);
+    transition: width 0.9s linear;
+  }
+  .maint-bar.is-indeterminate i {
+    width: 42% !important;
+    animation: maintSlide 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .maint-remain { font-size: 12px; font-weight: 800; color: #e2e8f0; margin-bottom: 16px; }
+  .maint-btn {
+    width: 100%; padding: 12px 16px; border-radius: 12px; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 900; color: #0b1220;
+    border: 0; background: linear-gradient(135deg, #f6e3a1, #e0b45c);
+    box-shadow: 0 10px 24px rgba(224, 180, 92, 0.28);
+  }
+  .maint-btn:active { transform: translateY(1px); }
+  @keyframes maintFade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes maintCardIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); filter: blur(8px); }
+    to { opacity: 1; transform: none; filter: none; }
+  }
+  @keyframes maintSpin { to { transform: rotate(360deg); } }
+  @keyframes maintSlide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(240%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .maint-mark svg, .maint-bar.is-indeterminate i { animation: none; }
+  }
+
 
 </style>
 </head>
@@ -2489,7 +2570,7 @@
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v5 · 5차 대개편 — 로파이 픽셀아트 11종 · 픽셀 애니메이션 48모티프 · 성장 캐릭터 6단계 · 1~4학년 연계 활동</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v5 · 6차 업데이트 — 시네마틱 전환 컷신 · 하이엔드 성장 캐릭터 12종 · 상황 무드 바 · 결과 성장 카드</span>
   </div>
 
   <div class="container">
@@ -2870,23 +2951,38 @@
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">5차 대개편</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">6차 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
     <p class="modal-text" style="margin-bottom:10px;">이번 업데이트에서 달라진 점을 정리했습니다.</p>
     <ul class="update-list">
-      <li><b>로파이 픽셀 아트 11종</b> — 상황 일러스트를 눈 내리는 캠퍼스·여의도 야경 같은 힐링 픽셀 아트로 전면 교체했습니다.</li>
-      <li><b>픽셀 아트 애니메이션</b> — 선택지 화면·결과 화면·전환 연출마다 상황에 맞는 픽셀 모티프가 실시간으로 움직입니다(30종 이상).</li>
-      <li><b>성장 캐릭터</b> — 신입생 → 고학년 → 군 복무 → 보좌관 → 의원 → 대통령까지 6단계 3D 클레이 캐릭터(남/여)가 홈·프로필에 표시됩니다.</li>
-      <li><b>1~4학년 연계 활동</b> — 정치학회·총학·교내 언론사 라인을 1학년에 시작하면 2·3·4학년으로 이어지고, 이력이 확률 보너스로 쌓입니다. (휴학 제외)</li>
-      <li><b>합격 대학 직접 선택</b> — 3개 대학 판정 후 합격한 곳 중 원하는 대학을 골라 진학합니다.</li>
-      <li><b>대학생 보좌관 도전</b> — 대학생도 국회 4급 보좌관에 도전할 수 있습니다. 성공 확률 3~9%의 초고난도 루트.</li>
-      <li><b>군 선택지 4개 순환 · 계급</b> — 매 분기 다른 훈련·일과·자기계발 4개가 나오고, 이등병→일병→상병→병장 계급이 표시됩니다.</li>
-      <li><b>은퇴 기준 완화</b> — 3연속 → <b>5연속</b> 불출마·낙선까지 기회가 늘었습니다.</li>
-      <li><b>선거 캠프 아이템</b> — 자금 42·55짜리 컨설팅·총괄 캠프로 공천·본선 확률을 +6~9%p 올립니다.</li>
-      <li><b>UI 정제</b> — 결과 배지·탭·카드 제목을 세련된 인라인 SVG 아이콘과 에메랄드·골드·버건디 톤으로 통일했습니다.</li>
-      <li><b>엔딩 피드백</b> — 엔딩에서 별점·출시 의향·의견을 남기면 저장되고 팡팡에게 바로 보낼 수 있습니다.</li>
+      <li><b>시네마틱 전환 컷신</b> — 입학·입대·전역·입당·당선·취임 순간을 전체 화면 로파이 씬 + 성장 캐릭터 + 정당/부대 엠블럼의 짧은 트레일러로 연출합니다.</li>
+      <li><b>투박한 도트 캐릭터 삭제</b> — 저해상도 네모 픽셀 그림을 걷어내고, 게임의 고화질 일러스트·3D 캐릭터·SVG 문장으로 바꿨습니다.</li>
+      <li><b>상황 무드 바</b> — 선택지 화면 상단에 현재 상황(캠퍼스·군 복무·여의도·위기…)을 정제된 SVG 아이콘과 색 톤으로 보여줍니다.</li>
+      <li><b>결과 성장 카드</b> — 성공·실패·진행이 로파이 씬을 배경으로 한 성장 캐릭터 카드로 0.7초 만에 자동 재생됩니다. (성공=골드빛 도약 · 실패=버건디 잔상 · 진행=호흡)</li>
+      <li><b>하이엔드 성장 캐릭터 12종</b> — 신입생 → 고학년 → 군 복무 → 보좌관 → 의원 → 대통령까지 남·여 캐릭터를 시네마틱 톤으로 전면 리뉴얼했습니다. (머리·발 안 잘림)</li>
+      <li><b>성장 기록 — 지난 모습 열람</b> — 프로필의 성장 트랙에서 지난 단계를 누르면 그때의 모습과 설명을 볼 수 있고, 미래 단계는 <b>?</b>로 가려집니다.</li>
+      <li><b>홈 상단 헤더 통합</b> — 성장 칩과 직책·학기 줄을 하나로 합쳐 캐릭터·직책·분기를 한눈에 봅니다.</li>
+      <li><b>일러스트는 원본 그대로</b> — 메인 씬 일러스트 위의 입자·카메라 흔들림을 빼고 그림을 더 선명하게 보여줍니다.</li>
+      <li><b>업데이트 점검 안내</b> — 점검 중에는 예상 완료 시간과 함께 플레이를 잠시 잠급니다.</li>
+      <li><b>1~4학년 연계 활동 · 합격 대학 선택 · 상점 · 엔딩 피드백</b> — 이전 업데이트 기능은 그대로 유지됩니다.</li>
     </ul>
     <button class="btn-primary" id="btnUpdateOk" style="margin-top:14px;">확인하고 시작하기</button>
+  </div>
+</div>
+
+<!-- 업데이트 점검 안내 — maintenance.json active=true 이면 전체 화면 잠금 -->
+<div class="maint-overlay" id="maintOverlay" aria-hidden="true">
+  <div class="maint-card">
+    <span class="maint-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.4v2.4M12 18.2v2.4M3.4 12h2.4M18.2 12h2.4M5.9 5.9l1.7 1.7M16.4 16.4l1.7 1.7M18.1 5.9l-1.7 1.7M7.6 16.4l-1.7 1.7"/></svg>
+    </span>
+    <span class="maint-kicker">MAINTENANCE</span>
+    <h2 class="maint-title" id="maintTitle">여의도 서바이벌 업데이트 점검 중</h2>
+    <p class="maint-msg" id="maintMsg">더 나은 게임 경험을 위해 업데이트를 진행하고 있습니다.</p>
+    <div class="maint-eta" id="maintEta"></div>
+    <div class="maint-bar" id="maintBar"><i id="maintBarFill"></i></div>
+    <div class="maint-remain" id="maintRemain">잠시 후 다시 시도해 주세요</div>
+    <button class="maint-btn" id="btnMaintRefresh">새로고침</button>
   </div>
 </div>
 
@@ -6540,7 +6636,7 @@
      6차 — 일러스트 위에는 입자/카메라 모션을 얹지 않는다(원본 그대로 선명하게).
   ========================================================= */
   const SCENE_LABEL = {
-    campus: '🎓 캠퍼스 · 강의동',
+    campus: '🎓 캠퍼스 · 야경',
     military: '🪖 군부대 · 막사',
     aide: '💼 여의도 · 보좌관실',
     local: '🏛️ 지방의회 · 본회의장',
@@ -6570,7 +6666,7 @@
 
   /* 이미지 대체 텍스트 (로딩 실패·스크린리더 대비) */
   const SCENE_ALT = {
-    campus: '햇살 내리는 한국 대학 캠퍼스 광장과 시계탑',
+    campus: '저녁 불빛이 켜진 대학 캠퍼스와 시계탑',
     military: '노을 지는 군부대 연병장과 막사',
     aide: '밤늦은 여의도 보좌관실, 창밖의 한강 야경',
     local: '지방의회 본회의장 반원형 좌석과 연단',
@@ -8225,7 +8321,7 @@
   const CINE_MOODS = {
     chapter:          { sc: 'campus',    fx: 'dust',     cam: 'drift',  tone: 'neutral',  label: '새로운 장',            kicker: 'PROLOGUE' },
     campus_book:      { sc: 'grad',      fx: 'dust',     cam: 'zoom',   tone: 'library',  label: '도서관의 밤',          kicker: 'LIBRARY' },
-    campus_blossom:   { sc: 'campus',    fx: 'petal',    cam: 'panlr',  tone: 'campus',   label: '벚꽃 지는 캠퍼스',     kicker: 'CAMPUS · SPRING' },
+    campus_blossom:   { sc: 'campus',    fx: 'petal',    cam: 'panlr',  tone: 'campus',   label: '불 밝은 캠퍼스',       kicker: 'CAMPUS · EVENING' },
     campus_megaphone: { sc: 'campus',    fx: 'confetti', cam: 'panrl',  tone: 'campus',   label: '확성기 너머의 캠퍼스', kicker: 'STUDENT COUNCIL' },
     campus_clock:     { sc: 'campus',    fx: 'snow',     cam: 'drift',  tone: 'campus',   label: '시계탑 아래 겨울',     kicker: 'CAMPUS · WINTER' },
     military_march:   { sc: 'military',  fx: 'snow',     cam: 'panlr',  tone: 'military', label: '눈 내리는 연병장',     kicker: 'ARMY · WINTER' },
@@ -8246,7 +8342,7 @@
     grad_library:     { sc: 'grad',      fx: 'dust',     cam: 'panlr',  tone: 'library',  label: '법학 도서관',          kicker: 'GRADUATE SCHOOL' },
     campus_lecture:   { sc: 'campus',    fx: 'dust',     cam: 'zoom',   tone: 'campus',   label: '강의동의 오후',        kicker: 'LECTURE' },
     campus_club:      { sc: 'campus',    fx: 'dust',     cam: 'panlr',  tone: 'campus',   label: '동아리방의 온기',      kicker: 'CLUB' },
-    campus_poster:    { sc: 'campus',    fx: 'petal',    cam: 'panrl',  tone: 'campus',   label: '대자보가 붙은 벽',     kicker: 'CAMPUS VOICE' },
+    campus_poster:    { sc: 'campus',    fx: 'petal',    cam: 'panrl',  tone: 'campus',   label: '대자보가 붙은 캠퍼스', kicker: 'CAMPUS VOICE' },
     campus_cert:      { sc: 'grad',      fx: 'spark',    cam: 'zoom',   tone: 'library',  label: '자격증을 향해',        kicker: 'CERTIFICATE' },
     campus_exam:      { sc: 'grad',      fx: 'snow',     cam: 'static', tone: 'library',  label: '시험 기간의 도서관',   kicker: 'EXAM WEEK' },
     campus_parttime:  { sc: 'local',     fx: 'rain',     cam: 'static', tone: 'city',     label: '알바 끝, 밤거리',      kicker: 'PART-TIME' },
@@ -9457,6 +9553,110 @@
     fbReset();
   }
 
+  /* ===== 27_maintenance.js ===== */
+  /* =========================================================
+     6차 — 업데이트 점검 잠금 (maintenance.json)
+     · 배포 폴더의 maintenance.json 을 읽어 active=true 이면 전체 화면 잠금
+     · 예상 완료 시간(eta, ISO 8601)이 있으면 남은 시간을 카운트다운
+     · 파일이 없거나 오프라인(피클 미니앱 로컬)이면 조용히 정상 플레이
+  ========================================================= */
+  const MAINT_DEFAULT = {
+    active: false,
+    title: '여의도 서바이벌 업데이트 점검 중',
+    message: '더 나은 게임 경험을 위해 업데이트를 진행하고 있습니다.',
+    eta: ''
+  };
+  const MAINT_URL = 'maintenance.json';
+  let maintCfg = null;
+  let maintTimer = null;
+
+  function maintNormalize(raw) {
+    const o = (raw && typeof raw === 'object') ? raw : {};
+    const flag = o.active === true || o.active === 'true' || o.active === 1 || o.active === '1';
+    return {
+      active: flag,
+      title: String(o.title || MAINT_DEFAULT.title),
+      message: String(o.message || MAINT_DEFAULT.message),
+      eta: String(o.eta || ''),
+      started: String(o.started || '')
+    };
+  }
+  function maintRemainSec(eta, nowMs) {
+    if (!eta) return null;
+    const t = Date.parse(eta);
+    if (isNaN(t)) return null;
+    const now = (typeof nowMs === 'number') ? nowMs : Date.now();
+    return Math.max(0, Math.round((t - now) / 1000));
+  }
+  function maintRemainText(sec) {
+    if (sec == null) return '';
+    if (sec <= 0) return '곧 완료됩니다';
+    const m = Math.floor(sec / 60), s = sec % 60;
+    if (m >= 60) {
+      const h = Math.floor(m / 60);
+      return h + '시간 ' + (m % 60) + '분 남음';
+    }
+    if (m > 0) return m + '분 ' + (s < 10 ? '0' + s : s) + '초 남음';
+    return s + '초 남음';
+  }
+  function maintProgressPct(cfg, nowMs) {
+    if (!cfg || !cfg.eta || !cfg.started) return null;
+    const a = Date.parse(cfg.started), b = Date.parse(cfg.eta);
+    if (isNaN(a) || isNaN(b) || b <= a) return null;
+    const now = (typeof nowMs === 'number') ? nowMs : Date.now();
+    return Math.max(0, Math.min(100, Math.round(((now - a) / (b - a)) * 100)));
+  }
+  function maintTick() {
+    if (!maintCfg || !maintCfg.active) return;
+    const remainEl = typeof document !== 'undefined' ? document.getElementById('maintRemain') : null;
+    const fill = typeof document !== 'undefined' ? document.getElementById('maintBarFill') : null;
+    const bar = typeof document !== 'undefined' ? document.getElementById('maintBar') : null;
+    const sec = maintRemainSec(maintCfg.eta);
+    if (remainEl) {
+      remainEl.textContent = maintCfg.eta
+        ? maintRemainText(sec)
+        : '잠시 후 다시 시도해 주세요';
+    }
+    const pct = maintProgressPct(maintCfg);
+    if (bar) {
+      if (pct == null) bar.classList.add('is-indeterminate');
+      else bar.classList.remove('is-indeterminate');
+    }
+    if (fill) fill.style.width = (pct == null ? 100 : pct) + '%';
+  }
+  function maintApply(raw) {
+    maintCfg = maintNormalize(raw);
+    const ov = typeof document !== 'undefined' ? document.getElementById('maintOverlay') : null;
+    if (!ov) return;
+    if (!maintCfg.active) {
+      ov.classList.remove('open');
+      ov.setAttribute('aria-hidden', 'true');
+      if (maintTimer && typeof clearInterval === 'function') { clearInterval(maintTimer); maintTimer = null; }
+      return;
+    }
+    const title = document.getElementById('maintTitle');
+    if (title) title.textContent = maintCfg.title;
+    const msg = document.getElementById('maintMsg');
+    if (msg) msg.textContent = maintCfg.message;
+    const eta = document.getElementById('maintEta');
+    if (eta) eta.textContent = maintCfg.eta ? ('완료 예정 ' + maintCfg.eta.replace('T', ' ').replace(/(\+09:00|Z)$/, '')) : '';
+    ov.classList.add('open');
+    ov.setAttribute('aria-hidden', 'false');
+    maintTick();
+    if (!maintTimer && typeof setInterval === 'function') maintTimer = setInterval(maintTick, 1000);
+  }
+  function maintLocked() { return !!(maintCfg && maintCfg.active); }
+  function maintStart() {
+    /* 미니앱·오프라인 등 fetch 가 없으면 점검 확인 없이 정상 플레이 */
+    if (typeof fetch !== 'function') return;
+    try {
+      fetch(MAINT_URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return (r && r.ok) ? r.json() : null; })
+        .then(function (j) { if (j) maintApply(j); })
+        .catch(function () { /* 파일 없음·네트워크 오류 → 정상 플레이 */ });
+    } catch (e) { /* 동기 예외도 무시 */ }
+  }
+
   /* ===== 40_ui.js ===== */
   /* =========================================================
      화면 전환 · 부트
@@ -9592,6 +9792,11 @@
     $('chapterOverlay').addEventListener('click', function () {
       if (chapTimer) clearTimeout(chapTimer);
       $('chapterOverlay').classList.remove('open');
+    });
+    /* 업데이트 점검 — 새로고침 버튼 */
+    const maintBtn = $('btnMaintRefresh');
+    if (maintBtn) maintBtn.addEventListener('click', function () {
+      try { window.location.reload(); } catch (e) { /* 무시 */ }
     });
     /* 임명장·당선증 오버레이는 탭으로 닫힘 */
     const certOv = $('certOverlay');
@@ -9853,6 +10058,15 @@
     KEY_FEEDBACK: KEY_FEEDBACK,
     FB_INTENTS: function () { return FB_INTENTS; },
     closeUpdateModal: closeUpdateModal,
+    /* ---- 6차: 업데이트 점검 잠금 ---- */
+    MAINT_DEFAULT: function () { return MAINT_DEFAULT; },
+    maintNormalize: maintNormalize,
+    maintApply: maintApply,
+    maintRemainSec: maintRemainSec,
+    maintRemainText: maintRemainText,
+    maintProgressPct: maintProgressPct,
+    maintLocked: maintLocked,
+    maintStart: maintStart,
     updateModalOpen: updateModalOpen,
     validateName: validateName,
     fxBadge: fxBadge,
@@ -9862,6 +10076,7 @@
   bindUI();
   if (typeof pixInitAll === 'function') pixInitAll();
   init();
+  if (typeof maintStart === 'function') maintStart();
   renderSavePanel();
 })();
 
