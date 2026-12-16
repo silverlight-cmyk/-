@@ -8340,6 +8340,7 @@
   }
 
   function renderStatus() {
+    if (typeof syncPresClock === 'function') syncPresClock();
     renderProfileLine();
     renderGrowthUI();
     renderSpecRow();
@@ -8480,6 +8481,7 @@
     if (!outcomeOn) focusPlayTop();
   }
   function outcomeNextLabel() {
+    if (typeof isPresident === 'function' && isPresident()) return presSpeed() === 'week' ? '1주 뒤로 →' : '1달 뒤로 →';
     if (state.stage === 'campus' || state.stage === 'military') return '다음 분기로 →';
     if (state.stage === 'grad') return '다음 해로 →';
     if (state.stage === 'ngo') return '다음 해로 →';
@@ -8664,7 +8666,7 @@
     const acts = (typeof presidentActivities === 'function') ? presidentActivities() : [];
     const info = nextElectionInfo();
     setSceneText('🇰🇷 대통령 주간', presWeekLabel() + ' — 국정 운영',
-      state.name + '님은 대한민국 대통령입니다. ' + (legisPosture() ? legisPosture() + ' 국회(' + legisBadgeText() + ')' : '') +
+      state.name + '님은 대한민국 대통령입니다. ' + (legisPosture() ? legisPosture() + ' 국회 ' + legisSeats().gov + ':' + legisSeats().opp : '') +
       ' · 다음 ' + info.label + ' ' + (info.d || '-') + '. 이번 주에는 무엇을 할까요?');
     showChance('🇰🇷 임기 <strong>' + (presYearIndex() + 1) + '년차</strong> · ' + presWeekLabel() +
       ' · ' + presSpeedLabel() + ' 진행' + (legisPosture() ? ' <span class="pb-share">' + legisBadgeText() + '</span>' : ''));
@@ -14583,7 +14585,8 @@
     const p = presState();
     p.speed = sp === PACE_WEEK ? PACE_WEEK : PACE_MONTH;
     saveState();
-    if (typeof renderStatus === 'function') renderStatus();
+    if (typeof renderPlay === 'function') renderPlay();
+    else if (typeof renderStatus === 'function') renderStatus();
     return p.speed;
   }
   /* 대통령 n년차 m월 k주 */
@@ -14596,6 +14599,13 @@
     return '대통령 ' + year + '년차 ' + month + '월 ' + week + '주';
   }
   function presWeekOfYear() { return presWeeks() % PRES_WEEKS_PER_YEAR; }
+  /* 임기 시계를 년차와 동기화 — 저장·불러오기나 중간 점프 뒤에도 표기가 어긋나지 않게 */
+  function syncPresClock() {
+    if (!isPresident()) return;
+    const y = Math.min(PRES_YEARS, Math.floor(presWeeks() / PRES_WEEKS_PER_YEAR));
+    state.presYears = y;
+    state.turn = y;
+  }
   function presYearIndex() { return Math.floor(presWeeks() / PRES_WEEKS_PER_YEAR); }
 
   /* ---------- 여대야소 / 여소야대 ---------- */
@@ -14654,6 +14664,7 @@
     const seats = computeSeats(state.stats.approval);
     const posture = postureOfSeats(seats);
     state.legis = { gov: seats.gov, opp: seats.opp, posture: posture, midtermDone: true, at: presWeeks(), since: presWeeks() };
+    syncPresClock();
     const num = 22 + Math.max(0, Math.floor((state.presYears || 0) / 5));
     const news = '[중간선거] 제' + num + '대 국회의원 총선 — 여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석 → ' + posture;
     const summary = posture === '여소야대'
@@ -14664,7 +14675,7 @@
       : { as: 5, ap: 4, op: 3, eth: 2 };
     state.afterOutcome = 'careerTurn';
     if (typeof pushCareerMark === 'function') pushCareerMark('career', '🏛️', '중간 총선 — ' + posture, '여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석');
-    const ended = applyDeltas(d, news, summary, { kind: 'status', win: posture === '여대야소' });
+    const ended = applyDeltas(d, news, summary, { kind: 'status' });
     if (!ended) showChapter('🏛️', 'MIDTERM · 중간 총선', posture + ' 국회 출범', '여당 ' + seats.gov + '석 · 야당 ' + seats.opp + '석' + (posture === '여소야대' ? ' — 국정 운영이 어려워집니다' : ''), 2600, posture === '여대야소' ? 'win' : 'career');
     showSchedule('election', posture);
     return { posture: posture, gov: seats.gov, opp: seats.opp };
@@ -14673,7 +14684,7 @@
   /* ---------- 다음 선거까지 남은 기간 ---------- */
   function dLabelOf(weeks) {
     const w = Math.max(0, Number(weeks) || 0);
-    if (w >= 104) return 'D-' + Math.ceil(w / PRES_WEEKS_PER_YEAR) + '년';
+    if (w >= PRES_WEEKS_PER_YEAR) return 'D-' + Math.max(1, Math.round(w / PRES_WEEKS_PER_YEAR)) + '년';
     if (w >= 8) return 'D-' + Math.ceil(w / WEEK_PER_MONTH) + '개월';
     return 'D-' + Math.max(1, Math.ceil(w)) + '주';
   }
