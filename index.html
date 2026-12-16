@@ -1970,7 +1970,7 @@
   @keyframes logoPop { from { transform: scale(0.4) rotate(-14deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
   .cert-kind {
     display: block; font-size: 11px; font-weight: 900; letter-spacing: 7px;
-    color: #b45309; margin: 6px 0 8px; text-indent: 7px;
+    color: #b45309; margin: 12px 0 8px; text-indent: 7px;
   }
   .cert-title { margin: 0 0 6px; font-size: 19px; font-weight: 900; color: #422006; letter-spacing: -0.4px; line-height: 1.35; }
   .cert-sub { margin: 0 0 12px; font-size: 11.5px; color: #6b4b12; line-height: 1.5; }
@@ -5686,11 +5686,12 @@
     if (funds < cost) return '<span class="cost-tag poor">💰 자금 부족 — 필요 ' + cost + ' · 보유 ' + funds + '</span>';
     return '<span class="cost-tag">💰 자금 -' + cost + ' (보유 ' + funds + ')</span>';
   }
-  function lockChoiceForCost(btn, cost) {
+  /* 비용 표시를 선택지에 한 번만 붙이고, 자금이 모자라면 잠근다 */
+  function annotateCost(btn, cost) {
     if (!btn || !cost) return false;
     const funds = state ? (state.stats.funds || 0) : 0;
-    if (funds >= cost) return false;
     btn.innerHTML = btn.innerHTML + costTagHtml(cost);
+    if (funds >= cost) return false;
     btn.disabled = true;
     btn.classList.add('choice-locked');
     btn.setAttribute('data-locked', '1');
@@ -5706,8 +5707,8 @@
     }
     acts.forEach(function (act, i) {
       if (act.special) {
-        const btn0 = addChoice((i + 1) + '. ' + act.t, (act.hint || '') + (act.cost ? ' · 자금 -' + act.cost : ''), function () { handleActivity(act); });
-        lockChoiceForCost(btn0, act.cost);
+        const btn0 = addChoice((i + 1) + '. ' + act.t, act.hint || '', function () { handleActivity(act); });
+        annotateCost(btn0, act.cost);
         return;
       }
       if (act.c != null) {
@@ -5715,13 +5716,13 @@
         const btn = document.createElement('button');
         btn.className = 'choice-btn';
         btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span><span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>' +
-          '<span class="choice-hint">성공: ' + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + (act.req && !hasSpec(act.req[0]) ? ' · 조건 미달 페널티' : '') + costTagHtml(act.cost) + '</span>';
+          '<span class="choice-hint">성공: ' + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + (act.req && !hasSpec(act.req[0]) ? ' · 조건 미달 페널티' : '') + '</span>';
         btn.addEventListener('click', function () { handleActivity(act, info); });
         $('choicesBox').appendChild(btn);
-        lockChoiceForCost(btn, act.cost);
+        annotateCost(btn, act.cost);
       } else {
-        const btn2 = addChoice((i + 1) + '. ' + act.t, deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + costTagHtml(act.cost), function () { handleActivity(act); });
-        lockChoiceForCost(btn2, act.cost);
+        const btn2 = addChoice((i + 1) + '. ' + act.t, deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : ''), function () { handleActivity(act); });
+        annotateCost(btn2, act.cost);
       }
     });
   }
