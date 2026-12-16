@@ -3658,6 +3658,15 @@
     .pace-note { margin-left: 0; flex-basis: 100%; }
     .sched-badge { font-size: 9.5px; }
   }
+  /* v19 — 여론 탭 일정·국정 구도 줄 */
+  .forge-line { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 10px; }
+  .forge-chip {
+    font-size: 10.5px; font-weight: 900; letter-spacing: -0.01em; padding: 3px 9px; border-radius: 999px;
+    background: var(--party-soft, rgba(29,78,216,0.1)); border: 1px solid var(--party-line, rgba(29,78,216,0.4));
+    color: var(--party-accent, #1e3a8a);
+  }
+  .forge-chip.legis { background: rgba(19,34,56,0.92); color: #F6E3A1; border-color: rgba(246,227,161,0.4); }
+  .forge-note { font-size: 10.5px; font-weight: 700; color: var(--text-sub); }
 
 </style>
 </head>
@@ -3982,6 +3991,7 @@
             <span class="tab-count" id="opinionMapNote">정계 입문 전 0%</span>
           </div>
           <p class="tab-summary">지역을 탭하면 그 지역의 지지도와 유권자 성향을 볼 수 있습니다. 색이 짙을수록 지지세가 강합니다. 대학생·군 복무 때는 0%에서 시작해, 정당 입당과 정치 행보에 따라 지역별 지지도가 오릅니다. 동쪽 끝 독도까지 함께 표시됩니다.</p>
+          <div class="forge-line" id="opinionForge">—</div>
           <div class="kr-map-wrap" id="krMapWrap"></div>
           <div class="kr-detail" id="krDetail"></div>
           <div class="kr-legend"><span class="kr-legend-bar"></span><span class="kr-legend-lb">낮음</span><span class="kr-legend-lb end">높음</span></div>
@@ -12726,6 +12736,15 @@
     if (mapEl) mapEl.innerHTML = koreaMapHtml();
     const note = $('opinionMapNote');
     if (note) note.textContent = mapActive() ? ('전국 평균 ' + avg + '%') : '정계 입문 전 0%';
+    /* v19 — 여론 탭에도 다음 선거 D-day와 여대야소/여소야대 국정 구도 배지 */
+    const forge = $('opinionForge');
+    if (forge) {
+      const info = (typeof nextElectionInfo === 'function') ? nextElectionInfo() : { label: '', d: '' };
+      const posture = (typeof legisPosture === 'function') ? legisPosture() : null;
+      forge.innerHTML = '<span class="forge-chip">' + (info.d ? info.label + ' ' + info.d : info.label) + '</span>' +
+        (posture ? '<span class="forge-chip legis">' + posture + ' ' + (typeof legisSeats === 'function' ? (legisSeats().gov + ':' + legisSeats().opp) : '') + '</span>' : '') +
+        '<span class="forge-note">' + (info.note || '') + '</span>';
+    }
     const det = $('krDetail');
     if (det) det.innerHTML = regionDetailHtml();
     const tr = $('trendChartBox');
