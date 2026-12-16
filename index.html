@@ -3672,6 +3672,91 @@
   .forge-chip.legis { background: rgba(19,34,56,0.92); color: #F6E3A1; border-color: rgba(246,227,161,0.4); }
   .forge-note { font-size: 10.5px; font-weight: 700; color: var(--text-sub); }
 
+  /* =========================================================
+     v20 · PC 접속 시 모바일 추천 팝업 (넓은 화면 전용)
+     · 색은 프리미엄 토큰만 쓴다 — 크림 바탕 · 네이비 타일 · 골드 헤어라인 · 버건디 포인트
+  ========================================================= */
+  .reco-backdrop { z-index: 152; padding: 20px; }
+  .reco-card {
+    position: relative; overflow: hidden; text-align: center;
+    max-width: 396px; width: 100%; padding: 26px 22px 18px;
+    border-radius: 22px;
+    border: 1px solid rgba(184, 146, 74, 0.44);
+    background:
+      radial-gradient(circle at 50% -20%, rgba(184, 146, 74, 0.20) 0%, rgba(250, 248, 243, 0) 62%),
+      linear-gradient(180deg, var(--cream-2, #FAF8F3) 0%, var(--cream, #F3F0E8) 100%);
+    box-shadow: 0 28px 64px rgba(11, 18, 32, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.45) inset;
+  }
+  .reco-backdrop.open .reco-card { animation: recoCardIn 0.34s cubic-bezier(0.2, 0.85, 0.26, 1) both; }
+  @keyframes recoCardIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.965); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  /* 카드 위쪽 골드 헤어라인 — 프리미엄 카드 언어 */
+  .reco-card::before {
+    content: ''; position: absolute; top: 0; left: 18%; right: 18%; height: 2px;
+    background: linear-gradient(90deg, rgba(184, 146, 74, 0) 0%, #B8924A 50%, rgba(184, 146, 74, 0) 100%);
+  }
+  .reco-x { top: 9px; right: 9px; width: 30px; height: 30px; }
+  .reco-mark {
+    display: flex; align-items: center; justify-content: center;
+    width: 64px; height: 64px; margin: 2px auto 13px; border-radius: 20px;
+    color: #F6E3A1;
+    background: linear-gradient(160deg, #223D63 0%, #132238 100%);
+    border: 1px solid rgba(184, 146, 74, 0.55);
+    box-shadow: 0 10px 22px rgba(19, 34, 56, 0.26), 0 1px 0 rgba(255, 255, 255, 0.22) inset;
+  }
+  .reco-mark svg { width: 34px; height: 34px; }
+  .reco-kicker {
+    display: block; font-size: 9px; font-weight: 900; letter-spacing: 0.22em;
+    color: var(--gold-deep, #8C6C2F); margin: 0 0 7px;
+  }
+  .reco-title {
+    font-family: 'Hahmlet', 'Pretendard', serif; font-size: 21px; font-weight: 900;
+    line-height: 1.32; letter-spacing: -0.02em; color: var(--ink-2, #1D3557);
+    margin: 0 0 9px;
+  }
+  .reco-text {
+    font-size: 12.5px; line-height: 1.72; color: var(--text-sub);
+    margin: 0 0 16px; word-break: keep-all;
+  }
+  .reco-actions { display: grid; gap: 8px; }
+  .reco-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 12px 14px; border-radius: 13px;
+    font-family: inherit; font-size: 13px; font-weight: 900; letter-spacing: -0.01em;
+    cursor: pointer;
+  }
+  .reco-btn:active { transform: scale(0.985); }
+  .reco-btn-ic { flex: 0 0 auto; }
+  .reco-card .btn-secondary.reco-btn { color: var(--ink-2, #1D3557); }
+  .reco-url {
+    margin: 13px 0 0; font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em;
+    color: var(--gold-deep, #8C6C2F); word-break: break-all;
+    font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', monospace;
+  }
+  .reco-foot { margin: 4px 0 0; font-size: 10px; font-weight: 700; color: var(--text-sub); opacity: 0.82; }
+  .reco-toast { bottom: calc(28px + env(safe-area-inset-bottom)); z-index: 160; }
+  @media (prefers-color-scheme: dark) {
+    .reco-card {
+      border-color: rgba(200, 177, 118, 0.4);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    }
+    .reco-mark {
+      background: linear-gradient(160deg, rgba(200, 177, 118, 0.18) 0%, rgba(200, 177, 118, 0.06) 100%);
+      color: #E4D3A6; border-color: rgba(200, 177, 118, 0.5);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.4);
+    }
+    .reco-card .btn-secondary.reco-btn { color: var(--text); }
+  }
+  @media (max-height: 620px) {
+    .reco-card { max-height: 92dvh; overflow-y: auto; padding-top: 20px; }
+    .reco-mark { width: 54px; height: 54px; margin-bottom: 10px; }
+    .reco-mark svg { width: 29px; height: 29px; }
+    .reco-title { font-size: 19px; }
+    .reco-text { font-size: 12px; margin-bottom: 12px; }
+  }
+
 </style>
 </head>
 <body>
@@ -4172,6 +4257,36 @@
     <button class="btn-primary" id="btnUpdateOk" style="margin-top:14px;">확인하고 시작하기</button>
   </div>
 </div>
+
+<!-- PC 접속 시 모바일 추천 팝업 — 넓은 화면(PC)에서만 뜬다 (JS: isPCPopupScreen) -->
+<div class="modal-backdrop reco-backdrop" id="mobileRecoModal" aria-hidden="true">
+  <div class="modal-card reco-card" role="dialog" aria-modal="true" aria-labelledby="recoTitle" aria-describedby="recoText">
+    <button class="modal-x reco-x" id="btnRecoClose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <span class="reco-mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="14.4" y="4.6" width="19.2" height="38.8" rx="5.4"/>
+        <path d="M20.6 9.6h6.8"/>
+        <path d="M20.8 38.4h6.4"/>
+        <path d="M21.6 19.2 28.4 24l-6.8 4.8z"/>
+      </svg>
+    </span>
+    <span class="reco-kicker">BEST ON MOBILE</span>
+    <h3 class="modal-title reco-title" id="recoTitle">모바일로 플레이해 보세요</h3>
+    <p class="modal-text reco-text" id="recoText">이 게임은 스마트폰 세로 화면에 맞춰 제작되었습니다. 모바일로 접속하시면 풀화면 영상과 UI를 훨씬 더 재밌고 몰입감 있게 즐기실 수 있어요.</p>
+    <div class="reco-actions">
+      <button class="btn-primary reco-btn" id="btnRecoCopy" type="button">
+        <svg class="reco-btn-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.4" y="5" width="13.2" height="15.4" rx="2"/><path d="M9.2 5V3.8h5.6V5"/><path d="M8.8 10.2h6.4M8.8 13.6h6.4M8.8 17h4"/></svg>
+        주소 복사하기
+      </button>
+      <button class="btn-secondary reco-btn" id="btnRecoStay" type="button">PC로 계속하기</button>
+    </div>
+    <p class="reco-url" id="recoUrl">https://yeouido-survival.pages.dev</p>
+    <p class="reco-foot">스마트폰 브라우저 주소창에 붙여 넣으면 바로 열립니다</p>
+  </div>
+</div>
+<div class="poster-toast reco-toast" id="mobileRecoToast" role="status" aria-live="polite"></div>
 
 <!-- 업데이트 점검 안내 — maintenance.json active=true 이면 전체 화면 잠금 -->
 <div class="maint-overlay" id="maintOverlay" aria-hidden="true">
@@ -15667,6 +15782,17 @@
     if (uOk) uOk.addEventListener('click', closeUpdateModal);
     const uOpen = $('btnOpenUpdates');
     if (uOpen) uOpen.addEventListener('click', showUpdateModal);
+    /* PC 접속 시 모바일 추천 팝업 */
+    const recoCopy = $('btnRecoCopy');
+    if (recoCopy) recoCopy.addEventListener('click', copyRecoUrl);
+    const recoStay = $('btnRecoStay');
+    if (recoStay) recoStay.addEventListener('click', closeMobileReco);
+    const recoX = $('btnRecoClose');
+    if (recoX) recoX.addEventListener('click', closeMobileReco);
+    const recoBack = $('mobileRecoModal');
+    if (recoBack) recoBack.addEventListener('click', function (ev) {
+      if (ev && ev.target === recoBack) closeMobileReco();
+    });
     $('chapterOverlay').addEventListener('click', function () {
       if (chapTimer) clearTimeout(chapTimer);
       $('chapterOverlay').classList.remove('open');
@@ -15715,6 +15841,8 @@
     const m = $('updateModal');
     if (m) m.classList.remove('open');
     try { localStorage.setItem(UPDATE_SEEN_KEY, '1'); } catch (e) {}
+    /* 업데이트 팝업을 닫은 직후, PC(넓은 화면)면 모바일 추천 팝업으로 이어진다 */
+    maybeShowMobileReco();
   }
   function updateModalOpen() {
     const m = $('updateModal');
@@ -15722,6 +15850,108 @@
   }
   function updateSeen() {
     try { return localStorage.getItem(UPDATE_SEEN_KEY) === '1'; } catch (e) { return false; }
+  }
+
+  /* ---------- PC 접속 시 모바일 추천 팝업 ----------
+     · 넓은 화면(PC)에서만 첫 화면에 뜬다 — 폰·피클 미니앱(좁은 화면)에서는 절대 뜨지 않는다
+     · 한 세션에 한 번만: 업데이트 팝업을 닫으면 이어서, 이미 본 상태면 첫 화면에서 바로
+     · 터치 전용 기기(아이패드 등 fine pointer 없음)는 폰에 가까우므로 제외한다 */
+  const MOBILE_RECO_MIN_W = 768;
+  const MOBILE_RECO_HOME = 'https://yeouido-survival.pages.dev';
+  const RECO_SEEN_KEY = 'kps_mobile_reco_seen_v1';
+  let recoSeenMem = false;
+  let recoToastTimer = 0;
+
+  function viewportWidth() {
+    if (typeof window !== 'undefined' && window && typeof window.innerWidth === 'number') return window.innerWidth;
+    return 0;
+  }
+  function isTouchOnlyDevice() {
+    try {
+      if (typeof matchMedia !== 'function') return false;
+      if (!matchMedia('(pointer: coarse)').matches) return false;
+      return !matchMedia('(any-pointer: fine)').matches;
+    } catch (e) { return false; }
+  }
+  function isWideScreen() { return viewportWidth() >= MOBILE_RECO_MIN_W; }
+  function isPCPopupScreen() { return isWideScreen() && !isTouchOnlyDevice(); }
+  function recoSeen() {
+    if (recoSeenMem) return true;
+    try { return sessionStorage.getItem(RECO_SEEN_KEY) === '1'; } catch (e) { return false; }
+  }
+  function markRecoSeen() {
+    recoSeenMem = true;
+    try { sessionStorage.setItem(RECO_SEEN_KEY, '1'); } catch (e) {}
+  }
+  function resetMobileRecoSeen() {
+    recoSeenMem = false;
+    try { sessionStorage.removeItem(RECO_SEEN_KEY); } catch (e) {}
+  }
+  /* 복사할 주소 — 지금 보고 있는 주소를 우선하고, 없으면 대표 주소 */
+  function recoTargetUrl() {
+    try {
+      if (typeof location !== 'undefined' && location && typeof location.href === 'string' && /^https?:/i.test(location.href)) return location.href;
+    } catch (e) {}
+    return MOBILE_RECO_HOME;
+  }
+  function mobileRecoOpen() {
+    const m = $('mobileRecoModal');
+    return !!m && m.classList.contains('open');
+  }
+  function closeMobileReco() {
+    const m = $('mobileRecoModal');
+    if (!m) return;
+    m.classList.remove('open');
+    m.setAttribute('aria-hidden', 'true');
+  }
+  function showMobileReco(force) {
+    const m = $('mobileRecoModal');
+    if (!m) return false;
+    if (!isPCPopupScreen()) return false;          /* 좁은 화면 · 터치 전용 기기 제외 */
+    if (!force && recoSeen()) return false;        /* 세션당 1회 */
+    const urlEl = $('recoUrl');
+    if (urlEl) urlEl.textContent = recoTargetUrl();
+    m.classList.add('open');
+    m.setAttribute('aria-hidden', 'false');
+    markRecoSeen();
+    gaEvent('mobile_reco_show', { viewport_width: viewportWidth() });
+    return true;
+  }
+  function maybeShowMobileReco() { return showMobileReco(false); }
+  function recoToast(text) {
+    const t = $('mobileRecoToast');
+    if (!t) return;
+    t.textContent = String(text == null ? '' : text);
+    t.classList.add('on');
+    try { if (recoToastTimer) clearTimeout(recoToastTimer); } catch (e) {}
+    recoToastTimer = setTimeout(function () { t.classList.remove('on'); }, 4200);
+  }
+  /* 주소 복사 — 클립보드 API가 막힌 환경(미니앱·구형 브라우저)은 임시 textarea로 대신한다 */
+  function copyRecoUrl() {
+    const url = recoTargetUrl();
+    let done = false;
+    try {
+      if (typeof navigator !== 'undefined' && navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url);
+        done = true;
+      }
+    } catch (e) { done = false; }
+    if (!done) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        if (document.body && document.body.appendChild) document.body.appendChild(ta);
+        if (typeof ta.select === 'function') ta.select();
+        done = !!(document.execCommand && document.execCommand('copy'));
+        if (document.body && document.body.removeChild) document.body.removeChild(ta);
+      } catch (e) { done = false; }
+    }
+    recoToast(done ? '주소를 복사했어요 — 스마트폰 브라우저에 붙여 넣어 주세요' : '주소 — ' + url);
+    gaEvent('mobile_reco_copy', { copied: done ? 1 : 0, url: url });
+    return done;
   }
 
   function init() {
@@ -15743,6 +15973,8 @@
       state = null;
       showScreen('start');
       if (!updateSeen()) showUpdateModal();
+      /* 업데이트 팝업을 이미 본 PC라면 첫 화면에서 바로 모바일 추천 팝업 */
+      else maybeShowMobileReco();
     }
   }
 
@@ -16116,6 +16348,23 @@
     gaGameEnding: gaGameEnding,
     gaFeedbackSubmit: gaFeedbackSubmit,
     closeUpdateModal: closeUpdateModal,
+    showUpdateModal: showUpdateModal,
+    /* ---- v20: PC 접속 시 모바일 추천 팝업 ---- */
+    MOBILE_RECO_MIN_W: MOBILE_RECO_MIN_W,
+    MOBILE_RECO_HOME: MOBILE_RECO_HOME,
+    RECO_SEEN_KEY: RECO_SEEN_KEY,
+    isWideScreen: isWideScreen,
+    isTouchOnlyDevice: isTouchOnlyDevice,
+    isPCPopupScreen: isPCPopupScreen,
+    recoSeen: recoSeen,
+    resetMobileRecoSeen: resetMobileRecoSeen,
+    recoTargetUrl: recoTargetUrl,
+    showMobileReco: showMobileReco,
+    maybeShowMobileReco: maybeShowMobileReco,
+    closeMobileReco: closeMobileReco,
+    mobileRecoOpen: mobileRecoOpen,
+    copyRecoUrl: copyRecoUrl,
+    recoToast: recoToast,
     /* ---- 6차: 업데이트 점검 잠금 ---- */
     MAINT_DEFAULT: function () { return MAINT_DEFAULT; },
     maintNormalize: maintNormalize,
