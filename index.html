@@ -14698,7 +14698,7 @@
   function dLabelOf(weeks) {
     const w = Math.max(0, Number(weeks) || 0);
     if (w >= PRES_WEEKS_PER_YEAR) return 'D-' + Math.max(1, Math.round(w / PRES_WEEKS_PER_YEAR)) + '년';
-    if (w >= 8) return 'D-' + Math.ceil(w / WEEK_PER_MONTH) + '개월';
+    if (w >= 8) return 'D-' + Math.max(2, Math.round(w / 4.345)) + '개월';
     return 'D-' + Math.max(1, Math.ceil(w)) + '주';
   }
   function nextElectionInfo() {
