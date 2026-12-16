@@ -8915,7 +8915,7 @@
 
   /* ---------- 재생 루프 ---------- */
   const PIX_TARGETS = {};
-  let pixRaf = null, pixT0 = 0;
+  let pixRunning = false, pixT0 = 0;
   let pixSceneId = 'campus_blossom';
   let pixLastChoice = '';
 
@@ -8935,14 +8935,19 @@
       if (!tr.el.getAttribute || tr.el.getAttribute('data-pix-on') !== '1') return;
       if (pxDrawFrame(tr.el, tr.id(), tr.stage(), tr.pose ? tr.pose() : 'idle', t)) any = true;
     });
-    pixRaf = any ? setTimeout(function () {
-      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(pixTick);
-    }, 33) : null;
+    if (any && typeof requestAnimationFrame === 'function') {
+      setTimeout(function () { requestAnimationFrame(pixTick); }, 33);
+    } else {
+      pixRunning = false;
+      pixT0 = 0;
+    }
   }
   function pixKick() {
-    if (pixRaf) return;
+    if (pixRunning) return;
+    pixRunning = true;
     pixT0 = 0;
-    if (typeof requestAnimationFrame === 'function') pixRaf = requestAnimationFrame(pixTick);
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(pixTick);
+    else pixRunning = false;
   }
   function pixTargetOn(id, on) {
     const tr = PIX_TARGETS[id];
