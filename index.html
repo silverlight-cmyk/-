@@ -2159,7 +2159,7 @@
     background: linear-gradient(120deg, rgba(15, 122, 90, 0.08), rgba(124, 43, 58, 0.06));
     box-shadow: var(--shadow-soft);
   }
-  .scene-pixbar .scene-pix { width: 104px; border-radius: 8px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(16, 26, 24, 0.18); }
+  .scene-pixbar .scene-pix { width: 118px; border-radius: 8px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(16, 26, 24, 0.18); }
   .spx-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .spx-kicker { font: 900 8.5px/1 'Inter', 'Pretendard', sans-serif; letter-spacing: 0.22em; color: var(--emerald); }
   .spx-name { font-size: 12px; font-weight: 900; color: var(--text); line-height: 1.35; }
@@ -6055,7 +6055,7 @@
           '<span class="of-kr">' + (wv === true ? '성공' : wv === false ? '실패' : '진행') + '</span>';
       }
       /* 5차 — 선택지 성격 + 성공/실패에 맞춘 픽셀 반응 모션 */
-      if (typeof pixPlayOutcome === 'function') pixPlayOutcome(state.lastOutcome.win === true);
+      if (typeof pixPlayOutcome === 'function') pixPlayOutcome(state.lastOutcome.win);
       $('outcomeHeadline').textContent = state.lastOutcome.news;
       $('outcomeDesc').textContent = state.lastOutcome.summary || '';
       const kv = [];
@@ -8232,7 +8232,7 @@
     g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
   }
   /* 픽셀 캐릭터 — 발(fy) 기준, K배 확대 */
-  const PX_ACTOR_K = 1.55;
+  const PX_ACTOR_K = 1.7;
   function pxDrawActor(g, cx, fy, stage, pose, t, gender, dim) {
     const p = pxActorPal(stage, gender);
     const K = PX_ACTOR_K;
@@ -8890,10 +8890,18 @@
     /* 원경 — 겹친 산 실루엣(모티프 위에 공통으로 깔리는 깊이감) */
     pxDrawHills(g, m);
     (PX_PROPS[m.prop] || PX_PROPS.none)(g, t, m);
-    /* 땅 */
-    pxRect(g, '#efe9df', 0, PX_HORIZON, PX_W, PX_H - PX_HORIZON);
-    pxRect(g, '#dcd4c8', 0, PX_HORIZON, PX_W, 2);
-    pxRect(g, 'rgba(120,110,100,0.16)', 0, PX_HORIZON + 12, PX_W, 1);
+    /* 땅 — 눈/바닥 3단 톤 + 자갈 디테일 */
+    pxRect(g, '#f1ebe0', 0, PX_HORIZON, PX_W, 10);
+    pxRect(g, '#e8e0d3', 0, PX_HORIZON + 10, PX_W, 8);
+    pxRect(g, '#ded5c6', 0, PX_HORIZON + 18, PX_W, PX_H - PX_HORIZON - 18);
+    pxRect(g, '#d3c9b8', 0, PX_HORIZON, PX_W, 1);
+    for (let gi = 0; gi < 14; gi++) {
+      const gx = (gi * 37 + 9) % PX_W, gy = PX_HORIZON + 4 + ((gi * 13) % 26);
+      pxRect(g, 'rgba(150,140,128,0.35)', gx, gy, 2, 1);
+    }
+    for (let gi = 0; gi < 5; gi++) {
+      pxRect(g, 'rgba(255,255,255,0.5)', (gi * 53 + 21) % PX_W, PX_HORIZON + 2 + (gi % 3) * 6, 3, 1);
+    }
     /* 인파 */
     if (m.crowd) pxDrawCrowd(g, t, m.crowd, stage);
     /* 캐릭터 */
@@ -9047,7 +9055,7 @@
     pixAttr(el, 'data-mood', ok === true ? 'win' : ok === false ? 'lose' : '');
     pixTargetOn('outcomePix', true);
   }
-  function pixPlayOutcome(win) { pixPlayChoiceResult(pixLastChoice, win); }
+  function pixPlayOutcome(win) { pixPlayChoiceResult(pixLastChoice, win === true ? true : win === false ? false : null); }
   function pixStop(id) { pixTargetOn(id, false); }
 
   function pixInitAll() {
