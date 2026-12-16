@@ -9413,6 +9413,16 @@
       if (kind === 'local') addSpec('s_local');
       if (kind === 'metro') addSpec('s_local');
       if (kind === 'assembly' || kind === 'reelect') addSpec('s_asm');
+      /* v13 — 캠퍼스·대학원·무직 상태에서 기초의원에 당선되면 커리어 단계로 온전히 넘어간다 */
+      if (state.stage !== 'career') {
+        state.stage = 'career';
+        state.turn = 0;
+        state.jobSeeking = false;
+        ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
+          if ((state.stats[k] || 0) < CAREER_FLOOR) state.stats[k] = CAREER_FLOOR;
+        });
+        state.zeroStreak = { approval: 0, opinion: 0, assembly: 0, funds: 0, ethics: 0 };
+      }
       state.afterOutcome = 'careerTurn';
       const rf = regionFit();
       const upset = rf < 0;
@@ -9867,7 +9877,7 @@
     if (/국정감사|감사|청문|질의|법안|조례|예산|표결|입법|보고서|브리핑|상임위|본회의|결의안|발의|당론|원내/.test(t)) return 'assembly';
     if (/인턴|보좌관|보좌진|의원실|비서|공채|임용|사무관|정책 보좌|서포터즈/.test(t)) return 'office';
     if (/입당|정당|당원|당비|전당대회|당대표|경선|스카우트|당무|공심위|당직|계파|청년위원/.test(t)) return 'party';
-    if (/선거|투표|개표|공천|출마|당선|총선|재선|본선|경합|유권자|과대표|회장 선거|총학생회장|학회장|총학생회|총학/.test(t)) return 'election';
+    if (/선거|투표|개표|공천|출마|당선|총선|재선|본선|경합|유권자|과대표|회장 선거|총학생회장|학회장|총학생회|총학|지방의회|기초의원|광역의원|구의원|시의원/.test(t)) return 'election';
 
     /* ── 4) 발언 · 보도 · 홍보 ── */
     if (/유세|연설|토론|인터뷰|마이크|발제|연단|설득|호소|공모전|발표|포럼|토론회|설명회|방송|라디오|사회자|진행자/.test(t)) return 'speech';
@@ -10576,27 +10586,27 @@
         '</g>' +
         '<circle class="sq-glow" cx="160" cy="118" r="54"/>';
     } else if (k === 'grad') {
-      /* 졸업식 — 학사모 던지기 + 학위증 · 꽃다발 · 축하 꽃잎 */
-      body = '<g class="sq-capup"><g transform="translate(160,74)">' +
-          '<path class="brd" d="M-40 0 0-17 40 0 0 17z"/>' +
-          '<path class="bnd" d="M-21 8v13c0 4.6 9.4 8 21 8s21-3.4 21-8V8"/>' +
-          '<path class="tl" d="M0 0 7 23"/><circle class="btn" cx="0" cy="0" r="2.8"/>' +
-          '<ellipse class="tuft" cx="7" cy="26" rx="3.4" ry="4.6"/>' +
+      /* 졸업식 — 학사모 던지기 + 학위증 · 축하 꽃잎 (얼굴을 가리지 않게 위쪽에 둔다) */
+      body = '<g class="sq-capup"><g transform="translate(160,52)">' +
+          '<path class="brd" d="M-34 0 0-14 34 0 0 14z"/>' +
+          '<path class="bnd" d="M-18 7v11c0 4 8 7 18 7s18-3 18-7V7"/>' +
+          '<path class="tl" d="M0 0 6 19"/><circle class="btn" cx="0" cy="0" r="2.6"/>' +
+          '<ellipse class="tuft" cx="6" cy="22" rx="3" ry="4"/>' +
         '</g></g>' +
-        '<g class="sq-ray"><path d="M160 118 104 10"/><path d="M160 118 216 10"/><path d="M160 118 34 50"/><path d="M160 118 286 50"/></g>' +
+        '<g class="sq-ray"><path d="M160 96 108 4"/><path d="M160 96 212 4"/><path d="M160 96 40 34"/><path d="M160 96 280 34"/></g>' +
         '<g class="sq-gconf">' +
-          '<g class="gcf" style="--dx:-64px;--dy:-50px;--rot:240deg"><g transform="translate(160,104) rotate(14)"><rect x="-2.6" y="-4" width="5.2" height="8" rx="1.2"/></g></g>' +
-          '<g class="gcf" style="--dx:62px;--dy:-56px;--rot:-230deg"><g transform="translate(160,104) rotate(-20)"><rect x="-2.6" y="-4" width="5.2" height="8" rx="1.2"/></g></g>' +
-          '<g class="gcf" style="--dx:-88px;--dy:12px;--rot:300deg"><g transform="translate(160,104) rotate(44)"><rect x="-2.4" y="-3.6" width="4.8" height="7.2" rx="1.1"/></g></g>' +
-          '<g class="gcf" style="--dx:86px;--dy:18px;--rot:-290deg"><g transform="translate(160,104) rotate(6)"><rect x="-2.4" y="-3.6" width="4.8" height="7.2" rx="1.1"/></g></g>' +
-          '<g class="gcf" style="--dx:34px;--dy:-76px;--rot:200deg"><g transform="translate(160,104) rotate(60)"><rect x="-2.2" y="-3.4" width="4.4" height="6.8" rx="1.1"/></g></g>' +
-          '<g class="gcf" style="--dx:-40px;--dy:-78px;--rot:-180deg"><g transform="translate(160,104) rotate(-52)"><rect x="-2.2" y="-3.4" width="4.4" height="6.8" rx="1.1"/></g></g>' +
+          '<g class="gcf" style="--dx:-64px;--dy:-50px;--rot:240deg"><g transform="translate(160,74) rotate(14)"><rect x="-2.6" y="-4" width="5.2" height="8" rx="1.2"/></g></g>' +
+          '<g class="gcf" style="--dx:62px;--dy:-56px;--rot:-230deg"><g transform="translate(160,74) rotate(-20)"><rect x="-2.6" y="-4" width="5.2" height="8" rx="1.2"/></g></g>' +
+          '<g class="gcf" style="--dx:-88px;--dy:12px;--rot:300deg"><g transform="translate(160,74) rotate(44)"><rect x="-2.4" y="-3.6" width="4.8" height="7.2" rx="1.1"/></g></g>' +
+          '<g class="gcf" style="--dx:86px;--dy:18px;--rot:-290deg"><g transform="translate(160,74) rotate(6)"><rect x="-2.4" y="-3.6" width="4.8" height="7.2" rx="1.1"/></g></g>' +
+          '<g class="gcf" style="--dx:34px;--dy:-76px;--rot:200deg"><g transform="translate(160,74) rotate(60)"><rect x="-2.2" y="-3.4" width="4.4" height="6.8" rx="1.1"/></g></g>' +
+          '<g class="gcf" style="--dx:-40px;--dy:-78px;--rot:-180deg"><g transform="translate(160,74) rotate(-52)"><rect x="-2.2" y="-3.4" width="4.4" height="6.8" rx="1.1"/></g></g>' +
         '</g>' +
-        '<g class="sq-dipl"><g transform="translate(66,166) rotate(-10)">' +
-          '<rect class="rl" x="-27" y="-8" width="54" height="16" rx="8"/>' +
-          '<path class="rb" d="M-6-8v16M6-8v16"/>' +
+        '<g class="sq-dipl"><g transform="translate(52,176) rotate(-10)">' +
+          '<rect class="rl" x="-25" y="-7" width="50" height="14" rx="7"/>' +
+          '<path class="rb" d="M-5-7v14M5-7v14"/>' +
         '</g></g>' +
-        '<circle class="sq-ring" cx="160" cy="110" r="48"/>';
+        '<circle class="sq-ring" cx="160" cy="86" r="44"/>';
     } else if (k === 'enlist') {
       body = '<g class="sq-dogtag t1"><g transform="translate(92,54) rotate(-14)"><rect x="-8" y="-11" width="16" height="22" rx="3"/><circle cx="0" cy="-5" r="1.8"/></g></g>' +
         '<g class="sq-dogtag t2"><g transform="translate(238,44) rotate(12)"><rect x="-8" y="-11" width="16" height="22" rx="3"/><circle cx="0" cy="-5" r="1.8"/></g></g>' +
