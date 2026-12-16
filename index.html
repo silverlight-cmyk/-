@@ -8688,7 +8688,12 @@
     setSceneText(ev.tag, fmt(ev.title), fmt(ev.body));
     /* v19 — 국회·외교·선거 일정 이벤트는 정적 일정 사진을 한 번 띄운다 */
     if (typeof maybeShowEventSchedule === 'function') maybeShowEventSchedule(ev);
-    if (ev.ph === 'assembly' && state.rank === 5) {
+    if (ev.sched || ev.annual) {
+      /* v19 — 일정 이벤트는 위기 경보 대신 일정 안내를 보여 준다 */
+      const lab = ev.sched === 'assembly' ? '국회 일정' : ev.sched === 'summit' ? '외교 일정' : '국정 일정';
+      showChance('📅 ' + lab + ' — ' + (ev.annual ? '해마다 정해진 시기에 열리는 연례 일정입니다.' : '정기 일정입니다.') +
+        ' <span style="color:var(--text-sub)">일정 안내 사진이 함께 표시됩니다.</span>');
+    } else if (ev.ph === 'assembly' && state.rank === 5) {
       showChance('🪪 ' + termName(state.terms) + ' 의원 · 통산 ' + state.losses + '패 · 연속 실패 ' + state.strike + '회 <span style="color:var(--text-sub)">(' + RETIRE_STREAK + '회 연속 실패 시 은퇴)</span>');
     } else if (ev.sev >= 2) {
       showChance('⚠️ 정치 위기 — 실패하면 스펙을 잃을 수 있습니다. <span style="color:var(--text-sub)">(위기 강도 ' + '★'.repeat(ev.sev) + ')</span>');
@@ -15520,6 +15525,8 @@
     annualEventDue: annualEventDue,
     asmScheduleDue: asmScheduleDue,
     showSchedule: showSchedule,
+    startScheduledEvent: startScheduledEvent,
+    maybeShowEventSchedule: maybeShowEventSchedule,
     hideSchedule: hideSchedule,
     PRES_WEEKS_PER_YEAR: PRES_WEEKS_PER_YEAR,
     PRES_TERM_WEEKS: PRES_TERM_WEEKS,
