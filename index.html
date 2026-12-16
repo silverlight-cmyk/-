@@ -3211,7 +3211,7 @@
      v11 — 여론·뉴스 탭 (지도 · 추이 · 뉴스)
   ========================================================= */
   .kr-map-wrap { padding: 4px 0 2px; }
-  .kr-map { width: 100%; height: auto; display: block; max-height: 460px; }
+  .kr-map { width: 100%; height: auto; display: block; max-height: min(460px, 54vh); margin: 0 auto; }
   .kr-region { cursor: pointer; transition: filter 0.15s ease, transform 0.15s ease; outline: none; }
   .kr-region:hover { filter: brightness(1.08) saturate(1.06); }
   .kr-region.is-pick { stroke: var(--gold); stroke-width: 1.6; filter: brightness(1.1); }
@@ -3253,7 +3253,7 @@
     .trend-legend .tl.op::before { background: #C8B176; }
   }
   .trend-box { margin-top: 4px; }
-  .trend-chart { width: 100%; height: auto; display: block; }
+  .trend-chart { width: 100%; max-width: 540px; height: auto; display: block; margin: 0 auto; }
   .tr-grid { stroke: rgba(19, 34, 56, 0.1); stroke-width: 0.7; stroke-dasharray: 2 3; }
   .tr-y, .tr-x { font: 700 7px 'JetBrains Mono', monospace; fill: rgba(19, 34, 56, 0.42); }
   .tr-x.end { text-anchor: end; }
@@ -6322,6 +6322,10 @@
     /* v11 — 여론·뉴스 탭 기록 */
     if (!Array.isArray(s.news)) s.news = [];
     if (!Array.isArray(s.hist)) s.hist = [];
+    /* 기록이 비어 있으면 지금 값으로 출발점을 남긴다 (추이 그래프의 시작점) */
+    if (!s.hist.length) {
+      s.hist = [{ at: '출발', t: s.turn || 0, ap: (s.stats && s.stats.approval) || 0, op: (s.stats && s.stats.opinion) || 0 }];
+    }
     if (!s.stats) s.stats = baseStats();
     ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
       if (typeof s.stats[k] !== 'number') s.stats[k] = 0;
@@ -10480,15 +10484,17 @@
       return '<div class="trend-empty">아직 기록이 없습니다. 분기를 진행하면 지지율·여론 추이가 쌓입니다.</div>';
     }
     const n = hist.length;
-    const X = function (i) { return padL + (n === 1 ? iw / 2 : (iw * i) / (n - 1)); };
+    /* 한 점뿐이면 좌우로 같은 값을 이어 가로선으로 보여준다 */
+    const seq = n === 1 ? [hist[0], hist[0]] : hist;
+    const X = function (i) { return padL + (seq.length === 1 ? iw / 2 : (iw * i) / (seq.length - 1)); };
     const Y = function (v) { return padT + ih - (Math.max(0, Math.min(100, v)) / 100) * ih; };
     const line = function (key) {
-      return hist.map(function (r, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(r[key]).toFixed(1); }).join(' ');
+      return seq.map(function (r, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(r[key]).toFixed(1); }).join(' ');
     };
     const area = function (key) {
       return 'M' + X(0).toFixed(1) + ' ' + (padT + ih) + ' ' +
-        hist.map(function (r, i) { return 'L' + X(i).toFixed(1) + ' ' + Y(r[key]).toFixed(1); }).join(' ') +
-        ' L' + X(n - 1).toFixed(1) + ' ' + (padT + ih) + ' Z';
+        seq.map(function (r, i) { return 'L' + X(i).toFixed(1) + ' ' + Y(r[key]).toFixed(1); }).join(' ') +
+        ' L' + X(seq.length - 1).toFixed(1) + ' ' + (padT + ih) + ' Z';
     };
     let grid = '';
     [0, 25, 50, 75, 100].forEach(function (v) {
@@ -10497,10 +10503,10 @@
     });
     let dots = '';
     const last = hist[n - 1];
-    dots += '<circle class="tr-dot ap" cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(last.ap).toFixed(1) + '" r="2.6"/>';
-    dots += '<circle class="tr-dot op" cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(last.op).toFixed(1) + '" r="2.6"/>';
+    dots += '<circle class="tr-dot ap" cx="' + X(seq.length - 1).toFixed(1) + '" cy="' + Y(last.ap).toFixed(1) + '" r="2.6"/>';
+    dots += '<circle class="tr-dot op" cx="' + X(seq.length - 1).toFixed(1) + '" cy="' + Y(last.op).toFixed(1) + '" r="2.6"/>';
     const labels = '<text class="tr-x" x="' + padL + '" y="' + (H - 6) + '">' + (hist[0].at || '') + '</text>' +
-      '<text class="tr-x end" x="' + (W - padR) + '" y="' + (H - 6) + '">' + (last.at || '') + '</text>';
+      (last.at !== hist[0].at ? '<text class="tr-x end" x="' + (W - padR) + '" y="' + (H - 6) + '">' + (last.at || '') + '</text>' : '');
     return '<svg class="trend-chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="지지율과 여론 추이 그래프">' +
       '<defs><linearGradient id="trAp" x1="0" y1="0" x2="0" y2="1">' +
         '<stop offset="0" stop-color="#1D3557" stop-opacity=".28"/><stop offset="1" stop-color="#1D3557" stop-opacity="0"/>' +
