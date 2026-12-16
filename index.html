@@ -9296,22 +9296,26 @@
     el.setAttribute('data-tone', cineMood(moodId).tone);
     el.innerHTML = outcomeHeroHtml(moodId, result, c);
   }
-  function pixPlayChoiceResult(choiceText, ok) {
+  function pixPlayChoiceResult(choiceText, ok, catHint) {
     const src = String(choiceText || pixLastChoice || '');
     let id = src ? pixForChoice(src) : '';
-    let cat = pixCatForChoice(src);
+    let cat = catHint || pixCatForChoice(src);
     if (!id || id === 'chapter') id = pixSceneId || 'chapter';
     if (!cat) cat = cineCatOf(id);
     if (ok === true && (id === 'crisis_alert' || id === 'crisis_press')) { id = 'growth'; if (cat === 'crisis') cat = 'election'; }
     renderOutcomeHero(id, ok === true ? 'win' : ok === false ? 'lose' : 'pending', cat);
   }
   function pixPlayOutcome(win) {
-    /* 새로고침으로 선택지 문구가 사라졌으면 저장된 결과 뉴스로 무드를 고른다 */
+    /* 새로고침으로 선택지 문구가 사라졌으면 저장된 결과 뉴스로 무드를 고른다.
+       뉴스 문장을 먼저 보고, 성격을 못 찾았을 때만 요약(능력치 이름)을 쓴다. */
     let src = pixLastChoice;
+    let cat = src ? pixCatForChoice(src) : '';
     if (!src && state && state.lastOutcome) {
-      src = String(state.lastOutcome.news || '') + ' ' + String(state.lastOutcome.summary || '');
+      src = String(state.lastOutcome.news || '');
+      cat = pixCatForChoice(src);
+      if (!cat) src = String(state.lastOutcome.summary || '');
     }
-    pixPlayChoiceResult(src, win === true ? true : win === false ? false : null);
+    pixPlayChoiceResult(src, win === true ? true : win === false ? false : null, cat);
   }
 
   /* ---------- 전환 오버레이 — 씬 + 캐릭터 + 엠블럼 ---------- */
