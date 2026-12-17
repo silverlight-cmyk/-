@@ -4099,8 +4099,12 @@ body.fp-open { overflow: hidden; }
   flex-direction: column;
   gap: 8px;
   padding: 0 12px calc(12px + env(safe-area-inset-bottom));
-  max-height: 72dvh;
+  max-height: 74dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.fp-sheet::-webkit-scrollbar { display: none; }
 .fp-sit {
   margin: 0;
   font-size: 11px;
@@ -4114,6 +4118,7 @@ body.fp-open { overflow: hidden; }
 }
 .fp-box {
   position: relative;
+  margin-top: 12px;
   padding: 13px 12px 10px;
   background: rgba(10, 20, 36, 0.86);
   border: 1px solid rgba(212, 175, 55, 0.55);
@@ -4178,7 +4183,7 @@ body.fp-open { overflow: hidden; }
   border: 1.5px solid rgba(212, 175, 55, 0.42);
   color: #F5F0E4;
   border-radius: 12px;
-  padding: 9px 11px;
+  padding: 8px 10px;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
