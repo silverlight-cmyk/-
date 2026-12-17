@@ -5018,7 +5018,7 @@ input, textarea, pre, code, .save-code, .reco-url {
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v33 · <b>화면 문구를 깔끔하게, 한글 줄바꿈도 자연스럽게</b> 다듬었습니다. 「N (10~40 배분)」 같은 설명 문구를 걷어내고, 단어가 글자 중간에서 잘리지 않습니다.</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v33 · <b>화면 문구를 깔끔하게, 한글 줄바꿈도 자연스럽게</b> 다듬었습니다. 시스템 설명 문구를 걷어내고, 단어가 글자 중간에서 잘리지 않습니다.</span>
   </div>
 
   <div class="container">
@@ -21027,6 +21027,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   /* =========================================================
      화면 전환 · 부트
   ========================================================= */
+  /* v33 — 시작 화면 속보 티커는 한 곳에서만 고친다(초기화 뒤 v12 문구가 남지 않게) */
+  const START_TICKER = '여의도 서바이벌 v33 · 화면 문구를 깔끔하게, 한글 줄바꿈도 자연스럽게 다듬었습니다. 시스템 설명 문구를 걷어내고, 단어가 글자 중간에서 잘리지 않습니다.';
   function fixScene() {
     if (!state) return;
     const s = state.scene;
@@ -21189,7 +21191,7 @@ input, textarea, pre, code, .save-code, .reco-url {
       state = null;
       saveState();
       applyPartyTheme(null);
-      setTicker('여의도 서바이벌 v12 · 군 복무·캠퍼스 선택지별 클립 세분화 · 클립 27종 HD 화질 · 선택지 최대 5개 · 세로형 히어로');
+      setTicker(START_TICKER);
       showScreen('start');
     });
     $('btnRestartFromEnd').addEventListener('click', function () {
