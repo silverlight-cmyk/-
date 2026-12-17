@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yeouido-survival.pages.dev/sitemap.xml
