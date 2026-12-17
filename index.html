@@ -16939,11 +16939,22 @@ body.fp-open { overflow: hidden; }
     return !fpBlocked;
   }
   function fpToggleSound() {
-    fpMuted = !fpMuted;
-    if (fpMuted) fpStopVoice();
-    else fpPlayVoice();
+    if (fpSndAudible()) {          /* 소리가 나고 있으면 → 끄기 */
+      fpMuted = true;
+      fpStopVoice();
+    } else {                       /* 꺼져 있거나 아직 못 틀었으면 → 켜고 재생 */
+      fpMuted = false;
+      fpPlayVoice();
+    }
     fpSyncSnd();
     return fpMuted;
+  }
+  /* 테스트·검증용 — 음성 상태를 직접 지정한다(게임 동작에는 영향 없음) */
+  function fpSoundDebug(muted, blocked) {
+    fpMuted = !!muted;
+    fpBlocked = !!blocked;
+    fpSyncSnd();
+    return { muted: fpMuted, blocked: fpBlocked, label: fpSndAudible() ? '음소거' : '음성 듣기' };
   }
   function fpRenderDialog() {
     const wrap = (typeof $ === 'function') ? $('fpDialogWrap') : null;
@@ -17658,6 +17669,7 @@ body.fp-open { overflow: hidden; }
     renderFirstPerson: function () { return renderFirstPerson(); },
     fpNextQuestion: function () { return fpNextQuestion(); },
     fpToggleSound: function () { return fpToggleSound(); },
+    fpSoundDebug: function (m, b) { return fpSoundDebug(m, b); },
     fpProgress: function () { return fpProgressHtml(); },
     fpState: function () { return { key: fpCurKey, q: fpQIndex, muted: fpMuted, event: fpCurEvent }; },
     fpUi: function () { return { key: fpCurKey, q: fpQIndex, muted: fpMuted, mounted: fpChoicesIn, locked: !!(document.body && document.body.classList && document.body.classList.contains('fp-open')) }; },
