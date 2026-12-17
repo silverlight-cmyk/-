@@ -2323,7 +2323,7 @@
     box-shadow: 0 16px 40px rgba(16, 26, 24, 0.2), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
   }
   .oh-frame {
-    position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+    position: relative; aspect-ratio: 4 / 3; overflow: hidden;
     animation: ohRise 0.66s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .oh-clip, .oh-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
@@ -4969,13 +4969,56 @@ html.fp-open, body.fp-open { overflow: hidden; }
 }
 .seo-intro b { display: block; font-weight: 800; color: rgba(255, 255, 255, 0.6); text-wrap: balance; }
 
+/* ===== v33 — 한글 어절 줄바꿈 + 문장별 줄 나눔 =====
+   한글은 기본값(word-break: normal)이면 「결/정됩니다」처럼 단어 가운데에서 줄이 바뀐다.
+   어절(띄어쓰기) 단위로만 줄이 바뀌게 하고, 긴 영문·숫자는 칸을 넘치지 않게 끊어 준다. */
+html, body, body * {
+  word-break: keep-all !important;
+  overflow-wrap: break-word;
+}
+/* 코드·주소·저장 백업 코드처럼 중간에서 끊겨야 하는 값은 그대로 둔다 */
+input, textarea, pre, code, .save-code, .reco-url {
+  word-break: break-all !important;
+}
+/* 두 문장 이상인 설명은 문장마다 줄을 나눈다 (scripts가 넣은 \n을 그대로 표시) */
+.event-body, .score-sub, .outcome-desc, .subtitle, .mini-note, .chapter-sub {
+  white-space: pre-line;
+}
+/* 부제가 비면 자리를 차지하지 않는다 (학년별 태그라인 제거) */
+.hh-sub:empty { display: none; }
+
+/* ===== v33 — 1인칭 「주제」 띠를 하단 대화창 바로 위로 =====
+   영상 화면에서는 상단 얇은 띠(1인칭 현장 · 질문 n/n · 음소거)만 남기고,
+   주제는 영상 하단과 대화창이 만나는 경계 위에 붙여 선택지·대사와 시선이 이어지게 한다. */
+.fp-stage .fp-sheet .fp-topic {
+  margin: 0 0 2px;
+  padding: 7px 10px 6px;
+  align-items: center;
+  gap: 7px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(212, 175, 55, 0.82);
+  background: linear-gradient(180deg, rgba(12, 22, 38, 0.96) 0%, rgba(6, 13, 24, 0.94) 100%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  align-self: stretch;
+  max-width: 100%;
+}
+.fp-stage .fp-sheet .fp-topic-tag { margin-top: 0; }
+.fp-stage .fp-sheet .fp-topic-title { font-size: 13px; line-height: 1.3; -webkit-line-clamp: 1; }
+.fp-stage .fp-sheet .fp-topic-sub { font-size: 10.5px; -webkit-line-clamp: 1; }
+@media (max-width: 480px) {
+  .fp-stage .fp-sheet .fp-topic { margin: 0 0 2px; padding: 6px 9px 5px; }
+  .fp-stage .fp-sheet .fp-topic-title { font-size: 12.5px; }
+}
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v32 · <b>선택 결과 화면이 상황별 정지 일러스트 + 결과 뱃지</b>로 바뀌었습니다! 국회·캠퍼스·군대·기자회견·정상회담까지 상황마다 다른 그림이 뜨고, 시작하면 업데이트 팝업이 자동으로 뜨지 않습니다.</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v33 · <b>화면 문구를 깔끔하게, 한글 줄바꿈도 자연스럽게</b> 다듬었습니다. 「N (10~40 배분)」 같은 설명 문구를 걷어내고, 단어가 글자 중간에서 잘리지 않습니다.</span>
   </div>
 
   <div class="container">
@@ -5006,7 +5049,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
         <div class="start-actions">
           <button class="hero-start" id="btnStartQuiz">
             정치 시뮬레이터 시작하기 - 대입시험 응시
-            <small>대입 성적이 대학과 초기 능력치(10~40)를 정합니다</small>
+            <small>대입 성적이 대학을 정합니다</small>
           </button>
           <button class="start-save-btn" id="btnStartSaves">
             <span class="ssb-ic"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 7.4a2 2 0 0 1 2-2h3.6l1.8 2.4h5.4a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H5.6a2 2 0 0 1-2-2z"/></svg></span>
@@ -5027,8 +5070,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
         <span class="quiz-progress" id="createAgePreview">🎂 20세</span>
       </div>
       <h2 class="event-title">정치인의 첫 프로필</h2>
-      <p class="subtitle" style="margin-bottom:10px;">이름·성별·출신 지역을 정합니다. 출신 지역의 정치 성향이 이후 모든 선거의 유리한/불리한 지역으로 작용합니다.</p>
-      <p class="mini-note" style="margin:0 0 14px;font-weight:800;">📝 본 대입 고사 이후, 대학이 선택되며 이에 맞게 게임 초기 능력치가 결정됩니다</p>
+      <p class="subtitle" style="margin-bottom:10px;">이름·성별·출신 지역을 정합니다.<br>출신 지역의 정치 성향이 이후 모든 선거의 유리한·불리한 지역으로 작용합니다.</p>
 
       <label class="field-label" for="inputName">이름 <span class="req-mark">필수</span></label>
       <input id="inputName" class="text-input" type="text" maxlength="12" placeholder="예: 홍길동" autocomplete="off" spellcheck="false">
@@ -5062,7 +5104,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
         <span class="quiz-timer" id="quizRound">1회 응시</span>
       </div>
       <h2 class="event-title" id="quizQuestion"></h2>
-      <p class="subtitle" id="quizSub" style="margin-bottom:12px;">문항당 20점, 5문항 = 100점. 본 대입 고사 이후, 대학이 선택되며 이에 맞게 게임 초기 능력치가 결정됩니다.</p>
+      <p class="subtitle" id="quizSub" style="margin-bottom:12px;">문항당 20점, 5문항 = 100점.</p>
       <div class="choices" id="quizChoices"></div>
       <div id="quizFeedback" class="outcome-box hidden" style="margin-top:12px;margin-bottom:0;">
         <p class="outcome-headline" id="quizFbHead"></p>
@@ -5105,7 +5147,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
       <span class="pill pill-vip" id="univTierBadge">🏫 입학 확정</span>
       <h2 class="event-title" id="univResultTitle"></h2>
       <p class="event-body" id="univResultDesc" style="margin-bottom:10px;"></p>
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📚 전공을 선택하세요 (계열 태그 + 시작 스펙 · 초기 능력치는 성적·대학 티어로 10~40 배분)</div>
+      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">📚 전공을 선택하세요</div>
       <div class="choices" id="majorChoices"></div>
     </div>
 
@@ -5509,16 +5551,17 @@ html.fp-open, body.fp-open { overflow: hidden; }
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v32 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v33 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
-    <p class="modal-text" style="margin-bottom:10px;">선택 결과 화면이 <b>상황에 딱 맞는 정지 일러스트 + 결과 뱃지</b>로 바뀌었습니다. 시작하면 업데이트 팝업 없이 바로 게임이 시작됩니다.</p>
+    <p class="modal-text" style="margin-bottom:10px;">화면 구석구석의 <b>설명용 문구를 정리</b>하고 <b>한글 줄바꿈</b>을 고쳤습니다. 읽기 편해졌습니다.</p>
     <ul class="update-list">
+      <li><b>🧹 설명 문구 정리</b> — 「(10~40 배분)」·「대학 보정 +N」·「이번 분기 선택지는 4개만」처럼 게임을 만든 사람만 알면 되는 안내를 걷어냈습니다. 능력치 <b>+/-</b>, 스펙 이름, <b>성공 NN%</b>처럼 플레이에 필요한 정보는 그대로입니다.</li>
+      <li><b>✍️ 한글 줄바꿈</b> — 「결/정됩니다」·「합/니다」처럼 단어가 글자 중간에서 잘리지 않고, <b>어절 단위</b>로 줄이 바뀝니다. 문장이 길면 <b>문장마다 줄</b>을 나눠 읽기 쉽게 했습니다.</li>
+      <li><b>👤 프로필·입시 화면</b> — 출신 지역 안내는 「서울특별시 · 경합 지역」과 정당 지지도만 남기고, 입시 결과·전공 선택 안내는 대학 설명과 계열·시작 스펙만 보여 줍니다.</li>
+      <li><b>🪖 군 복무 화면</b> — 병역법 규칙 박스와 「학기 표기는 「군휴학 중」」 같은 표기 설명을 없애고 상황 문장만 남겼습니다.</li>
       <li><b>🖼️ 결과 화면 — 상황별 정지 일러스트</b> — 선택 뒤에 나오던 움직이는 GIF/영상을 없애고, <b>캠퍼스·도서관·축제·입대·전역·국회 본회의·상임위·기자회견·TV 방송·정상회담·재정·위기·휴식</b>까지 상황마다 다른 정지 일러스트가 뜹니다. 그림이 흔들리거나 확대되지 않아 눈이 편합니다.</li>
       <li><b>🏷️ 결과 뱃지</b> — 일러스트 아래에 <b>선택 성공</b>(초록) · <b>아쉬운 결과</b>(빨강) · <b>위기</b>(주황) · <b>결과 확인</b>(중립) 뱃지가 붙어 결과가 한눈에 보입니다.</li>
-      <li><b>⚡ 시작 화면</b> — 「최근 업데이트」 팝업이 <b>자동으로 뜨지 않습니다</b>. 바로 게임을 시작하고, 업데이트 내용은 첫 화면의 <b>[최근 업데이트]</b> 버튼으로 언제든 볼 수 있습니다.</li>
-      <li><b>🧮 선택지 정리</b> — 선택지 설명 아래에 붙던 <b>「기본 % + 노력 % = %」 산출 공식</b> 문구를 없앴습니다. 확률 계산과 오른쪽 위 <b>성공 NN%</b> 배지는 그대로입니다.</li>
-      <li><b>🎓 입학 테스트</b> — 0~30점은 추첨 없이 <b>새벽대학교</b>에 바로 합격해 「새벽대학교 입학하기」 버튼이 뜹니다. 채점 결과 화면에는 <b>「여기까지는 입학 테스트」</b> 안내를 넣어, 입학 버튼을 누르면 본 게임이 시작된다는 걸 알 수 있습니다.</li>
-      <li><b>🗺️ 쉬운 말</b> — 출신 지역 안내의 어려운 표현을 <b>유리한 지역·불리한 지역</b>으로 통일했습니다.</li>
+      <li><b>🎓 입학 테스트</b> — 0~30점은 추첨 없이 <b>새벽대학교</b>에 바로 합격해 「새벽대학교 입학하기」 버튼이 뜹니다.</li>
       <li><b>🇰🇷 대통령 지지율</b> — 대통령 구간이 너무 가혹해 지지율이 금방 바닥으로 떨어졌습니다. 좋은 선택의 상승폭을 열고(+1~+3%p) 자연 하락·실패 타격을 30~40% 줄여, 잘 플레이하면 임기를 지킬 수 있게 조정했습니다.</li>
       <li><b>저장 기록</b> — 이전에 저장한 슬롯·백업 기록은 그대로 이어집니다.</li>
     </ul>
@@ -5625,7 +5668,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
   <div class="modal-card modal-wide" style="max-height:88dvh;overflow-y:auto;">
     <span class="pill pill-normal" id="partyModalTag">🏛️ 정당 가입</span>
     <h3 class="modal-title" id="partyModalTitle">어느 당에 몸을 담을까</h3>
-    <p class="modal-text" id="partyModalText">정당을 고르면 사이트 전체 테마가 그 정당의 상징색으로 바뀝니다. 성향이 맞아야 공천과 유리한 지역 보너스를 받습니다.</p>
+    <p class="modal-text" id="partyModalText">성향이 맞는 정당일수록 공천과 지역에서 유리합니다.</p>
     <div id="partyList"></div>
     <div class="modal-btns" style="margin-top:10px;">
       <button class="btn-secondary" id="btnPartyLater">나중에 결정</button>
@@ -9704,7 +9747,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     badge.textContent = isGood ? 'ENDING · 도달' : 'RETIRED · 은퇴';
     badge.className = 'pill ' + (isGood ? 'pill-vip' : 'pill-hard');
     $('endTitle').textContent = info.title;
-    $('endDesc').textContent = info.desc;
+    $('endDesc').textContent = sentText(info.desc);
     const s = state.stats;
     const rk = CAREER[state.rank] || CAREER[0];
     let where;
@@ -10719,13 +10762,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
     return '군휴학 중 · ' + milRankOf(served).name;
   }
   function campusGoal() {
-    if (state.jobSeeking) return '졸업 후 진로 모색 · 재도전할 수 있습니다';
+    if (state.jobSeeking) return '졸업 후 진로 모색';
     if (state.graduated) return '다음 목표: 정계 커리어 시작';
-    if (state.leave) return '복학하면 학년이 다시 올라갑니다';
-    if (state.grade === 1) return '1학년: 기반 다지기 · 스펙은 무제한';
-    if (state.grade === 2) return '2학년: 총학생회·공모전·서포터즈';
-    if (state.grade === 3) return '3학년: LEET·자격증·청년위원회';
-    return '4학년: 보좌진 공채·정계 입문 준비';
+    if (state.leave) return '복학 대기 중';
+    return '';
   }
   function careerGoal() {
     if (state.rank === 7) return presWeekLabel() + ' · ' + nextElectionInfo().label + ' ' + (nextElectionInfo().d || '-') + (legisPosture() ? ' · ' + legisPosture() : '');
@@ -11324,11 +11364,18 @@ html.fp-open, body.fp-open { overflow: hidden; }
       try { screen.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { screen.scrollIntoView(); }
     }
   }
+  /* v33 — 두 문장 이상인 설명은 문장마다 줄을 바꿔 모바일에서 읽기 쉽게 (CSS white-space: pre-line) */
+  function sentText(text) {
+    const t = String(text == null ? '' : text).replace(/[ \t]+/g, ' ').trim();
+    if (!t) return '';
+    /* 마침표·물음표·느낌표 뒤에 공백이 오고 다음 글자가 숫자가 아니면 문장이 끝난 것으로 본다 */
+    return t.replace(/([.!?])[ \t]+(?=[^0-9\s])/g, '$1\n');
+  }
   function setSceneText(tag, title, body) {
     /* v27 — 모든 사건 카드 문구는 여기서 한 번 더 토큰 치환({n}·{p}·{k}·{sp}) */
     $('eventTag').textContent = fmt(tag);
     $('eventTitle').textContent = fmt(title);
-    $('eventBody').textContent = fmt(body);
+    $('eventBody').textContent = sentText(fmt(body));
   }
   function showChance(html) {
     const box = $('entryChanceBox');
@@ -11428,7 +11475,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
       /* 5차 — 선택지 성격 + 성공/실패에 맞춘 픽셀 반응 모션 */
       if (typeof pixPlayOutcome === 'function') pixPlayOutcome(state.lastOutcome.win);
       $('outcomeHeadline').textContent = state.lastOutcome.news;
-      $('outcomeDesc').textContent = state.lastOutcome.summary || '';
+      $('outcomeDesc').textContent = sentText(state.lastOutcome.summary || '');
       const kv = [];
       if (state.lastOutcome.deltas) {
         const dv = state.lastOutcome.deltas;
@@ -12475,9 +12522,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const rg = currentRegionPick();
     const s = supportOf(rg.ideo);
     const lean = rg.ideo <= -35 ? '강한 진보 성향' : rg.ideo <= -12 ? '진보 우세' : rg.ideo < 12 ? '경합 지역' : rg.ideo <= 35 ? '보수 우세' : '강한 보수 성향';
-    info.innerHTML = '<strong>' + regionTitle(rg) + '</strong> · ' + lean + ' (' + (rg.ideo > 0 ? '+' : '') + rg.ideo + ')<br>' +
-      '정당 지지도: ' + '기둥 ' + s.pillar + '% · 함께 ' + s.together + '% · 새물결 ' + s.wave + '% · 녹색 ' + s.green + '%<br>' +
-      '같은 성향 정당을 택하면 <strong>유리한 지역 보너스</strong>, 반대면 <strong>불리한 지역 페널티</strong>(극복 시 대박)가 붙습니다.';
+    info.innerHTML = '<strong>' + regionTitle(rg) + '</strong> · ' + lean + '<br>' +
+      '정당 지지도: ' + '기둥 ' + s.pillar + '% · 함께 ' + s.together + '% · 새물결 ' + s.wave + '% · 녹색 ' + s.green + '%';
   }
   function openCreate(mode) {
     pending = { mode: mode, name: '', gender: 'male', nsu: 0, region: currentRegionPick() };
@@ -12518,7 +12564,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     /* 14차 — GA4 game_start (대입 응시) */
     if (typeof gaGameStart === 'function') gaGameStart(pending.nsu ? 'admission_retake' : 'admission');
     const sub = $('quizSub');
-    if (sub) sub.textContent = pending.name + '님, 문항당 ' + QUIZ_POINT + '점 · ' + QUIZ_COUNT + '문항 = 100점. 본 대입 고사 이후, 대학이 선택되며 이에 맞게 게임 초기 능력치가 결정됩니다.';
+    if (sub) sub.textContent = pending.name + '님, 문항당 ' + QUIZ_POINT + '점 · ' + QUIZ_COUNT + '문항 = 100점.';
     const round = $('quizRound');
     if (round) round.textContent = (pending.nsu ? pending.nsu + '수' : '1회') + ' 응시';
     renderQuizQuestion();
@@ -12629,11 +12675,11 @@ html.fp-open, body.fp-open { overflow: hidden; }
       ? score + '점 · ' + passes.length + '개 대학 합격 — ' + passes.map(function (t) { return t.name; }).join(' · ')
       : score + '점 · 3개 대학 전형 모두 불합격';
     $('scoreSub').textContent = adm.admitted
-      ? (adm.direct ? '전형 없이 바로 입학이 확정되었습니다. ' : '') + adm.admitted.desc + ' (대학 보정 +' + adm.admitted.bonus + ') · 초기 능력치 평균 ' + statsAverage(initialStats(score, adm.admitted.id, null)) + ' (10~40 배분)'
-      : '합격선에 미달했습니다. 재수로 성적을 올리거나, 하향 지원으로 다른 대학을 택할 수 있습니다.';
+      ? sentText((adm.direct ? '전형 없이 바로 입학이 확정되었습니다. ' : '') + adm.admitted.desc)
+      : sentText('합격선에 미달했습니다. 재수로 성적을 올리거나, 하향 지원으로 다른 대학을 택할 수 있습니다.');
     renderAdmitList(adm);
     const rn = $('retakeNote');
-    if (rn) rn.textContent = '재수하면 나이 +1세, 응시 횟수 +1. 지금은 ' + (20 + (pending.nsu || 0)) + '세 · 재수 ' + (pending.nsu || 0) + '회. n수도 가능합니다.';
+    if (rn) rn.textContent = '지금 ' + (20 + (pending.nsu || 0)) + '세 · 재수 ' + (pending.nsu || 0) + '회';
     const list = $('quizReviewList');
     list.innerHTML = '';
     quizSession.logs.forEach(function (log, idx) {
@@ -12674,14 +12720,14 @@ html.fp-open, body.fp-open { overflow: hidden; }
     pending.tier = tier;
     $('univTierBadge').textContent = quizSession.score + '점 · ' + tier.id + '티어' + (adm.downgraded ? ' · 하향 지원' : '');
     $('univResultTitle').textContent = quizSession.score + '점으로 ' + tier.name + ' 입학';
-    $('univResultDesc').textContent = tier.desc + ' · 이 성적·대학으로 초기 능력치 평균 ' + statsAverage(initialStats(quizSession.score, tier.id, null)) + ' (모든 게이지 10~40 배분)';
+    $('univResultDesc').textContent = sentText(tier.desc);
     setTicker('[입학] ' + pending.name + '님, ' + tier.name + ' 입학 확정! 전공 선택 중...');
     const box = $('majorChoices');
     box.innerHTML = '';
     MAJORS.forEach(function (m) {
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
-      btn.innerHTML = m.name + '<span class="choice-hint">' + m.hint + ' · 초기 능력치 평균 ' + statsAverage(initialStats(quizSession.score, tier.id, m.id)) + ' (10~40 배분)</span>';
+      btn.innerHTML = m.name + '<span class="choice-hint">' + m.hint + '</span>';
       btn.addEventListener('click', function () { startCampus(tier, m); });
       box.appendChild(btn);
     });
@@ -12774,8 +12820,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
     $('partyModalTag').textContent = scoutOnly ? '📞 스카우트 제안' : '🏛️ 정당 가입';
     $('partyModalTitle').textContent = scoutOnly ? '연락이 온 정당만 수락할 수 있습니다' : '어느 당에 몸을 담을까';
     $('partyModalText').textContent = scoutOnly
-      ? '영입 제안을 받은 정당입니다. 다른 정당은 선택할 수 없습니다 — 수락하면 그 정당의 상징색으로 테마가 바뀝니다.'
-      : '정당을 고르면 상단바·버튼·배지가 그 정당의 상징색으로 즉시 바뀝니다. 가입비 ' + PARTY_FEE + '가 듭니다.';
+      ? '영입 제안을 받은 정당입니다. 다른 정당은 선택할 수 없습니다.'
+      : '가입비 ' + PARTY_FEE + '가 듭니다.';
     const offerId = state.scoutOffer || (scoutDraft ? scoutDraft.id : null);
     const pool = scoutOnly
       ? PARTIES.filter(function (p) { return p.id === offerId; })
@@ -12883,7 +12929,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     scoutDraft = p;
     state.scoutOffer = p.id;   /* 연락이 온 정당만 입당할 수 있다 */
     setSceneText('📞 당 스카우트', p.icon + ' ' + p.name + '에서 연락이 왔습니다', '');
-    $('eventBody').textContent = state.name + '님의 이념 좌표(' + state.ideo + ')와 캠퍼스 이력(스펙 ' + state.specs.length + '개' + (state.council.pres ? ' · 총학생회장' : '') + ')을 본 ' + p.name + ' 인재위원회가 영입을 제안했습니다. 수락하면 당 소속으로 정계에 입문하고, 사이트 테마가 ' + p.name + ' 색으로 바뀝니다.';
+    $('eventBody').textContent = sentText(state.name + '님의 이념 좌표(' + state.ideo + ')와 캠퍼스 이력(스펙 ' + state.specs.length + '개' + (state.council.pres ? ' · 총학생회장' : '') + ')을 본 ' + p.name + ' 인재위원회가 영입을 제안했습니다. 수락하면 당 소속으로 정계에 입문하고, 사이트 테마가 ' + p.name + ' 색으로 바뀩니다.');
     showChance('🎯 제안 정당: <strong>' + p.name + '</strong> · 이념 적합도 <strong>' + (partyFit0For(p) >= 0 ? '+' : '') + partyFit0For(p) + '</strong> <span style="color:var(--text-sub)">(' + p.tags.join('·') + ' · ' + p.desc + ')</span>');
     addChoice('📞 제안 수락 — ' + p.name + ' 입당', '스펙 「엘리트 스카우트」 · 인맥 +8 · 지지율 +4 · 테마 변신 (제안 온 정당만 가능)', function () {
       partyCtx = 'scout';
@@ -13489,7 +13535,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     saveState(); renderPlay();
     showChapter('🪖', k === 'social' ? 'CHAPTER · 사회복무' : 'CHAPTER · 국방의 의무',
       k === 'social' ? '사회복무요원 복무 시작' : '입대 — 훈련소 입소',
-      state.name + '님, ' + MIL_SERVICE + '분기 복무가 시작됩니다' + (unit ? ' · ' + unit.name : '') + '. 학기 표기는 「군휴학 중」입니다.', 2400, 'military');
+      state.name + '님, ' + MIL_SERVICE + '분기 복무가 시작됩니다' + (unit ? ' · ' + unit.name : '') + '.', 2400, 'military');
   }
   function deferMilitary() {
     if (calcAge() >= ENLIST_LIMIT.campusAge) {
@@ -13856,8 +13902,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     setSceneText((social ? 'SOCIAL SERVICE' : 'MILITARY SERVICE') + ' · ' + (served + 1) + '/' + MIL_SERVICE + '분기',
       (social ? '사회복무요원 복무 — 이번 분기의 선택' : rank.name + ' · 군 생활의 선택'),
       state.name + '님은 ' + (served + 1) + '/' + MIL_SERVICE + '분기 복무 중입니다. 전역까지 ' + Math.max(0, MIL_SERVICE - served - 1) +
-      '분기. ' + (social ? '소집 단계 ' + (served + 1) + '/3 · 복무 ' + ((served + 1) * 3) + '개월차입니다. ' : '계급은 ' + rank.name + '입니다. ') +
-      '이번 분기 선택지는 4개만 주어집니다.');
+      '분기. ' + (social ? '소집 단계 ' + (served + 1) + '/3 · 복무 ' + ((served + 1) * 3) + '개월차입니다. ' : '계급은 ' + rank.name + '입니다. '));
     if (unit) {
       showChance('<div class="unit-banner">' + unitLogoHtml(unit.id, 46) +
         '<div class="ub-body"><b>' + unit.name + '</b><span>' + unit.motto + '</span></div>' +
@@ -13906,12 +13951,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const limit = enlistAgeLimit();
     setSceneText(forced ? '🪖 병무청 · 강제 입영 통지' : '🪖 병무청 등기우편',
       forced ? '연기 한도 초과 — 강제 입영 통지서' : '입영통지서가 도착했습니다',
-      state.name + '님(남성), 만 ' + calcAge() + '세. ' + (forced ? '연기 한도를 넘겨 더는 미룰 수 없습니다. ' : '') +
-      '신체검사 판정에 따라 현역 · 사회복무요원 · 병역면제가 정해지고, 복무는 ' + MIL_SERVICE + '분기(1년 6개월)입니다. 학기 표기는 「군휴학 중」입니다.');
-    showChance('⚖️ 병역법 기준 — 대학생 만 ' + ENLIST_LIMIT.campusAge + '세 · 대학원생 만 ' + ENLIST_LIMIT.gradAge + '세까지 유예 · ' +
-      '입영일자 연기 통산 ' + ENLIST_LIMIT.delayMonthsMax + '개월(최대 ' + ENLIST_LIMIT.delayMax + '회) · ' +
-      '<b>사용 ' + (state.mil.delayCount || 0) + '회 / ' + (state.mil.delayMonths || 0) + '개월</b>' +
-      (forced ? ' <span style="color:var(--accent);font-weight:900">강제 입영</span>' : ''));
+      state.name + '님(남성), 만 ' + calcAge() + '세. ' + (forced ? '연기 한도를 넘겨 더는 미룰 수 없습니다.' : '이제 입영 시점을 정해 주세요.'));
     addChoice('🪖 지금 입대한다', '신체검사 판정 → 복무 · 전역 시 도덕성 보너스 · 스펙 「병역 이행」', startPhysicalExam);
     if (!forced) {
       if (!state.mil.deferred && calcAge() < limit) {
@@ -15105,15 +15145,21 @@ html.fp-open, body.fp-open { overflow: hidden; }
     }
     if (/유세|공천|출마|선거|투표|개표/.test(t)) return 'election_rally';
     if (/여론|지지율|SNS|홍보|바이럴|광고/.test(t)) return 'election_count';
-    if (/국회|법안|조례|예산|표결|입법/.test(t)) return 'assembly_hall';
-    if (/공부|시험|논문|자격증|LEET|학점|세미나|학원|토익/.test(t)) return 'grad_library';
+    if (/국회|법안|조례|표결|입법|본회의|상임위|청문회/.test(t)) return 'assembly_hall';
+    if (/공부|시험|논문|자격증|LEET|학점|학원|토익/.test(t)) return 'grad_library';
+    /* v33 — 학술 세미나·발표는 강의실 그림, 총학·축제·동아리 모집은 각자의 그림으로 (확성기 오매칭 수정) */
+    if (/세미나|발표|강연|학술|학회|스터디|발제|토론회/.test(t)) return 'campus_lecture';
+    /* 예산·배분 갈등은 대학생이면 총회·학생회, 정치인이면 국회 */
+    if (/예산|배분|회계|지원금/.test(t)) return (typeof state !== 'undefined' && state && state.stage === 'campus') ? 'campus_megaphone' : 'assembly_hall';
     if (/군생활|군 생활|군대|군 복무|군인|병사|입대|전역|부대|행군|불침번|전우|선임|분대|소대|연대|사단|휴가|사격|유격|훈련|복무|병역|군\s*내|제대|생활관|특급전사|행정병/.test(t)) {
       if (/편지|안부|가족|부모|어머니|아버지|형제|자매|엽서|위문|면회/.test(t)) return 'military_guard';
       return 'military_march';
     }
     if (/정당|입당|당원|당비|스카우트/.test(t)) return 'party_join';
     if (/보좌|인턴|비서|의원실|보좌진/.test(t)) return 'aide_night';
-    if (/학회|총학|동아리|축제|과대|학생회/.test(t)) return 'campus_megaphone';
+    if (/축제|대동제|부스|플리마켓/.test(t)) return 'campus_fest';
+    if (/총학|학생회|과대/.test(t)) return 'campus_megaphone';
+    if (/동아리|MT|선배|신입부원|가입|오리엔테이션/.test(t)) return 'campus_club';
     if (/봉사|복지|민원|주민|환경/.test(t)) return 'campus_blossom';
     if (/등록금|학사|휴학|복학|장학/.test(t)) return 'campus_clock';
     if (/대통령|취임|국정/.test(t)) return 'president_office';
@@ -15128,7 +15174,6 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (/강의|수업|출석|교수/.test(t)) return 'campus_lecture';
     if (/MT|선배/.test(t)) return 'campus_club';
     if (/대자보|시위|집회|서명|항의|농성/.test(t)) return 'campus_poster';
-    if (/편의점|카페|물류/.test(t)) return 'campus_parttime';
     if (/유튜브|영상|채널|숏폼/.test(t)) return 'campus_youtube';
     if (/총학|개표|투표함/.test(t)) return 'campus_vote';
     if (/보고서|브리핑|자료|실무/.test(t)) return 'aide_report';
@@ -15469,7 +15514,12 @@ html.fp-open, body.fp-open { overflow: hidden; }
        같은 그림이 여러 상황에 겹치지 않게 표에 적어 두고 테스트가 중복을 검사한다.
   ========================================================= */
   const OH_STILL_W = 720;
-  const OH_STILL_H = 450;              /* 결과 카드 프레임(16:10) 캔버스 크기 */
+  const OH_STILL_H = 540;              /* v33 — 결과 카드 프레임(4:3) 캔버스 크기 (전에는 16:10 = 720×450) */
+  /* v33 — 인물 머리·눈이 잘리지 않는 크롭 규칙
+     · 얼굴 중심(CLIP_FOCUS)을 프레임의 60% 지점에 두어 머리 위 여유를 넓힌다.
+     · 창의 시작점은 이미지 위에서 18%를 넘지 않는다 — 이마·눈이 위에서 잘리지 않게. */
+  const OH_FACE_Y = 0.60;
+  const OH_TOP_LIMIT = 0.18;
   const OH_STILL = {
     chapter:            { clip: 'hero', alt: '국회의사당이 보이는 여의도 밤' },
     campus_blossom:     { clip: 'campus', alt: '벚꽃 지는 캠퍼스를 걷는 학생' },
@@ -15594,6 +15644,24 @@ html.fp-open, body.fp-open { overflow: hidden; }
     } catch (e) { delete OH_STILL_IMG[src]; }
   }
   /* cover 크롭으로 첫 프레임을 그린다 — 인물 얼굴(CLIP_FOCUS)이 화면 가운데 오게 */
+  function ohCropRect(iw, ih, dw, dh, focus) {
+    const f = (typeof focus === 'number') ? focus : 0.35;
+    const sc = Math.max(dw / iw, dh / ih);
+    const sw = Math.min(iw, dw / sc), sh = Math.min(ih, dh / sc);
+    const sx = Math.max(0, Math.min(iw - sw, (iw - sw) / 2));
+    /* v33 — 얼굴을 60% 지점에 두고, 창을 위로 당겨 머리 위 여유를 최우선으로 남긴다 */
+    let sy = f * ih - OH_FACE_Y * sh;
+    const topMax = Math.min(Math.max(0, ih - sh), OH_TOP_LIMIT * ih);
+    sy = Math.max(0, Math.min(topMax, sy));
+    return { sx: sx, sy: sy, sw: sw, sh: sh };
+  }
+  /* v33 — 크롭 결과에서 인물 머리·눈이 잘렸는지 판정(테스트·검증용)
+     · 머리 위 여유(imgh 위에서 창 시작까지 거리)가 얼굴 초점 기준 22% 미만이면 잘린 것으로 본다. */
+  function ohCropHeadroom(iw, ih, dw, dh, focus) {
+    const r = ohCropRect(iw, ih, dw, dh, focus);
+    const f = (typeof focus === 'number') ? focus : 0.35;
+    return (f * ih - r.sy) / ih;
+  }
   function paintOutcomeStill(cv, src, focus) {
     if (!cv || !src) return false;
     const clip = String(src).replace(/^.*\//, '').replace(/\.webp.*$/, '');
@@ -15604,12 +15672,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
       const iw = im.naturalWidth || im.width || 0, ih = im.naturalHeight || im.height || 0;
       if (!iw || !ih) return;
       const dw = cv.width || OH_STILL_W, dh = cv.height || OH_STILL_H;
-      const sc = Math.max(dw / iw, dh / ih);
-      const sw = Math.min(iw, dw / sc), sh = Math.min(ih, dh / sc);
-      const sx = Math.max(0, Math.min(iw - sw, (iw - sw) / 2));
-      const sy = Math.max(0, Math.min(ih - sh, f * ih - sh / 2));
+      const r = ohCropRect(iw, ih, dw, dh, f);
       try { ctx.clearRect(0, 0, dw, dh); } catch (e) {}
-      ctx.drawImage(im, sx, sy, sw, sh, 0, 0, dw, dh);
+      ctx.drawImage(im, r.sx, r.sy, r.sw, r.sh, 0, 0, dw, dh);
     });
     return true;
   }
@@ -20287,10 +20352,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
           '<span class="fp-prog">' + fpProgressHtml() + '</span>' +
           fpSoundBtnHtml() +
         '</div>' +
-        fpTopicHtml(key) +
       '</div>' +
       '<div class="fp-sheet">' +
         (sit ? '<p class="fp-sit">' + sit + '</p>' : '') +
+        fpTopicHtml(key) +
         '<div class="fp-dialog-wrap" id="fpDialogWrap">' + fpDialogHtml(key) + '</div>' +
         '<div class="fp-choices" id="fpChoices"></div>' +
       '</div>' +
@@ -20699,9 +20764,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
           '<span class="fp-badge"><i class="fp-dot" aria-hidden="true"></i>1인칭 현장 · 결과</span>' +
           '<span class="fp-prog">결과</span>' +
         '</div>' +
-        fpTopicHtml(key) +
       '</div>' +
       '<div class="fp-sheet">' +
+        fpTopicHtml(key) +
         '<div class="fp-box fp-res-box">' +
           '<span class="fp-name">' + fmt(who) + '</span>' +
           '<div class="fp-res-head">' + fpResultBadge(win) + '<span class="fp-res-tag">' + (s.ko || '현장') + '</span></div>' +
@@ -21511,6 +21576,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     fpGroupFor: function () { return fpGroupFor(); },
     fpSay: function (t) { return fpSay(t); },
     fpTopicOf: function (k) { return fpTopicOf(k); },
+    fpStageHtml: function (k) { return fpStageHtml(k); },
     fpElectChoices: function () { return FP_ELECT_CHOICES; },
     fpElectState: function () { return fpElect ? { kind: fpElect.kind, stage: fpElect.stage, done: !!fpElect.done } : null; },
     fpElectActive: function () { return fpElectActive(); },
@@ -21763,6 +21829,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
     OH_STILL_CAT: function () { return OH_STILL_CAT; },
     OH_STILL_RESULT: function () { return OH_STILL_RESULT; },
     ohResultBadge: ohResultBadge,
+    ohCropRect: ohCropRect,
+    ohCropHeadroom: ohCropHeadroom,
+    OH_STILL_SIZE: function () { return { w: OH_STILL_W, h: OH_STILL_H }; },
     paintOutcomeStill: paintOutcomeStill,
     paintOutcomeHeroStills: paintOutcomeHeroStills,
     CINE_MOODS: function () { return CINE_MOODS; },
@@ -21933,6 +22002,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
     v24PresDrift: v24PresDrift,
     presFailApproval: presFailApproval,
     deltaText: deltaText,
+    /* v33 — 문장별 줄 나눔 도우미 (테스트용) */
+    sentText: sentText,
     previewDelta: previewDelta,
     pushCareerMark: pushCareerMark
   };
