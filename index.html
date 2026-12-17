@@ -18597,6 +18597,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
     s = s.replace(/<[^>]*>/g, '');                       /* 마크업 제거 */
     s = s.replace(/^\s*\d+\s*[.)]\s*/, '');               /* '1. ' 번호 */
     s = s.replace(/^[\s\u2460-\u2473]+/, '');
+    /* 앞머리 이모지·기호는 배지(나 N)로 대신하므로 떼어 낸다 */
+    let guard = 0;
+    while (s.length && guard++ < 8 && !/[가-힣A-Za-z0-9“”"'(]/.test(s.charAt(0))) s = s.slice(1);
     s = s.trim();
     /* 이미 말투면 그대로 */
     if (/[?!.]$/.test(s) && /(습니다|세요|습니까|ㅂ니다|죠|니까\??|까\?)$/.test(s)) return '“' + s + '”';
