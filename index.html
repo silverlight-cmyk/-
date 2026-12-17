@@ -4107,14 +4107,21 @@ body.fp-open { overflow: hidden; }
 .fp-sheet::-webkit-scrollbar { display: none; }
 .fp-sit {
   margin: 0;
+  align-self: flex-start;
+  max-width: 100%;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #D5DEEB;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+  color: #E6ECF5;
+  background: rgba(6, 12, 22, 0.62);
+  border-radius: 8px;
+  padding: 4px 9px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .fp-box {
   position: relative;
@@ -4198,6 +4205,10 @@ body.fp-open { overflow: hidden; }
   font-size: 10.5px;
   line-height: 1.4;
   margin-top: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .fp-choices .choice-btn .row-top { align-items: center; gap: 6px; }
 .fp-choices .choice-btn .chance-chip {
@@ -16815,8 +16826,8 @@ body.fp-open { overflow: hidden; }
     if (/정상회담|정상 ?회담|외교|통상|조약|대사|유엔|순방|관세|정상급/.test(all)) return 'fp_summit';
     if (/청문|상임위|국정감사|본회의|대정부질문|질의|법안|표결|의사봉|위원회|인사청문/.test(all)) return 'fp_assembly';
     /* 3) 위기·여론·시민사회 */
+    if (/시민단체|시민사회|NGO|광장|연설|집회|시위|농성|피켓|공청회|연대|주민대책위/.test(all)) return 'fp_ngo';
     if (/기자회견|브리핑|논란|의혹|스캔들|폭로|고발|압수수색|특검|탄핵|진상|사과/.test(all)) return 'fp_press';
-    if (/시민단체|시민사회|NGO|광장|연설|집회|공청회|연대/.test(all)) return 'fp_ngo';
     if (state.rank === 7 && /대통령실|국무회의|수석|장관회의|현안|보고|비서실/.test(all)) return 'fp_office';
     /* 4) 이름 붙일 현장이 없어도, 위기·이슈라면 기자회견 현장으로 */
     if (/^x/.test(String(ev.id || '')) || ev.sev >= 2) return 'fp_press';
