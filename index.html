@@ -16820,11 +16820,12 @@ body.fp-open { overflow: hidden; }
     if ((st === 'campus' || st === 'grad') && /학보|동아리|편집국|기자단|신문|방송국|취재|학회지|특집/.test(all)) return 'fp_club';
     if ((st === 'campus' || st === 'grad') && /총학|학생회|대의원|과대표|학회장|선거|공약|후보|투표|개표/.test(all)) return 'fp_election';
     /* 2) 의정·정당·선거·외교 */
-    if (/공천|면접|입당|심사|인재 ?영입|영입|스카우트|공심위|당원|전당대회/.test(all)) return 'fp_interview';
+    /* '심사'만으로는 예산안 심사 같은 의정 이슈를 면접으로 오인한다 — 정당 맥락만 */
+    if (/공천|면접|입당 ?심사|입당|인재 ?영입|영입|스카우트|공심위|당원|전당대회|심사위원/.test(all)) return 'fp_interview';
     if (/TV ?토론|토론회|방송|대담|좌담|출연|생방송|라디오|시사 프로그램/.test(head)) return 'fp_broadcast';
     if (/TV ?토론|토론회|방송 ?3사|시사 프로그램/.test(all)) return 'fp_broadcast';
     if (/정상회담|정상 ?회담|외교|통상|조약|대사|유엔|순방|관세|정상급/.test(all)) return 'fp_summit';
-    if (/청문|상임위|국정감사|본회의|대정부질문|질의|법안|표결|의사봉|위원회|인사청문/.test(all)) return 'fp_assembly';
+    if (/청문|상임위|국정감사|본회의|대정부질문|질의|법안|표결|의사봉|위원회|인사청문|예산안|예산 ?심사|소위/.test(all)) return 'fp_assembly';
     /* 3) 위기·여론·시민사회 */
     if (/시민단체|시민사회|NGO|광장|연설|집회|시위|농성|피켓|공청회|연대|주민대책위/.test(all)) return 'fp_ngo';
     if (/기자회견|브리핑|논란|의혹|스캔들|폭로|고발|압수수색|특검|탄핵|진상|사과/.test(all)) return 'fp_press';
