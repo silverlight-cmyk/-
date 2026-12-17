@@ -18964,7 +18964,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     let tail = '';
     while (s.length && /[.!?~…]/.test(s.slice(-1))) { tail = s.slice(-1) + tail; s = s.slice(0, -1).trim(); }
     if (!s) return tail;
-    if (/(습니다|입니다|하겠습니다|했습니다|세요|습니까|ㅂ니다|죠|니까|까|시다|합니다)$/.test(s)) return s + tail;
+    if (/니다$/.test(s) || /(습니다|입니다|하겠습니다|했습니다|세요|습니까|ㅂ니다|죠|니까|까|시다|합니다)$/.test(s)) return s + tail;
     if (/하지$/.test(s)) return s.slice(0, -1) + '겠습니다' + (tail || '.');
     if (/자$/.test(s) && !/[간]자$/.test(s)) return s.slice(0, -1) + '겠습니다' + (tail || '.');
     if (/지$/.test(s)) return s.slice(0, -1) + '죠' + (tail || '.');
@@ -18978,6 +18978,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (/[었았였]다$/.test(s)) return s.slice(0, -1) + '습니다' + tail;
     if (/는다$/.test(s)) return s.slice(0, -2) + '겠습니다' + (tail || '.');
     if (/히$/.test(s)) return s + ' 하겠습니다' + (tail || '.');
+    if (/[가-힣]기$/.test(s)) return s.slice(0, -1) + '겠습니다' + (tail || '.');
     if (/[가-힣]다$/.test(s)) {
       const stem = s.slice(0, -1);
       return stem.slice(0, -1) + fpStripN(stem.slice(-1)) + '겠습니다' + (tail || '.');
@@ -19293,14 +19294,14 @@ html.fp-open, body.fp-open { overflow: hidden; }
   }
   const FP_ELECT_CHOICES = {
     nom: [
-      { t: '당의 노선에 맞춰 정책보좌 역할부터 확실히 하겠습니다.', h: '공천 +4%p · 인맥 +1', nom: 4, d: { assembly: 1 } },
-      { t: '지역구 민원을 직접 뛰며 당원과 주민을 먼저 만나겠습니다.', h: '공천 +2%p · 지지율 +1', nom: 2, d: { approval: 1 } },
-      { t: '당 지도부와 공개 토론으로 존재감을 보여 드리겠습니다.', h: '공천 -2%p · 지지율 +2 · 여론 +2', nom: -2, d: { approval: 2, opinion: 2 } }
+      { t: '당 노선에 맞춰 정책보좌부터 확실히 하겠습니다', h: '공천 +4%p · 인맥 +1', nom: 4, d: { assembly: 1 } },
+      { t: '민원을 직접 뛰며 당원부터 만나겠습니다', h: '공천 +2%p · 지지율 +1', nom: 2, d: { approval: 1 } },
+      { t: '지도부와 공개 토론으로 존재감을 보이겠습니다', h: '공천 -2%p · 지지율 +2 · 여론 +2', nom: -2, d: { approval: 2, opinion: 2 } }
     ],
     vote: [
-      { t: '지금 이 자리에서 정책을 약속하겠습니다. 말이 아니라 결과로 보이겠습니다.', h: '본선 +5%p · 지지율 +2', bonus: 5, d: { approval: 2 } },
-      { t: '오늘 밤도 골목을 돌며 한 표씩 찾겠습니다. 끝까지 현장에 있겠습니다.', h: '본선 +2%p · 지지율 +1 · 여론 +2', bonus: 2, d: { approval: 1, opinion: 2 } },
-      { t: '상대 후보와 정면 토론을 하겠습니다. 정책으로 승부하겠습니다.', h: '본선 -1%p · 여론 +3 · 도덕성 +1', bonus: -1, d: { opinion: 3, ethics: 1 } }
+      { t: '지금 이 자리에서 정책으로 약속하겠습니다', h: '본선 +5%p · 지지율 +2', bonus: 5, d: { approval: 2 } },
+      { t: '오늘 밤도 골목을 돌며 한 표씩 찾겠습니다', h: '본선 +2%p · 지지율 +1 · 여론 +2', bonus: 2, d: { approval: 1, opinion: 2 } },
+      { t: '상대 후보와 정면 토론으로 승부하겠습니다', h: '본선 -1%p · 여론 +3 · 도덕성 +1', bonus: -1, d: { opinion: 3, ethics: 1 } }
     ]
   };
   function fpElectLabel(kind) {
