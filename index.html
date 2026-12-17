@@ -3980,7 +3980,7 @@
    화면 전체를 덮는 1인칭 애니메이션 + 하단 다크 시트의
    화자·질문 대사 + 1인칭 답변 선택지 (하단 탭 바도 가린다)
 ========================================================= */
-body.fp-open { overflow: hidden; }
+html.fp-open, body.fp-open { overflow: hidden; }
 .fp-stage {
   position: fixed;
   inset: 0;
@@ -16999,9 +16999,12 @@ body.fp-open { overflow: hidden; }
     }
   }
   function fpBodyLock(on) {
-    if (typeof document === 'undefined' || !document.body || !document.body.classList) return;
-    if (on) document.body.classList.add('fp-open');
-    else document.body.classList.remove('fp-open');
+    if (typeof document === 'undefined') return;
+    [document.body, document.documentElement].forEach(function (el) {
+      if (!el || !el.classList) return;
+      if (on) el.classList.add('fp-open');
+      else el.classList.remove('fp-open');
+    });
   }
   function renderFirstPerson() {
     const box = (typeof $ === 'function') ? $('fpStage') : null;
