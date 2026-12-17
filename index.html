@@ -4936,7 +4936,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v28 · <b>1인칭 대사 전수 수정</b> — 사건마다 전용 대사 18종(자녀 탄생·결혼식·프러포즈·가족 논란) + 장면별 사건 맞춤 대사로 ‘주제와 다른 말’이 사라졌습니다. 지지율도 역대 대통령 곡선(허니문→데드크로스→레임덕)으로 현실화!</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v31 · <b>1인칭 대사 = 음성 100% 일치</b> — 화면 자막과 다른 목소리가 나오던 문제를 전부 고쳤습니다. 사건마다 그 대사 그대로의 한국어 성우 음성(112개)을 새로 넣었고, 같은 애니메이션이 연속으로 나오지 않습니다!</span>
   </div>
 
   <div class="container">
@@ -5462,14 +5462,14 @@ html.fp-open, body.fp-open { overflow: hidden; }
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v28 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v31 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
-    <p class="modal-text" style="margin-bottom:10px;">1인칭 대사가 이제 사건마다 따로 나옵니다. 그리고 지지율이 역대 대통령처럼 오르내립니다.</p>
+    <p class="modal-text" style="margin-bottom:10px;">1인칭 화면의 대사와 목소리가 이제 100% 같습니다. 그리고 똑같은 애니메이션이 연속으로 나오지 않습니다.</p>
     <ul class="update-list">
-      <li><b>🗣️ 1인칭 대사·주제 불일치 전수 수정</b> — 자녀 탄생 화면에 배우자가 “아들이 SNS에 올린 글 때문에…”라고 하던 오류를 고쳤습니다. 이제 사건마다 전용 대사(자녀 탄생·결혼식·프러포즈·기념일·자녀 학창 시절·자녀 성인·가족 논란 6종 등 18종)가 따로 있고, 나머지 사건도 장면 고정 대사 대신 <b>그 사건 제목을 말하는 1인칭 대사</b>로 바뀝니다. 상단 배지도 ‘자녀 탄생’·‘결혼식’처럼 사건에 맞게 표시됩니다.</li>
-      <li><b>📉 지지율 현실 난이도</b> — 정치인이 된 뒤에는 지지율이 쉽게 오르지 않습니다. 45%부터 상승폭이 절반 이하로 줄고, 60% 이상은 한 번에 +1%p가 한계입니다. 대신 논란·실패로 떨어질 때는 1.35~1.5배 더 아프게 떨어집니다.</li>
-      <li><b>🇰🇷 역대 대통령 지지율 곡선</b> — 취임 초 지지율은 최대 62%(역대 평균 57%)에서 시작합니다. 1년차 허니문이 지나면 데드크로스 압력으로 내려가고, 3~4년차 국정 피로, 5년차 레임덕으로 20~30%대 방어도 어려워집니다. 5년차에 40% 이상이면 ‘레임덕 없는 대통령’급입니다.</li>
-      <li><b>📋 일정 안내에 곡선 표시</b> — 선거 일정 안내와 대통령 지지율 안내에 역대 대통령 추이(허니문→데드크로스→레임덕)를 같이 보여 줍니다.</li>
+      <li><b>🗣️ 1인칭 대사 ↔ 음성 100% 일치</b> — 화면 자막과 전혀 다른 목소리가 나오던 문제를 전부 고쳤습니다. 장면 22종×질문 2개 + 사건 전용 대사 21종×질문 2개, 모두 <b>그 대사 그대로를 읽은 한국어 성우 음성 112개</b>를 새로 녹음해 페이지에 넣었습니다. 다음 질문으로 넘기면 음성도 그 질문 것으로 바뀝니다.</li>
+      <li><b>🎬 같은 애니메이션 연속 재생 차단</b> — 직전에 나온 영상은 다음 1인칭 화면에서 <b>다시 나오지 않습니다</b>. 아직 안 본 영상을 먼저 쓰는 비중복 셔플로 돌아가고, 기자회견·국회·유세처럼 같은 장면이 반복되는 사건은 성격이 맞는 현장 영상(기자회견·방송 토론·인터뷰·광장)으로 번갈아 나옵니다. 가족 논란은 사건 전용 영상 9종 그대로입니다.</li>
+      <li><b>🖼️ 겹침 제거</b> — 1인칭 화면에서 같은 영상이 배경에 한 번 더(흐리게) 재생되던 구조를 없애, 화면에 재생되는 영상은 하나뿐입니다.</li>
+      <li><b>📋 대사 정리</b> — 이름이 대사에 박혀 목소리와 어긋나던 문장(자녀·배우자 이름)은 이름표로 옮겼습니다. 사건 제목·태그는 상단 주제 띠와 상황 줄이 그대로 보여 줍니다.</li>
       <li><b>저장 기록</b> — 이전에 저장한 슬롯·백업 기록은 그대로 이어집니다.</li>
     </ul>
     <p class="fiction-notice fiction-notice-card">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
@@ -20941,7 +20941,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
   }
 
   /* ---------- 최근 업데이트 팝업 ---------- */
-  const UPDATE_SEEN_KEY = 'kps_update_seen_v14';
+  const UPDATE_SEEN_KEY = 'kps_update_seen_v15';
   function showUpdateModal() {
     const m = $('updateModal');
     if (!m) return;
