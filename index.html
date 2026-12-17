@@ -4544,6 +4544,27 @@ html.fp-open, body.fp-open { overflow: hidden; }
   .fp-line { font-size: 15px; }
   .fp-choices .choice-btn.fp-choice .fp-ans { font-size: 14.5px; }
 }
+/* v26 — 390×844 폰에서 주제 카드 + 대화 + 선택지 3개가 한 화면에 들어오게 압축 */
+@media (max-width: 480px) {
+  .fp-top { padding-top: calc(8px + env(safe-area-inset-top)); gap: 5px; }
+  .fp-badge { font-size: 11px; padding: 6px 10px; }
+  .fp-prog, .fp-snd { font-size: 10.5px; padding: 6px 9px; }
+  .fp-topic { margin: 6px 10px 0; padding: 8px 10px; gap: 7px; }
+  .fp-topic-tag { font-size: 10px; padding: 2px 7px; }
+  .fp-topic-title { font-size: 14px; }
+  .fp-topic-sub { font-size: 10.5px; }
+  .fp-sheet { gap: 7px; padding: 0 10px calc(10px + env(safe-area-inset-bottom)); }
+  .fp-box { padding: 9px 11px; margin-top: 2px; border-radius: 13px; }
+  .fp-name { font-size: 11px; padding: 3px 10px; margin-bottom: 6px; }
+  .fp-line { font-size: 13.5px; line-height: 1.5; }
+  .fp-note { font-size: 10px; margin-top: 5px; }
+  .fp-next { padding: 7px 11px; font-size: 11.5px; }
+  .fp-choices .choice-btn.fp-choice { padding: 7px 10px; gap: 5px 6px; border-radius: 12px; }
+  .fp-choices .choice-btn.fp-choice .fp-na { font-size: 10.5px; padding: 2px 7px; }
+  .fp-choices .choice-btn.fp-choice .fp-ans { font-size: 12.8px; line-height: 1.4; }
+  .fp-choices .choice-btn.fp-choice .choice-hint { font-size: 10px; margin-left: 42px; }
+  .fp-res-line { font-size: 13px; }
+}
 
 </style>
 </head>
@@ -10765,8 +10786,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
     checkMissions();
     renderStatus();
     const outcomeOn = state.scene === 'outcome' && !!state.lastOutcome;
+    /* v26 — 1인칭 결과는 #fpStage 안에서 보여 주므로 문제 섹션을 닫지 않는다(fpStage가 그 안에 있다) */
+    const fpOutOn = !!(outcomeOn && state.lastOutcome.fp);
     $('outcomeSection').classList.toggle('hidden', !outcomeOn);
-    $('questionSection').classList.toggle('hidden', outcomeOn);
+    $('questionSection').classList.toggle('hidden', outcomeOn && !fpOutOn);
     const moodBar = $('sceneMood');
     if (moodBar) moodBar.classList.toggle('hidden', outcomeOn);
     $('choicesBox').innerHTML = '';
@@ -18831,7 +18854,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
       president: { title: '대통령 선거 — 마지막 TV 토론', sub: '전국 생방송 · 취임 첫 100일을 묻는다' }
     };
     const t = map[kind] || map.local;
-    return { title: t.title, sub: t.sub + ' (예상 당선 확률 ' + fpElect.prob + '%)' };
+    const pr = fpElect.prob || fpElectProbNow();
+    return { title: t.title, sub: t.sub + (pr ? ' · 예상 당선 확률 ' + pr + '%' : '') };
   }
   const FP_ELECT_CHOICES = {
     nom: [
@@ -18857,6 +18881,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     /* 공천 심사가 있는 선거만 '공천 → 본선' 2단계 (총학·당대표·대선은 곷바로 본선) */
     const needNom = !!hasParty && ['local', 'metro', 'assembly', 'reelect'].indexOf(kind) >= 0;
     fpElect = { kind: kind, stage: needNom ? 'nom' : 'vote', bonus: 0, nomBonus: 0, prob: 0 };
+    fpElect.prob = fpElectProbNow();
     fpPendingKey = '';
     state.scene = 'election';
     state.evId = null;
