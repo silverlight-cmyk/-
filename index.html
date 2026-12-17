@@ -2353,15 +2353,40 @@
     fill: none; stroke: rgba(255, 255, 255, 0.78); stroke-width: 1.4;
     stroke-linecap: round; stroke-linejoin: round;
   }
+  /* v32 — 시안 B: 하단 그라데이션 위에 결과 뱃지 → 키커·제목 순서로 쌓는다 */
   .oh-cap {
-    position: absolute; left: 12px; bottom: 11px; z-index: 5; display: flex; align-items: center; gap: 7px;
+    position: absolute; left: 12px; right: 12px; bottom: 11px; z-index: 5;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
     color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.01em;
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
     animation: ohCapIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
   }
+  .oh-cap-line { display: flex; align-items: center; gap: 7px; min-width: 0; }
   .oh-cap b {
     font: 900 9px/1 'Inter', 'Pretendard', sans-serif; letter-spacing: 0.2em; padding: 3px 6px; border-radius: 5px;
     background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.3); color: #fff;
+  }
+  /* 결과 뱃지 — 선택 성공(초록) · 아쉬운 결과(빨강) · 위기(주황) · 결과 확인(중립) */
+  .oh-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 11px; border-radius: 999px;
+    font: 900 10.5px/1 'Pretendard', 'Inter', sans-serif; letter-spacing: 0.02em; color: #fff;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    white-space: nowrap;
+  }
+  .oh-badge-win { background: linear-gradient(135deg, #22c55e, #0f9d58); }
+  .oh-badge-lose { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+  .oh-badge-crisis { background: linear-gradient(135deg, #fb923c, #dc2626); }
+  .oh-badge-pending {
+    background: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255, 255, 255, 0.45); color: #f8fafc;
+  }
+  /* v32 — 정지 일러스트(움직임 없음). 장면은 <img>, 클립 첫 프레임은 <canvas> */
+  .oh-still { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+  .oh-still-scene { object-fit: cover; object-position: 50% 50%; filter: saturate(1.04) contrast(1.03) brightness(0.94); }
+  .oh-still-clip { background: #0b1220; }
+  .outcome-hero[data-result='lose'] .oh-still {
+    filter: saturate(0.62) contrast(1.02) brightness(0.72) sepia(0.12) hue-rotate(-10deg);
   }
   /* 결과 톤 — 성공은 에메랄드, 실패는 버건디 */
   .outcome-hero[data-result='win'] { --oh-glow: rgba(16, 150, 110, 0.5); }
@@ -2906,6 +2931,20 @@
   }
   .admit-row.chosen .ar-pick { background: var(--emerald); color: #fff; }
   .admit-note { font-size: 11px; color: var(--text-sub); line-height: 1.55; margin: 2px 2px 0; }
+
+  /* v32 — 입학 테스트가 끝이 아니라는 안내 (입학 버튼 바로 위) */
+  .play-start-note {
+    display: flex; align-items: flex-start; gap: 9px; margin: 12px 0 0;
+    padding: 11px 13px; border-radius: 14px;
+    border: 1px solid rgba(184, 146, 74, 0.45);
+    background: linear-gradient(135deg, rgba(184, 146, 74, 0.16), rgba(15, 122, 90, 0.12));
+    box-shadow: 0 6px 18px rgba(24, 34, 46, 0.08);
+  }
+  .play-start-note .psn-ic { font-size: 18px; line-height: 1.15; }
+  .play-start-note .psn-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .play-start-note .psn-body b { font-size: 13px; font-weight: 900; color: var(--ink, #1b2a3a); letter-spacing: -0.01em; }
+  .play-start-note .psn-body span { font-size: 12px; line-height: 1.5; color: var(--text-sub); }
+  .play-start-note .psn-body span b { font-size: 12px; color: var(--emerald-deep, #0f7a5a); }
 
   /* 6차 — 메인 씬 일러스트 위 입자(눈·꽃잎·빗방울·먼지)는 전부 제거했다.
      일러스트는 원본 그대로 선명하게 보여주고, 모션은 결과·전환 카드 안에서만 쓴다. */
@@ -4988,7 +5027,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
         <span class="quiz-progress" id="createAgePreview">🎂 20세</span>
       </div>
       <h2 class="event-title">정치인의 첫 프로필</h2>
-      <p class="subtitle" style="margin-bottom:10px;">이름·성별·출신 지역을 정합니다. 출신 지역의 정치 성향이 이후 모든 선거의 텃밭/험지로 작용합니다.</p>
+      <p class="subtitle" style="margin-bottom:10px;">이름·성별·출신 지역을 정합니다. 출신 지역의 정치 성향이 이후 모든 선거의 유리한/불리한 지역으로 작용합니다.</p>
       <p class="mini-note" style="margin:0 0 14px;font-weight:800;">📝 본 대입 고사 이후, 대학이 선택되며 이에 맞게 게임 초기 능력치가 결정됩니다</p>
 
       <label class="field-label" for="inputName">이름 <span class="req-mark">필수</span></label>
@@ -5041,6 +5080,14 @@ html.fp-open, body.fp-open { overflow: hidden; }
         <p class="score-sub" id="scoreSub"></p>
       </div>
       <div class="admit-list" id="admitList"></div>
+      <!-- v32 — 입학 테스트가 끝이 아니라는 안내 (본 게임 진입 유도) -->
+      <div class="play-start-note" id="playStartNote" role="note">
+        <span class="psn-ic" aria-hidden="true">🎮</span>
+        <span class="psn-body">
+          <b>여기까지는 입학 테스트!</b>
+          <span>아래 <b>[입학하기]</b>를 누르면 진짜 <b>여의도 서바이벌 본 게임</b>이 시작됩니다.</span>
+        </span>
+      </div>
       <div class="result-actions">
         <button class="btn-primary" id="btnEnterUniv">🎓 대학 들어가기</button>
         <button class="btn-ghost" id="btnRetake">📚 재수하기</button>
@@ -5575,7 +5622,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
   <div class="modal-card modal-wide" style="max-height:88dvh;overflow-y:auto;">
     <span class="pill pill-normal" id="partyModalTag">🏛️ 정당 가입</span>
     <h3 class="modal-title" id="partyModalTitle">어느 당에 몸을 담을까</h3>
-    <p class="modal-text" id="partyModalText">정당을 고르면 사이트 전체 테마가 그 정당의 상징색으로 바뀝니다. 성향이 맞아야 공천과 텃밭 보너스를 받습니다.</p>
+    <p class="modal-text" id="partyModalText">정당을 고르면 사이트 전체 테마가 그 정당의 상징색으로 바뀝니다. 성향이 맞아야 공천과 유리한 지역 보너스를 받습니다.</p>
     <div id="partyList"></div>
     <div class="modal-btns" style="margin-top:10px;">
       <button class="btn-secondary" id="btnPartyLater">나중에 결정</button>
@@ -5905,9 +5952,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
   /* 대한민국 정당 패러디 — 상징색 · 이념 성향(진보 -, 보수 +) · 기반 */
   const PARTIES = [
     { id: 'pillar', name: '국민의기둥', short: '기둥', icon: '🔴', ideo: 58, color: '#E11D48', colorSoft: 'rgba(225,29,72,0.12)', accent: '#9F1239', ticker: '#4C0519',
-      base: 33, tags: ['보수'], desc: '안보·시장·전통을 앞세운 보수 정당. 대구·경북·부산·강남이 텃밭이다.', favor: ['경북', '대구', '부산', '울산', '경남'] },
+      base: 33, tags: ['보수'], desc: '안보·시장·전통을 앞세운 보수 정당. 대구·경북·부산·강남이 유리한 지역이다.', favor: ['경북', '대구', '부산', '울산', '경남'] },
     { id: 'together', name: '함께여는당', short: '함께', icon: '🔵', ideo: -58, color: '#1D4ED8', colorSoft: 'rgba(29,78,216,0.12)', accent: '#1E3A8A', ticker: '#0C1A4B',
-      base: 31, tags: ['진보'], desc: '복지·노동·개혁을 앞세운 진보 정당. 광주·전남·전북이 텃밭이다.', favor: ['광주', '전남', '전북', '서울', '경기'] },
+      base: 31, tags: ['진보'], desc: '복지·노동·개혁을 앞세운 진보 정당. 광주·전남·전북이 유리한 지역이다.', favor: ['광주', '전남', '전북', '서울', '경기'] },
     { id: 'wave', name: '개혁새물결', short: '새물결', icon: '🟠', ideo: 8, color: '#EA580C', colorSoft: 'rgba(234,88,12,0.12)', accent: '#9A3412', ticker: '#431407',
       base: 13, tags: ['중도', '개혁'], desc: '중도보수 개혁 정당. 수도권·충청 청년층에서 세를 넓히고 있다.', favor: ['경기', '인천', '충남', '충북', '세종'] },
     { id: 'green', name: '녹색민생당', short: '녹색', icon: '🟢', ideo: -28, color: '#059669', colorSoft: 'rgba(5,150,105,0.12)', accent: '#065F46', ticker: '#022C22',
@@ -6057,7 +6104,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     { id: 'm_aide', ic: '💼', n: '여의도 입성', d: '국회 4급 보좌관에 임용된다', chk: function (s) { return s.rank >= 2; } },
     { id: 'm_local', ic: '🗳️', n: '풀뿌리 민주주의', d: '기초·광역의원에 당선된다', chk: function (s) { return s.rank >= 3; } },
     { id: 'm_asm', ic: '⚖️', n: '금배지 획득', d: '국회의원에 당선된다', chk: function (s) { return s.rank >= 5 || s.terms >= 1; } },
-    { id: 'm_upset', ic: '🔥', n: '험지 돌파', d: '험지 지역구에서 선거에 승리한다', chk: function (s) { return !!(s.flags && s.flags.upset); } },
+    { id: 'm_upset', ic: '🔥', n: '불리한 지역 돌파', d: '불리한 지역구에서 선거에 승리한다', chk: function (s) { return !!(s.flags && s.flags.upset); } },
     { id: 'm_crisis', ic: '🛡️', n: '위기 관리사', d: '정치 위기를 5회 극복한다', chk: function (s) { return ((s.counters && s.counters.crisisWon) || 0) >= 5; } },
     { id: 'm_policy', ic: '📜', n: '입법 장인', d: '정책 성과 보정 +15% 이상을 달성한다', chk: function (s) { return (s.policyBonus || 0) >= 15; } },
     { id: 'm_spec10', ic: '📚', n: '스펙 컬렉터', d: '스펙을 10개 이상 모은다', chk: function (s) { return (s.specs || []).length >= 10; } },
@@ -6106,7 +6153,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     expert: { title: '🎓 분야 전문가 엔딩 — 교수·연구원', desc: '대학원에서 쌓은 전문성으로 학계와 정책 연구의 길을 걸었습니다. 정치인은 아니지만 법과 정책의 전문가로 인정받았습니다.' },
     elder: { title: '🌾 원로 정치인 은퇴 (만 75세)', desc: '수십 년간 지역을 지킨 원로로 남았습니다. 대권에는 닿지 못했지만 마지막까지 의정 활동을 이어갔습니다.' },
     policy_giant: { title: '📜 정책 거인 — 여의도의 설계자', desc: '정책 성과 보정을 극한까지 쌓아, 당과 정부가 당신의 보고서대로 움직였습니다. 표가 아니라 설계로 남은 정치인이었습니다.' },
-    region_boss: { title: '📍 지역 패왕 — 텃밭의 절대자', desc: '험지를 텃밭으로 바꿔 지역의 절대 권력이 되었습니다. 전국구는 아니었지만 지역에서는 그 누구도 넘볼 수 없었습니다.' },
+    region_boss: { title: '📍 지역 패왕 — 유리한 지역의 절대자', desc: '불리한 지역을 유리한 지역으로 바꿔 지역의 절대 권력이 되었습니다. 전국구는 아니었지만 지역에서는 그 누구도 넘볼 수 없었습니다.' },
     ngo_leader: { title: '📣 시민사회 전문가 — 사무총장', desc: '시민단체 현장에서 공익 소송·입법 청원·정책 토론으로 시민사회의 목소리를 이끌었습니다. 권력의 자리는 아니었지만, 권력을 움직인 사람은 바로 당신이었습니다.' }
   };
 
@@ -7675,7 +7722,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     {"id": "p04", "ph": "party", "tag": "📣 유세", "title": "청년 유세 지원 — 마이크를 잡을까", "body": "주말 유세에서 청년 연설자를 찾고 있습니다. 사람들 앞에 서면 표심과 함께 비판도 따라옵니다.", "ch": [{"t": "연설에 나서 청년 지지층 결집", "i": -3, "d": {"ap": 7, "op": 4, "as": 3, "fu": -1, "eth": 1}, "n": "[유세] 청년 연설... 박수와 환호"}, {"t": "연설 대신 현장 조직 관리", "i": 0, "d": {"ap": 2, "op": 1, "as": 6, "fu": 1, "eth": 4}, "n": "[유세] 현장 조직 관리... 실무 신뢰"}, {"t": "유세 참여를 피하고 사무실 업무", "i": 0, "d": {"ap": -2, "op": -1, "as": 2, "fu": 0, "eth": 2}, "n": "[유세] 유세 불참... 무난"}]},
     {"id": "p05", "ph": "party", "tag": "⚔️ 계파", "title": "당내 계파 갈등 — 어느 쪽에 설까", "body": "당내 두 계파가 청년위원회 위원장 자리를 두고 다툽니다. 양쪽에서 지지 요청이 왔습니다.", "ch": [{"t": "중립 선언 후 정책 경쟁 제안", i: 0, "d": {"ap": 2, "op": 3, "as": 4, "fu": 0, "eth": 7}, "n": "[계파] 중립 선언... \"정책으로 붙자\""}, {"t": "실세 계파에 합류", "i": 0, "d": {"ap": -1, "op": -2, "as": 9, "fu": 3, "eth": -6}, "n": "[계파] 실세 계파 합류... 당내 요직"}, {"t": "소수 계파와 연대", i: 0, "d": {"ap": 3, "op": 2, "as": 2, "fu": -2, "eth": 3}, "n": "[계파] 소수 계파 연대... 개혁 이미지"}]},
     {"id": "p06", "ph": "party", "tag": "📱 SNS", "title": "당 공식 SNS 운영 — 실수 한 번이 재앙", "body": "당 청년위 SNS 계정 운영을 맡았습니다. 팔로워 3만, 실수 한 번이면 전국 뉴스입니다.", "ch": [{"t": "정확성 검수 절차를 만들고 운영", "i": 0, "d": {"ap": 2, "op": 4, "as": 5, "fu": 0, "eth": 6}, "n": "[SNS] 검수 절차 도입... 안정 운영"}, {"t": "공격적 밈 마케팅으로 화제성", "i": 0, "d": {"ap": 8, "op": 2, "as": 1, "fu": 2, "eth": -4}, "n": "[SNS] 밈 마케팅... 팔로워 급증, 논란도"}, {"t": "운영을 다른 직원에게 넘기기", "i": 0, "d": {"ap": 0, "op": 0, "as": 1, "fu": 0, "eth": 2}, "n": "[SNS] 운영 이관... 무난"}]},
-    {"id": "p07", "ph": "party", "tag": "🏘️ 당협", "title": "지역 당협 방문 — 텃밭 다지기", "body": "지역 당협 사무실을 방문했습니다. 당원 30명과의 간담회가 잡혀 있습니다.", "ch": [{"t": "당원 민원을 하나씩 메모해 오기", "i": 0, "d": {"ap": 3, "op": 2, "as": 8, "fu": 0, "eth": 6}, "n": "[당협] 당원 민원 30건 접수... 성실함 평가"}, {"t": "당원들과 술자리로 친해지기", "i": 0, "d": {"ap": 3, "op": 2, "as": 6, "fu": -3, "eth": 0}, "n": "[당협] 당원 술자리... 친밀감"}, {"t": "형식적으로 인사만 하고 복귀", "i": 0, "d": {"ap": -2, "op": -2, "as": 1, "fu": 0, "eth": 0}, "n": "[당협] 형식적 방문... 아쉬움"}]},
+    {"id": "p07", "ph": "party", "tag": "🏘️ 당협", "title": "지역 당협 방문 — 유리한 지역 다지기", "body": "지역 당협 사무실을 방문했습니다. 당원 30명과의 간담회가 잡혀 있습니다.", "ch": [{"t": "당원 민원을 하나씩 메모해 오기", "i": 0, "d": {"ap": 3, "op": 2, "as": 8, "fu": 0, "eth": 6}, "n": "[당협] 당원 민원 30건 접수... 성실함 평가"}, {"t": "당원들과 술자리로 친해지기", "i": 0, "d": {"ap": 3, "op": 2, "as": 6, "fu": -3, "eth": 0}, "n": "[당협] 당원 술자리... 친밀감"}, {"t": "형식적으로 인사만 하고 복귀", "i": 0, "d": {"ap": -2, "op": -2, "as": 1, "fu": 0, "eth": 0}, "n": "[당협] 형식적 방문... 아쉬움"}]},
     {"id": "p08", "ph": "party", "tag": "🎤 토론회", "title": "청년 정책 토론회 — 패널로 참여", "body": "청년 고용 정책 토론회 패널로 초청받았습니다. 야당 청년위원과 같은 테이블에 앉습니다.", "ch": [{"t": "팩트와 수치로 정면 승부", "i": 0, "d": {"ap": 3, "op": 5, "as": 6, "fu": 0, "eth": 6}, "n": "[토론회] 팩트로 정면 승부... 호평"}, {"t": "상대 진영을 강하게 비판", "i": 0, "d": {"ap": 6, "op": 1, "as": 2, "fu": 1, "eth": -3}, "n": "[토론회] 강한 비판... 지지층 환호"}, {"t": "공통분모를 찾는 협치 메시지", "i": 0, "d": {"ap": 1, "op": 6, "as": 5, "fu": 0, "eth": 6}, "n": "[토론회] 협치 메시지... 중도층 호감"}]},
     {"id": "p09", "ph": "party", "tag": "🎙️ 브리핑", "title": "당 대변인 브리핑 대독 — 카메라 앞", "body": "대변인 브리핑을 대신 읽게 됐습니다. 원고는 주어졌지만 표정과 목소리가 평가받습니다.", "ch": [{"t": "침착하게 원고를 정확히 전달", "i": 0, "d": {"ap": 3, "op": 4, "as": 6, "fu": 0, "eth": 5}, "n": "[브리핑] 침착한 브리핑... \"안정적\" 평가"}, {"t": "원고를 벗어나 즉흥 메시지", "i": 0, "d": {"ap": 6, "op": 3, "as": -1, "fu": 0, "eth": -2}, "n": "[브리핑] 즉흥 발언... 화제와 논란"}, {"t": "브리핑을 정중히 사양", "i": 0, "d": {"ap": -2, "op": -1, "as": 1, "fu": 0, "eth": 2}, "n": "[브리핑] 사양... 기회 상실"}]},
     {"id": "p10", "ph": "party", "tag": "🏕️ 캠프", "title": "재보궐선거 캠프 합류 — 밤샘 선거", "body": "재보궐선거 캠프에 합류했습니다. 2주간 밤샘 유세가 예정돼 있습니다.", "ch": [{"t": "거리 유세 총괄 맡기", "i": 0, "d": {"ap": 6, "op": 3, "as": 8, "fu": -4, "eth": 3}, "n": "[캠프] 거리 유세 총괄... 승리에 기여"}, {"t": "데이터 분석으로 유세 동선 최적화", "i": 0, "d": {"ap": 4, "op": 2, "as": 6, "fu": -2, "eth": 5}, "n": "[캠프] 유세 동선 최적화... 효율 상승"}, {"t": "사무실 업무만 담당", "i": 0, "d": {"ap": 0, "op": 0, "as": 3, "fu": 1, "eth": 3}, "n": "[캠프] 사무실 업무 담당"}]},
@@ -8537,11 +8584,12 @@ html.fp-open, body.fp-open { overflow: hidden; }
   const CRISIS_SEV_SOFT = 0.25; /* 위기 강도(sev)가 실패 타격을 키우는 계수 (0.35 → 0.25) */
   const RETIRE_STREAK = 5;       /* 5차 — 연속 불출마·낙선 은퇴 기준 (3 → 5회) */      /* 4차 업데이트 — 모든 선택지·보직·공천·당선 성공률 +5%p */
   /* v19-08 — 대통령 단계 선택지 실패의 지지율 타격 폭 (v26 최종 -2 ~ -10) */
-  /* v26 — 대통령 난이도 대폭 상향: 실패 손실은 더 크게, 성공 상승은 +1~+2로 제한 */
-  const PRES_FAIL_SUP_SCALE = 0.85;   /* 실패 기본 지지율 손실 계수 (0.62 → 0.85) */
-  const PRES_FAIL_SUP_MIN = 2;        /* 가벼운 실패도 지지율 -2 (1 → 2) */
-  const PRES_FAIL_SUP_MAX = 10;       /* 큰 이슈는 -10까지 (8 → 10) */
-  const PRES_GAIN_CAP = 2;            /* 성공해도 대통령 지지율은 최대 +2%p */
+  /* v32 — 대통령 구간 난이도 한 단계 완화 (v26·v28 상향분의 30~40%를 되돌린다)
+     · 좋은 선택을 하면 숨통이 트이고(+1~+3), 한두 번 실패로 10%대까지 곤두박질치지 않는다 */
+  const PRES_FAIL_SUP_SCALE = 0.55;   /* 실패 기본 지지율 손실 계수 (0.85 → 0.55 · 약 35% 완화) */
+  const PRES_FAIL_SUP_MIN = 1;        /* 가벼운 실패는 지지율 -1 (2 → 1) */
+  const PRES_FAIL_SUP_MAX = 7;        /* 큰 이슈도 -7까지 (10 → 7 · 30% 완화) */
+  const PRES_GAIN_CAP = 3;            /* 1~2년차 성공 시 최대 +3%p */
   function presFailApproval(raw) {
     const a = Number(raw) || 0;
     const min = presFailMin();
@@ -8560,7 +8608,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
        · 대통령은 취임 초 최대 62%에서 시작해
          1년차 허니문 → 2년차 데드크로스 → 3~4년차 국정 피로 → 5년차 레임덕
   ========================================================= */
-  const SUP_START_CAP = 62;      /* 취임 초 지지율 상한 (역대 취임 초 평균 약 57%) */
+  /* v32 — 취임 초 지지율 상한을 조금 열었다 (62 → 68). 좋은 선택으로 임기를 시작할 여지 */
+  const SUP_START_CAP = 68;
   function isPoliticianNow() {
     return !!(state && state.stage === 'career' && Number(state.rank) >= 1);
   }
@@ -8610,19 +8659,19 @@ html.fp-open, body.fp-open { overflow: hidden; }
     state.stats.approval = clamp(cur + add);
     return add;
   }
-  /* 대통령 연차별 성공 상승 상한 — 1년차 +2 · 2~4년차 +1 · 5년차 0(레임덕) · 70% 이상은 +1 */
+  /* 대통령 연차별 성공 상승 상한 — 1~2년차 +3 · 3~4년차 +2 · 5년차 +1 · 70% 이상은 +1 */
   function presGainCap() {
     if ((typeof approvalSup === 'function' ? approvalSup() : 0) >= 70) return 1;
     const y = (typeof presYearIndex === 'function') ? presYearIndex() : 0;
-    if (y <= 0) return PRES_GAIN_CAP;
-    if (y >= 4) return 0;
+    if (y <= 1) return PRES_GAIN_CAP;
+    if (y <= 3) return 2;
     return 1;
   }
-  /* 대통령 실패 최소 타격 — 3년차부터 -3%p */
+  /* 대통령 실패 최소 타격 — 3~4년차 -2%p · 5년차 -3%p */
   function presFailMin() {
     const y = (typeof presYearIndex === 'function') ? presYearIndex() : 0;
-    if (y >= 4) return 4;
-    if (y >= 2) return 3;
+    if (y >= 4) return 3;
+    if (y >= 2) return 2;
     return PRES_FAIL_SUP_MIN;
   }
 
@@ -8893,7 +8942,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     }
     if (kind === 'election') {
       const rf = Number(regionFit() || 0) * 0.8;
-      if (rf) rawParts.push({ k: rf >= 0 ? '지역 텃밭' : '험지', raw: rf });
+      if (rf) rawParts.push({ k: rf >= 0 ? '유리한 지역' : '불리한 지역', raw: rf });
     }
     if (state && state.scout) rawParts.push({ k: '스카우트', raw: 5 });
     if (state && state.council && state.council.pres) rawParts.push({ k: '총학생회', raw: 3 });
@@ -10580,7 +10629,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
      · 한국갤럽 역대 대통령 직무수행 지지율(1988~2025)을 기준으로 월별 자연 하락량을 정했다.
        1년차 취임 초 평균 57% · 1년 내 -15~-30%p 급락 · 3~4년차 20~30%대 횡보 · 5년차 10~20%대
      · 진행 속도(1주/1달)와 무관하게 4주마다 한 번씩 같은 곡선으로 흐른다. */
-  const PRES_DRIFT_BASE = [0.25, 0.70, 0.85, 1.00, 1.20];   /* 1~5년차 월별 기본 하락(%p) */
+  /* v32 — 자연 하락도 30~40% 완화: 한두 번 삐끗해도 회복할 여지를 남긴다 */
+  const PRES_DRIFT_BASE = [0.15, 0.45, 0.55, 0.65, 0.80];   /* 1~5년차 월별 기본 하락(%p) */
   function presDriftModel(year) {
     const y = Math.max(0, Math.min(PRES_DRIFT_BASE.length - 1, Math.floor(Number(year) || 0)));
     return PRES_DRIFT_BASE[y];
@@ -10607,13 +10657,13 @@ html.fp-open, body.fp-open { overflow: hidden; }
       let d = Math.floor(base);
       if (Math.random() < (base - d)) d += 1;
       /* 지지율이 높을수록 내려올 압력(데드크로스) */
-      if (approvalSup() >= 55 && Math.random() < 0.35) d += 1;
+      if (approvalSup() >= 55 && Math.random() < 0.22) d += 1;
       /* 여소야대 — 국정 운영 피로 */
       if (typeof legisPosture === 'function' && legisPosture() === '여소야대') {
-        if (Math.random() < (approvalSup() < 40 ? 0.45 : 0.3)) d += 1;
+        if (Math.random() < (approvalSup() < 40 ? 0.3 : 0.2)) d += 1;
       }
-      /* 5년차 레임덕 — 35% 이상이면 더 빨리 내려간다 */
-      if (y >= 4 && approvalSup() >= 35 && Math.random() < 0.5) d += 1;
+      /* 5년차 레임덕 — 35% 이상이면 조금 더 빨리 내려간다 */
+      if (y >= 4 && approvalSup() >= 35 && Math.random() < 0.32) d += 1;
       drop += d;
     }
     /* v28 — 바닥(6%): 역대 대통령처럼 한 자리~10%대에서 바닥을 친다 */
@@ -10908,7 +10958,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
       fit.innerHTML =
         kvRow('소속 정당', p ? p.icon + ' ' + p.name : '⚪ 무소속') +
         kvRow('정당 적합도', noParty ? '—' : (pf > 0 ? '+' : '') + pf, pf > 0 ? 'good' : pf < 0 ? 'bad' : '') +
-        kvRow('지역구 텃밭', rf > 0 ? '🌾 텃밭 +' + rf : rf < 0 ? '🔥 험지 ' + rf : '⚖️ 평지 0', rf > 0 ? 'good' : rf < 0 ? 'bad' : '') +
+        kvRow('지역 유불리', rf > 0 ? '🌾 유리한 지역 +' + rf : rf < 0 ? '🚩 불리한 지역 ' + rf : '⚖️ 경합 지역 0', rf > 0 ? 'good' : rf < 0 ? 'bad' : '') +
         kvRow('출신 지역', '📍 ' + regionLabel()) +
         kvRow('지역 지지 분포', regionSupportText());
     }
@@ -11324,13 +11374,12 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const tagCls = tag === '진보' ? 'ide-prog' : tag === '보수' ? 'ide-cons' : 'ide-cent';
     const cT = fmt(String(c.t == null ? '' : c.t));
     const html = '<div class="row-top"><span><span class="ide-tag ' + tagCls + '">' + tag + '</span>' + cT + '</span>' +
-      '<span class="chance-chip ' + chanceClass(info.p) + '" title="' + probBreakText(info) + '">성공 ' + info.p + '%</span></div>';
+      '<span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>';
     const hintParts = [];
     if (c.d) hintParts.push('성공: ' + deltaText(c.d, '', c.apRaw));
     if (c.s) hintParts.push('스펙 「' + (SPECS[c.s] ? (SPECS[c.s]||{}).n : c.s) + '」');
     if (c.c != null && c.c < 90) hintParts.push('실패: ' + failHintText(ev, c));
     if (extraHint) hintParts.push(extraHint);
-    hintParts.push('확률: ' + probBreakText(info));
     const btn = document.createElement('button');
     btn.className = 'choice-btn';
     btn.innerHTML = html + '<span class="choice-hint">' + hintParts.join('<br>') + '</span>';
@@ -11447,7 +11496,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const a = appointment();
     if (!a) return;
     banner.classList.remove('hidden');
-    $('promoText').textContent = a.label + ' 도전 가능 (성공 확률 ' + a.prob + '%' + (a.info ? ' · ' + probBreakText(a.info) : '') + ')';
+    $('promoText').textContent = a.label + ' 도전 가능 (성공 확률 ' + a.prob + '%)';
     btn.textContent = a.kind === 'president' ? '대선 출마' : a.kind === 'leader' ? '경선 도전' : '임용 도전';
   }
   function appointment() {
@@ -11588,8 +11637,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
         const info = probOf({ c: act.c, w: act.w, req: act.req, kind: 'policy', track: tCount });
         const btn = document.createElement('button');
         btn.className = 'choice-btn' + (act.track ? ' choice-track' : '');
-        btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">' + (trackCount(act.track) ? '연계 +' + trackBonusOf(act.track) + '%p' : '연계 시작') + '</span>' : '') + '</span><span class="chance-chip ' + chanceClass(info.p) + '" title="' + probBreakText(info) + '">성공 ' + info.p + '%</span></div>' +
-          '<span class="choice-hint">성공: ' + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + (act.req && !hasSpec(act.req[0]) ? ' · 조건 미달 페널티' : '') + '<br>' + probBreakText(info) + '</span>';
+        btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + (act.track ? '<span class="link-chip">' + (trackCount(act.track) ? '연계 +' + trackBonusOf(act.track) + '%p' : '연계 시작') + '</span>' : '') + '</span><span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>' +
+          '<span class="choice-hint">성공: ' + deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + (act.req && !hasSpec(act.req[0]) ? ' · 조건 미달 페널티' : '') + '</span>';
         btn.addEventListener('click', function () {
           if (typeof pixRememberActivity === 'function') pixRememberActivity(act.t, act.n);
           handleActivity(act, info);
@@ -11619,9 +11668,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
       btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span>' +
-        '<span class="chance-chip ' + chanceClass(info2.p) + '" title="' + probBreakText(info2) + '">성공 ' + info2.p + '%</span></div>' +
+        '<span class="chance-chip ' + chanceClass(info2.p) + '">성공 ' + info2.p + '%</span></div>' +
         '<span class="choice-hint">' + (act.hint || '') + ' · 성공: ' + deltaText(act.d) +
-        ' · 실패: 지지율 ' + presFailApproval(normD(act.df || { approval: -3, opinion: -2, ethics: -1 }).approval) + '<br>' + probBreakText(info2) + '</span>';
+        ' · 실패: 지지율 ' + presFailApproval(normD(act.df || { approval: -3, opinion: -2, ethics: -1 }).approval) + '</span>';
       btn.addEventListener('click', function () { handleActivity(act, info2); });
       $('choicesBox').appendChild(btn);
     });
@@ -11716,7 +11765,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     showChance('🗳️ ' + (noParty ? '본선 당선 확률' : '공천 확률 ' + nom + '% → 본선 당선 확률') + ' <strong>' + p + '%</strong> ' + probBreakHtml(ei) +
       ' <span style="color:var(--text-sub)">(지지율 ' + state.stats.approval + ' · 인맥 ' + state.stats.assembly + ' · 자금 ' + state.stats.funds + ' · 정당 적합 ' + (partyFit() >= 0 ? '+' : '') + partyFit() + ' · 지역 ' + (regionFit() >= 0 ? '+' : '') + regionFit() + ' · 정책 ' + state.policyBonus + '%)</span>');
     addChoice('<div class="row-top"><span>🗳️ 출마한다</span><span class="chance-chip ' + chanceClass(p) + '">본선 ' + p + '%</span></div>',
-      (noParty ? '무소속 출마 · ' : '공천 ' + nom + '% 통과 후 ') + '본선 ' + p + '% · 낙선 시 연속 실패 +1<br>' + probBreakText(ei), function () {
+      (noParty ? '무소속 출마 · ' : '공천 ' + nom + '% 통과 후 ') + '본선 ' + p + '% · 낙선 시 연속 실패 +1', function () {
         /* v26 — 모든 선거는 1인칭 현장에서 (공천 → 본선 → 결과까지) */
         if (typeof fpBeginElection === 'function') fpBeginElection(kind);
         else runElection(kind);
@@ -12425,7 +12474,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const lean = rg.ideo <= -35 ? '강한 진보 성향' : rg.ideo <= -12 ? '진보 우세' : rg.ideo < 12 ? '경합 지역' : rg.ideo <= 35 ? '보수 우세' : '강한 보수 성향';
     info.innerHTML = '<strong>' + regionTitle(rg) + '</strong> · ' + lean + ' (' + (rg.ideo > 0 ? '+' : '') + rg.ideo + ')<br>' +
       '정당 지지도: ' + '기둥 ' + s.pillar + '% · 함께 ' + s.together + '% · 새물결 ' + s.wave + '% · 녹색 ' + s.green + '%<br>' +
-      '같은 성향 정당을 택하면 <strong>텃밭 보너스</strong>, 반대면 <strong>험지 페널티</strong>(극복 시 대박)가 붙습니다.';
+      '같은 성향 정당을 택하면 <strong>유리한 지역 보너스</strong>, 반대면 <strong>불리한 지역 페널티</strong>(극복 시 대박)가 붙습니다.';
   }
   function openCreate(mode) {
     pending = { mode: mode, name: '', gender: 'male', nsu: 0, region: currentRegionPick() };
@@ -12517,6 +12566,14 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const cands = univCandidates(s);
     const rows = [];
     const passes = [];
+    /* v32 — 0~30점은 확률 추첨 없이 바로 새벽대학교 합격 (전형 불합격으로 막히지 않게) */
+    if (s <= 30) {
+      const dawn = UNIV_TIERS[UNIV_TIERS.length - 1];
+      cands.forEach(function (c) {
+        rows.push({ tier: c.tier, prob: c.prob, win: c.tier.id === dawn.id });
+      });
+      return { score: s, rows: rows, passes: [dawn], admitted: dawn, chosen: dawn, downgraded: false, direct: true };
+    }
     cands.forEach(function (c, i) {
       let win = Math.random() * 100 < c.prob;
       if (i === 0 && s >= 96) win = true;      /* 수석권 성적은 최상위 대학 확정 합격 */
@@ -12550,8 +12607,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
           ? '<button class="ar-pick" data-tier="' + row.tier.id + '">' + (isChosen ? '선택됨' : '이 대학 선택') + '</button>'
           : '<span class="ar-state">불합격</span>') +
         '</div>';
-    }).join('') +
-      '<p class="admit-note">지원한 3개 대학에 각각 확률 판정을 합니다. 합격한 대학 중 원하는 곳을 직접 골라 진학하세요.</p>';
+    }).join('');
     const picks = box.querySelectorAll ? box.querySelectorAll('.ar-pick') : [];
     for (let i = 0; i < picks.length; i++) {
       picks[i].addEventListener('click', function () { chooseAdmission(this.getAttribute('data-tier')); });
@@ -12570,7 +12626,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
       ? score + '점 · ' + passes.length + '개 대학 합격 — ' + passes.map(function (t) { return t.name; }).join(' · ')
       : score + '점 · 3개 대학 전형 모두 불합격';
     $('scoreSub').textContent = adm.admitted
-      ? adm.admitted.desc + ' (대학 보정 +' + adm.admitted.bonus + ') · 초기 능력치 평균 ' + statsAverage(initialStats(score, adm.admitted.id, null)) + ' (10~40 배분)'
+      ? (adm.direct ? '전형 없이 바로 입학이 확정되었습니다. ' : '') + adm.admitted.desc + ' (대학 보정 +' + adm.admitted.bonus + ') · 초기 능력치 평균 ' + statsAverage(initialStats(score, adm.admitted.id, null)) + ' (10~40 배분)'
       : '합격선에 미달했습니다. 재수로 성적을 올리거나, 하향 지원으로 다른 대학을 택할 수 있습니다.';
     renderAdmitList(adm);
     const rn = $('retakeNote');
@@ -12798,7 +12854,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     partyCtx = null;
     saveState();
     renderPlay();
-    showChapter('🪪', 'JOIN · 입당', p.name + ' 입당', '이제 당의 이름으로 싸웁니다. 공천과 조직, 텃밭이 따라옵니다.', 2400, 'party');
+    showChapter('🪪', 'JOIN · 입당', p.name + ' 입당', '이제 당의 이름으로 싸웁니다. 공천과 조직, 유리한 지역이 따라옵니다.', 2400, 'party');
   }
 
   function shouldScout() {
@@ -13682,8 +13738,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
       const info = probOf({ c: act.c, w: act.w, kind: 'policy' });
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
-      btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span><span class="chance-chip ' + chanceClass(info.p) + '" title="' + probBreakText(info) + '">성공 ' + info.p + '%</span></div>' +
-        '<span class="choice-hint">' + act.hint + ' · 성공: ' + deltaText(act.d) + ' · 스펙 「' + (SPECS[act.s] || {}).n + '」 · 전문성 +' + act.ngoExp + '<br>' + probBreakText(info) + '</span>';
+      btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span><span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>' +
+        '<span class="choice-hint">' + act.hint + ' · 성공: ' + deltaText(act.d) + ' · 스펙 「' + (SPECS[act.s] || {}).n + '」 · 전문성 +' + act.ngoExp + '</span>';
       btn.addEventListener('click', function () {
         if (typeof pixRememberActivity === 'function') pixRememberActivity(act.t, act.n);
         handleActivity(act, info);
@@ -13706,10 +13762,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
       state.name + '님은 시민단체 ' + (state.ngoYears || 0) + '년차 · 전문성 ' + (state.ngoExp || 0) + '의 시민사회 전문가입니다. 정당 인재영입·국회 보좌관·비례대표·지역구 출마 중 정계 진출 루트를 고르세요. (실패하면 다음 해에 다시 도전합니다)');
     showChance('🎯 정계 진출 확률 — 인재영입 <strong>' + r.p + '%</strong> ' + probBreakHtml(r) +
       ' · 보좌관 <strong>' + a.p + '%</strong> · 비례대표 <strong>' + pr.p + '%</strong> · 지역구 공천 ' + ni.p + '% → 본선 ' + ei.p + '%');
-    addChoice('🏛️ 정당 인재영입 수락 (직행)', '성공 ' + r.p + '% · ' + probBreakText(r) + ' · 이후 공천 가산', function () { requestExpertEntry('recruit'); });
-    addChoice('💼 국회 보좌관 · 정책위원 합류', '성공 ' + a.p + '% · ' + probBreakText(a), function () { requestExpertEntry('aide'); });
-    addChoice('🪪 비례대표 국회의원 출마', '성공 ' + pr.p + '% · ' + probBreakText(pr) + ' · 당선 시 국회의원 직행', function () { requestExpertEntry('pr'); });
-    addChoice('🗳️ 지역구 국회의원 출마', '공천 ' + ni.p + '% → 본선 ' + ei.p + '% · ' + probBreakText(ei), function () { requestExpertEntry('local'); });
+    addChoice('🏛️ 정당 인재영입 수락 (직행)', '성공 ' + r.p + '% · 이후 공천 가산', function () { requestExpertEntry('recruit'); });
+    addChoice('💼 국회 보좌관 · 정책위원 합류', '성공 ' + a.p + '%', function () { requestExpertEntry('aide'); });
+    addChoice('🪪 비례대표 국회의원 출마', '성공 ' + pr.p + '% · 당선 시 국회의원 직행', function () { requestExpertEntry('pr'); });
+    addChoice('🗳️ 지역구 국회의원 출마', '공천 ' + ni.p + '% → 본선 ' + ei.p + '%', function () { requestExpertEntry('local'); });
     addChoice('📣 시민사회 전문가로 남는다 — 사무총장', '시민단체 사무총장 엔딩', function () {
       if (typeof pixRememberChoice === 'function') pixRememberChoice('시민사회 전문가 사무총장');
       finishGame('ngo_leader');
@@ -13779,7 +13835,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     state.afterOutcome = exitScene;
     applyDeltas({ approval: -3, opinion: -2, assembly: -2, funds: -2, ethics: -1 },
       '[고배] 전문가 정계 진출 불발... (' + info.p + '% 확률 실패)',
-      '기본 ' + info.base + '% + 노력 ' + info.effort + '%의 벽을 넘지 못했습니다. 다시 도전하거나 다른 진로를 택하세요.', { win: false });
+      '성공 확률 ' + info.p + '%의 벽을 넘지 못했습니다. 다시 도전하거나 다른 진로를 택하세요.', { win: false });
   }
   /* v15 — 실패 시 돌아갈 기준 장면 (커리어·졸업 후·NGO·대학원) */
   function fallbackAfterOutcome() {
@@ -13883,7 +13939,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
       const retryTag = entryRetryLabel();
       const label = '🏛️ 정당 청년위원 · 국회 비서로 정계 입문' + (retryTag ? ' — ' + retryTag : '');
       const hint = tryNo === 1
-        ? '성공 확률 ' + p + '% (' + probBreakText(pe) + ') · 실패하면 재도전(정치 상황 질문 심사)이 열립니다'
+        ? '성공 확률 ' + p + '% · 실패하면 재도전(정치 상황 질문 심사)이 열립니다'
         : '정치 상황 질문 심사 — 당 방향과 맞으면 <b>입당 확정</b>, 어긋나면 불발 · ' + retryTag + ' (' + state.entryFails + '회 실패)';
       addChoice(label, hint, function () {
         if (typeof pixRememberChoice === 'function') pixRememberChoice('정당 입당 청년위원 비서 정계 입문');
@@ -13919,9 +13975,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
       ' · 비례대표 <strong>' + pr.p + '%</strong> · 장관·정책수석 <strong>' + ad.p + '%</strong>');
     addChoice('🎓 교수 임용 — 학계로', '분야 전문가 엔딩 (교수)', function () { finishGame('expert'); });
     addChoice('🔬 국책연구원 — 정책 전문가', '분야 전문가 엔딩 (연구원)', function () { finishGame('expert'); });
-    addChoice('🏛️ 정당 외부 인재영입 — 공천 가산', '성공 ' + r.p + '% · ' + probBreakText(r) + ' · 이후 공천·본선 가산', function () { requestExpertEntry('recruit'); });
-    addChoice('🪪 비례대표 국회의원 직행', '성공 ' + pr.p + '% · ' + probBreakText(pr) + ' · 당선 시 국회의원 직행', function () { requestExpertEntry('pr'); });
-    addChoice('🏛️ 장관 · 정책수석 자문 특채', '성공 ' + ad.p + '% · ' + probBreakText(ad), function () { requestExpertEntry('advisor'); });
+    addChoice('🏛️ 정당 외부 인재영입 — 공천 가산', '성공 ' + r.p + '% · 이후 공천·본선 가산', function () { requestExpertEntry('recruit'); });
+    addChoice('🪪 비례대표 국회의원 직행', '성공 ' + pr.p + '% · 당선 시 국회의원 직행', function () { requestExpertEntry('pr'); });
+    addChoice('🏛️ 장관 · 정책수석 자문 특채', '성공 ' + ad.p + '%', function () { requestExpertEntry('advisor'); });
   }
   function enterCareer(rank, title, icon, sub, skipMark) {
     state.rank = rank;
@@ -14160,9 +14216,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
       const rf = regionFit();
       const upset = rf < 0;
       if (upset) state.flags.upset = true;
-      fxVote(true, title, '득표율 ' + share + '% · 예상 ' + p + '%' + (upset ? ' · 험지 극복!' : ''));
+      fxVote(true, title, '득표율 ' + share + '% · 예상 ' + p + '%' + (upset ? ' · 불리한 지역 극복!' : ''));
       const ok = applyDeltas({ approval: 5 + (upset ? 6 : 0), opinion: 4 + (upset ? 3 : 0), assembly: 6, funds: -4, ethics: 2 },
-        '[당선] ' + state.name + ', ' + officeName(kind) + ' 당선! (득표율 ' + share + '%)' + (upset ? ' — 험지 극복!' : ''),
+        '[당선] ' + state.name + ', ' + officeName(kind) + ' 당선! (득표율 ' + share + '%)' + (upset ? ' — 불리한 지역 극복!' : ''),
         officeName(kind) + '에 당선됐습니다.' + (upset ? ' 반대 성향 지역에서 이겨낸 값진 승리입니다. 지지율 보너스 +6.' : ' 다음 단계가 열립니다.'), { win: true });
       if (!ok) showChapter('🗳️', 'ELECTION · 당선', title, '주민의 선택을 받았습니다!', 2400, 'win');
       /* v26 — 1인칭 결과 화면을 가리지 않게 수여식은 [계속하기] 뒤로 */
@@ -15034,12 +15090,24 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (/위기|긴급|비상|탄핵|소추/.test(t)) return 'crisis_alert';
     if (/외교|정상회담|협상|조약|대사/.test(t)) return 'diplomacy_summit';
     if (/국정감사|감사|청문|질의/.test(t)) return 'assembly_audit';
-    if (/연설|유세|토론|방송|인터뷰|마이크/.test(t)) return 'president_address';
+    /* v32 — 「연설·유세」는 신분에 맞는 무대로 (대학생에게 대통령 연단은 없다) */
+    if (/연설|유세|토론|방송|인터뷰|마이크|라디오/.test(t)) {
+      const rankNow = (typeof state !== 'undefined' && state) ? state.rank : null;
+      if (rankNow === 7) return 'president_address';
+      if (/토론|경선|전당대회|토론회/.test(t)) return 'party_debate';
+      if (/방송|유튜브|채널|숏폼|라디오/.test(t)) return 'campus_youtube';
+      if (/인터뷰|마이크/.test(t)) return 'asm_interview';
+      if (typeof state !== 'undefined' && state && state.stage === 'campus') return 'campus_megaphone';
+      return 'election_rally';
+    }
     if (/유세|공천|출마|선거|투표|개표/.test(t)) return 'election_rally';
     if (/여론|지지율|SNS|홍보|바이럴|광고/.test(t)) return 'election_count';
     if (/국회|법안|조례|예산|표결|입법/.test(t)) return 'assembly_hall';
     if (/공부|시험|논문|자격증|LEET|학점|세미나|학원|토익/.test(t)) return 'grad_library';
-    if (/군|입대|훈련|전역|부대/.test(t)) return 'military_march';
+    if (/군생활|군 생활|군대|군 복무|군인|병사|입대|전역|부대|행군|불침번|전우|선임|분대|소대|연대|사단|휴가|사격|유격|훈련|복무|병역|군\s*내|제대|생활관|특급전사|행정병/.test(t)) {
+      if (/편지|안부|가족|부모|어머니|아버지|형제|자매|엽서|위문|면회/.test(t)) return 'military_guard';
+      return 'military_march';
+    }
     if (/정당|입당|당원|당비|스카우트/.test(t)) return 'party_join';
     if (/보좌|인턴|비서|의원실|보좌진/.test(t)) return 'aide_night';
     if (/학회|총학|동아리|축제|과대|학생회/.test(t)) return 'campus_megaphone';
@@ -15052,7 +15120,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (/인맥|네트워크|모임|친분/.test(t)) return 'network_meet';
     if (/출장|해외|방문|순방/.test(t)) return 'travel_abroad';
     if (/휴식|쉬|재충전|휴가/.test(t)) return 'rest_room';
-    if (/자금|투입|지원금|예산 배정|후원|모금|알바|아르바이트|생활비/.test(t)) return 'funds_boost';
+    if (/알바|아르바이트|편의점|카페|물류|셔틀/.test(t)) return 'campus_parttime';
+    if (/자금|투입|지원금|예산 배정|후원|모금|생활비/.test(t)) return 'funds_boost';
     if (/강의|수업|출석|교수/.test(t)) return 'campus_lecture';
     if (/MT|선배/.test(t)) return 'campus_club';
     if (/대자보|시위|집회|서명|항의|농성/.test(t)) return 'campus_poster';
@@ -15388,34 +15457,211 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const p = (c - visible / 2) / (1 - visible);
     return Math.round(Math.max(0, Math.min(1, p)) * 100);
   }
+  /* =========================================================
+     v32 — 결과 카드 정지 일러스트 (시안 B)
+     · #outcomeHero 에서는 움직이는 GIF/WebP 클립을 재생하지 않는다.
+     · clips/*.webp 는 <canvas> 에 첫 프레임만 한 번 그려 '정지 일러스트'로 만들고,
+       scenes/*.webp 는 원래 정지 그림이라 그대로 <img> 로 쓴다.
+     · 무드(상황) 48종마다 서로 다른 그림을 1:1로 배정한다 —
+       같은 그림이 여러 상황에 겹치지 않게 표에 적어 두고 테스트가 중복을 검사한다.
+  ========================================================= */
+  const OH_STILL_W = 720;
+  const OH_STILL_H = 450;              /* 결과 카드 프레임(16:10) 캔버스 크기 */
+  const OH_STILL = {
+    chapter:            { clip: 'hero', alt: '국회의사당이 보이는 여의도 밤' },
+    campus_blossom:     { clip: 'campus', alt: '벚꽃 지는 캠퍼스를 걷는 학생' },
+    campus_clock:       { scene: 'campus', alt: '눈 내리는 캠퍼스 시계탑' },
+    campus_book:        { scene: 'campus_lib', alt: '밤늦은 대학 도서관' },
+    campus_fest:        { scene: 'campus_fest', alt: '봄 축제 부스가 늘어선 캠퍼스' },
+    campus_lecture:     { clip: 'lecture', alt: '강의실에서 진행되는 수업' },
+    campus_club:        { clip: 'fp_club', alt: '동아리방의 카메라와 책상' },
+    campus_megaphone:   { clip: 'fp_ngo', alt: '확성기를 든 학생회 간부' },
+    campus_poster:      { clip: 'protest', alt: '캠퍼스 거리에서 목소리를 내는 학생들' },
+    campus_cert:        { clip: 'study', alt: '도서관에서 자격증 공부를 하는 학생' },
+    campus_exam:        { clip: 'exam', alt: '시험 답안을 쓰는 학생' },
+    campus_parttime:    { clip: 'finance', alt: '편의점에서 아르바이트하는 학생' },
+    campus_youtube:     { scene: 'broadcast', alt: '조명이 켜진 방송 스튜디오' },
+    campus_vote:        { src: 'scenes/schedule-election.webp', alt: '투표소의 기표소와 투표함' },
+    military_march:     { scene: 'military', alt: '눈 내리는 연병장의 군인' },
+    military_guard:     { clip: 'mil_letter', alt: '불침번 시간, 생활관의 책상' },
+    military_discharge: { clip: 'discharge', alt: '부대 정문을 나서는 전역 병사' },
+    military_social:    { clip: 'volunteer', alt: '복무 기관에서 봉사하는 모습' },
+    social_service:     { clip: 'mil_duty', alt: '복무 기관 사무실에서 일하는 모습' },
+    aide_night:         { scene: 'aide', alt: '한강이 보이는 여의도 보좌관실' },
+    aide_docs:          { clip: 'fp_office', alt: '서류를 든 보좌관' },
+    aide_report:        { clip: 'policy', alt: '보고서가 쌓인 책상의 정책 담당자' },
+    aide_negotiation:   { clip: 'negotiation', alt: '협상 테이블의 악수' },
+    assembly_hall:      { scene: 'assembly', alt: '국회 본회의장' },
+    assembly_audit:     { scene: 'assembly_committee', alt: '국회 상임위 회의실' },
+    asm_bill:           { clip: 'fp_assembly', alt: '본회의 단상에서 발언하는 의원' },
+    asm_interview:      { clip: 'fp_press', alt: '기자들 앞에서 답하는 정치인' },
+    election_rally:     { scene: 'street_campaign', alt: '거리 유세차와 인파' },
+    election_count:     { scene: 'election', alt: '개표를 기다리는 선거 사무소' },
+    party_join:         { scene: 'party', alt: '정당 입당식 무대' },
+    party_debate:       { clip: 'speech', alt: '마이크 앞에서 토론하는 정치인' },
+    funds_boost:        { clip: 'campaign', alt: '거리에서 지지를 호소하는 모습' },
+    growth:             { clip: 'aide', alt: '국회 앞을 걷는 정치인' },
+    network_meet:       { clip: 'fp_summit', alt: '회담 테이블에서의 인맥 만남' },
+    crisis_press:       { scene: 'press_brief', alt: '플래시 세례 속 기자회견장' },
+    crisis_alert:       { scene: 'crisis', alt: '긴급 기자회견이 열린 어두운 회견장' },
+    scandal_raid:       { clip: 'crisis', alt: '압수수색 소식에 둘러싸인 인물' },
+    apology_press:      { clip: 'press', alt: '고개 숙여 사과하는 기자회견' },
+    pres_crisis:        { clip: 'fp_war', alt: '위기 대응 상황실' },
+    hide_retreat:       { clip: 'defeat', alt: '비 내리는 밤, 홀로 선 인물' },
+    slump:              { clip: 'rest', alt: '밤거리를 걷는 지친 인물' },
+    president_office:   { scene: 'president', alt: '노을 지는 대통령 집무실' },
+    president_address:  { clip: 'president', alt: '대통령 연단과 태극기' },
+    diplomacy_summit:   { scene: 'summit_hall', alt: '정상회담 테이블' },
+    travel_abroad:      { scene: 'diplomacy', alt: '국기가 꽂힌 외교 협상 테이블' },
+    grad_library:       { scene: 'grad', alt: '법학 도서관의 책과 저울' },
+    grad_thesis:        { clip: 'grad', alt: '학위복을 입은 졸업생' },
+    local_meet:         { scene: 'local', alt: '주민들이 모인 지역 광장' },
+    rest_room:          { scene: 'ngo_square', alt: '공원 잔디에서 쉬는 사람들' }
+  };
+  /* 카테고리 기본값 — 무드가 없거나 표에 없는 상황일 때 */
+  /* 군 세부 장면(mil_*)은 무드가 아니라 카테고리가 정확하다 — 카테고리 그림을 먼저 쓴다 */
+  const OH_STILL_CAT_FIRST = { mil_letter: 1, mil_fitness: 1, mil_study: 1, mil_duty: 1 };
+  const OH_STILL_CAT = {
+    speech:      { clip: 'speech', alt: '마이크 앞의 연설' },
+    study:       { scene: 'campus_lib', alt: '도서관에서의 공부' },
+    campaign:    { clip: 'campaign', alt: '거리 홍보 활동' },
+    finance:     { clip: 'finance', alt: '생활비를 위한 아르바이트' },
+    military:    { scene: 'military', alt: '군부대 연병장' },
+    assembly:    { scene: 'assembly', alt: '국회 본회의장' },
+    diplomacy:   { scene: 'diplomacy', alt: '외교 협상 테이블' },
+    crisis:      { scene: 'crisis', alt: '긴급 기자회견장' },
+    negotiation: { clip: 'negotiation', alt: '협상 테이블의 악수' },
+    election:    { clip: 'election', alt: '당선 연설' },
+    party:       { scene: 'party', alt: '정당 무대' },
+    rest:        { scene: 'ngo_square', alt: '공원에서의 휴식' },
+    mil_letter:  { clip: 'mil_letter', alt: '생활관에서 쓰는 편지' },
+    mil_fitness: { clip: 'mil_fitness', alt: '체력 단련' },
+    mil_study:   { clip: 'mil_study', alt: '군내 독서' },
+    mil_duty:    { clip: 'mil_duty', alt: '부대 일과' },
+    office:      { scene: 'aide', alt: '보좌관실' },
+    press:       { scene: 'press_brief', alt: '기자회견장' },
+    volunteer:   { clip: 'volunteer', alt: '봉사 활동' },
+    protest:     { clip: 'protest', alt: '거리 집회' },
+    lecture:     { clip: 'lecture', alt: '강의' },
+    exam:        { clip: 'exam', alt: '시험' }
+  };
+  /* 결과(승·패·진행)에 따라 달라지는 그림 — 선거는 당선/낙선/개표가 확실히 다르다 */
+  const OH_STILL_RESULT = {
+    'election:win':     { clip: 'election', alt: '당선을 확정하고 연단에 선 정치인' },
+    'election:lose':    { clip: 'defeat', alt: '낙선한 밤, 비를 맞고 서 있는 인물' },
+    'election:pending': { src: 'scenes/schedule-election.webp', alt: '개표를 기다리는 투표소' }
+  };
+  function ohStillSrc(e) {
+    if (!e) return '';
+    if (e.src) return e.src;                        /* SCENE_IMG 밖의 정적 사진(일정 안내) */
+    return e.clip ? ('clips/' + e.clip + '.webp') : cineSceneImg(e.scene);
+  }
+  function ohStillWrap(key, e) {
+    return { key: key, kind: e.clip ? 'clip' : 'scene', clip: e.clip || '', src: ohStillSrc(e), alt: e.alt || (e.scene ? cineSceneAlt(e.scene) : '') };
+  }
+  /* 상황(무드)·카테고리·결과 → 정지 일러스트 */
+  function outcomeStillOf(moodId, cat, kind) {
+    const c = CINE_CAT[cat] ? cat : 'rest';
+    if (c === 'election') {
+      const rk = (kind === 'win' || kind === 'lose') ? kind : 'pending';
+      const r = OH_STILL_RESULT['election:' + rk];
+      if (r) return ohStillWrap('election:' + rk, r);
+    }
+    if (!OH_STILL_CAT_FIRST[c] && OH_STILL[moodId]) return ohStillWrap(moodId, OH_STILL[moodId]);
+    const e = OH_STILL_CAT[c] || OH_STILL_CAT.rest;
+    return ohStillWrap('cat:' + c, e);
+  }
+  /* 움직이는 WebP 의 첫 프레임을 캔버스에 한 번만 그린다 → 움직이지 않는 정지 일러스트 */
+  const OH_STILL_IMG = {};
+  function ohStillLoad(src, cb) {
+    if (!src) return;
+    let rec = OH_STILL_IMG[src];
+    if (rec) { if (rec.ok) cb(rec.img); else rec.cbs.push(cb); return; }
+    rec = { ok: false, img: null, cbs: [cb] };
+    OH_STILL_IMG[src] = rec;
+    try {
+      const im = new Image();
+      im.onload = function () {
+        rec.ok = true; rec.img = im;
+        const l = rec.cbs; rec.cbs = [];
+        for (let i = 0; i < l.length; i++) { try { l[i](im); } catch (e) {} }
+      };
+      im.onerror = function () { rec.ok = false; rec.cbs = []; };
+      im.src = src;
+    } catch (e) { delete OH_STILL_IMG[src]; }
+  }
+  /* cover 크롭으로 첫 프레임을 그린다 — 인물 얼굴(CLIP_FOCUS)이 화면 가운데 오게 */
+  function paintOutcomeStill(cv, src, focus) {
+    if (!cv || !src) return false;
+    const clip = String(src).replace(/^.*\//, '').replace(/\.webp.*$/, '');
+    const f = (typeof focus === 'number') ? focus : clipFocusOf(clip);
+    ohStillLoad(src, function (im) {
+      const ctx = cv.getContext ? cv.getContext('2d') : null;
+      if (!ctx) return;
+      const iw = im.naturalWidth || im.width || 0, ih = im.naturalHeight || im.height || 0;
+      if (!iw || !ih) return;
+      const dw = cv.width || OH_STILL_W, dh = cv.height || OH_STILL_H;
+      const sc = Math.max(dw / iw, dh / ih);
+      const sw = Math.min(iw, dw / sc), sh = Math.min(ih, dh / sc);
+      const sx = Math.max(0, Math.min(iw - sw, (iw - sw) / 2));
+      const sy = Math.max(0, Math.min(ih - sh, f * ih - sh / 2));
+      try { ctx.clearRect(0, 0, dw, dh); } catch (e) {}
+      ctx.drawImage(im, sx, sy, sw, sh, 0, 0, dw, dh);
+    });
+    return true;
+  }
+  function paintOutcomeHeroStills(el) {
+    if (!el || typeof el.querySelectorAll !== 'function') return 0;
+    let n = 0;
+    try {
+      const list = el.querySelectorAll('canvas[data-still]');
+      for (let i = 0; i < list.length; i++) {
+        if (paintOutcomeStill(list[i], list[i].getAttribute('data-still'))) n++;
+      }
+    } catch (e) {}
+    return n;
+  }
+  /* 시안 B — 결과 뱃지 (선택 성공 / 아쉬운 결과 · 위기 / 결과 확인) */
+  function ohResultBadge(result, cat) {
+    if (result === 'win') return { cls: 'win', text: '선택 성공' };
+    if (result === 'lose') return { cls: 'lose', text: '아쉬운 결과' };
+    if (cat === 'crisis') return { cls: 'crisis', text: '위기' };
+    return { cls: 'pending', text: '결과 확인' };
+  }
+  function ohBadgeHtml(result, cat) {
+    const b = ohResultBadge(result, cat);
+    return '<span class="oh-badge oh-badge-' + b.cls + '">' + b.text + '</span>';
+  }
   function outcomeHeroHtml(moodId, result, cat, plan) {
-    const m = cineMood(moodId);
     const p = plan || cineClipPlan(cat, result);
-    /* 움직이는 클립이 있으면 클립이 주인공, 없으면 전용 SVG 모션 그래픽이 주인공.
-       정지 캐릭터 포스터는 결과 카드에 올리지 않는다(홈 헤더·프로필·컷신에서만 사용). */
-    const wide = /^fp_/.test(String(p.clip || ''));
-    const scene = p.clip
-      ? '<img class="oh-clip v-' + p.variant + (wide ? ' oh-clip-wide' : '') + '" src="clips/' + p.clip + '.webp" alt="' + p.ko + ' 시네마틱 클립"' +
-        ' style="object-position:50% ' + clipObjectPos(p.clip, OH_CLIP_ASPECT) + '%"' +
-        ' width="' + (wide ? 576 : 720) + '" height="' + (wide ? 324 : 960) + '" decoding="async" draggable="false">'
-      : '<img class="oh-bg" src="' + cineSceneImg(m.sc) + '" alt="' + cineSceneAlt(m.sc) + '"' +
+    const st = outcomeStillOf(moodId, p.cat, p.result);
+    /* v32 — 움직이는 클립 대신 정지 일러스트. 클립은 캔버스에 첫 프레임만 그린다. */
+    const media = (st.kind === 'clip')
+      ? '<canvas class="oh-still oh-still-clip" data-still="' + st.src + '" width="' + OH_STILL_W + '" height="' + OH_STILL_H +
+        '" role="img" aria-label="' + st.alt + '"></canvas>'
+      : '<img class="oh-still oh-still-scene" src="' + st.src + '" alt="' + st.alt + '"' +
         ' width="768" height="336" decoding="async" draggable="false">';
-    return '<div class="oh-frame">' + scene +
+    return '<div class="oh-frame">' + media +
       '<span class="oh-scrim" aria-hidden="true"></span>' +
-      cineCatSvg(p.cat) +
-      '<span class="oh-cap"><b>' + p.kicker + '</b>' + p.ko + '</span>' +
+      '<span class="oh-cap">' + ohBadgeHtml(p.result, p.cat) +
+        '<span class="oh-cap-line"><b>' + p.kicker + '</b>' + p.ko + '</span>' +
+      '</span>' +
     '</div>';
   }
   function renderOutcomeHero(moodId, result, cat) {
     const el = typeof document !== 'undefined' ? document.getElementById('outcomeHero') : null;
     if (!el) return;
     const plan = cineClipPlan(cat, result);
+    const st = outcomeStillOf(moodId, plan.cat, plan.result);
     el.setAttribute('data-result', plan.result);
     el.setAttribute('data-cat', plan.cat);
+    el.setAttribute('data-still', st.src);
+    el.setAttribute('data-still-kind', st.kind);
     el.setAttribute('data-clip', plan.clip || '');
     el.setAttribute('data-var', plan.variant);
     el.setAttribute('data-tone', cineMood(moodId).tone);
     el.innerHTML = outcomeHeroHtml(moodId, null, plan.cat, plan);
+    paintOutcomeHeroStills(el);
   }
   function pixPlayChoiceResult(choiceText, ok, catHint) {
     const src = String(choiceText || pixLastChoice || '');
@@ -15690,7 +15936,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
   const SIDO_META = [
     { k: 'seoul',     name: '서울특별시', short: '서울', ideo: -10, note: '수도권 표심의 중심. 진보·보수가 3%p 안에서 뒤집히는 격전지입니다.' },
     { k: 'busan',     name: '부산광역시', short: '부산', ideo: 12,  note: '중도보수 우위지만 청년·노동 이슈에 민감합니다. PK의 바로미터.' },
-    { k: 'daegu',     name: '대구광역시', short: '대구', ideo: 30,  note: '보수 텃밭. 범보수 후보 단일화가 승부를 가릅니다.' },
+    { k: 'daegu',     name: '대구광역시', short: '대구', ideo: 30,  note: '보수 성향이 강한 지역. 범보수 후보 단일화가 승부를 가릅니다.' },
     { k: 'incheon',   name: '인천광역시', short: '인천', ideo: -5,  note: '공항·항만 노동자와 신도시 젊은 층이 섞인 중도 지역.' },
     { k: 'gwangju',   name: '광주광역시', short: '광주', ideo: -35, note: '진보 성향이 가장 강한 지역. 개혁 의제에 즉각 반응합니다.' },
     { k: 'daejeon',   name: '대전광역시', short: '대전', ideo: -2,  note: '연구단지·공무원 도시. 정책과 실무 능력을 봅니다.' },
@@ -15701,8 +15947,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
     { k: 'chungbuk',  name: '충청북도',   short: '충북', ideo: 2,   note: '중도. 캐스팅보트로 불리는 충청권의 한 축입니다.' },
     { k: 'chungnam',  name: '충청남도',   short: '충남', ideo: 6,   note: '중도보수. 산업단지·농어촌 의제가 함께 걸려 있습니다.' },
     { k: 'jeonbuk',   name: '전라북도',   short: '전북', ideo: -28, note: '진보 성향. 민생·복지 공약의 진정성이 평가됩니다.' },
-    { k: 'jeonnam',   name: '전라남도',   short: '전남', ideo: -32, note: '진보 텃밭. 지역 현안 해결 능력을 가장 중요하게 봅니다.' },
-    { k: 'gyeongbuk', name: '경상북도',   short: '경북', ideo: 28,  note: '보수 텃밭. 조직과 당내 기반이 그대로 표로 이어집니다.' },
+    { k: 'jeonnam',   name: '전라남도',   short: '전남', ideo: -32, note: '진보 성향이 강한 지역. 지역 현안 해결 능력을 가장 중요하게 봅니다.' },
+    { k: 'gyeongbuk', name: '경상북도',   short: '경북', ideo: 28,  note: '보수 성향이 강한 지역. 조직과 당내 기반이 그대로 표로 이어집니다.' },
     { k: 'gyeongnam', name: '경상남도',   short: '경남', ideo: 20,  note: '보수 우위지만 산업·조선 노동 이슈에 민감합니다.' },
     { k: 'jeju',      name: '제주특별자치도', short: '제주', ideo: -12, note: '중도진보. 환경·관광·이주민 의제가 표심을 움직입니다.' }
   ];
@@ -17684,7 +17930,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const r = Number(state.rank) || 0;
     if (key === 'legend' || key === 'king_vip') return '대한민국을 이끌어, 끝까지 국민 편에';
     if (key === 'policy_giant') return '표가 아니라 설계로 남은 정치';
-    if (key === 'region_boss') return '험지를 텃밭으로, 지역의 절대자';
+    if (key === 'region_boss') return '불리한 지역을 유리한 지역으로, 지역의 절대자';
     if (key === 'ngo_leader') return '권력의 자리보다, 시민의 목소리';
     if (key === 'expert') return '법과 정책의 전문가로, 다른 길에서';
     if (key === 'elder') return '한 세대를 지킨 원로의 마지막 인사';
@@ -21086,9 +21332,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
     } else {
       state = null;
       showScreen('start');
-      if (!updateSeen()) showUpdateModal();
-      /* 업데이트 팝업을 이미 본 PC라면 첫 화면에서 바로 모바일 추천 팝업 */
-      else maybeShowMobileReco();
+      /* v32 — 시작 화면 진입 시 「최근 업데이트」 팝업을 자동으로 띄우지 않는다.
+         (플레이어가 팝업에 가로막히지 않고 바로 시작할 수 있게 — 원하면 첫 화면의
+          [업데이트] 버튼으로 직접 열어 본다) */
+      maybeShowMobileReco();
     }
   }
 
@@ -21444,6 +21691,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
     V19B_CRISIS: function () { return V19B_CRISIS; },
     presFailApproval: presFailApproval,
     PRES_FAIL_SUP_MAX: PRES_FAIL_SUP_MAX,
+    PRES_FAIL_SUP_MIN: PRES_FAIL_SUP_MIN,
+    PRES_GAIN_CAP: PRES_GAIN_CAP,
     /* v28 — 지지율 현실 난이도 */
     SUP_START_CAP: SUP_START_CAP,
     supGainMul: supGainMul,
@@ -21506,6 +21755,16 @@ html.fp-open, body.fp-open { overflow: hidden; }
     cineEmblemHtml: cineEmblemHtml,
     moodBarHtml: moodBarHtml,
     outcomeHeroHtml: outcomeHeroHtml,
+    outcomeStillOf: outcomeStillOf,
+    OH_STILL: function () { return OH_STILL; },
+    OH_STILL_CAT: function () { return OH_STILL_CAT; },
+    OH_STILL_RESULT: function () { return OH_STILL_RESULT; },
+    ohResultBadge: ohResultBadge,
+    paintOutcomeStill: paintOutcomeStill,
+    paintOutcomeHeroStills: paintOutcomeHeroStills,
+    CINE_MOODS: function () { return CINE_MOODS; },
+    CINE_MOOD_CAT: function () { return CINE_MOOD_CAT; },
+    CINE_CAT_KEYS: function () { return CINE_CAT_KEYS; },
     chapSceneHtml: chapSceneHtml,
     pixSceneForChoice: pixForChoice,
     pixSceneForEvent: pixForEvent,
