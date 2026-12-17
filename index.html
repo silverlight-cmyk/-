@@ -3910,162 +3910,7 @@
     .hh-photo .pj-sprite, .gcard-photo .pj-sprite { transition: none !important; }
   }
 
-  /* =========================================================
-     v22 — TV 뉴스 속보 배너 (홈 화면 · 뉴스 속보 자막)
-     상단 방송국 헤더(레드→네이비 + 금색 구분선) · 본문(현장 썸네일 + 자막) · 하단 티커
-  ========================================================= */
-  .tv-news {
-    position: relative;
-    border-radius: 16px;
-    overflow: hidden;
-    background: #0C162C;
-    border: 1px solid rgba(251, 191, 36, 0.7);
-    box-shadow: 0 12px 26px rgba(8, 16, 32, 0.28), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
-    animation: tvnIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .tv-news.hidden { display: none !important; }
-  .tvn-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 7px 12px 7px 11px;
-    background: linear-gradient(90deg, #B91C1C 0%, #DC2626 34%, #162749 100%);
-    border-bottom: 2px solid #FBBF24;
-    min-height: 34px;
-  }
-  .tvn-live {
-    display: inline-flex; align-items: center; gap: 7px;
-    color: #fff; font-size: 14px; font-weight: 900; letter-spacing: -0.01em;
-    line-height: 1.1; white-space: nowrap; min-width: 0;
-  }
-  .tvn-dot {
-    flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%;
-    background: #fff;
-    animation: tvnPulse 1.5s ease-out infinite;
-  }
-  .tvn-station { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; white-space: nowrap; }
-  .tvn-logo {
-    display: inline-block; padding: 2px 6px; border-radius: 3px;
-    background: #fff; color: #0C162C;
-    font: 900 11px/1.15 'Inter', 'Pretendard', sans-serif; letter-spacing: 0.02em;
-  }
-  .tvn-dept { color: #fff; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; opacity: 0.96; }
-  .tvn-body {
-    display: flex; align-items: stretch; gap: 11px;
-    padding: 11px 12px 12px;
-    background: linear-gradient(135deg, #0C162C 0%, #132242 100%);
-  }
-  .tvn-thumb {
-    position: relative; flex: 0 0 auto;
-    width: 108px; min-height: 96px; aspect-ratio: 1.08 / 1;
-    border-radius: 10px; overflow: hidden;
-    border: 1.5px solid #FBBF24;
-    background: #081020;
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-  }
-  .tvn-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .tvn-field {
-    position: absolute; top: 6px; left: 6px;
-    padding: 2px 6px; border-radius: 4px;
-    background: #DC2626; color: #fff;
-    font-size: 9.5px; font-weight: 900; line-height: 1.3; letter-spacing: 0.02em;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
-    transform: rotate(-3deg);
-  }
-  .tvn-copy {
-    flex: 1 1 auto; min-width: 0;
-    display: flex; flex-direction: column; justify-content: center; gap: 5px;
-  }
-  .tvn-kicker {
-    align-self: flex-start;
-    display: inline-block;
-    padding: 2.5px 8px; border-radius: 5px;
-    background: linear-gradient(180deg, #FCD34D 0%, #FBBF24 100%);
-    color: #1A1206; font-size: 10.5px; font-weight: 900; line-height: 1.35; letter-spacing: -0.01em;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
-    max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .tvn-headline {
-    margin: 0; color: #fff;
-    font-size: 14.5px; font-weight: 900; line-height: 1.42; letter-spacing: -0.02em;
-    word-break: keep-all; overflow-wrap: anywhere;
-    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .tvn-sum {
-    margin: 0; display: flex; align-items: baseline; gap: 5px;
-    font-size: 11px; line-height: 1.4; font-weight: 700; color: #CBD5E1;
-    min-width: 0;
-  }
-  .tvn-lead { min-width: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tvn-delta { flex: 0 0 auto; color: #FBBF24; font-weight: 900; white-space: nowrap; }
-  .tvn-ticker {
-    display: flex; align-items: stretch; width: 100%;
-    margin: 0; padding: 0; border: 0; border-radius: 0;
-    background: #081020; color: #E2E8F0;
-    font-family: inherit; text-align: left; cursor: pointer;
-    -webkit-appearance: none; appearance: none;
-    border-top: 1px solid rgba(251, 191, 36, 0.22);
-    min-height: 32px;
-  }
-  .tvn-ticker:active { background: #0E1A33; }
-  .tvn-ticker:focus-visible { outline: 2px solid #FBBF24; outline-offset: -2px; }
-  .tvn-tag {
-    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-    padding: 6px 12px;
-    background: #1D4ED8; color: #fff;
-    font-size: 12px; font-weight: 900; letter-spacing: 0.04em; line-height: 1;
-  }
-  .tvn-msg {
-    flex: 1 1 auto; min-width: 0;
-    display: flex; align-items: center;
-    padding: 0 9px;
-    font-size: 11px; font-weight: 700; letter-spacing: -0.01em; color: #E2E8F0;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .tvn-more {
-    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
-    padding: 0 11px 0 4px;
-    color: #FBBF24; font-size: 11px; font-weight: 900; white-space: nowrap;
-  }
-  @keyframes tvnPulse {
-    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75); opacity: 1; }
-    70% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); opacity: 0.55; }
-    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); opacity: 1; }
-  }
-  @keyframes tvnIn {
-    from { opacity: 0; transform: translateY(-6px); }
-    to { opacity: 1; transform: none; }
-  }
-  @media (min-width: 560px) {
-    .tvn-head { padding: 8px 14px 8px 13px; min-height: 40px; }
-    .tvn-live { font-size: 16.5px; gap: 8px; }
-    .tvn-dot { width: 11px; height: 11px; }
-    .tvn-logo { font-size: 12.5px; padding: 3px 8px; }
-    .tvn-dept { font-size: 12.5px; }
-    .tvn-body { padding: 13px 14px 14px; gap: 14px; }
-    .tvn-thumb { width: 150px; min-height: 136px; border-radius: 12px; }
-    .tvn-field { top: 8px; left: 8px; font-size: 11px; padding: 3px 8px; }
-    .tvn-copy { gap: 7px; }
-    .tvn-kicker { font-size: 12px; padding: 3px 10px; border-radius: 6px; }
-    .tvn-headline { font-size: 18px; line-height: 1.4; }
-    .tvn-sum { font-size: 12.5px; gap: 6px; }
-    .tvn-tag { font-size: 13.5px; padding: 8px 14px; }
-    .tvn-msg { font-size: 12.5px; padding: 0 12px; }
-    .tvn-more { font-size: 12.5px; padding: 0 14px 0 6px; }
-    .tvn-ticker { min-height: 38px; }
-  }
-  @media (max-width: 380px) {
-    .tvn-thumb { width: 92px; min-height: 88px; }
-    .tvn-headline { font-size: 13.5px; }
-    .tvn-live { font-size: 13px; }
-    .tvn-dept { font-size: 10px; }
-    .tvn-msg { font-size: 10.5px; }
-  }
-  @media (prefers-color-scheme: dark) {
-    .tv-news { box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(251, 191, 36, 0.12) inset; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .tv-news { animation: none; }
-    .tvn-dot { animation: none; }
-  }
+  /* v34 — v22 중간 TV 뉴스 속보 배너는 삭제(사용자 요청). 맨 위 LIVE 속보 바는 유지. */
 
 /* =========================================================
    v23 — 1인칭 현장 모드 (FP) · 풀스크린 몰입 화면
@@ -5203,29 +5048,7 @@ input, textarea, pre, code, .save-code, .reco-url {
           <button class="btn-secondary" id="btnPromote" style="background:var(--primary);color:#fff;border:none;flex-shrink:0;">도전하기</button>
         </div>
 
-        <!-- v22 — TV 뉴스 속보 배너 (상태·스탯 카드 바로 아래 · 메인 상황/선택지 카드 바로 위) -->
-        <section class="tv-news hidden" id="tvNewsBanner" data-scene="" data-tone="pending" role="region" aria-label="TV 뉴스 속보">
-          <div class="tvn-head">
-            <span class="tvn-live"><i class="tvn-dot" aria-hidden="true"></i>뉴스 속보입니다!</span>
-            <span class="tvn-station"><b class="tvn-logo">YNN</b><span class="tvn-dept">정치부 LIVE</span></span>
-          </div>
-          <div class="tvn-body">
-            <div class="tvn-thumb">
-              <img id="tvNewsImg" src="scenes/assembly.webp" alt="뉴스 현장 사진" width="768" height="336" decoding="async" draggable="false">
-              <span class="tvn-field">현장</span>
-            </div>
-            <div class="tvn-copy">
-              <span class="tvn-kicker" id="tvNewsKicker">속보 · 국회 본회의</span>
-              <h3 class="tvn-headline" id="tvNewsHeadline"></h3>
-              <p class="tvn-sum"><span class="tvn-lead" id="tvNewsLead"></span><b class="tvn-delta hidden" id="tvNewsDelta"></b></p>
-            </div>
-          </div>
-          <button type="button" class="tvn-ticker" id="tvNewsTicker" aria-label="여론·뉴스 탭에서 속보 보도 보기">
-            <span class="tvn-tag">속보</span>
-            <span class="tvn-msg" id="tvNewsTickerMsg"></span>
-            <span class="tvn-more">보도 보기 ›</span>
-          </button>
-        </section>
+        <!-- v34 — 홈 화면 중간 TV 뉴스 속보 배너는 사용자 요청으로 삭제 (맨 위 LIVE 속보 바·여론·뉴스 탭 보도는 유지) -->
 
         <div class="card" id="eventCard">
           <div class="scene-mood" id="sceneMood" data-tone="campus">
@@ -10873,8 +10696,7 @@ input, textarea, pre, code, .save-code, .reco-url {
   function specSummaryHtml() {
     const own = rankedSpecs();
     const total = Object.keys(SPECS).length;
-    return '보유 <b>' + state.specs.length + '개</b> · 미획득 <b>' + Math.max(0, total - own.length) + '종</b> · 전체 도감 <b>' + total + '종</b>' +
-      '<br><span style="color:var(--text-sub)">스펙은 개수 제한 없이 누적되고, 실패해도 사라지지 않습니다.</span>';
+    return '보유 <b>' + state.specs.length + '개</b> · 미획득 <b>' + Math.max(0, total - own.length) + '종</b> · 전체 도감 <b>' + total + '종</b>';
   }
   function fillSpecPanel(summaryEl, listEl) {
     if (!state) return;
@@ -11374,12 +11196,57 @@ input, textarea, pre, code, .save-code, .reco-url {
       try { screen.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { screen.scrollIntoView(); }
     }
   }
-  /* v33 — 두 문장 이상인 설명은 문장마다 줄을 바꿔 모바일에서 읽기 쉽게 (CSS white-space: pre-line) */
+  /* v34 — 긴 설명만 문장 사이에서 줄을 바꾸고, 짧은 문장은 한 줄에 붙여 읽는다 (CSS white-space: pre-line)
+     · 카드 본문 한 줄 폭 ≈ 25em(390px 화면·14px 기준) — 한글 1자 = 1em, 영문·숫자·공백은 그보다 좁게 센다
+     · 예) "홍길동님은 1/6분기 복무 중입니다. 전역까지 5분기." → 한 줄, 다음 문장은 새 줄 */
+  const SENT_LINE_EM = 25;
+  function sentEm(s) {
+    let w = 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      if (c === 32) w += 0.35;
+      else if (c < 128) w += 0.55;
+      else w += 1;
+    }
+    return w;
+  }
+  function sentSplit(para) {
+    const out = [];
+    let cur = '';
+    for (let i = 0; i < para.length; i++) {
+      const ch = para.charAt(i);
+      cur += ch;
+      /* 마침표·물음표·느낌표 뒤에 공백이 오고 다음 글자가 숫자가 아니면 문장이 끝난 것으로 본다 */
+      if ((ch === '.' || ch === '?' || ch === '!') && para.charAt(i + 1) === ' ') {
+        const nx = para.charAt(i + 2);
+        if (nx && !/[0-9\s]/.test(nx)) {
+          out.push(cur);
+          cur = '';
+          i++;   /* 문장 사이 공백 한 칸은 먹는다 */
+        }
+      }
+    }
+    if (cur) out.push(cur);
+    return out;
+  }
   function sentText(text) {
-    const t = String(text == null ? '' : text).replace(/[ \t]+/g, ' ').trim();
-    if (!t) return '';
-    /* 마침표·물음표·느낌표 뒤에 공백이 오고 다음 글자가 숫자가 아니면 문장이 끝난 것으로 본다 */
-    return t.replace(/([.!?])[ \t]+(?=[^0-9\s])/g, '$1\n');
+    const raw = String(text == null ? '' : text).replace(/[ \t]+/g, ' ').trim();
+    if (!raw) return '';
+    return raw.split(/\n+/).map(function (para) {
+      const t = para.trim();
+      if (!t) return '';
+      const lines = [];
+      let line = '';
+      sentSplit(t).forEach(function (piece) {
+        const s = piece.trim();
+        if (!s) return;
+        if (!line) line = s;
+        else if (sentEm(line) + 0.35 + sentEm(s) <= SENT_LINE_EM) line += ' ' + s;
+        else { lines.push(line); line = s; }
+      });
+      if (line) lines.push(line);
+      return lines.join('\n');
+    }).join('\n').replace(/\n{2,}/g, '\n');
   }
   function setSceneText(tag, title, body) {
     /* v27 — 모든 사건 카드 문구는 여기서 한 번 더 토큰 치환({n}·{p}·{k}·{sp}) */
@@ -13017,7 +12884,7 @@ input, textarea, pre, code, .save-code, .reco-url {
         if (act.ngoExp) addNgoExp(Math.round(act.ngoExp * 0.25));
         const failD = act.df || { approval: -3, opinion: -2, ethics: -1 };
         applyDeltas(failD, '[실패] ' + state.name + '님, ' + act.t.replace(/^[^\s]+\s/, '') + '에서 고배... (' + p + '% 도전 실패)',
-          '성공 확률 ' + p + '%의 벽을 넘지 못했습니다. 게이지를 더 쌓아야 합니다. (스펙은 잃지 않습니다)', { win: false });
+          '성공 확률 ' + p + '%의 벽을 넘지 못했습니다. 게이지를 더 쌓아야 합니다.', { win: false });
       }
       return;
     }
@@ -13126,7 +12993,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     } else {
       const failD = c.f || defaultFail(ev);
       applyDeltas(failD, fmt(c.fn || ('[위기] ' + ev.title + ' — 수습 실패... 게이지 손실')),
-        '성공 확률 ' + p + '%의 벽을 넘지 못했습니다. 지지율·여론·도덕성이 흔들립니다. (스펙은 잃지 않습니다)', { ideo: c.i || 0, win: false });
+        '성공 확률 ' + p + '%의 벽을 넘지 못했습니다. 지지율·여론·도덕성이 흔들립니다.', { ideo: c.i || 0, win: false });
     }
   }
 
@@ -16621,58 +16488,11 @@ input, textarea, pre, code, .save-code, .reco-url {
     };
   }
 
-  let tvNewsShownKey = '';
+  /* v34 — 홈 화면 중간 TV 뉴스 속보 배너는 사용자 요청으로 삭제.
+     보도 데이터(state.news)·메타(tvNewsInfo)·여론·뉴스 탭 피드는 그대로 살아 있다. */
+  function renderTvNews() { return; }
 
-  function renderTvNews() {
-    const box = $('tvNewsBanner');
-    if (!box) return;
-    const list = (state && Array.isArray(state.news)) ? state.news : [];
-    let n = null;
-    for (let i = 0; i < list.length; i++) {
-      if (list[i] && String(list[i].head || '').trim()) { n = list[i]; break; }
-    }
-    if (!state || state.active === false || !n) {
-      box.classList.add('hidden');
-      box.setAttribute('data-scene', '');
-      tvNewsShownKey = '';
-      return;
-    }
-    const info = tvNewsInfo(n);
-    const key = [n.head, n.at, info.scene, info.kicker, info.headline, info.lead, info.delta].join('|');
-    tvNewsShownKey = key;
-    box.classList.remove('hidden');
-    box.setAttribute('data-scene', info.scene);
-    box.setAttribute('data-tone', tvNewsWinOf(n));
-    const kick = $('tvNewsKicker');
-    if (kick) kick.textContent = info.kicker;
-    const hl = $('tvNewsHeadline');
-    if (hl) hl.textContent = info.headline;
-    const ld = $('tvNewsLead');
-    if (ld) ld.textContent = info.lead + (info.delta ? ',' : '');
-    const dl = $('tvNewsDelta');
-    if (dl) {
-      dl.textContent = info.delta;
-      dl.classList.toggle('hidden', !info.delta);
-    }
-    const img = $('tvNewsImg');
-    if (img) {
-      const want = SCENE_IMG[info.scene] || SCENE_IMG.crisis;
-      if (img.getAttribute('src') !== want) {
-        img.setAttribute('src', want);
-        img.src = want;
-      }
-      img.alt = (SCENE_ALT[info.scene] || '뉴스 현장 사진') + ' — 현장 사진';
-    }
-    const msg = $('tvNewsTickerMsg');
-    if (msg) {
-      const fresh = (Number(n.t) === Number(state.turn)) ? '방금 전' : (n.at || '방금 전');
-      msg.textContent = '나와 관련된 주요 이슈 ' + list.length + '건 발생 · ' + fresh;
-    }
-    const tick = $('tvNewsTicker');
-    if (tick && typeof tick.setAttribute === 'function') tick.setAttribute('aria-label', '여론·뉴스 탭에서 속보 보도 보기');
-  }
-
-  /* 하단 티커 「보도 보기 ›」 → 여론·뉴스 탭의 뉴스 피드로 */
+  /* 여론·뉴스 탭의 뉴스 피드로 이동 (「속보 보도 보기」 동작은 그대로) */
   function openTvNewsReport() {
     if (typeof showPlayTab === 'function') showPlayTab('opinion');
     const nf = $('newsFeed');
