@@ -4659,6 +4659,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
 .fp-stage .fp-topic-title {
   flex: 0 1 auto;
   min-width: 0;
+  max-width: 72%;
   display: block;
   font-size: 12px;
   line-height: 1.3;
@@ -18915,7 +18916,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
     let title = '', sub = '';
     if (fpElect) {
       const t = fpElectTopic(fpElect);
-      title = fmt(t.title); sub = fmt(t.sub);
+      title = fmt(t.title);
+      /* v27 — 띠 한 줄에 들어가도록 선거는 확률만 붙인다 */
+      const pr = fpElect.prob || (typeof fpElectProbNow === 'function' ? fpElectProbNow() : 0);
+      sub = pr ? '예상 당선 확률 ' + pr + '%' : '';
     } else if (state && state.scene === 'event' && state.evId && typeof findEvent === 'function') {
       const ev = findEvent(state.evId);
       if (ev) {
