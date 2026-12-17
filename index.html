@@ -19575,18 +19575,41 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (!ev) return '';
     return fmt(String(ev.tag || '') + ' · ' + fmt(String(ev.title || '')));
   }
+  /* v28-06 — 가족 논란 4종(f_s06~f_s09)만 세로 크롭을 조금 내린다(기본 50% 0%).
+     9:16 영상을 390×700 무대(약 59%만 보임)에 cover 로 채우면 손에 든 소품이
+     하단 대화창 그라데이션 아래로 잘려, 사건의 증거물이 화면에 안 남는다.
+     값은 이미지 높이 대비 크롭 비율(%) — 클립별로 인물 얼굴은 위 주제 띠에 가리지 않고
+     소품이 그라데이션 위로 올라오는 지점을 390×700 실브라우저로 맞춰 정했다. */
+  const FP_CLIP_POS = {
+    f_s06: 22,   /* 현관 — 아들·어머니 얼굴 + 병무청 우편물(53~64%) */
+    f_s07: 24,   /* 사무소 — 마도면 지도 핀(10~30%) + 겨드랑이에 낀 서류(52~70%) */
+    f_s08: 22,   /* 접대방 — 녹취 파형 휴대폰(47~58%)이 손과 함께 다 보이게 */
+    f_s09: 24    /* 경찰서 — 창밖 경찰차 경광등(25~36%) + 경찰모·음주측정기(59~73%) */
+  };
+  function fpClipPos() {
+    if (!state) return 0;
+    const id = String(state.evId || '');
+    const v = FP_CLIP_POS[id];
+    return typeof v === 'number' ? v : 0;
+  }
+  /* 클립별 크롭 위치를 인라인 style 로 (기본 CSS 50% 0% 는 그대로 둔다) */
+  function fpClipPosStyle() {
+    const p = fpClipPos();
+    return p ? ' style="object-position:50% ' + p + '%"' : '';
+  }
   function fpStageHtml(key) {
     const s = fpS(key);
     if (!s) return '';
     const clip = fpClipOf(key);
     const voice = fpVoiceOf(key);
     const sit = fpSituationLine();
+    const cpos = fpClipPosStyle();
     /* v27 — 영상은 상단 띠 아래 ~ 대화창 위 사이의 전용 무대(.fp-media)에 원본 비율 그대로.
        주제·진행·음성 버튼은 영상 위 얇은 띠로만 올린다. */
     return '<div class="fp-media">' +
         '<img class="fp-bg-blur" src="' + clip + '" alt="" aria-hidden="true">' +
         '<img class="fp-clip" src="' + clip + '" alt="' + s.ko + ' 1인칭 현장 애니메이션"' +
-          ' width="480" height="854" decoding="async" draggable="false">' +
+          ' width="480" height="854" decoding="async" draggable="false"' + cpos + '>' +
         '<span class="fp-vig" aria-hidden="true"></span>' +
         '<div class="fp-top">' +
           '<span class="fp-badge"><i class="fp-dot" aria-hidden="true"></i>1인칭 현장 · <b>' + s.ko + '</b></span>' +
@@ -19979,7 +20002,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const clip = fpClipOf(key);
     return '<div class="fp-media">' +
         '<img class="fp-bg-blur" src="' + clip + '" alt="" aria-hidden="true">' +
-        '<img class="fp-clip" src="' + clip + '" alt="1인칭 현장 결과" width="480" height="854" decoding="async" draggable="false">' +
+        '<img class="fp-clip" src="' + clip + '" alt="1인칭 현장 결과" width="480" height="854" decoding="async" draggable="false"' + fpClipPosStyle() + '>' +
         '<span class="fp-vig" aria-hidden="true"></span>' +
         '<div class="fp-top">' +
           '<span class="fp-badge"><i class="fp-dot" aria-hidden="true"></i>1인칭 현장 · 결과</span>' +
@@ -20759,6 +20782,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
     fpEventScript: function (k, id) { return fpEventScript(k, id); },
     fpTextOf: function (k) { return fpS(k); },
     FP_CLIP_M: function () { return typeof FP_CLIP_M !== 'undefined' ? FP_CLIP_M : {}; },
+    /* v28-06 — 가족 논란 4종 클립별 세로 크롭(object-position) */
+    FP_CLIP_POS: function () { return typeof FP_CLIP_POS !== 'undefined' ? FP_CLIP_POS : {}; },
+    fpClipPos: function () { return fpClipPos(); },
     FP_VOICE_M: function () { return typeof FP_VOICE_M !== 'undefined' ? FP_VOICE_M : {}; },
     fpWhoText: function (k, w) { return fpWhoText(k, w); },
     fpScenePick: function (ev) { return fpScenePick(ev); },
