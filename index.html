@@ -17026,6 +17026,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
       fpMountChoices(true);
       return key;                          /* 같은 상황 재렌더 — 애니메이션·음성·질문 진행 유지 */
     }
+    /* 이전 화면 안에 있던 선택지를 먼저 원래 카드로 되돌린다 — innerHTML 교체로 사라지지 않게 */
+    fpMountChoices(false);
     fpCurKey = key; fpCurEvent = evId; fpQIndex = 0; fpBlocked = true;
     box.setAttribute('data-fp', key);
     box.setAttribute('data-where', (FP_SCENES[key] || {}).where || '');
