@@ -4880,7 +4880,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v26 · <b>모든 선거가 1인칭</b> — 총학 선거부터 공천·경선·총선·대선까지 풀스크린 유세·연단에서, 결과도 그 화면에서. 주제 카드와 ‘나 1/2/3’ 1인칭 답변, 군대·총학 애니메이션 9종 추가!</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v28 · <b>1인칭 대사 전수 수정</b> — 사건마다 전용 대사 18종(자녀 탄생·결혼식·프러포즈·가족 논란) + 장면별 사건 맞춤 대사로 ‘주제와 다른 말’이 사라졌습니다. 지지율도 역대 대통령 곡선(허니문→데드크로스→레임덕)으로 현실화!</span>
   </div>
 
   <div class="container">
@@ -19869,7 +19869,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
       '</div>' +
       '<div class="fp-sheet">' +
         '<div class="fp-box fp-res-box">' +
-          '<span class="fp-name">' + who + '</span>' +
+          '<span class="fp-name">' + fmt(who) + '</span>' +
           '<div class="fp-res-head">' + fpResultBadge(win) + '<span class="fp-res-tag">' + (s.ko || '현장') + '</span></div>' +
           '<p class="fp-line fp-res-line">“' + fmt(line) + '”</p>' +
           '<p class="fp-note fp-res-news">' + fmt(String(out.news || '')) + '</p>' +
