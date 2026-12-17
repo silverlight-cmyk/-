@@ -11,7 +11,23 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>여의도 서바이벌 v5: 대한민국 정치 시뮬레이터</title>
+<title>여의도 서바이벌: 대한민국 정치 시뮬레이터</title>
+<!-- 링크 미리보기(OG · 트위터 카드) -->
+<meta name="description" content="대학생에서 총학생회장·국회의원·대통령까지! 1인칭 선택지와 한국어 성우 음성으로 즐기는 무료 정치 생존 시뮬레이터">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="여의도 서바이벌">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="여의도 서바이벌 — 대한민국 정치 시뮬레이터">
+<meta property="og:description" content="대학생에서 총학생회장·국회의원·대통령까지! 1인칭 선택지와 한국어 성우 음성으로 즐기는 무료 정치 생존 시뮬레이터">
+<meta property="og:url" content="https://yeouido-survival.pages.dev/">
+<meta property="og:image" content="https://yeouido-survival.pages.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여의도 서바이벌 — 대한민국 정치 시뮬레이터">
+<meta name="twitter:description" content="대학생에서 총학생회장·국회의원·대통령까지! 1인칭 선택지와 한국어 성우 음성으로 즐기는 무료 정치 생존 시뮬레이터">
+<meta name="twitter:image" content="https://yeouido-survival.pages.dev/og-image.png">
+
 <style>
   :root {
     --bg: #f1f5f9;
@@ -3605,6 +3621,18 @@
   .poster-hint { font-size: 11.5px; color: var(--text-sub); margin: 8px 0 0; text-align: center; font-weight: 700; }
   .poster-actions { display: flex; gap: 8px; margin-top: 12px; }
   .poster-actions .btn-primary, .poster-actions .btn-secondary { flex: 1 1 0; }
+  /* v29 — 인스타 스토리 9:16 저장 버튼 */
+  .btn-poster-story {
+    display: block; width: 100%; margin-top: 8px; padding: 13px 14px; border-radius: 14px; cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: 900; letter-spacing: -0.01em;
+    color: #0B1B38;
+    background: linear-gradient(135deg, #F9E7AE 0%, #E8C765 55%, #C9A13B 100%);
+    border: 1px solid rgba(11, 27, 56, 0.25);
+    box-shadow: 0 8px 18px rgba(201, 161, 59, 0.28);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .btn-poster-story:hover { filter: brightness(1.04); }
+  .btn-poster-story:active { transform: scale(0.985); }
   .poster-toast {
     position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom));
     transform: translate(-50%, 12px); z-index: 150; pointer-events: none;
@@ -5385,7 +5413,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     <button class="modal-x" id="btnPosterClose" aria-label="닫기">✕</button>
     <span class="pill pill-vip" style="margin:0 0 6px;">📸 선거 벽보</span>
     <h3 class="modal-title" style="margin:2px 0 4px;">정치 경력 요약 포스터</h3>
-    <p class="poster-lead">1080×1440 PNG · 이미지를 길게 눌러 사진 앱에 저장할 수 있습니다.</p>
+    <p class="poster-lead" id="posterLead">1080×1440 PNG · 이미지를 길게 눌러 사진 앱에 저장할 수 있습니다.</p>
     <div class="poster-stage">
       <img id="posterImg" alt="내 정치 인생 선거 벽보" draggable="false">
     </div>
@@ -5394,6 +5422,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
       <button class="btn-primary" id="btnPosterSave" type="button">이미지 저장</button>
       <button class="btn-secondary" id="btnPosterShare" type="button">공유하기</button>
     </div>
+    <button class="btn-poster-story" id="btnPosterStory" type="button">📱 인스타 스토리용 저장 (9:16)</button>
     <p class="fiction-notice">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
   </div>
 </div>
@@ -17503,6 +17532,18 @@ html.fp-open, body.fp-open { overflow: hidden; }
   const POSTER_SLATE = '#334155';
   const POSTER_SITE = 'silverlight-cmyk.github.io/-';
   const POSTER_FONT = "Pretendard, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif";
+  /* v29 — 인스타 스토리 9:16 (1080×1920) · 엔딩 선거 벽보를 세로 스토리 이미지로 */
+  const STORY_W = 1080;
+  const STORY_H = 1920;
+  const STORY_BADGE = '여의도 서바이벌 · 나의 정치 결산';
+  const STORY_FOOT = '나도 도전해 보기 → yeouido-survival.pages.dev';
+  const STORY_NAVY = '#12264A';
+  const STORY_NAVY_DEEP = '#040A16';
+  const STORY_GOLD = '#E8C765';
+  const STORY_POSTER_X = 40;
+  const STORY_POSTER_Y = 300;
+  const STORY_POSTER_W = 1000;
+  const STORY_POSTER_H = Math.round(1000 * 1440 / 1080);   /* 1333 — 3:4 벽보 비율 그대로 */
 
   /* ---------- 데이터 ---------- */
   function posterParty() {
@@ -18005,6 +18046,13 @@ html.fp-open, body.fp-open { overflow: hidden; }
 
   /* ---------- 모달 열기/닫기 ---------- */
   let posterLast = null;
+  let posterStoryLast = null;
+  let posterView = 'poster';                     /* 'poster'(3:4) | 'story'(9:16) */
+  function posterLeadText(view) {
+    return view === 'story'
+      ? '인스타 스토리 1080×1920 PNG · 길게 눌러 사진 앱에 저장할 수도 있습니다.'
+      : '1080×1440 PNG · 이미지를 길게 눌러 사진 앱에 저장할 수 있습니다.';
+  }
   function openPosterModal() {
     const modal = $('posterModal');
     const imgEl = $('posterImg');
@@ -18012,6 +18060,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
     imgEl.removeAttribute('src');
     modal.classList.add('open');
     document.body.classList.add('modal-open');
+    posterView = 'poster';
+    posterStoryLast = null;
+    const lead0 = $('posterLead');
+    if (lead0) lead0.textContent = posterLeadText('poster');
     posterToast('벽보를 만드는 중…');
     posterBuild().then(function (res) {
       if (!res) { posterToast('벽보를 만들지 못했습니다.'); return; }
@@ -18029,6 +18081,18 @@ html.fp-open, body.fp-open { overflow: hidden; }
     document.body.classList.remove('modal-open');
   }
   function posterSave() {
+    if (posterView === 'story' && posterStoryLast) {
+      const a0 = document.createElement('a');
+      a0.href = posterStoryLast.url;
+      a0.download = posterStoryFileName(posterStoryLast.data);
+      a0.rel = 'noopener';
+      document.body.appendChild(a0);
+      a0.click();
+      setTimeout(function () { if (a0.parentNode) a0.parentNode.removeChild(a0); }, 800);
+      posterToast('인스타 스토리 이미지 저장을 시작했습니다.');
+      if (typeof gaEvent === 'function') gaEvent('poster_story_save', { ending_id: posterEndKey() });
+      return;
+    }
     if (!posterLast) return;
     const a = document.createElement('a');
     a.href = posterLast.url;
@@ -18041,9 +18105,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (typeof gaEvent === 'function') gaEvent('poster_save', { ending_id: posterEndKey() });
   }
   function posterShare() {
-    if (!posterLast) return;
-    const d = posterLast.data;
-    const name = posterFileName(d);
+    const cur = (posterView === 'story' && posterStoryLast) ? posterStoryLast : posterLast;
+    if (!cur) return;
+    const d = cur.data;
+    const name = (cur === posterStoryLast) ? posterStoryFileName(d) : posterFileName(d);
     const title = '여의도 서바이벌 · ' + d.name + '의 정치 인생 결산';
     const text = d.party + ' ' + d.name + ' · ' + d.finalRank + ' — ' + d.ending;
     const fallback = function () {
@@ -18063,11 +18128,164 @@ html.fp-open, body.fp-open { overflow: hidden; }
         }
       } catch (e) { fallback(); }
     };
-    if (posterLast.canvas.toBlob) {
-      posterLast.canvas.toBlob(toFile, 'image/png');
+    if (cur.canvas.toBlob) {
+      cur.canvas.toBlob(toFile, 'image/png');
     } else {
       fallback();
     }
+  }
+
+  /* =========================================================
+     v29 — 인스타 스토리 9:16 (1080×1920) 이미지
+     · 기존 1080×1440 벽보 캔버스를 다크 네이비/골드 그라데이션 위 중앙에 배치
+     · 상단 뱃지 「여의도 서바이벌 · 나의 정치 결산」 · 하단 안내 바
+     · [📱 인스타 스토리용 저장 (9:16)] → PNG 다운로드 (3:4 저장은 그대로)
+  ========================================================= */
+  function drawPosterStory(ctx, posterCv, d) {
+    const W = STORY_W, H = STORY_H;
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+
+    /* ① 다크 네이비 배경 (위→아래) + 골드 글로우 */
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, STORY_NAVY);
+    bg.addColorStop(0.42, '#0B1B38');
+    bg.addColorStop(1, STORY_NAVY_DEEP);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    const glowTop = ctx.createRadialGradient(540, 210, 10, 540, 210, 640);
+    glowTop.addColorStop(0, 'rgba(232, 199, 101, 0.26)');
+    glowTop.addColorStop(0.55, 'rgba(232, 199, 101, 0.07)');
+    glowTop.addColorStop(1, 'rgba(232, 199, 101, 0)');
+    ctx.fillStyle = glowTop;
+    ctx.fillRect(0, 0, W, 760);
+    const glowBot = ctx.createRadialGradient(540, 1730, 10, 540, 1730, 560);
+    glowBot.addColorStop(0, 'rgba(232, 199, 101, 0.2)');
+    glowBot.addColorStop(1, 'rgba(232, 199, 101, 0)');
+    ctx.fillStyle = glowBot;
+    ctx.fillRect(0, 1280, W, 640);
+
+    /* ② 얇은 골드 프레임 */
+    ctx.strokeStyle = 'rgba(232, 199, 101, 0.45)';
+    ctx.lineWidth = 3;
+    posterRoundRect(ctx, 22, 22, W - 44, H - 44, 44);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(232, 199, 101, 0.16)';
+    ctx.lineWidth = 1.5;
+    posterRoundRect(ctx, 36, 36, W - 72, H - 72, 34);
+    ctx.stroke();
+
+    /* ③ 상단 뱃지 「여의도 서바이벌 · 나의 정치 결산」 */
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = posterFont(42, 800);
+    const badgeW = Math.min(W - 140, ctx.measureText(STORY_BADGE).width + 110);
+    const badgeH = 86;
+    const badgeX = (W - badgeW) / 2;
+    const badgeY = 120;
+    ctx.fillStyle = 'rgba(8, 18, 38, 0.86)';
+    posterRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
+    ctx.fill();
+    ctx.strokeStyle = STORY_GOLD;
+    ctx.lineWidth = 2.5;
+    posterRoundRect(ctx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
+    ctx.stroke();
+    ctx.fillStyle = '#F6E3A1';
+    ctx.fillText(STORY_BADGE, W / 2, badgeY + badgeH / 2 + 2);
+    /* 뱃지 양옆 작은 골드 다이아 */
+    ctx.fillStyle = STORY_GOLD;
+    [badgeX - 30, badgeX + badgeW + 30].forEach(function (dx) {
+      ctx.beginPath();
+      ctx.moveTo(dx, badgeY + badgeH / 2 - 11);
+      ctx.lineTo(dx + 11, badgeY + badgeH / 2);
+      ctx.lineTo(dx, badgeY + badgeH / 2 + 11);
+      ctx.lineTo(dx - 11, badgeY + badgeH / 2);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    /* ④ 3:4 선거 벽보 — 중앙 배치 (곡률 마스크 + 골드 테두리 + 그림자) */
+    const px = STORY_POSTER_X, py = STORY_POSTER_Y, pw = STORY_POSTER_W, ph = STORY_POSTER_H;
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+    ctx.shadowBlur = 46;
+    ctx.shadowOffsetY = 20;
+    ctx.fillStyle = '#0A1424';
+    posterRoundRect(ctx, px, py, pw, ph, 26);
+    ctx.fill();
+    ctx.restore();
+    ctx.save();
+    posterRoundRect(ctx, px, py, pw, ph, 26);
+    ctx.clip();
+    if (posterCv) ctx.drawImage(posterCv, px, py, pw, ph);
+    ctx.restore();
+    ctx.strokeStyle = STORY_GOLD;
+    ctx.lineWidth = 4;
+    posterRoundRect(ctx, px, py, pw, ph, 26);
+    ctx.stroke();
+
+    /* ⑤ 하단 안내 바 「나도 도전해 보기 → yeouido-survival.pages.dev」 */
+    const barX = 40, barY = 1668, barW = 1000, barH = 132;
+    const barG = ctx.createLinearGradient(barX, barY, barX + barW, barY + barH);
+    barG.addColorStop(0, '#F9E7AE');
+    barG.addColorStop(0.5, '#E8C765');
+    barG.addColorStop(1, '#C9A13B');
+    ctx.fillStyle = barG;
+    posterRoundRect(ctx, barX, barY, barW, barH, 34);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 250, 230, 0.55)';
+    ctx.lineWidth = 2;
+    posterRoundRect(ctx, barX + 3, barY + 3, barW - 6, barH - 6, 31);
+    ctx.stroke();
+    const footSize = posterFitFont(ctx, STORY_FOOT, barW - 80, 46, 900, 28);
+    ctx.font = posterFont(footSize, 900);
+    ctx.fillStyle = '#0B1B38';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(STORY_FOOT, W / 2, barY + barH / 2 + 2);
+
+    /* ⑥ 작은 고지 */
+    ctx.font = posterFont(25, 600);
+    ctx.fillStyle = 'rgba(214, 226, 245, 0.55)';
+    ctx.textAlign = 'center';
+    ctx.fillText('가상의 게임 내 선거 벽보입니다 · 무료 정치 시뮬레이터', W / 2, 1848);
+  }
+  function posterStoryCanvas(posterCv, d) {
+    const cv = document.createElement('canvas');
+    cv.width = STORY_W;
+    cv.height = STORY_H;
+    drawPosterStory(cv.getContext('2d'), posterCv, d || posterData());
+    return cv;
+  }
+  function posterStoryFileName(d) {
+    const nm = String((d && d.name) || '정치인').replace(/[\\/:*?"<>|\s]/g, '');
+    return '여의도-서바이벌-인스타스토리-' + nm + '.png';
+  }
+  function posterStorySave() {
+    const finish = function (res) {
+      if (!res || !res.canvas) { posterToast('스토리 이미지를 만들지 못했습니다.'); return; }
+      const cv = posterStoryCanvas(res.canvas, res.data);
+      const url = cv.toDataURL('image/png');
+      posterStoryLast = { data: res.data, canvas: cv, url: url };
+      posterView = 'story';
+      const imgEl = $('posterImg');
+      if (imgEl) imgEl.src = url;
+      const lead = $('posterLead');
+      if (lead) lead.textContent = posterLeadText('story');
+      const hint = $('posterHint');
+      if (hint) hint.textContent = '스토리 이미지가 완성됐습니다. 저장되지 않으면 이미지를 길게 눌러 주세요.';
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = posterStoryFileName(res.data);
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 800);
+      posterToast('인스타 스토리 이미지(1080×1920) 저장을 시작했습니다.');
+      if (typeof gaEvent === 'function') gaEvent('poster_story_save', { ending_id: posterEndKey() });
+    };
+    if (posterLast && posterLast.canvas) { finish(posterLast); return; }
+    posterBuild().then(function (res) { if (res) posterLast = res; finish(posterLast); });
   }
   function bindPosterButtons() {
     const open = $('btnPoster');
@@ -18089,6 +18307,11 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (share && !share._posterBound) {
       share._posterBound = true;
       share.addEventListener('click', posterShare);
+    }
+    const story = $('btnPosterStory');
+    if (story && !story._posterBound) {
+      story._posterBound = true;
+      story.addEventListener('click', posterStorySave);
     }
     const modal = $('posterModal');
     if (modal && !modal._posterBound) {
@@ -19575,12 +19798,17 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (!ev) return '';
     return fmt(String(ev.tag || '') + ' · ' + fmt(String(ev.title || '')));
   }
-  /* v28-06 — 가족 논란 4종(f_s06~f_s09)만 세로 크롭을 조금 내린다(기본 50% 0%).
-     9:16 영상을 390×700 무대(약 59%만 보임)에 cover 로 채우면 손에 든 소품이
+  /* v28-06 — 가족 논란 클립만 세로 크롭을 조금 내린다(기본 50% 0%).
+     9:16 영상을 390×700 무대(약 59~61%만 보임)에 cover 로 채우면 손에 든 소품이
      하단 대화창 그라데이션 아래로 잘려, 사건의 증거물이 화면에 안 남는다.
      값은 이미지 높이 대비 크롭 비율(%) — 클립별로 인물 얼굴은 위 주제 띠에 가리지 않고
-     소품이 그라데이션 위로 올라오는 지점을 390×700 실브라우저로 맞춰 정했다. */
+     소품이 그라데이션 위로 올라오는 지점을 390×700 실브라우저로 맞춰 정했다.
+     v29 — 앞쪽 4종(f_s01·f_s03·f_s04·f_s05)도 같은 방식으로 18~22% 범위에서 추가. */
   const FP_CLIP_POS = {
+    f_s01: 18,   /* 배우자 SNS — 속보 휴대폰(50~56%)·손(55~63%)이 다 보이고 얼굴은 주제 띠 아래 */
+    f_s03: 22,   /* 자녀 SNS — 손에 든 휴대폰(60~70%)이 대화창 위로 올라오게 */
+    f_s04: 22,   /* 자녀 학폭 — 품에 안은 등기 우편물(50~70%)·손과 얼굴이 함께 보이게 */
+    f_s05: 22,   /* 자녀 입시 — 손에 든 폴더·입학 서류(56~70%)가 화면에 올라오게 */
     f_s06: 22,   /* 현관 — 아들·어머니 얼굴 + 병무청 우편물(53~64%) */
     f_s07: 24,   /* 사무소 — 마도면 지도 핀(10~30%) + 겨드랑이에 낀 서류(52~70%) */
     f_s08: 22,   /* 접대방 — 녹취 파형 휴대폰(47~58%)이 손과 함께 다 보이게 */
@@ -20866,6 +21094,14 @@ html.fp-open, body.fp-open { overflow: hidden; }
     closePosterModal: closePosterModal,
     posterSave: posterSave,
     posterShare: posterShare,
+    /* v29 — 인스타 스토리 9:16 (1080×1920) */
+    STORY_W: function () { return STORY_W; },
+    STORY_H: function () { return STORY_H; },
+    STORY_BADGE: function () { return STORY_BADGE; },
+    STORY_FOOT: function () { return STORY_FOOT; },
+    posterStoryCanvas: posterStoryCanvas,
+    posterStorySave: posterStorySave,
+    posterStoryFileName: posterStoryFileName,
     posterTimeline: posterTimeline,
     posterHashtags: posterHashtags,
     posterPillars: posterPillars,
