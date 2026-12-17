@@ -8486,6 +8486,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
   function presFailApproval(raw) {
     const a = Number(raw) || 0;
     const min = presFailMin();
+    const cur = (typeof approvalSup === 'function') ? approvalSup() : 50;
+    /* v28 — 지지율이 이미 낮으면 더 떨어질 곳이 없다 (역대 대통령 20~30%대 횡보) */
+    if (cur <= 20) return -1;
+    if (cur <= 30) return -Math.min(2, min);
     if (a >= 0) return -min;
     const lose = Math.round((-a) * PRES_FAIL_SUP_SCALE);
     return -Math.max(min, Math.min(PRES_FAIL_SUP_MAX, lose));
@@ -8547,8 +8551,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
     state.stats.approval = clamp(cur + add);
     return add;
   }
-  /* 대통령 연차별 성공 상승 상한 — 1년차 +2 · 2~4년차 +1 · 5년차 0(레임덕) */
+  /* 대통령 연차별 성공 상승 상한 — 1년차 +2 · 2~4년차 +1 · 5년차 0(레임덕) · 70% 이상은 +1 */
   function presGainCap() {
+    if ((typeof approvalSup === 'function' ? approvalSup() : 0) >= 70) return 1;
     const y = (typeof presYearIndex === 'function') ? presYearIndex() : 0;
     if (y <= 0) return PRES_GAIN_CAP;
     if (y >= 4) return 0;
@@ -10504,6 +10509,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
       if (y >= 4 && approvalSup() >= 35 && Math.random() < 0.5) d += 1;
       drop += d;
     }
+    /* v28 — 바닥(6%): 역대 대통령처럼 한 자리~10%대에서 바닥을 친다 */
+    if (drop && (s.approval || 0) - drop < 6) drop = Math.max(0, (s.approval || 0) - 6);
     if (drop) s.approval = clamp((s.approval || 0) - drop);
     if (Math.random() < 0.45) s.opinion = clamp((s.opinion || 0) - 1);
     return drop;
