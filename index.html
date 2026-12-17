@@ -20116,7 +20116,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const src = fpVoiceMatches(fpCurKey, q) ? fpVoiceOf(fpCurKey, q) : '';
     try {
       if (typeof a.pause === 'function') a.pause();
-      a.setAttribute('src', src);
+      /* 빈 문자열을 src 로 넣으면 브라우저가 문서 주소를 음성으로 받아 오려 하므로 속성을 지운다 */
+      if (src) a.setAttribute('src', src);
+      else if (typeof a.removeAttribute === 'function') a.removeAttribute('src');
       if (typeof a.load === 'function') a.load();
     } catch (e) { }
     return !!src;
