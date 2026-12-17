@@ -3818,13 +3818,170 @@
     .hh-photo .pj-sprite, .gcard-photo .pj-sprite { transition: none !important; }
   }
 
+  /* =========================================================
+     v22 — TV 뉴스 속보 배너 (홈 화면 · 뉴스 속보 자막)
+     상단 방송국 헤더(레드→네이비 + 금색 구분선) · 본문(현장 썸네일 + 자막) · 하단 티커
+  ========================================================= */
+  .tv-news {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0C162C;
+    border: 1px solid rgba(251, 191, 36, 0.7);
+    box-shadow: 0 12px 26px rgba(8, 16, 32, 0.28), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    animation: tvnIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tv-news.hidden { display: none !important; }
+  .tvn-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 12px 7px 11px;
+    background: linear-gradient(90deg, #B91C1C 0%, #DC2626 34%, #162749 100%);
+    border-bottom: 2px solid #FBBF24;
+    min-height: 34px;
+  }
+  .tvn-live {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: #fff; font-size: 14px; font-weight: 900; letter-spacing: -0.01em;
+    line-height: 1.1; white-space: nowrap; min-width: 0;
+  }
+  .tvn-dot {
+    flex: 0 0 auto; width: 9px; height: 9px; border-radius: 50%;
+    background: #fff;
+    animation: tvnPulse 1.5s ease-out infinite;
+  }
+  .tvn-station { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; white-space: nowrap; }
+  .tvn-logo {
+    display: inline-block; padding: 2px 6px; border-radius: 3px;
+    background: #fff; color: #0C162C;
+    font: 900 11px/1.15 'Inter', 'Pretendard', sans-serif; letter-spacing: 0.02em;
+  }
+  .tvn-dept { color: #fff; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; opacity: 0.96; }
+  .tvn-body {
+    display: flex; align-items: stretch; gap: 11px;
+    padding: 11px 12px 12px;
+    background: linear-gradient(135deg, #0C162C 0%, #132242 100%);
+  }
+  .tvn-thumb {
+    position: relative; flex: 0 0 auto;
+    width: 108px; min-height: 96px; aspect-ratio: 1.08 / 1;
+    border-radius: 10px; overflow: hidden;
+    border: 1.5px solid #FBBF24;
+    background: #081020;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  }
+  .tvn-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tvn-field {
+    position: absolute; top: 6px; left: 6px;
+    padding: 2px 6px; border-radius: 4px;
+    background: #DC2626; color: #fff;
+    font-size: 9.5px; font-weight: 900; line-height: 1.3; letter-spacing: 0.02em;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    transform: rotate(-3deg);
+  }
+  .tvn-copy {
+    flex: 1 1 auto; min-width: 0;
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  }
+  .tvn-kicker {
+    align-self: flex-start;
+    display: inline-block;
+    padding: 2.5px 8px; border-radius: 5px;
+    background: linear-gradient(180deg, #FCD34D 0%, #FBBF24 100%);
+    color: #1A1206; font-size: 10.5px; font-weight: 900; line-height: 1.35; letter-spacing: -0.01em;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
+    max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tvn-headline {
+    margin: 0; color: #fff;
+    font-size: 14.5px; font-weight: 900; line-height: 1.42; letter-spacing: -0.02em;
+    word-break: keep-all; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tvn-sum {
+    margin: 0; display: flex; align-items: baseline; gap: 5px;
+    font-size: 11px; line-height: 1.4; font-weight: 700; color: #CBD5E1;
+    min-width: 0;
+  }
+  .tvn-lead { min-width: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tvn-delta { flex: 0 0 auto; color: #FBBF24; font-weight: 900; white-space: nowrap; }
+  .tvn-ticker {
+    display: flex; align-items: stretch; width: 100%;
+    margin: 0; padding: 0; border: 0; border-radius: 0;
+    background: #081020; color: #E2E8F0;
+    font-family: inherit; text-align: left; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    border-top: 1px solid rgba(251, 191, 36, 0.22);
+    min-height: 32px;
+  }
+  .tvn-ticker:active { background: #0E1A33; }
+  .tvn-ticker:focus-visible { outline: 2px solid #FBBF24; outline-offset: -2px; }
+  .tvn-tag {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    padding: 6px 12px;
+    background: #1D4ED8; color: #fff;
+    font-size: 12px; font-weight: 900; letter-spacing: 0.04em; line-height: 1;
+  }
+  .tvn-msg {
+    flex: 1 1 auto; min-width: 0;
+    display: flex; align-items: center;
+    padding: 0 9px;
+    font-size: 11px; font-weight: 700; letter-spacing: -0.01em; color: #E2E8F0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tvn-more {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+    padding: 0 11px 0 4px;
+    color: #FBBF24; font-size: 11px; font-weight: 900; white-space: nowrap;
+  }
+  @keyframes tvnPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.75); opacity: 1; }
+    70% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); opacity: 0.55; }
+    100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); opacity: 1; }
+  }
+  @keyframes tvnIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (min-width: 560px) {
+    .tvn-head { padding: 8px 14px 8px 13px; min-height: 40px; }
+    .tvn-live { font-size: 16.5px; gap: 8px; }
+    .tvn-dot { width: 11px; height: 11px; }
+    .tvn-logo { font-size: 12.5px; padding: 3px 8px; }
+    .tvn-dept { font-size: 12.5px; }
+    .tvn-body { padding: 13px 14px 14px; gap: 14px; }
+    .tvn-thumb { width: 150px; min-height: 136px; border-radius: 12px; }
+    .tvn-field { top: 8px; left: 8px; font-size: 11px; padding: 3px 8px; }
+    .tvn-copy { gap: 7px; }
+    .tvn-kicker { font-size: 12px; padding: 3px 10px; border-radius: 6px; }
+    .tvn-headline { font-size: 18px; line-height: 1.4; }
+    .tvn-sum { font-size: 12.5px; gap: 6px; }
+    .tvn-tag { font-size: 13.5px; padding: 8px 14px; }
+    .tvn-msg { font-size: 12.5px; padding: 0 12px; }
+    .tvn-more { font-size: 12.5px; padding: 0 14px 0 6px; }
+    .tvn-ticker { min-height: 38px; }
+  }
+  @media (max-width: 380px) {
+    .tvn-thumb { width: 92px; min-height: 88px; }
+    .tvn-headline { font-size: 13.5px; }
+    .tvn-live { font-size: 13px; }
+    .tvn-dept { font-size: 10px; }
+    .tvn-msg { font-size: 10.5px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .tv-news { box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(251, 191, 36, 0.12) inset; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tv-news { animation: none; }
+    .tvn-dot { animation: none; }
+  }
+
 </style>
 </head>
 <body>
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v21 · 영상 화질 대폭 상향 · 상황 일러스트 10종 추가 · 신분별 프로필 배경 · 정당 야구잠바 · 성장 단계 썸네일도 같은 배경·야구잠바 · 대학 입학 happy 컷신</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v22 · TV 뉴스 속보 배너 — 주요 이슈가 생기면 홈 화면에 현장 사진과 속보 자막! · 영상 화질 대폭 상향 · 상황 일러스트 21종 · 신분별 프로필 배경 · 정당 야구잠바</span>
   </div>
 
   <div class="container">
@@ -3989,6 +4146,30 @@
           <span id="promoText"></span>
           <button class="btn-secondary" id="btnPromote" style="background:var(--primary);color:#fff;border:none;flex-shrink:0;">도전하기</button>
         </div>
+
+        <!-- v22 — TV 뉴스 속보 배너 (상태·스탯 카드 바로 아래 · 메인 상황/선택지 카드 바로 위) -->
+        <section class="tv-news hidden" id="tvNewsBanner" data-scene="" data-tone="pending" role="region" aria-label="TV 뉴스 속보">
+          <div class="tvn-head">
+            <span class="tvn-live"><i class="tvn-dot" aria-hidden="true"></i>뉴스 속보입니다!</span>
+            <span class="tvn-station"><b class="tvn-logo">YNN</b><span class="tvn-dept">정치부 LIVE</span></span>
+          </div>
+          <div class="tvn-body">
+            <div class="tvn-thumb">
+              <img id="tvNewsImg" src="scenes/assembly.jpg" alt="뉴스 현장 사진" width="768" height="336" decoding="async" draggable="false">
+              <span class="tvn-field">현장</span>
+            </div>
+            <div class="tvn-copy">
+              <span class="tvn-kicker" id="tvNewsKicker">속보 · 국회 본회의</span>
+              <h3 class="tvn-headline" id="tvNewsHeadline"></h3>
+              <p class="tvn-sum"><span class="tvn-lead" id="tvNewsLead"></span><b class="tvn-delta hidden" id="tvNewsDelta"></b></p>
+            </div>
+          </div>
+          <button type="button" class="tvn-ticker" id="tvNewsTicker" aria-label="여론·뉴스 탭에서 속보 보도 보기">
+            <span class="tvn-tag">속보</span>
+            <span class="tvn-msg" id="tvNewsTickerMsg"></span>
+            <span class="tvn-more">보도 보기 ›</span>
+          </button>
+        </section>
 
         <div class="card" id="eventCard">
           <div class="scene-mood" id="sceneMood" data-tone="campus">
@@ -4307,10 +4488,11 @@
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v21 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v22 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
-    <p class="modal-text" style="margin-bottom:10px;">영상이 선명해지고, 상황 일러스트 10종과 신분별 프로필 배경, 정당 야구잠바가 새로 들어왔습니다.</p>
+    <p class="modal-text" style="margin-bottom:10px;">나와 관련된 주요 이슈가 터지면 홈 화면에 TV 뉴스 속보 배너가 현장 사진과 함께 뜹니다.</p>
     <ul class="update-list">
+      <li><b>📺 TV 뉴스 속보 배너</b> — 상태 카드 아래·선택지 카드 위에 뉴스 속보 자막이 등장합니다. 이슈 상황에 맞는 현장 사진(국회·대통령실·기자회견·정상회담·유세·캠퍼스 등)과 단독/속보/긴급 키커, 헤드라인, 스탯 변화 요약을 보여 주고 「보도 보기 ›」를 누르면 여론·뉴스 탭으로 이동합니다.</li>
       <li><b>🎬 영상 화질 대폭 상향</b> — 모든 시네마틱 클립을 12fps · 고화질로 다시 인코딩하고, 결과 카드에서 인물의 얼굴이 잘리지 않도록 클립마다 초점 위치를 맞췄습니다.</li>
       <li><b>🎓 대학 입학 컷신 — 행복한 느낌</b> — 벚꽃 아래 햇살 가득한 캠퍼스에서 웃으며 설레는 신입생 클립으로 교체했습니다.</li>
       <li><b>🖼️ 상황 일러스트 10종 추가</b> — 캠퍼스 도서관·축제, 군 내무반, 국회 상임위원회, 기자회견장, 방송국 토론 스튜디오, 거리 유세, 청와대, 시민사회 광장, 국제 정상회담장이 새로 등장합니다.</li>
@@ -9118,6 +9300,8 @@
       renderScene();
     }
     renderPromo();
+    /* v22 — TV 뉴스 속보 배너 (상태 카드 아래 · 메인 상황 카드 위) */
+    if (typeof renderTvNews === 'function') renderTvNews();
     if (!outcomeOn) renderSceneBanner();
     if (!outcomeOn && typeof pixPlayScene === 'function') pixPlayScene();
     if (!outcomeOn) focusPlayTop();
@@ -13274,12 +13458,18 @@
   function pushNews(head, body, win) {
     if (!state || !head) return;
     state.news = Array.isArray(state.news) ? state.news : [];
+    /* v22 — TV 뉴스 속보 배너용 메타(현장 사진 씬 · 키커 · 요약 · 스탯 변화)를 함께 저장 */
+    const tvn = (typeof tvNewsMeta === 'function') ? tvNewsMeta(head, body, win) : null;
     const item = {
       at: opinionQuarter(),
       t: state.turn || 0,
       head: String(head).slice(0, 160),
       body: String(body || '').slice(0, 220),
-      win: win === true ? 'win' : win === false ? 'lose' : 'pending'
+      win: win === true ? 'win' : win === false ? 'lose' : 'pending',
+      scene: tvn ? tvn.scene : '',
+      kicker: tvn ? tvn.kicker : '',
+      lead: tvn ? tvn.lead : '',
+      delta: tvn ? tvn.delta : ''
     };
     if (state.news[0] && state.news[0].head === item.head && state.news[0].at === item.at) return;
     state.news.unshift(item);
@@ -13555,6 +13745,333 @@
       }
       if (k) { ev.preventDefault(); pickRegion(k); }
     });
+  }
+
+  /* ===== 29b_tv_news.js ===== */
+  /* =========================================================
+     v22 — TV 뉴스 속보 배너 (홈 화면 · 뉴스 속보 자막)
+     · state.news 의 최신 보도를 TV 속보 자막으로 보여 준다.
+       (아직 보도가 없는 극초반에는 배너를 숨긴다)
+     · 이슈/상황 데이터(이벤트 태그·제목·본문 + 보도 문장 + 현재 신분)를 분석해
+       scenes/*.jpg 21종 중 그 상황에 가장 맞는 현장 사진을 고른다.
+     · 배치는 홈 탭에서 상태/스탯 카드 바로 아래, 메인 상황/선택지 카드 바로 위.
+  ========================================================= */
+  const TVN_PLACE = {
+    assembly: '국회 본회의',
+    assembly_committee: '국회 상임위',
+    bluehouse: '청와대',
+    president: '대통령실',
+    press_brief: '기자회견장',
+    broadcast: '방송 스튜디오',
+    diplomacy: '외교 무대',
+    summit_hall: '외교 정상회담',
+    election: '개표 방송',
+    street_campaign: '거리 유세',
+    ngo_square: '시민사회 광장',
+    military: '군부대 현장',
+    mil_barracks: '병영 생활관',
+    campus: '대학 캠퍼스',
+    campus_lib: '캠퍼스 도서관',
+    campus_fest: '캠퍼스 축제',
+    grad: '대학원',
+    crisis: '정치권',
+    party: '정당 당사',
+    aide: '국회 보좌관실',
+    local: '지방의회'
+  };
+
+  /* 씬별 판별 키워드 — 위에 있을수록 동점일 때 우선한다.
+     main(이벤트 태그·제목 + 보도 헤드라인)은 3점, sub(본문·요약)는 1점. */
+  const TVN_RULES = [
+    { key: 'assembly_committee', src: '상임위|상임위원회|청년위원회|특별위원회|예결위원회|법제사법위원회|국회[^ ]{0,6}위원회|위원회 심사|청문회|인사청문|인청|법안심사|법안 심사|소위|예결위|예산결산|예산안 심사|예산 심의|의사봉|계류 법안|법안|개정안|입법' },
+    { key: 'assembly', src: '본회의|국회의사당|국회|국정감사|국감|대정부질문|시정연설|탄핵|특검|여소야대|여대야소|여야|필리버스터|패스트트랙|국회의원|원내대표|의석|개헌|표결|의원' },
+    { key: 'summit_hall', src: '정상회담|정상회의|G7|APEC|한미|한일|한중|정상 외교|다자회의|국제회의|정상들과|정상 선언' },
+    { key: 'diplomacy', src: '외교|통상|관세|대사|영사|재외국민|조약|협정|수교|국제사회|WTO|유엔' },
+    { key: 'bluehouse', src: '청와대|대통령실|국무회의|장관회의|영빈관|수석|국무위원|개각|인선|장관 임명|거부권|재의요구|사면권|특별사면|사면|국정 운영|국정과제|국정 기조' },
+    { key: 'president', src: '집무실|경축사|취임사|취임식|취임|시정 연설|대국민 담화|특별 담화|담화|신년사|연설' },
+    { key: 'press_brief', src: '기자회견|브리핑|기자간담회|성명서|논평|회견|기자들|기자 질문|기자' },
+    { key: 'broadcast', src: '방송|인터뷰|토론회|토론|대담|좌담|출연|생방송|유튜브|TV|라이브' },
+    { key: 'street_campaign', src: '(?:^|[^보])유세|선거운동|유세차|벽보|현수막|지지자|캠프|재보궐' },
+    { key: 'election', src: '선거|총선|대선|개표|후보(?!지)|공천|경선|당선|낙선|투표|표심|출구조사|여론조사|지지율|득표|본선|비례대표|선거구' },
+    { key: 'ngo_square', src: '시민단체|시민사회|NGO|공청회|집회|시위|농성|시민광장|서명운동|청원|규탄|연대|촛불|항의' },
+    { key: 'mil_barracks', stages: ['military'], src: '내무반|생활관|불침번|행정반|전우|선임|후임|동기|지휘관|의무대|영내|부대 일과|일과표|일과 시간|군 생활|군생활|휴가|외출|외박|특급전사|사물함|분대|소대|경계' },
+    { key: 'military', src: '군대|군부대|입대|입영|병역|신체검사|전역|훈련|사격|유격|행군|연병장|작전|국방|안보|북핵|미사일|국군통수권|통수권|합동훈련|병영|막사|장병|군사|군인' },
+    { key: 'grad', stages: ['grad'], src: '대학원|법학전문대학원|로스쿨|석사|박사|학위|논문|학회|조교|지도교수|연구실|연구비|진학|세미나' },
+    { key: 'campus_lib', stages: ['campus'], src: '도서관|시험기간|시험 공부|기말|중간고사|모의고사|학점|공부|과제 제출|레포트|자격증|토익|TOEIC|LEET|리트|고시|성적|학사경고|열람실|스터디|강의실|로스쿨|법학전문대학원' },
+    { key: 'campus_fest', stages: ['campus'], src: '축제|대동제|동아리|MT|총학|학생회|신입생|새내기|오리엔테이션|가요제|체육대회|개강|봄축제|부스' },
+    { key: 'campus', stages: ['campus'], src: '캠퍼스|대학|학보사|학보|복학|휴학|기숙사|졸업|취업|알바|아르바이트|교수|학내|에브리타임|대학생|총학생회장|등록금|장학금|학자금|학생' },
+    { key: 'party', src: '정당|당사|입당|당원|전당대회|당대표|원내대표|당론|계파|당협|당무|당내|의원총회|스카우트|공천심사|국민의기둥|함께여는당|개혁새물결|녹색민생당' },
+    { key: 'aide', src: '보좌관|보좌|비서|인턴|사무소|야근|서류|보고서|당직|보좌진|의원실|자료 조사' },
+    { key: 'local', src: '지방의회|지방의원|시의원|도의원|구의원|구의회|시의회|도의회|의회|조례|군수|구청|시청(?!자|률|율)|교육감|기초의회|광역의회|지방자치|주민센터|동장|시장직|시장 선거|단체장' },
+    { key: 'crisis', boost: 1.25, src: '위기|스캔들|의혹|논란|뇌물|횡령|특혜|갑질|막말|음주운전|사생활|압수수색|고발|수사|재판|사법|위증|표절|가짜뉴스|과거발언|폭로|비리|청탁|배임|성추문|검찰|경찰|구속|영장|기소|송치|법원|탈세|주가조작|정치자금|후원금|후원회|담합|사직|대란|봉쇄|참사|재난|사고|팩트체크|파문|물의|징계|해명' }
+  ];
+  /* 이벤트 데이터의 ph(신분 구분) → 씬 보정. 제목 키워드 1개와 같은 무게(3점)로 더한다 */
+  const TVN_PH_SCENE = {
+    president: 'president', assembly: 'assembly', leader: 'party', party: 'party',
+    aide: 'aide', local: 'local', metro: 'local', campus: 'campus', military: 'military', grad: 'grad'
+  };
+  /* RegExp 는 처음 쓸 때 한 번만 만든다 (전역 매치 상태가 남지 않게) */
+  function tvnRuleRe(rule) {
+    if (!rule._re) rule._re = new RegExp(rule.src, 'g');
+    return rule._re;
+  }
+  function tvnCount(re, text) {
+    const m = String(text || '').match(re);
+    return m ? m.length : 0;
+  }
+
+  /* 현재 신분(state)에 맞는 기본 씬 — 키워드가 전혀 없을 때만 쓴다 */
+  function tvNewsDefaultScene(ev) {
+    if (state) {
+      if (state.stage === 'military') return 'military';
+      if (state.stage === 'grad') return 'grad';
+      if (state.stage === 'ngo') return 'ngo_square';
+      if (state.stage === 'campus') return 'campus';
+      if (state.stage === 'career') {
+        const r = Number(state.rank) || 0;
+        if (r >= 7) return 'president';
+        if (r >= 5) return 'assembly';
+        if (r >= 3) return 'local';
+        if (r >= 1) return 'aide';
+      }
+    }
+    if (ev && /^x/.test(String(ev.id || ''))) return 'crisis';
+    return 'campus';
+  }
+
+  /* 이슈/보도/신분을 분석해 scenes 키를 고른다 */
+  function tvNewsScenePick(n, ev) {
+    n = n || {};
+    if (ev === undefined) {
+      ev = (state && state.evId && (state.scene === 'event' || state.scene === 'policy' || state.scene === 'outcome')) ? findEvent(state.evId) : null;
+    }
+    const head = String(n.head || '');
+    const body = String(n.body || '');
+    const evTag = ev ? String(ev.tag || '') : '';
+    const evTitle = ev ? String(ev.title || '') : '';
+    const evBody = ev ? String(ev.body || '') : '';
+    const main = [evTag, evTitle, head].join(' ');
+    const sub = [evBody, body].join(' ');
+    let bestKey = '';
+    let bestScore = 0;
+    TVN_RULES.forEach(function (rule) {
+      /* 신분 전용 씬(캠퍼스·대학원·내무반 등)은 그 신분일 때만 고른다 */
+      if (state && rule.stages && rule.stages.indexOf(state.stage) === -1) return;
+      const re = tvnRuleRe(rule);
+      const c = tvnCount(re, main) * 3 + tvnCount(re, sub);
+      let sc = c * (rule.boost || 1);
+      if (ev && TVN_PH_SCENE[ev.ph] === rule.key) sc += 3;
+      if (sc <= 0) return;
+      /* 같은 점수면 현재 신분과 더 맞는 씬을 조금 우대한다 */
+      if (state) {
+        const k = rule.key;
+        if (state.stage === 'military' && (k === 'military' || k === 'mil_barracks')) sc += 0.8;
+        else if (state.stage === 'grad' && (k === 'grad' || k === 'campus_lib')) sc += 0.8;
+        else if (state.stage === 'ngo' && k === 'ngo_square') sc += 0.8;
+        else if (state.stage === 'campus' && (k === 'campus' || k === 'campus_lib' || k === 'campus_fest')) sc += 0.8;
+        else if (state.stage === 'career') {
+          const rank = Number(state.rank) || 0;
+          if (rank >= 7 && (k === 'president' || k === 'bluehouse')) sc += 0.8;
+          else if (rank >= 5 && (k === 'assembly' || k === 'assembly_committee' || k === 'party')) sc += 0.6;
+          else if (rank >= 3 && rank < 5 && (k === 'local' || k === 'assembly')) sc += 0.6;
+          else if (rank >= 1 && rank < 3 && (k === 'aide' || k === 'assembly')) sc += 0.6;
+        }
+      }
+      if (sc > bestScore) { bestScore = sc; bestKey = rule.key; }
+    });
+    if (!bestKey || bestScore <= 0) return tvNewsDefaultScene(ev);
+    return bestKey;
+  }
+
+  /* 배지 앞머리 — 단독 / 속보 / 긴급 / 현장 */
+  function tvNewsPrefix(win, scene, ev) {
+    const isCrisisEv = !!ev && /^x/.test(String(ev.id || '')) && (Number(ev.sev) || 1) >= 2;
+    if (win === 'lose') return '긴급';
+    if (isCrisisEv) return '긴급';
+    if (win === 'win' && /^(assembly|assembly_committee|bluehouse|president|summit_hall|diplomacy|party)$/.test(scene)) return '단독';
+    if (/^(street_campaign|ngo_square|local|military|mil_barracks|campus_fest)$/.test(scene)) return '현장';
+    return '속보';
+  }
+  function tvNewsKicker(win, scene, ev) {
+    const place = TVN_PLACE[scene] || '정치권';
+    return tvNewsPrefix(win, scene, ev) + ' · ' + place;
+  }
+
+  /* 아래 1줄 요약 — 결과에 맞는 짧은 반응 문구 */
+  const TVN_LEAD_WIN = {
+    assembly: '국회 안팎 호평', assembly_committee: '여야 협치 기대', bluehouse: '청와대 정책 추진력',
+    president: '국정 장악력 강화', summit_hall: '외신 긍정 평가', diplomacy: '외교 성과 부각',
+    press_brief: '기자들 호평', broadcast: '방송 직후 화제', street_campaign: '현장 호응',
+    election: '유권자 반응 긍정', ngo_square: '시민사회 환영', military: '병영 호평',
+    mil_barracks: '전우들 격려', campus: '캠퍼스 호응', campus_lib: '학우들 응원',
+    campus_fest: '축제 분위기', grad: '연구실 호평', party: '당내 평가 긍정',
+    aide: '보좌진 호평', local: '주민 호응', crisis: '위기 수습 평가'
+  };
+  const TVN_LEAD_LOSE = {
+    assembly: '여야 공방 격화', assembly_committee: '법안 처리 차질', bluehouse: '국정 운영 흔들',
+    president: '지지층 이반', summit_hall: '외교 성과 무산', diplomacy: '외교 역량 도마',
+    press_brief: '회견 역풍', broadcast: '방송 후 논란', street_campaign: '유세전 악재',
+    election: '표심 이탈', ngo_square: '시민사회 반발', military: '병영 술렁',
+    mil_barracks: '내무반 술렁', campus: '캠퍼스 술렁', campus_lib: '학업 위기',
+    campus_fest: '축제 분위기 냉각', grad: '연구실 술렁', party: '당내 반발',
+    aide: '보좌진 동요', local: '주민 반발', crisis: '여론 악화'
+  };
+  const TVN_LEAD_PEND = {
+    assembly: '국회 일정 변수', summit_hall: '외교 일정 주목', election: '표심 향배 주목',
+    crisis: '파장 확산 주의', party: '당내 셈법 분주'
+  };
+  function tvNewsLead(scene, win) {
+    if (win === 'win') return TVN_LEAD_WIN[scene] || '여론 호감 상승';
+    if (win === 'lose') return TVN_LEAD_LOSE[scene] || '논란 확산';
+    return TVN_LEAD_PEND[scene] || '정국 영향 주목';
+  }
+
+  /* 스탯 변화 → 속보 요약(최대 2개) */
+  function tvNewsDeltaText(d) {
+    if (!d) return '';
+    const parts = [];
+    ['approval', 'opinion', 'assembly', 'funds', 'ethics'].forEach(function (k) {
+      const v = Math.round(Number(d[k]) || 0);
+      if (!v) return;
+      if (k === 'approval') parts.push('지지율 ' + (v > 0 ? '+' : '') + v + '%p');
+      else parts.push((STAT_LABEL[k] || k) + ' ' + (v > 0 ? '+' : '') + v);
+    });
+    return parts.slice(0, 2).join(' · ');
+  }
+
+  /* 보도 헤드라인 — [태그] 접두 제거 + 정치인 이름 뒤에 직함 보정 */
+  function tvNewsRoleWord() {
+    if (!state || state.stage !== 'career') return '';
+    const r = Number(state.rank) || 0;
+    if (r >= 7) return '대통령';
+    if (r === 6) return '당대표';
+    if (r === 5) return '의원';
+    if (r >= 3) return '지방의원';
+    return '';
+  }
+  function tvNewsHeadline(head) {
+    let h = String(head == null ? '' : head).replace(/^\[[^\]]+\]\s*/, '').trim();
+    if (!h) h = String(head == null ? '' : head).trim();
+    const nm = state && state.name ? String(state.name) : '';
+    const role = tvNewsRoleWord();
+    if (nm && role && h.indexOf(nm) === 0) {
+      const next = h.charAt(nm.length);
+      if (next === ',' || next === ' ') {
+        if (h.indexOf(role, nm.length + 1) !== 0) h = nm + ' ' + role + h.slice(nm.length);
+      }
+    }
+    return h;
+  }
+
+  function tvNewsWinOf(n) {
+    const w = n && n.win;
+    return (w === true || w === 'win') ? 'win' : ((w === false || w === 'lose') ? 'lose' : 'pending');
+  }
+
+  /* pushNews 가 보도에 함께 저장하는 속보 메타 */
+  function tvNewsMeta(head, body, win) {
+    const w = win === true ? 'win' : (win === false ? 'lose' : 'pending');
+    const ev = (state && state.evId && (state.scene === 'event' || state.scene === 'policy')) ? findEvent(state.evId) : null;
+    const scene = tvNewsScenePick({ head: head, body: body, win: w }, ev);
+    return {
+      scene: scene,
+      kicker: tvNewsKicker(w, scene, ev),
+      lead: tvNewsLead(scene, w),
+      delta: (state && state.deltas) ? tvNewsDeltaText(state.deltas) : ''
+    };
+  }
+
+  /* 저장된 보도 항목 → 배너 표시 정보 (예전 저장분처럼 메타가 없으면 즉석 판별) */
+  function tvNewsInfo(n) {
+    n = n || {};
+    const w = tvNewsWinOf(n);
+    let ev = null;
+    if (state && state.scene === 'outcome' && state.evId && Array.isArray(state.news) && state.news[0] === n) {
+      ev = findEvent(state.evId);
+    }
+    let scene = n.scene;
+    if (!scene || !SCENE_IMG[scene]) scene = tvNewsScenePick({ head: n.head, body: n.body, win: w }, ev);
+    const kicker = n.kicker || tvNewsKicker(w, scene, ev);
+    const lead = n.lead || tvNewsLead(scene, w);
+    let delta = n.delta;
+    if (delta == null) {
+      const lo = state && state.lastOutcome;
+      delta = (lo && lo.deltas && Number(n.t) === Number(state.turn)) ? tvNewsDeltaText(lo.deltas) : '';
+    }
+    return {
+      scene: scene,
+      kicker: kicker,
+      headline: tvNewsHeadline(n.head),
+      lead: lead,
+      delta: delta || '',
+      at: n.at || ''
+    };
+  }
+
+  let tvNewsShownKey = '';
+
+  function renderTvNews() {
+    const box = $('tvNewsBanner');
+    if (!box) return;
+    const list = (state && Array.isArray(state.news)) ? state.news : [];
+    let n = null;
+    for (let i = 0; i < list.length; i++) {
+      if (list[i] && String(list[i].head || '').trim()) { n = list[i]; break; }
+    }
+    if (!state || state.active === false || !n) {
+      box.classList.add('hidden');
+      box.setAttribute('data-scene', '');
+      tvNewsShownKey = '';
+      return;
+    }
+    const info = tvNewsInfo(n);
+    const key = [n.head, n.at, info.scene, info.kicker, info.headline, info.lead, info.delta].join('|');
+    tvNewsShownKey = key;
+    box.classList.remove('hidden');
+    box.setAttribute('data-scene', info.scene);
+    box.setAttribute('data-tone', tvNewsWinOf(n));
+    const kick = $('tvNewsKicker');
+    if (kick) kick.textContent = info.kicker;
+    const hl = $('tvNewsHeadline');
+    if (hl) hl.textContent = info.headline;
+    const ld = $('tvNewsLead');
+    if (ld) ld.textContent = info.lead + (info.delta ? ',' : '');
+    const dl = $('tvNewsDelta');
+    if (dl) {
+      dl.textContent = info.delta;
+      dl.classList.toggle('hidden', !info.delta);
+    }
+    const img = $('tvNewsImg');
+    if (img) {
+      const want = SCENE_IMG[info.scene] || SCENE_IMG.crisis;
+      if (img.getAttribute('src') !== want) {
+        img.setAttribute('src', want);
+        img.src = want;
+      }
+      img.alt = (SCENE_ALT[info.scene] || '뉴스 현장 사진') + ' — 현장 사진';
+    }
+    const msg = $('tvNewsTickerMsg');
+    if (msg) {
+      const fresh = (Number(n.t) === Number(state.turn)) ? '방금 전' : (n.at || '방금 전');
+      msg.textContent = '나와 관련된 주요 이슈 ' + list.length + '건 발생 · ' + fresh;
+    }
+    const tick = $('tvNewsTicker');
+    if (tick && typeof tick.setAttribute === 'function') tick.setAttribute('aria-label', '여론·뉴스 탭에서 속보 보도 보기');
+  }
+
+  /* 하단 티커 「보도 보기 ›」 → 여론·뉴스 탭의 뉴스 피드로 */
+  function openTvNewsReport() {
+    if (typeof showPlayTab === 'function') showPlayTab('opinion');
+    const nf = $('newsFeed');
+    if (nf && typeof nf.scrollIntoView === 'function') {
+      try { nf.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { nf.scrollIntoView(); }
+    }
+  }
+  function bindTvNews() {
+    const btn = $('tvNewsTicker');
+    if (!btn || btn._tvNewsBound) return;
+    btn._tvNewsBound = true;
+    btn.addEventListener('click', openTvNewsReport);
   }
 
   /* ===== 23_save.js ===== */
@@ -16029,6 +16546,8 @@
     if (segM) segM.addEventListener('click', function () { showPlayTab('missions'); });
     if (segD) segD.addEventListener('click', function () { showPlayTab('dex'); });
     bindKoreaMap($('tabOpinion'));
+    /* v22 — TV 뉴스 속보 배너 「보도 보기 ›」 → 여론·뉴스 탭 */
+    if (typeof bindTvNews === 'function') bindTvNews();
     /* v17 — 엔딩 선거 벽보(포스터) 버튼·모달 */
     if (typeof bindPosterButtons === 'function') bindPosterButtons();
     $('btnSpecClose').addEventListener('click', function () { $('specModal').classList.remove('open'); });
@@ -16685,6 +17204,18 @@
     pickRegion: pickRegion,
     pushNews: pushNews,
     pushStatHistory: pushStatHistory,
+    /* ---- v22: TV 뉴스 속보 배너 ---- */
+    renderTvNews: renderTvNews,
+    tvNewsInfo: tvNewsInfo,
+    tvNewsScenePick: tvNewsScenePick,
+    tvNewsKicker: tvNewsKicker,
+    tvNewsMeta: tvNewsMeta,
+    tvNewsHeadline: tvNewsHeadline,
+    tvNewsDeltaText: tvNewsDeltaText,
+    tvNewsWinOf: tvNewsWinOf,
+    openTvNewsReport: openTvNewsReport,
+    TVN_PLACE: function () { return TVN_PLACE; },
+    TVN_RULES: function () { return TVN_RULES; },
     refinePartyColor: refinePartyColor,
     setBookSeg: setBookSeg
   };
