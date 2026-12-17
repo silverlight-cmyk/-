@@ -2193,19 +2193,36 @@
     transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     -webkit-tap-highlight-color: transparent;
   }
-  /* 세로 2:3 · contain — 이전 단계 사진도 전신이 다 보인다 */
+  /* 세로 2:3 · contain — 이전 단계 사진도 전신이 다 보인다
+     v21-03 — 썸네일도 '배경 + 누끼 캐릭터 + 정당 야구잠바' 레이어 구조 */
+  .gc-mini .gc-photo {
+    position: relative; width: 100%; aspect-ratio: 2 / 3; border-radius: 8px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; font-size: 0;
+    background-size: cover; background-position: 50% 42%; background-repeat: no-repeat;
+    background-color: rgba(16, 26, 24, 0.05);
+    box-shadow: 0 2px 8px rgba(16, 26, 24, 0.1);
+    transition: filter 0.24s ease, box-shadow 0.24s ease;
+  }
+  .gc-mini .gc-photo.has-bg { background-color: #132238; }
   .gc-mini img {
     width: 100%; aspect-ratio: 2 / 3; object-fit: contain; border-radius: 8px; display: block;
-    background: rgba(16, 26, 24, 0.05); filter: grayscale(0.55);
-    transition: filter 0.24s ease, box-shadow 0.24s ease;
+    background: transparent; filter: grayscale(0.55);
+    transition: filter 0.24s ease;
+  }
+  .gc-mini .gc-photo.has-bg img { filter: drop-shadow(0 1px 2px rgba(6, 12, 22, 0.45)); }
+  .gc-mini .pj-sprite {
+    position: absolute; inset: 0; display: none; pointer-events: none;
+    background-repeat: no-repeat; background-size: 1200% auto; background-position: 0 0;
+    filter: drop-shadow(0 1px 2px rgba(6, 12, 22, 0.45));
   }
   .gc-mini span { font-size: 8.5px; font-weight: 800; color: var(--text-sub); letter-spacing: 0.02em; }
   .gc-mini.done { opacity: 0.85; }
   .gc-mini.done img { filter: none; }
   .gc-mini.now { opacity: 1; transform: translateY(-2px); }
-  .gc-mini.now img { filter: none; box-shadow: 0 0 0 2px var(--gold-deep); }
+  .gc-mini.now img { filter: none; }
+  .gc-mini.now .gc-photo { box-shadow: 0 0 0 2px var(--gold-deep), 0 4px 12px rgba(154, 116, 32, 0.22); }
   .gc-mini.now span { color: var(--gold-deep); }
-  .gc-mini.active img { box-shadow: 0 0 0 2px var(--emerald), 0 6px 16px rgba(15, 122, 90, 0.26); }
+  .gc-mini.active .gc-photo { box-shadow: 0 0 0 2px var(--emerald), 0 6px 16px rgba(15, 122, 90, 0.26); }
   .gc-mini.active span { color: var(--emerald-deep); }
   /* 미래 단계 — ? 잠금 박스(모습·이름 비공개) */
   .gc-mini.locked { cursor: default; opacity: 0.72; }
@@ -3807,7 +3824,7 @@
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v21 · 영상 화질 대폭 상향 · 상황 일러스트 10종 추가 · 신분별 프로필 배경 · 정당 야구잠바 · 대학 입학 happy 컷신</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v21 · 영상 화질 대폭 상향 · 상황 일러스트 10종 추가 · 신분별 프로필 배경 · 정당 야구잠바 · 성장 단계 썸네일도 같은 배경·야구잠바 · 대학 입학 happy 컷신</span>
   </div>
 
   <div class="container">
@@ -4301,6 +4318,7 @@
       <li><b>🧥 정당 야구잠바</b> — 정당에 입당한 정치인(보좌관·지방의원·국회의원·당대표)은 해당 정당 컬러의 야구잠바를 입고 등장합니다.</li>
       <li><b>💡 스펙 탭 아이템 구매 팁</b> — 스펙 탭에 아이템 상점 안내 배너를 달았습니다. 보유 자금으로 능력치와 당선 확률을 바로 올릴 수 있어요.</li>
       <li><b>🗺️ 지지도 지도 정리</b> — 정계 입문 전 지도 위에 뜨던 회색 안내 바를 없애 지도만 깔끔하게 보입니다.</li>
+      <li><b>🧑‍🎨 성장 단계 썸네일 통일</b> — 프로필 아래 신입생·고학년·복무 중·보좌관·의원 썸네일도 메인 사진과 똑같이 신분별 배경과 정당 컬러 야구잠바로 보입니다.</li>
       <li><b>저장 기록</b> — 이전에 저장한 슬롯·백업 기록은 그대로 이어집니다.</li>
     </ul>
     <p class="fiction-notice fiction-notice-card">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
@@ -8795,17 +8813,20 @@
     wave:     { sheet: 'chars/party-jacket-b.webp', base: 0 },
     green:    { sheet: 'chars/party-jacket-b.webp', base: 6 }
   };
-  /* 지금 보여 줄 캐릭터가 '정당 소속 정치인'이면 야구잠바 칸을 돌려준다 */
+  /* 지금 보여 줄 캐릭터가 '정당 소속 정치인'이면 야구잠바 칸을 돌려준다.
+     v21-03 — stageNum 을 주면 '그 단계'의 칸을 고른다. 성장 단계 썸네일도
+     메인 초상화와 같은 규칙으로 과거 정치인 단계(4~6)에 잠바를 입힌다. */
   function partyJacketPick(stageNum) {
     if (!state || state.stage !== 'career') return null;
     const rank = Number(state.rank) || 0;
-    if (rank < 1 || rank >= 7) return null;             /* 대통령·무직은 정장 유지 */
+    if (rank < 1) return null;                          /* 무직·학생은 정장 유지 */
     if (!state.party || state.party === 'indep') return null;
     const meta = PARTY_JACKET[state.party];
     if (!meta) return null;
     const cur = growthStage(state);
     const st = Number(stageNum) || cur;
-    if (st !== cur || st < 4) return null;
+    if (st < 4 || st > cur) return null;               /* 신입생·고학년·복무 중 / 아직 오지 않은 단계 */
+    if (st === cur && rank >= 7) return null;           /* 대통령(현재 모습)은 정장 유지 */
     const idx = meta.base + (st - 4) * 2 + (state.gender === 'female' ? 1 : 0);
     return { sheet: meta.sheet, idx: idx, party: state.party };
   }
@@ -8905,11 +8926,20 @@
             cell.setAttribute('type', 'button');
             cell.setAttribute('aria-label', 'STAGE ' + m.st + ' ' + m.label + ' 보기');
           }
+          /* v21-03 — 썸네일도 메인 초상화와 같은 '신분 배경 + 누끼 캐릭터 + 정당 야구잠바' 레이어 */
+          const photo = document.createElement('span');
+          photo.className = 'gc-photo';
           const cimg = document.createElement('img');
-          cimg.src = charSrc(m.st, state.gender);
+          cimg.src = profileCharSrc(m.st, state.gender);
           cimg.alt = m.label;
           cimg.loading = 'lazy';
-          cell.appendChild(cimg);
+          photo.appendChild(cimg);
+          const jspr = document.createElement('i');
+          jspr.className = 'pj-sprite gc-jacket';
+          if (jspr.setAttribute) jspr.setAttribute('aria-hidden', 'true');
+          photo.appendChild(jspr);
+          cell.appendChild(photo);
+          applyProfileVisual(photo, cimg, jspr, m.st);
           const cap = document.createElement('span');
           cap.textContent = m.short;
           cell.appendChild(cap);
