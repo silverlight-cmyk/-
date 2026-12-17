@@ -4301,6 +4301,18 @@ html.fp-open, body.fp-open { overflow: hidden; }
 .v24-fam-choice .choice-hint { color: #C9D6E8; }
 .fp-stage[data-fp="fp_romance"] .v24-fam-choice .choice-hint { color: #FBCFE8; }
 .fp-stage[data-fp="fp_family"] .v24-fam-choice .choice-hint { color: #FECACA; }
+/* v24 — 가족·연애 선택지 3개가 844 화면에 한 번에 들어오도록 여백을 줄인다 */
+.fp-choices .v24-fam-choice { padding: 6px 9px; }
+.fp-choices .v24-fam-choice .choice-hint { font-size: 10px; line-height: 1.35; -webkit-line-clamp: 2; }
+.fp-stage[data-fp="fp_romance"] .fp-sit,
+.fp-stage[data-fp="fp_family"] .fp-sit,
+.fp-stage[data-fp="fp_war"] .fp-sit { font-size: 10.5px; padding: 3px 8px; }
+.fp-stage[data-fp="fp_romance"] .fp-box,
+.fp-stage[data-fp="fp_family"] .fp-box,
+.fp-stage[data-fp="fp_war"] .fp-box { padding: 11px 11px 9px; }
+.fp-stage[data-fp="fp_romance"] .fp-line,
+.fp-stage[data-fp="fp_family"] .fp-line,
+.fp-stage[data-fp="fp_war"] .fp-line { font-size: 13px; line-height: 1.5; }
 
 </style>
 </head>
@@ -4308,7 +4320,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v23 · 1인칭 현장 모드 — 총학 토론·공천 면접·청문회·기자회견·정상회담·학보사·군 면담·광장 연설·TV 토론·대통령실 보고 10종에 살아 움직이는 애니메이션과 실제 목소리! · 상황마다 다른 애니메이션(중복 금지)</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v24 · 연애·가족 1인칭 논란 — 대학 소개팅·지인 소개·번호 따기·동아리·총학 연애 루트, 결혼·자녀 성장, 정치인 가족 사생활 논란 1인칭(실제 성우), 그리고 대통령 안보 위기 5단계 연작(안보회의→정상통화→도발→수습→탄핵·하야)!</span>
   </div>
 
   <div class="container">
@@ -4817,15 +4829,16 @@ html.fp-open, body.fp-open { overflow: hidden; }
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v23 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v24 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
-    <p class="modal-text" style="margin-bottom:10px;">결정적인 순간에 카메라가 내 눈으로 들어옵니다. 상대가 정면으로 질문하고, 내가 1인칭으로 답합니다.</p>
+    <p class="modal-text" style="margin-bottom:10px;">이번에는 사적인 삶이 정치가 됩니다. 연애하고, 결혼하고, 아이를 키우는 동안 — 그 가족이 뉴스에 오릅니다.</p>
     <ul class="update-list">
-      <li><b>🎬 1인칭 현장 모드</b> — 총학생회장 토론 · 정당 공천 면접 · 국회 청문회 · 긴급 기자회견 · 외교 정상회담 · 학보사 인터뷰 · 지휘관 면담 · 시민광장 연설 · TV 토론 · 대통령실 현안 보고 10종이 새로 열립니다. 장면마다 살아 움직이는 애니메이션과 화자 이름표, 1인칭 질문·답변 창이 뜹니다.</li>
-      <li><b>🔊 실제 목소리</b> — 현장이 열리면 상대가 실제 목소리로 질문합니다. 마음에 안 들면 오른쪽 아래 [음성 듣기 / 음소거] 버튼으로 끄고 켤 수 있습니다.</li>
-      <li><b>🗨️ 두 번의 질문</b> — 첫 질문에 이어 압박 질문이 한 번 더 들어옵니다. 「다음 질문 ›」으로 넘기고, 아래 선택지에서 1인칭으로 답하세요.</li>
-      <li><b>🔁 상황마다 다른 애니메이션</b> — 서로 다른 상황이 같은 애니메이션을 쓰지 않도록 장면별 고유 매핑을 넣었습니다. 같은 상황이 다시 나오면 같은 클립, 다른 이벤트는 크롭·줌 변주로 이어집니다.</li>
-      <li><b>⚡ 가벼워진 자산</b> — 일러스트와 누끼 캐릭터를 WebP로 바꿔 로딩을 줄였습니다(화질은 그대로).</li>
+      <li><b>💗 대학 연애 5개 루트</b> — 소개팅 · 지인 소개 · 이상형에게 번호 따기 · 같은 동아리 · 총학생회. 장면마다 새 1인칭 애니메이션(「캠퍼스 소개팅」)과 실제 목소리로 시작합니다.</li>
+      <li><b>⚖️ 연애 밸런스</b> — 연애를 하면 스펙·인맥·자금·시간이 빠져 정계 진출이 불리해집니다. 대신 16% 확률로 <b>든든히 내조하는 연인</b>을 만나 지지율·도덕성 보너스를 받는 반전이 있습니다.</li>
+      <li><b>💍 결혼 → 자녀 탄생 → 자녀 성장</b> — 프러포즈와 결혼식, 자녀 탄생, 어린 시절 → 학창 시절 → 성인·사회초년생까지 가족 서사가 이어지고 프로필에 기록됩니다.</li>
+      <li><b>🚨 가족 사생활 1인칭 논란</b> — 정치인이 되면 배우자 구설·특혜, 자녀 SNS·학폭·입시·병역 논란이 터집니다. 풀스크린 1인칭 현장(「가족 사생활 논란」)에서 실제 성우의 목소리로 배우자·자녀가 직접 말을 겁니다.</li>
+      <li><b>🌐 대통령 안보 위기 5단계</b> — 안보 긴장 고조 → 1인칭 안보회의·정상 통화 → 군사 도발·전쟁 위기 → 외교·군사 수습 → 탄핵·하야 위기까지 한 줄로 이어집니다. 판단이 틀리면 임기가 끝납니다.</li>
+      <li><b>📉 대통령 지지율 패치</b> — 임기 중 지지율이 더 빠르게 흐르고, <b>성공해도 지지율이 무조건 깎이는</b> 정치적 딜레마 선택지가 대통령 위기 10종에 들어왔습니다. 대통령 국정 이벤트도 8종 늘었습니다.</li>
       <li><b>저장 기록</b> — 이전에 저장한 슬롯·백업 기록은 그대로 이어집니다.</li>
     </ul>
     <p class="fiction-notice fiction-notice-card">본 게임의 등장인물·정당·기관·사건은 모두 가상의 픽션이며 실제와 무관합니다.</p>
@@ -9008,9 +9021,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
   /* ---------- 연애 루트 (대학 시절) ---------- */
   const V24_ROMANCE_EV = [
     {
-      id: 'f_r01', fam: 1, ph: 'fam24', sev: 0, dom: 'op', tag: '☕ 소개팅', fp: 'fp_romance',
+      id: 'f_r01', fam: 1, ph: 'fam24', sev: 0, dom: 'op', tag: '☕ 카페', fp: 'fp_romance',
       title: '소개팅 — 카페에서 마주 앉았다',
-      body: '친구가 주선한 소개팅. {p}는 학보사 기자 출신으로, 아이스 아메리카노를 밀어 주며 웃는다. "선배 이야기 많이 들었어요. 맨날 바쁘시다면서요?"',
+      body: '친구가 주선한 소개팅. {p} 씨는 학보사 기자 출신으로, 아이스 아메리카노를 밀어 주며 웃는다. "선배 이야기 많이 들었어요. 맨날 바쁘시다면서요?"',
       ch: [
         { t: '“바빠도 너 볼 시간은 무조건 낸다. 우리 사귀자!”', hint: '연애 시작 · 스펙/인맥 - · 낮은 확률로 내조 버프', fam: { act: 'start', love: 58 }, d: { as: -5, ap: -2, fu: -2 }, n: '[연애] {n}, 첫 소개팅에서 마음을 정했다... \'연애 중\' 소문' },
         { t: '“시험이랑 총학 일 때문에 지금은 좀 부담스러워…”', hint: '정중히 거절 · 스펙 · 도덕성 유지', fam: { act: 'reject' }, d: { as: 3, ap: 1, eth: 2 }, n: '[연애] {n}, 소개팅을 정중히 정리... \'일이 먼저\' 평가' },
@@ -9040,7 +9053,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     {
       id: 'f_r04', fam: 1, ph: 'fam24', sev: 0, dom: 'eth', tag: '🎸 동아리', fp: 'fp_romance',
       title: '같은 동아리 — 합주실에 남은 두 사람',
-      body: '동아리 정기 공연 준비가 끝나고, 합주실에 {p}와 둘만 남았다. 악기 정리를 핑계로 대화가 길어진다. "선배, 여기서 정치 이야기하면 이상해요?"',
+      body: '동아리 정기 공연 준비가 끝나고, 합주실에 {p} 씨와 둘만 남았다. 악기 정리를 핑계로 대화가 길어진다. "선배, 여기서 정치 이야기하면 이상해요?"',
       ch: [
         { t: '같이 남아 마지막까지 이야기한다', hint: '연애 시작 · 애정 높음 · 스펙 소폭 손실', fam: { act: 'start', love: 66 }, d: { as: -3, ap: -2, eth: 1 }, n: '[연애] {n}, 동아리 합주실에서 마음이 통했다... \'공식 커플\'' },
         { t: '동아리 일만 챙기고 먼저 나온다', hint: '거절 · 조직 장악력 상승', fam: { act: 'reject' }, d: { as: 5, eth: 1 }, n: '[연애] {n}, 동아리 일을 우선... \'일 잘하는 선배\'' },
@@ -9050,7 +9063,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     {
       id: 'f_r05', fam: 1, ph: 'fam24', sev: 0, dom: 'ap', tag: '🗳️ 총학', fp: 'fp_romance',
       title: '총학 선거 캠프 — 밤샘 작업 끝에',
-      body: '총학 선거 공약집 마감을 함께 넘긴 {p}가 새벽 공학관 복도에서 말한다. "선거 끝나면, 우리 이야기 좀 해요. 사실은… 계속 생각났어요."',
+      body: '총학 선거 공약집 마감을 함께 넘긴 {p} 씨가 새벽 공학관 복도에서 말한다. "선거 끝나면, 우리 이야기 좀 해요. 사실은… 계속 생각났어요."',
       ch: [
         { t: '선거가 끝나면 공개적으로 고백한다', hint: '연애 시작 · 지지율 상승 · 인맥 손실', fam: { act: 'start', love: 60 }, d: { ap: 3, op: 2, as: -5 }, n: '[연애] {n}, 총학 선거 후 공개 고백... \'학생회 커플\' 화제' },
         { t: '비밀 연애를 시작한다', hint: '연애 시작 · 애정 높음 · 도덕성 미세 손실', fam: { act: 'start', love: 70, secret: true }, d: { ap: -1, as: -3, eth: -1 }, n: '[연애] {n}, 비밀 연애 시작... \'둘만 아는 사이\'' },
@@ -9064,7 +9077,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     {
       id: 'f_l01', fam: 1, ph: 'fam24', sev: 0, dom: 'op', tag: '💌 연애', fp: 'fp_romance',
       title: '기념일과 총학 일정이 겹쳤다',
-      body: '{p}가 일주일 전부터 기념일을 준비했다. 그런데 같은 날 밤, 총학 긴급 대의원회의가 잡혔다. 연락이 차갑게 식어 가는 게 느껴진다.',
+      body: '{p} 씨가 일주일 전부터 기념일을 준비했다. 그런데 같은 날 밤, 총학 긴급 대의원회의가 잡혔다. 연락이 차갑게 식어 가는 게 느껴진다.',
       ch: [
         { t: '기념일을 챙긴다 — 회의는 대리 참석', hint: '애정 상승 · 인맥·자금 소모', fam: { act: 'love', delta: 12 }, d: { as: -3, fu: -2 }, n: '[연애] {n}, 기념일을 챙겼다... \'저 사람은 다르다\'' },
         { t: '회의를 우선한다', hint: '인맥 상승 · 애정 하락', fam: { act: 'love', delta: -14 }, d: { as: 4, ap: 1 }, n: '[연애] 회의를 택했다... {p}의 연락이 뜸해진다' },
@@ -9074,7 +9087,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     {
       id: 'f_l02', fam: 1, ph: 'fam24', sev: 0, dom: 'eth', tag: '💍 프러포즈', fp: 'fp_romance',
       title: '프러포즈 — 이 관계를 어디로',
-      body: '{p}가 조용히 묻는다. "우리… 앞으로 어떻게 되는 거야?" 손에는 이미 반지 케이스가 쥐어져 있다.',
+      body: '{p} 씨가 조용히 묻는다. "우리… 앞으로 어떻게 되는 거야?" 손에는 이미 반지 케이스가 쥐어져 있다.',
       ch: [
         { t: '지금 프러포즈한다', hint: '약혼 · 절반의 확률로 성사', fam: { act: 'engage' }, roll: 80, f: { op: -3, eth: -1 }, d: { ap: 2, eth: 3 }, n: '[결혼] {n}, {p}에게 프러포즈... \'결혼 준비\' 소식' },
         { t: '“조금만 더 시간을 주자”', hint: '관계 유지 · 애정 소폭 상승', fam: { act: 'love', delta: 4 }, d: { ap: 1 }, n: '[연애] {n}, 프러포즈를 미뤘다... \'신중한 결정\'' },
@@ -9128,7 +9141,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     {
       id: 'f_s01', fam: 1, ph: 'fam24', sev: 3, dom: 'eth', tag: '📱 배우자', fp: 'fp_family', scandal: 1,
       title: '배우자 SNS 발언 논란 — 기사 수십 개',
-      body: '{p}가 SNS에 올린 사적 글 한 줄이 정치 이슈가 됐다. \'사생활 침해\'와 \'배우자 자격\' 논쟁이 동시에 터졌고, 내일 청문회가 잡혀 있다.',
+      body: '{p} 씨가 SNS에 올린 사적 글 한 줄이 정치 이슈가 됐다. \'사생활 침해\'와 \'배우자 자격\' 논쟁이 동시에 터졌고, 내일 청문회가 잡혀 있다.',
       ch: [
         { t: '“숨기지 말고 내일 아침 내가 직접 사과문을 발표할게.”', hint: '정면 돌파 · 지지율 하락 최소화 · 도덕성 방어', fam: { act: 'scandal' }, d: { ap: -4, op: 3, eth: 5 }, n: '[가족 논란] {n}, 배우자 논란에 직접 사과... \'배우자를 지킨 정치인\'' },
         { t: '“당 홍보실 통해 사실관계부터 조용히 정리하자.”', hint: '리스크 관리 · 절반의 확률로 언론 역풍', fam: { act: 'scandal', quiet: true }, roll: 50, f: { ap: -6, op: -5, eth: -4 }, d: { ap: -2, op: -3, eth: -2 }, n: '[가족 논란] {n}, 홍보실을 통한 조용한 정리... \'덮으려 한다\' 역풍' },
@@ -9138,7 +9151,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     {
       id: 'f_s02', fam: 1, ph: 'fam24', sev: 3, dom: 'eth', tag: '🏗️ 배우자', fp: 'fp_family', scandal: 1,
       title: '배우자 특혜 의혹 — 공사 수주',
-      body: '{p}가 운영하는 업체가 지방자치단체 공사를 연달아 수주했다는 기사가 나갔다. \'배우자 특혜\' 프레임이 내 이름 앞에 붙는다.',
+      body: '{p} 씨가 운영하는 업체가 지방자치단체 공사를 연달아 수주했다는 기사가 나갔다. \'배우자 특혜\' 프레임이 내 이름 앞에 붙는다.',
       ch: [
         { t: '계약 전부 공개하고 감사기관에 직접 검증 요청', hint: '정면 돌파 · 도덕성 상승 · 지지율 하락 최소', fam: { act: 'scandal' }, d: { ap: -4, op: 4, eth: 6 }, n: '[가족 논란] {n}, 배우자 업체 계약 전면 공개·감사 요청... \'성역 없다\'' },
         { t: '법무팀 검토 후 보도자료로 반박', hint: '리스크 관리 · 절반의 확률로 역풍', fam: { act: 'scandal', quiet: true }, roll: 45, f: { ap: -6, op: -4, eth: -4 }, d: { ap: -2, op: -3, eth: -2 }, n: '[가족 논란] {n}, 법무팀 반박 자료... \'적반하장\' 여론' },
@@ -9307,7 +9320,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (a === 'start' || a === 'slow') {
       if (!win) {
         f.tried[ev.id] = 1;
-        return { news: v24Fmt('[연애] ' + (f.partner || '상대') + '와의 관계가 어긋났다... \'아쉬운 인연\''), summary: '성공 확률의 벽을 넘지 못했습니다. 관계는 시작되지 않았습니다.' };
+        return { news: v24Fmt('[연애] ' + (f.partner || '상대') + ' 씨와의 관계가 어긋났다... \'아쉬운 인연\''), summary: '성공 확률의 벽을 넘지 못했습니다. 관계는 시작되지 않았습니다.' };
       }
       f.status = 'dating';
       f.partner = f.partner || v24PartnerName(ev.id);
@@ -9320,10 +9333,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
         f.supportive = true;
         state.stats.ethics = clamp((state.stats.ethics || 0) + 3);
         state.stats.approval = clamp((state.stats.approval || 0) + 3);
-        news = v24Fmt('[연애] {n}, ' + f.partner + '와 연애 시작... 상대가 자료 정리·일정 관리를 도맡아 \'내조 버프\'');
-        summary = '운이 좋았습니다 — 연인 ' + f.partner + '가 든든히 내조합니다. (지지율 +3 · 도덕성 +3)';
+        news = v24Fmt('[연애] {n}, ' + f.partner + ' 씨와 연애 시작... 상대가 자료 정리·일정 관리를 도맡아 \'내조 버프\'');
+        summary = '운이 좋았습니다 — 연인 ' + f.partner + ' 씨가 든든히 내조합니다. (지지율 +3 · 도덕성 +3)';
       } else {
-        summary = '연애가 시작됐습니다. ' + f.partner + '와의 시간은 스펙·인맥·자금에서 조금씩 빠져나갑니다.';
+        summary = '연애가 시작됐습니다. ' + f.partner + ' 씨와의 시간은 스펙·인맥·자금에서 조금씩 빠져나갑니다.';
       }
       pushCareerMark('family', '💗', '연애 시작 — ' + f.partner, f.supportive ? '내조하는 연인 · 지지율·도덕성 보너스' : '대학 시절 연애 · 정치 준비와 병행');
       return { news: news, summary: summary };
@@ -17811,11 +17824,24 @@ html.fp-open, body.fp-open { overflow: hidden; }
     btn.innerHTML = '<span class="fp-snd-ic">' + ((typeof svgIc === 'function') ? svgIc('mic', 14) : '') +
       '</span><span class="fp-snd-tx">' + (on ? '음소거' : '음성 듣기') + '</span>';
   }
+  /* v24 — 연애·가족 장면의 이름표는 실제 배우자·자녀 이름을 쓴다 */
+  function fpWhoText(key, who) {
+    const f = (state && state.family) ? state.family : null;
+    const s = FP_SCENES[key] || {};
+    if (!f) return who;
+    if (key === 'fp_romance' && f.partner && who === s.speaker) return '소개팅 상대 · ' + f.partner;
+    if (key === 'fp_family') {
+      if (f.partner && who === s.speaker) return '배우자 · ' + f.partner;
+      const kid = (f.kids && f.kids.length) ? f.kids[f.kids.length - 1] : null;
+      if (kid && who === s.q2who) return '자녀 · ' + kid.name;
+    }
+    return who;
+  }
   function fpDialogHtml(key) {
     const s = FP_SCENES[key];
     if (!s) return '';
     const second = fpQIndex >= 1;
-    const who = second ? s.q2who : s.speaker;
+    const who = fpWhoText(key, second ? s.q2who : s.speaker);
     const text = second ? s.q2 : s.line;
     return '<div class="fp-box">' +
       '<span class="fp-name">' + who + '</span>' +
@@ -18338,7 +18364,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
   }
 
   /* ---------- 최근 업데이트 팝업 ---------- */
-  const UPDATE_SEEN_KEY = 'kps_update_seen_v10';
+  const UPDATE_SEEN_KEY = 'kps_update_seen_v11';
   function showUpdateModal() {
     const m = $('updateModal');
     if (!m) return;
