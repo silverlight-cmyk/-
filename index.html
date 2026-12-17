@@ -4301,18 +4301,19 @@ html.fp-open, body.fp-open { overflow: hidden; }
 .v24-fam-choice .choice-hint { color: #C9D6E8; }
 .fp-stage[data-fp="fp_romance"] .v24-fam-choice .choice-hint { color: #FBCFE8; }
 .fp-stage[data-fp="fp_family"] .v24-fam-choice .choice-hint { color: #FECACA; }
-/* v24 — 가족·연애 선택지 3개가 844 화면에 한 번에 들어오도록 여백을 줄인다 */
-.fp-choices .v24-fam-choice { padding: 6px 9px; }
-.fp-choices .v24-fam-choice .choice-hint { font-size: 10px; line-height: 1.35; -webkit-line-clamp: 2; }
+/* v24 — 가족·연애 선택지 3개가 390×844 화면에 한 번에 들어오도록 여백을 줄인다 */
 .fp-stage[data-fp="fp_romance"] .fp-sit,
 .fp-stage[data-fp="fp_family"] .fp-sit,
-.fp-stage[data-fp="fp_war"] .fp-sit { font-size: 10.5px; padding: 3px 8px; }
+.fp-stage[data-fp="fp_war"] .fp-sit { display: none; }
 .fp-stage[data-fp="fp_romance"] .fp-box,
 .fp-stage[data-fp="fp_family"] .fp-box,
-.fp-stage[data-fp="fp_war"] .fp-box { padding: 11px 11px 9px; }
+.fp-stage[data-fp="fp_war"] .fp-box { margin-top: 2px; padding: 9px 10px 8px; }
 .fp-stage[data-fp="fp_romance"] .fp-line,
 .fp-stage[data-fp="fp_family"] .fp-line,
 .fp-stage[data-fp="fp_war"] .fp-line { font-size: 13px; line-height: 1.5; }
+.fp-choices { gap: 5px; }
+.fp-choices .v24-fam-choice { padding: 5px 3px; }
+.fp-choices .v24-fam-choice .choice-hint { font-size: 10px; line-height: 1.35; -webkit-line-clamp: 2; }
 
 </style>
 </head>
