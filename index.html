@@ -4987,29 +4987,39 @@ input, textarea, pre, code, .save-code, .reco-url {
 /* 부제가 비면 자리를 차지하지 않는다 (학년별 태그라인 제거) */
 .hh-sub:empty { display: none; }
 
-/* ===== v33 — 1인칭 「주제」 띠를 하단 대화창 바로 위로 =====
-   영상 화면에서는 상단 얇은 띠(1인칭 현장 · 질문 n/n · 음소거)만 남기고,
-   주제는 영상 하단과 대화창이 만나는 경계 위에 붙여 선택지·대사와 시선이 이어지게 한다. */
-.fp-stage .fp-sheet .fp-topic {
-  margin: 0 0 2px;
-  padding: 7px 10px 6px;
+/* ===== v33 — 1인칭 「주제」를 대화창 안 화자 이름표 옆으로 =====
+   별도 주제 줄을 없애 영상 얼굴과 하단 선택지 자리를 넓히고,
+   주제는 노란 이름표와 색이 확실히 다른 파란 알약 배지로 붙인다. */
+.fp-name-row {
+  display: flex;
   align-items: center;
   gap: 7px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(212, 175, 55, 0.82);
-  background: linear-gradient(180deg, rgba(12, 22, 38, 0.96) 0%, rgba(6, 13, 24, 0.94) 100%);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  align-self: stretch;
-  max-width: 100%;
+  flex-wrap: wrap;
+  margin: 0 0 7px;
+  min-width: 0;
 }
-.fp-stage .fp-sheet .fp-topic-tag { margin-top: 0; }
-.fp-stage .fp-sheet .fp-topic-title { font-size: 13px; line-height: 1.3; -webkit-line-clamp: 1; }
-.fp-stage .fp-sheet .fp-topic-sub { font-size: 10.5px; -webkit-line-clamp: 1; }
+.fp-name-row .fp-name { margin: 0; }
+.fp-sheet .fp-dlg-topic {
+  display: inline-block;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 1px solid #93c5fd;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.35);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
 @media (max-width: 480px) {
-  .fp-stage .fp-sheet .fp-topic { margin: 0 0 2px; padding: 6px 9px 5px; }
-  .fp-stage .fp-sheet .fp-topic-title { font-size: 12.5px; }
+  .fp-sheet .fp-dlg-topic { font-size: 12.5px; padding: 3px 10px; }
 }
 
 </style>
@@ -20189,6 +20199,15 @@ input, textarea, pre, code, .save-code, .reco-url {
       (t.sub ? '<span class="fp-topic-sub">' + t.sub + '</span>' : '') +
     '</div>';
   }
+  /* v33 — 주제는 대화창 안 화자 이름표 바로 오른쪽의 파란 알약 배지로.
+     「주제 ·」 머리말과 긴 대시 부제는 빼고 핵심 제목만 또렷하게 보여 준다. */
+  function fpTopicPillHtml(key) {
+    const t = fpTopicOf(key);
+    const s = fpS(key) || {};
+    let title = String(t.title || '').replace(/\s+[—–]\s+[\s\S]*$/, '').trim();
+    if (!title) title = String(s.ko || '1인칭 현장');
+    return '<span class="fp-dlg-topic">' + title + '</span>';
+  }
   /* ---------- 1인칭 답변 문장 만들기 ----------
      게임 선택지(행동 지시문)를 플레이어가 직접 말하는 구어체로 바꾼다. */
   const FP_SAY_TAIL = ['요구', '제안', '공개', '선언', '수용', '거절', '지지', '반대', '확보', '마련', '정리', '포기',
@@ -20292,7 +20311,10 @@ input, textarea, pre, code, .save-code, .reco-url {
     const who = fpWhoText(key, second ? s.q2who : s.speaker);
     const text = second ? s.q2 : s.line;
     return '<div class="fp-box">' +
-      '<span class="fp-name">' + fmt(who) + '</span>' +
+      '<div class="fp-name-row">' +
+        '<span class="fp-name">' + fmt(who) + '</span>' +
+        fpTopicPillHtml(key) +
+      '</div>' +
       '<p class="fp-line">“' + fmt(text) + '”</p>' +
       '<p class="fp-note">' + (second ? '나의 답변을 선택하세요 (선택 후 결과도 이 화면에서 이어집니다)' : fmt(s.note)) + '</p>' +
     '</div>' +
@@ -20355,7 +20377,6 @@ input, textarea, pre, code, .save-code, .reco-url {
       '</div>' +
       '<div class="fp-sheet">' +
         (sit ? '<p class="fp-sit">' + sit + '</p>' : '') +
-        fpTopicHtml(key) +
         '<div class="fp-dialog-wrap" id="fpDialogWrap">' + fpDialogHtml(key) + '</div>' +
         '<div class="fp-choices" id="fpChoices"></div>' +
       '</div>' +
@@ -20766,9 +20787,11 @@ input, textarea, pre, code, .save-code, .reco-url {
         '</div>' +
       '</div>' +
       '<div class="fp-sheet">' +
-        fpTopicHtml(key) +
         '<div class="fp-box fp-res-box">' +
-          '<span class="fp-name">' + fmt(who) + '</span>' +
+          '<div class="fp-name-row">' +
+            '<span class="fp-name">' + fmt(who) + '</span>' +
+            fpTopicPillHtml(key) +
+          '</div>' +
           '<div class="fp-res-head">' + fpResultBadge(win) + '<span class="fp-res-tag">' + (s.ko || '현장') + '</span></div>' +
           '<p class="fp-line fp-res-line">“' + fmt(line) + '”</p>' +
           '<p class="fp-note fp-res-news">' + fmt(String(out.news || '')) + '</p>' +
