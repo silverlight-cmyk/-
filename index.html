@@ -18920,11 +18920,8 @@ html.fp-open, body.fp-open { overflow: hidden; }
       const ev = findEvent(state.evId);
       if (ev) {
         title = fmt(String(ev.title || ''));
+        /* v27 — 부제는 사건 태그만 (본문 미리보기는 대화창이 보여 준다) */
         sub = fmt(String(ev.tag || ''));
-        if (ev.body) {
-          const body = fmt(String(ev.body)).replace(/\s+/g, ' ');
-          if (body) sub += ' · ' + (body.length > 44 ? body.slice(0, 44) + '…' : body);
-        }
       }
     }
     if (!title) title = s.ko || '1인칭 현장';
@@ -18934,7 +18931,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
   }
   function fpTopicHtml(key) {
     const t = fpTopicOf(key);
-    /* v27 — 상단 주제는 얇은 1줄 띠로만 (얼굴을 가리지 않는다) */
+    /* v27 — 상단 주제는 얇은 1줄 띠 (제목 → 태그) */
     return '<div class="fp-topic">' +
       '<span class="fp-topic-tag">주제</span>' +
       '<b class="fp-topic-title">' + t.title + '</b>' +
