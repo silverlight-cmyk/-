@@ -18737,6 +18737,20 @@ html.fp-open, body.fp-open { overflow: hidden; }
   /* 선택지(#choicesBox)를 1인칭 화면 안으로 옮겨 그 자리에서 바로 고르게 한다 */
   let fpChoicesIn = false;
   let fpOrigHtml = [];
+  /* 실제 DOM(HTMLCollection)과 테스트 스텁(배열) 모두에서 안전한 포함 검사 */
+  function fpHasChild(parent, child) {
+    if (!parent || !child) return false;
+    if (typeof parent.contains === 'function') { try { return parent.contains(child); } catch (e) { } }
+    if (parent.children && typeof parent.children.indexOf === 'function') return parent.children.indexOf(child) >= 0;
+    return false;
+  }
+  function fpDropChild(parent, child) {
+    if (!parent || !child) return;
+    if (parent.children && typeof parent.children.indexOf === 'function') {
+      const i = parent.children.indexOf(child);
+      if (i >= 0) parent.children.splice(i, 1);
+    }
+  }
   function fpMountChoices(on) {
     const box = (typeof $ === 'function') ? $('choicesBox') : null;
     const holder = (typeof $ === 'function') ? $('fpChoices') : null;
@@ -18744,10 +18758,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (!box) return;
     if (on) {
       if (!holder) return;
-      const has = holder.children
-        ? (holder.children.indexOf(box) >= 0)
-        : (holder.contains && holder.contains(box));
-      if (!has) {
+      if (!fpHasChild(holder, box)) {
         if (typeof holder.innerHTML === 'string') holder.innerHTML = '';   /* 선거 전용 선택지 정리 */
         fpRestyleChoices(box);
         holder.appendChild(box);
@@ -18755,9 +18766,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
       fpChoicesIn = true;
     } else if (fpChoicesIn) {
       if (home) home.appendChild(box);
-      if (holder && holder.children && holder.children.indexOf(box) >= 0) {
-        holder.children.splice(holder.children.indexOf(box), 1);
-      }
+      fpDropChild(holder, box);
       fpRestoreChoices(box);
       fpChoicesIn = false;
     }
