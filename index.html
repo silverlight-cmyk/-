@@ -16734,6 +16734,8 @@
 
   /* ---------- 모듈 상태 ---------- */
   let fpCurKey = '', fpQIndex = 0, fpMuted = false, fpStarted = false, fpCurEvent = '';
+  /* 자동재생이 막혀 아직 소리가 안 나는 상태 — 버튼은 '음성 듣기'로 안내한다 */
+  let fpBlocked = true;
 
   function fpReset() { fpCurKey = ''; fpQIndex = 0; fpCurEvent = ''; }
 
@@ -16742,12 +16744,25 @@
     const n = Math.min(total, fpQIndex + 1);
     return '질문 ' + n + ' / ' + total;
   }
+  function fpSndAudible() { return !fpMuted && !fpBlocked; }
   function fpSoundBtnHtml() {
-    const on = !fpMuted;
-    const ic = (typeof svgIc === 'function') ? svgIc(on ? 'mic' : 'mic', 14) : '';
+    const on = fpSndAudible();
+    const ic = (typeof svgIc === 'function') ? svgIc('mic', 14) : '';
     return '<button class="fp-snd' + (on ? ' on' : '') + '" data-fp="snd" type="button" aria-pressed="' + (on ? 'true' : 'false') + '"' +
       ' title="' + (on ? '목소리 끄기' : '목소리 켜기') + '">' +
-      '<span class="fp-snd-ic">' + ic + '</span><span class="fp-snd-tx">' + (on ? '음성 듣기' : '음소거') + '</span></button>';
+      '<span class="fp-snd-ic">' + ic + '</span><span class="fp-snd-tx">' + (on ? '음소거' : '음성 듣기') + '</span></button>';
+  }
+  /* 버튼만 다시 그린다(재생 성공/실패에 따라 라벨이 바뀐다) */
+  function fpSyncSnd() {
+    const stage = (typeof $ === 'function') ? $('fpStage') : null;
+    if (!stage || typeof stage.querySelector !== 'function') return;
+    const btn = stage.querySelector('.fp-snd');
+    if (!btn) return;
+    const on = fpSndAudible();
+    btn.className = 'fp-snd' + (on ? ' on' : '');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.innerHTML = '<span class="fp-snd-ic">' + ((typeof svgIc === 'function') ? svgIc('mic', 14) : '') +
+      '</span><span class="fp-snd-tx">' + (on ? '음소거' : '음성 듣기') + '</span>';
   }
   function fpDialogHtml(key) {
     const s = FP_SCENES[key];
@@ -16792,30 +16807,28 @@
     try { if (typeof a.pause === 'function') a.pause(); } catch (e) { }
   }
   function fpPlayVoice() {
+    if (fpMuted) return false;
     const a = fpAudioEl();
-    if (!a || fpMuted) return false;
-    if (!a.getAttribute || !a.getAttribute('src')) {
-      if (!a.src) return false;
-    }
-    if (typeof a.play !== 'function') return false;
+    if (!a || typeof a.play !== 'function') { fpBlocked = true; fpSyncSnd(); return false; }
     try {
       const p = a.play();
-      if (p && typeof p.catch === 'function') p.catch(function () { });
-      return true;
-    } catch (e) { return false; }
+      if (p && typeof p.then === 'function') {
+        p.then(function () { fpBlocked = false; fpSyncSnd(); })
+         .catch(function () { fpBlocked = true; fpSyncSnd(); });
+      } else {
+        fpBlocked = false;
+      }
+    } catch (e) {
+      fpBlocked = true;
+    }
+    fpSyncSnd();
+    return !fpBlocked;
   }
   function fpToggleSound() {
     fpMuted = !fpMuted;
-    const a = fpAudioEl();
-    if (fpMuted) { fpStopVoice(); }
-    else if (a) { try { if (typeof a.play === 'function') a.play(); } catch (e) { } }
-    /* 버튼 모양만 갱신 */
-    const stage = (typeof $ === 'function') ? $('fpStage') : null;
-    const btn = stage && stage.querySelector ? stage.querySelector('.fp-snd') : null;
-    if (btn && btn.innerHTML !== undefined) {
-      btn.innerHTML = fpSoundBtnHtml().replace(/^<button[^>]*>/, '').replace(/<\/button>$/, '');
-      if (btn.className !== undefined) btn.className = 'fp-snd' + (fpMuted ? '' : ' on');
-    }
+    if (fpMuted) fpStopVoice();
+    else fpPlayVoice();
+    fpSyncSnd();
     return fpMuted;
   }
   function fpNextQuestion() {
@@ -16856,7 +16869,7 @@
     const same = (key === fpCurKey && evId === fpCurEvent && fpQIndex >= 0);
     box.classList.remove('hidden');
     if (same) return key;                    /* 같은 상황 재렌더 — 애니메이션·음성 유지 */
-    fpCurKey = key; fpCurEvent = evId; fpQIndex = 0;
+    fpCurKey = key; fpCurEvent = evId; fpQIndex = 0; fpBlocked = true;
     box.setAttribute('data-fp', key);
     box.setAttribute('data-where', (FP_SCENES[key] || {}).where || '');
     box.innerHTML = fpStageHtml(key);
