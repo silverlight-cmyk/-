@@ -9109,6 +9109,16 @@ html.fp-open, body.fp-open { overflow: hidden; }
       ]
     },
     {
+      id: 'f_m01', fam: 1, ph: 'fam24', sev: 0, dom: 'eth', tag: '🏠 결혼 생활',
+      title: '결혼 생활 — 정치와 살림 사이',
+      body: '결혼한 지 몇 해가 지났다. {p} 씨가 조용히 말한다. "당신은 집에선 아직 손님 같아. 우리… 이렇게 살아도 되는 거야?"',
+      ch: [
+        { t: '주말 하루를 비우고 배우자와 보낸다', hint: '애정 상승 · 도덕성 상승 · 인맥 손실', fam: { act: 'love', delta: 14 }, d: { eth: 4, as: -3, ap: 1 }, n: '[가족] {n}, 주말을 배우자에게 내줬다... \'가정을 지키는 정치인\'' },
+        { t: '“이번 회기만 끝나면…” — 일을 우선한다', hint: '인맥 상승 · 애정 하락', fam: { act: 'love', delta: -12 }, d: { as: 4, op: 1 }, n: '[가족] 회기를 우선했다... 배우자의 말수가 줄어든다' },
+        { t: '가족 여행으로 아이와 함께 시간을 낸다', hint: '애정·도덕성 상승 · 자금 소모', fam: { act: 'love', delta: 10 }, roll: 72, f: { fu: -4 }, d: { eth: 4, fu: -4, op: 2 }, n: '[가족] {n}, 가족 여행... \'아이들이 좋아했다\'' }
+      ]
+    },
+    {
       id: 'f_k01', fam: 1, ph: 'fam24', sev: 0, dom: 'eth', tag: '👶 탄생',
       title: '자녀 탄생 — {k}',
       body: '새벽에 연락이 왔다. 아이가 태어났다. 이름은 {k}. 휴대전화에는 축하 메시지와 함께 \'아버지(어머니)의 정치 인생\', \'특권\'이라는 검색어가 같이 떠 있다.',
@@ -9252,12 +9262,14 @@ html.fp-open, body.fp-open { overflow: hidden; }
       const left = V24_ROMANCE_EV.filter(function (e) { return !f.tried[e.id]; });
       if (left.length && Math.random() < 0.36) return pickFrom(left);
     }
-    /* 2) 연애 지속 이벤트 */
-    if (f.status === 'dating' && q - (f.lastLoveEv || 0) >= 3 && Math.random() < 0.45) return v24Ev('f_l01');
-    /* 3) 프러포즈 */
+    /* 2) 프러포즈 — 관계가 무르익었으면 먼저 (애정 65 이상 · 6분기) */
     if (f.status === 'dating' && (f.love || 0) >= 65 && q - (f.since || 0) >= 6) return v24Ev('f_l02');
+    /* 3) 연애 지속 이벤트 */
+    if (f.status === 'dating' && q - (f.lastLoveEv || 0) >= 3 && Math.random() < 0.45) return v24Ev('f_l01');
     /* 4) 결혼식 */
     if (f.status === 'engaged') return v24Ev('f_w01');
+    /* 4-2) 결혼 생활 — 배우자와의 시간 (5분기마다) */
+    if (f.status === 'married' && q - (f.lastLoveEv || 0) >= 5 && Math.random() < 0.4) return v24Ev('f_m01');
     /* 5) 자녀 탄생 — 이벤트를 띄우기 전에 이름을 먼저 정한다(본문·제목에 이름이 보이게) */
     if (f.status === 'married' && !f.kids.length && f.wed != null && q - f.wed >= 3) {
       if (!f.pendingName) {
@@ -9372,7 +9384,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
       return { news: news, summary: '약혼했습니다. 곧 결혼식이 잡힙니다.' };
     }
     if (a === 'wed') {
-      f.status = 'married'; f.wed = q; f.love = Math.min(100, (f.love || 0) + 10);
+      f.status = 'married'; f.wed = q; f.love = Math.min(100, (f.love || 0) + 10); f.lastLoveEv = q;
       pushCareerMark('family', '💒', '결혼 — ' + f.partner, c.fam.fancy ? '호화 예식 · 축의금 명단 논란' : '검소한 예식');
       return { news: news, summary: '결혼했습니다. 이제 가족이 정치의 일부가 됩니다.' };
     }
