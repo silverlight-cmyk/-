@@ -8993,7 +8993,7 @@ html.fp-open, body.fp-open { overflow: hidden; }
     const kid = f.kids && f.kids.length ? f.kids[f.kids.length - 1] : null;
     return fmt(String(text == null ? '' : text))
       .replace(/\{p\}/g, f.partner || (state && state.gender === 'female' ? '도현' : '서연'))
-      .replace(/\{k\}/g, (kid && kid.name) || '자녀');
+      .replace(/\{k\}/g, (kid && kid.name) || f.pendingName || '자녀');
   }
   function v24LoveLabel() {
     const f = v24Family();
@@ -9255,8 +9255,15 @@ html.fp-open, body.fp-open { overflow: hidden; }
     if (f.status === 'dating' && (f.love || 0) >= 65 && q - (f.since || 0) >= 6) return v24Ev('f_l02');
     /* 4) 결혼식 */
     if (f.status === 'engaged') return v24Ev('f_w01');
-    /* 5) 자녀 탄생 */
-    if (f.status === 'married' && !f.kids.length && f.wed != null && q - f.wed >= 3) return v24Ev('f_k01');
+    /* 5) 자녀 탄생 — 이벤트를 띄우기 전에 이름을 먼저 정한다(본문·제목에 이름이 보이게) */
+    if (f.status === 'married' && !f.kids.length && f.wed != null && q - f.wed >= 3) {
+      if (!f.pendingName) {
+        const g = Math.random() < 0.5 ? 'male' : 'female';
+        f.pendingGender = g;
+        f.pendingName = v24KidName(g);
+      }
+      return v24Ev('f_k01');
+    }
     /* 6) 자녀 성장 */
     const g = v24KidDue();
     if (g) { f.pendingKid = g.kid.name; return g.ev; }
@@ -9367,8 +9374,9 @@ html.fp-open, body.fp-open { overflow: hidden; }
       return { news: news, summary: '결혼했습니다. 이제 가족이 정치의 일부가 됩니다.' };
     }
     if (a === 'kid') {
-      const g = Math.random() < 0.5 ? 'male' : 'female';
-      const kid = { name: v24KidName(g), gender: g, stage: 0, born: q };
+      const g = f.pendingGender || (Math.random() < 0.5 ? 'male' : 'female');
+      const kid = { name: f.pendingName || v24KidName(g), gender: g, stage: 0, born: q };
+      f.pendingName = ''; f.pendingGender = '';
       f.kids.push(kid);
       if (c.fam.cold) f.love = Math.max(0, (f.love || 0) - 6);
       pushCareerMark('family', '👶', '자녀 탄생 — ' + kid.name, '가족이 한 명 늘었다');
