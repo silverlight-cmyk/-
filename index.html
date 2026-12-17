@@ -9016,7 +9016,10 @@ html.fp-open, body.fp-open { overflow: hidden; }
   }
   function v24FamilyKv() {
     if (!state) return '';
-    return '<div class="kv-row"><span>가족</span><b>' + v24FamilyLine() + '</b></div>';
+    const txt = v24FamilyLine();
+    /* 프로필 기본 정보 표와 같은 행 모양으로 (라벨은 왼쪽, 값은 오른쪽) */
+    if (typeof kvRow === 'function') return kvRow('가족', txt);
+    return '<span class="pd-k">가족</span><span class="pd-v">' + txt + '</span>';
   }
 
   /* ---------- 연애 루트 (대학 시절) ---------- */
