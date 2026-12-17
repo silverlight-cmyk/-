@@ -4099,7 +4099,7 @@ body.fp-open { overflow: hidden; }
   flex-direction: column;
   gap: 8px;
   padding: 0 12px calc(12px + env(safe-area-inset-bottom));
-  max-height: 74dvh;
+  max-height: 80dvh;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -4183,7 +4183,7 @@ body.fp-open { overflow: hidden; }
 .fp-next b { color: #FDE9B4; font-weight: 800; }
 .fp-next:active { background: rgba(26, 44, 70, 0.95); }
 /* 1인칭 답변 선택지 — 어두운 시트 위에서 바로 고른다 */
-.fp-choices { display: flex; flex-direction: column; gap: 7px; }
+.fp-choices { display: flex; flex-direction: column; gap: 6px; }
 .fp-choices .choices { display: flex; flex-direction: column; gap: 7px; padding: 0; margin: 0; }
 .fp-choices .choice-btn {
   background: rgba(12, 22, 38, 0.9);
@@ -4242,7 +4242,7 @@ body.fp-open { overflow: hidden; }
   .fp-sheet { width: 100%; max-width: 640px; margin-left: auto; margin-right: auto; }
   .fp-snd { right: calc(50% - 308px); }
   .fp-line { font-size: 15px; }
-  .fp-sheet { max-height: 66dvh; }
+  .fp-sheet { max-height: 82dvh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fp-dot { animation: none; }
@@ -17028,10 +17028,13 @@ body.fp-open { overflow: hidden; }
     if (!box || typeof box.addEventListener !== 'function') return;
     box.addEventListener('click', function (ev) {
       const t = (ev && ev.target) || null;
-      const act = (t && (t.getAttribute ? (t.getAttribute('data-fp') || '') : '')) || '';
+      /* 안쪽 span 을 눌러도 버튼을 찾아낸다 */
+      const ctl = (t && typeof t.closest === 'function') ? t.closest('[data-fp]') : null;
+      const act = ctl && ctl.getAttribute ? (ctl.getAttribute('data-fp') || '') : '';
       if (act === 'snd') { fpToggleSound(); return; }
       if (act === 'next') { fpNextQuestion(); return; }
-      /* 대화창을 눌러도 다음 질문으로 (목소리가 막혔을 때 첫 탭에서 재생) */
+      /* 답변 선택지는 각 버튼이 직접 처리한다 — 여기서 가로채지 않는다 */
+      if (t && typeof t.closest === 'function' && t.closest('#fpChoices')) return;
       if (fpMuted === false) fpPlayVoice();
       fpNextQuestion();
     });
