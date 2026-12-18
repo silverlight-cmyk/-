@@ -5213,6 +5213,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   .rival-row > b { flex: 0 0 auto; min-width: 30px; color: var(--text-sub); font-weight: 800; }
   .rival-row > span { min-width: 0; color: var(--text); font-weight: 700; word-break: keep-all; }
   .rival-row .rv-up { font-style: normal; color: var(--accent); font-weight: 800; }
+  .rival-row .rv-down { font-style: normal; color: var(--primary); font-weight: 800; }
+  .rival-row .rv-same { font-style: normal; color: var(--text-sub); font-weight: 700; }
   .rival-row .rv-same { font-style: normal; color: var(--accent); font-weight: 800; }
 
   .rival-cmp {
@@ -6010,7 +6012,7 @@ input, textarea, pre, code, .save-code, .reco-url {
       </div>
     </div>
     <div class="rival-cmp">
-      <div class="rival-cmp-top"><span>지지율 맞대결 현황</span><span id="rivalCmpNote">한 선거를 함께 치르는 사이입니다</span></div>
+      <div class="rival-cmp-top"><span>지지율 맞대결 현황</span><span id="rivalCmpNote">같은 선거판에서 표를 나눠 갖습니다</span></div>
       <div class="rival-cmp-nums"><span class="me" id="rivalMePct">나 0.0%</span><span class="you" id="rivalYouPct">한도윤 0.0%</span></div>
       <div class="rival-cmp-bar"><i class="me" id="rivalBarMe"></i><i class="you" id="rivalBarYou"></i></div>
     </div>
@@ -22604,41 +22606,41 @@ input, textarea, pre, code, .save-code, .reco-url {
   const AF_KINDS = {
     speech: {
       tag: '🌀 후폭풍',
-      head: '강경 발언이 선거철에 재소환됐습니다',
+      head: '강경 발언이 선거철에 재소환됐습니다.',
       body: '그때의 강경 발언을 영상으로 다시 돌려보는 사람들이 늘었습니다. "지금도 그 말, 유효합니까?" — 지지층은 통쾌해하고, 중도층은 눈치를 봅니다.',
       ch: [
         { t: '그대로 지킨다 — 원칙은 변하지 않았다', d: { eth: 3, ap: -2 }, n: '[후폭풍] 그때 그 발언 그대로... "한결같다"는 평가와 "독선" 지적이 갈렸습니다' },
-        { t: '표현이 과했다 — 정리하고 간다', d: { ap: 2, eth: -2 }, n: '[후폭풍] "표현이 과했다"며 한발 물러서... 중도층 숨통' },
+        { t: '표현이 과했다 — 정리하고 간다', d: { ap: 3 }, n: '[후폭풍] "표현이 과했다"며 한발 물러서... 중도층 숨통' },
         { t: '맥락을 조목조목 설명한다', d: { op: 3, ap: 1 }, n: '[후폭풍] 발언의 맥락을 설명하는 인터뷰... "설득력 있다" 반응' }
       ]
     },
     deal: {
       tag: '🌀 후폭풍',
-      head: '비공개 거래의 메모가 새어 나왔습니다',
+      head: '비공개 거래의 메모가 새어 나왔습니다.',
       body: '그때 방 안에서만 오갔던 이야기가 익명 게시판에 올라왔습니다. 진위는 아직 확인되지 않았지만, 해명하지 않으면 사실로 굳습니다.',
       ch: [
-        { t: '거래 내용을 직접 공개하고 사과한다', d: { eth: 3, fu: -3 }, n: '[후폭풍] 비공개 거래 내용을 스스로 공개... "숨기지 않았다" 평가' },
+        { t: '거래 내용을 직접 공개하고 사과한다', d: { eth: 4 }, n: '[후폭풍] 비공개 거래 내용을 스스로 공개... "숨기지 않았다" 평가' },
         { t: '사실무근이라며 법적 대응을 예고한다', d: { ap: -2, fu: -2 }, n: '[후폭풍] "사실무근" 법적 대응 예고... 논쟁 장기화' },
-        { t: '조용히 당내 절차로 넘긴다', d: { as: 2, eth: -1 }, n: '[후폭풍] 당 윤리위에 회부... 시간을 버는 사이 여론은 식었다' }
+        { t: '조용히 당내 절차로 넘긴다', d: { as: 3 }, n: '[후폭풍] 당 윤리위에 회부... 시간을 버는 사이 여론은 식었다' }
       ]
     },
     favor: {
       tag: '🌀 후폭풍',
-      head: '도와준 인물이 대가를 요구합니다',
+      head: '도와준 인물이 대가를 요구합니다.',
       body: '그때 손을 빌려준 사람에게서 전화가 왔습니다. "이번엔 우리 차례 아닙니까." 거절하면 다음 선거에서 그 손이 빠집니다.',
       ch: [
-        { t: '요청을 들어준다 — 빚은 갚는다', d: { fu: -3, ap: 1, eth: -1 }, n: '[후폭풍] 빌려온 손에 자리를 내줬습니다... "거래"라는 말이 돌았습니다' },
+        { t: '요청을 들어준다 — 빚은 갚는다', d: { ap: 3, fu: -4 }, n: '[후폭풍] 빌려온 손에 자리를 내줬습니다... "거래"라는 말이 돌았습니다' },
         { t: '정중히 거절하고 선을 긋는다', d: { eth: 3, as: -2 }, n: '[후폭풍] "그 요청은 어렵다" 선을 그었습니다... 조직 일부가 등을 돌렸습니다' },
         { t: '공개 절차로 돌려 책임을 나눈다', d: { as: 2, op: 2 }, n: '[후폭풍] 인선을 공개 절차에 넘겼습니다... "원칙은 있다" 평가' }
       ]
     },
     promise: {
       tag: '🌀 후폭풍',
-      head: '빚진 약속의 시한이 왔습니다',
+      head: '빚진 약속의 시한이 왔습니다.',
       body: '그때 확실히 하겠다고 했던 일, 약속한 날짜가 다가옵니다. 지키지 못하면 "말만 하는 정치인"이라는 딱지가 붙습니다.',
       ch: [
-        { t: '무리해서라도 약속을 지킨다', d: { fu: -4, ap: 3, eth: 2 }, n: '[후폭풍] 예산을 끌어와 약속을 지켰습니다... "말이 아니라 결과" 평가' },
-        { t: '일부만 하고 솔직히 밝힌다', d: { ap: 1, eth: 1, op: 1 }, n: '[후폭풍] "일부만 지켰다"고 솔직하게 밝혔습니다... 아쉬움과 신뢰가 함께' },
+        { t: '무리해서라도 약속을 지킨다', d: { ap: 4, fu: -4 }, n: '[후폭풍] 예산을 끌어와 약속을 지켰습니다... "말이 아니라 결과" 평가' },
+        { t: '일부만 하고 솔직히 밝힌다', d: { ap: 2, op: 2 }, n: '[후폭풍] "일부만 지켰다"고 솔직하게 밝혔습니다... 아쉬움과 신뢰가 함께' },
         { t: '다음으로 미루고 다른 성과로 덮는다', d: { ap: -3, eth: -2 }, n: '[후폭풍] 약속이 미뤄졌습니다... "또 그 말" 비판' }
       ]
     }
@@ -22766,8 +22768,8 @@ input, textarea, pre, code, .save-code, .reco-url {
         title: 'TV 토론 — ' + rivalJosa('과', '와') + ' 정면 대결',
         body: '방송사가 같은 시간대에 ' + nm + '과 나를 나란히 세웠습니다. 그는 준비된 숫자와 부드러운 말투로 중도층을 파고듭니다. 첫 질문은 내 과거 선택입니다.',
         ch: [
-          { t: '정책 숫자로 정면 반박한다', i: 0, d: { ap: 4, op: 4, eth: 1 }, rv: 2, duel: 'tv', core: true, n: '[토론] ' + nm + '의 주장을 숫자로 반박... "준비된 사람" 평가' },
-          { t: '상대의 약점을 파고든다', i: 0, d: { ap: 3, op: -2, eth: -2 }, rv: 3, core: true, n: '[토론] ' + nm + '의 약점 공격... "진흙탕" 지적도' },
+          { t: '정책 숫자로 정면 반박한다', i: 0, d: { ap: 4, op: 4 }, rv: 2, duel: 'tv', core: true, n: '[토론] ' + nm + '의 주장을 숫자로 반박... "준비된 사람" 평가' },
+          { t: '상대의 약점을 파고든다', i: 0, d: { ap: 4, op: -2 }, rv: 3, core: true, n: '[토론] ' + nm + '의 약점 공격... "진흙탕" 지적도' },
           { t: '중도층을 향해 비전을 말한다', i: 0, d: { op: 5, ap: 2, as: 1 }, rv: 1, core: true, n: '[토론] 중도층 겨냥 비전 발표... "품격 있는 토론" 평가' }
         ]
       };
@@ -22779,7 +22781,7 @@ input, textarea, pre, code, .save-code, .reco-url {
         body: '당의 대선 후보 경선에 ' + nm + '이 나란히 출마했습니다. 전국을 도는 동안 그와 나의 유세차가 같은 날 같은 도시에 서는 일이 잦아졌습니다. 마지막 남은 표는 수도권 청년층입니다.',
         ch: [
           { t: '조직전으로 당심을 결집한다', i: 0, d: { as: 5, ap: 3, fu: -3 }, rv: 2, duel: 'pres', core: true, n: '[경선] 조직 결집으로 당심 장악... ' + nm + ' 측 반발' },
-          { t: '청년 정책을 앞세워 민심으로 승부한다', i: 0, d: { ap: 5, op: 4, eth: 1 }, rv: 1, duel: 'pres', core: true, n: '[경선] 청년 정책으로 민심 공략... 수도권 반응 뜨겁다' },
+          { t: '청년 정책을 앞세워 민심으로 승부한다', i: 0, d: { ap: 5, op: 4 }, rv: 1, duel: 'pres', core: true, n: '[경선] 청년 정책으로 민심 공략... 수도권 반응 뜨겁다' },
           { t: '단일화를 제안하고 대표직을 나눈다', i: 0, d: { as: 4, op: 3, eth: 2 }, rv: -3, core: true, n: '[경선] 단일화·대표직 분담 제안... "당을 살렸다" 평가' }
         ]
       };
@@ -22790,7 +22792,7 @@ input, textarea, pre, code, .save-code, .reco-url {
         title: '같은 당 ' + nm + ', 공개 비판이 쏟아진다',
         body: '당 안에서 ' + nm + '을 겨냥한 공개 비판이 나왔습니다. 같은 당이니 대놓고 공격하면 당이 갈라지고, 감싸면 내 지지층이 등을 돌립니다. 기자들이 마이크를 들이밉니다.',
         ch: [
-          { t: '당을 위해 감싸고 넘어간다', i: 0, d: { as: 4, ap: -2, eth: -1 }, rv: -2, core: true, n: '[당내] "같은 당이니 함께 간다"... 당은 봉합됐지만 지지층은 술렁' },
+          { t: '당을 위해 감싸고 넘어간다', i: 0, d: { as: 4, ap: -2 }, rv: -2, core: true, n: '[당내] "같은 당이니 함께 간다"... 당은 봉합됐지만 지지층은 술렁' },
           { t: '원칙대로 문제를 공론화한다', i: 0, d: { eth: 4, op: 3, as: -3 }, rv: 3, duel: 'dilemma', core: true, n: '[당내] 문제를 공론화... "' + nm + '과 갈라섰다" 보도' },
           { t: '"당이 직접 판단할 일"이라며 한발 뺀다', i: 0, d: { as: 2, op: 1, ap: -1 }, rv: 1, core: true, n: '[당내] 당에 판단을 넘겼습니다... "책임 회피" 지적' }
         ]
@@ -22804,7 +22806,7 @@ input, textarea, pre, code, .save-code, .reco-url {
         body: ((typeof krJosaWord === 'function') ? krJosaWord(nm, '이', '가') : nm) + ' 기자회견에서 내 과거 선택을 정면으로 겨냥했습니다. "저분은 과거에 「' + atk + '」 선택을 했습니다. 지금도 그 선택을 지키겠습니까?" 카메라가 내 얼굴을 비춥니다.',
         ch: [
           { t: '과거 선택을 인정하고 결과로 답한다', i: 0, d: { eth: 4, op: 3, ap: 1 }, rv: -2, core: true, n: '[반격] 과거 선택을 인정... "달라졌다"는 평가' },
-          { t: '맞받아 역공한다', i: 0, d: { ap: 4, op: -2, eth: -2 }, rv: 3, core: true, n: '[반격] ' + nm + '에게 맞불... 진영 결집, 중도층 이탈' },
+          { t: '맞받아 역공한다', i: 0, d: { ap: 4, op: -2 }, rv: 3, core: true, n: '[반격] ' + nm + '에게 맞불... 진영 결집, 중도층 이탈' },
           { t: '말을 아끼고 정책으로 넘긴다', i: 0, d: { op: 2, as: 2 }, rv: 1, core: true, n: '[반격] "정책으로 답하겠다"... 담담한 대응' }
         ]
       };
@@ -22951,10 +22953,12 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (photo) photo.src = RIVAL_IMG;
     const rows = $('rivalRows');
     if (rows) {
+      const dl = Number(r.delta) || 0;
+      const dcls = dl > 0 ? 'rv-up' : dl < 0 ? 'rv-down' : 'rv-same';
       rows.innerHTML =
         '<div class="rival-row"><b>학벌</b><span>' + r.school + '</span></div>' +
         '<div class="rival-row"><b>성향</b><span>' + rivalStyleNote() + '</span></div>' +
-        '<div class="rival-row"><b>지지율</b><span>' + you.toFixed(1) + '% <em class="rv-up">(' + rivalDeltaText() + ')</em></span></div>' +
+        '<div class="rival-row"><b>지지율</b><span>' + you.toFixed(1) + '% <em class="' + dcls + '">(' + rivalDeltaText() + ')</em></span></div>' +
         '<div class="rival-row"><b>소속</b><span>' + rivalPartyName() + (rivalSameParty() ? ' <em class="rv-same">(같은 당)</em>' : '') + '</span></div>';
     }
     const meEl = $('rivalMePct');
