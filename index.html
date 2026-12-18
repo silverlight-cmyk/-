@@ -11692,9 +11692,8 @@ input, textarea, pre, code, .save-code, .reco-url {
         '<div class="ideo-track pd-ideo-track"><div class="ideo-knob" style="left:' + pct + '%"></div></div>' +
         '<div class="pd-ideo-scale"><span>진보 ‑100</span><span>중도 0</span><span>보수 +100</span></div>' +
         '<p class="pd-note">' + (p
-          ? p.icon + ' ' + p.name + ' 성향(' + (p.ideo > 0 ? '+' : '') + p.ideo + ')과의 거리 <b>' + dist + '</b> · '
-          : '무소속 — 정당 성향 보정 없이 지역 민심으로만 승부합니다 · ') +
-        '선택지의 진보/보수 성향에 따라 이념 좌표가 조금씩 이동합니다.</p>';
+          ? p.icon + ' ' + p.name + ' 성향(' + (p.ideo > 0 ? '+' : '') + p.ideo + ')과의 거리 <b>' + dist + '</b>'
+          : '무소속') + '</p>';
     }
     if (fit) {
       const pf = partyFit();
@@ -11722,7 +11721,7 @@ input, textarea, pre, code, .save-code, .reco-url {
       const st = missionStats();
       rec.innerHTML =
         kvRow('통산 전적', '🏆 ' + (state.wins || 0) + '승 · ❌ ' + state.losses + '패') +
-        kvRow('연속 실패', state.strike + '회 <span style="color:var(--text-sub);font-weight:700">(' + RETIRE_STREAK + '회 연속 시 은퇴)</span>') +
+        kvRow('연속 실패', state.strike + '회') +
         kvRow('의정 경력', state.terms > 0 ? termName(state.terms) + ' 의원' : '—') +
         (function () {
           const info = nextElectionInfo();
@@ -18142,7 +18141,7 @@ input, textarea, pre, code, .save-code, .reco-url {
         '<div class="slot-no">' + n + '</div>' +
         '<div class="slot-main">' +
           '<div class="slot-name">빈 슬롯 <span class="slot-empty-tag">비어 있음</span></div>' +
-          '<div class="slot-meta">빈 슬롯</div>' +
+          '<div class="slot-meta"></div>' +
         '</div>' +
         '<div class="slot-acts">' +
           (allowSave ? '<button class="slot-btn save" data-act="save" data-slot="' + n + '">저장</button>' : '') +
@@ -19833,7 +19832,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (state.stage === 'career' && state.rank === 6) {
       return { kind: 'presidential', label: '대선', d: calcAge() >= 40 ? '출마 가능' : '만 40세 요건', weeks: 0, years: 0, note: '대통령 선거 · 5년 단임' };
     }
-    return { kind: 'none', label: '정계 입문', d: '', weeks: 0, years: 0, note: '정계 입문 후 첫 선거가 열립니다' };
+    return { kind: 'none', label: '정계 입문', d: '', weeks: 0, years: 0, note: '' };
   }
 
   /* ---------- 일정 안내 정적 사진 ---------- */
