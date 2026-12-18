@@ -8921,6 +8921,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   /* 성적 구간 → 지원 3개 대학의 시작 티어 (S·A·B / A·B·C / … / C·D·E) */
   const UNIV_BAND = [90, 80, 68, 56, 44, 0];
   function admissionProb(tierId, score) {
+    /* v40 (사용자 지시) — 새벽대학교(E)는 확률 굴림 없이 어느 점수대든 무조건 100% 합격 */
+    if (tierId === 'E') return 100;
     const cut = UNIV_ADMIT_CUT[tierId];
     if (cut == null) return 2;
     const s = Math.max(0, Math.min(100, score));
@@ -8936,6 +8938,8 @@ input, textarea, pre, code, .save-code, .reco-url {
       return { tier: t, prob: admissionProb(t.id, s) };
     });
   }
+  /* v40 — 새벽대학교(최하위 티어) 티어 객체 */
+  function dawnTier() { return UNIV_TIERS[UNIV_TIERS.length - 1]; }
 
   /* ---------- 병무청 신체검사 — 실제 통계 분포 ---------- */
   const PHYSICAL_EXAM = [
@@ -13943,27 +13947,37 @@ input, textarea, pre, code, .save-code, .reco-url {
     for (let i = 0; i < UNIV_TIERS.length; i++) if (score >= UNIV_TIERS[i].min) return UNIV_TIERS[i];
     return UNIV_TIERS[UNIV_TIERS.length - 1];
   }
-  /* 3개 대학 확률 전형 — 성적이 높으면 최상위 대학 합격 확률↑, 너무 낮으면 입학 자체가 어렵다 */
+  /* 3개 대학 확률 전형 — 성적이 높으면 최상위 대학 합격 확률↑, 너무 낮으면 입학 자체가 어렵다
+     단 v40 (사용자 지시) — 새벽대학교는 확률 굴림 없이 어느 점수대든 무조건 100% 합격,
+     상위 대학이 모두 불합격해도 새벽대가 구제해 '3개 대학 전형 모두 불합격'이 절대 나오지 않는다. */
   function runAdmissionRoll(score) {
     const s = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
     const cands = univCandidates(s);
     const rows = [];
     const passes = [];
+    const dawn = (typeof dawnTier === 'function') ? dawnTier() : UNIV_TIERS[UNIV_TIERS.length - 1];
     /* v32 — 0~30점은 확률 추첨 없이 바로 새벽대학교 합격 (전형 불합격으로 막히지 않게) */
     if (s <= 30) {
-      const dawn = UNIV_TIERS[UNIV_TIERS.length - 1];
       cands.forEach(function (c) {
-        rows.push({ tier: c.tier, prob: c.prob, win: c.tier.id === dawn.id });
+        const isDawn = c.tier.id === dawn.id;
+        rows.push({ tier: c.tier, prob: isDawn ? 100 : c.prob, win: isDawn });
       });
       return { score: s, rows: rows, passes: [dawn], admitted: dawn, chosen: dawn, downgraded: false, direct: true };
     }
     cands.forEach(function (c, i) {
-      let win = Math.random() * 100 < c.prob;
+      const isDawn = c.tier.id === dawn.id;
+      /* 새벽대학교는 100% 합격 — 굴림 없음 */
+      let win = isDawn ? true : (Math.random() * 100 < c.prob);
       if (i === 0 && s >= 96) win = true;      /* 수석권 성적은 최상위 대학 확정 합격 */
-      rows.push({ tier: c.tier, prob: c.prob, win: win });
+      rows.push({ tier: c.tier, prob: isDawn ? 100 : c.prob, win: win });
       if (win) passes.push(c.tier);
     });
-    return { score: s, rows: rows, passes: passes, admitted: passes.length ? passes[0] : null, chosen: passes.length ? passes[0] : null, downgraded: false };
+    /* 새벽대가 후보 3곳에 없고 상위 3곳이 모두 불합격이면 → 새벽대학교 100% 합격으로 구제 */
+    if (!passes.length) {
+      rows.push({ tier: dawn, prob: 100, win: true });
+      passes.push(dawn);
+    }
+    return { score: s, rows: rows, passes: passes, admitted: passes[0], chosen: passes[0], downgraded: false };
   }
   /* 합격한 대학 중 원하는 곳을 직접 선택 */
   function chooseAdmission(tierId) {
@@ -16845,12 +16859,32 @@ input, textarea, pre, code, .save-code, .reco-url {
     pixSceneId = pixSceneForState();
     const m = cineMood(pixSceneId);
     const bar = typeof document !== 'undefined' ? document.getElementById('sceneMood') : null;
+    const box = typeof document !== 'undefined' ? document.getElementById('eventScene') : null;
+    /* v40 — 라이벌 정치 경쟁 전용 카드(3R 토론·핫이슈·역전·선제 도발·야당 공세)는
+       카드 내용에 맞는 전용 무드 바를 쓴다(‘대통령 연설’ 같은 엉뚱한 헤더 금지) */
+    const v40m = (typeof v40MoodInfo === 'function' && state && state.scene === 'event' && state.evId)
+      ? v40MoodInfo(findEvent(state.evId)) : null;
+    if (v40m) {
+      const tt = CINE_TONE[v40m.tone] || CINE_TONE.neutral;
+      if (bar) {
+        bar.setAttribute('data-tone', v40m.tone);
+        bar.innerHTML = '<span class="sm-ic" style="--tone:' + tt.color + '">' + cineIcon(tt.icon, 17) + '</span>' +
+          '<span class="sm-body"><span class="sm-kicker">' + v40m.kicker + '</span>' +
+          '<span class="sm-name">' + v40m.label + '</span></span>' +
+          '<span class="sm-tone" style="--tone:' + tt.color + '">' + tt.label + '</span>';
+        bar.classList.remove('hidden');
+      }
+      if (box) {
+        box.setAttribute('data-cine', 'v40');
+        box.setAttribute('data-tone', v40m.tone);
+      }
+      return;
+    }
     if (bar) {
       bar.setAttribute('data-tone', m.tone);
       bar.innerHTML = moodBarHtml(pixSceneId);
       bar.classList.remove('hidden');
     }
-    const box = typeof document !== 'undefined' ? document.getElementById('eventScene') : null;
     if (box) {
       box.setAttribute('data-cine', pixSceneId);
       box.setAttribute('data-tone', m.tone);
@@ -18570,12 +18604,18 @@ input, textarea, pre, code, .save-code, .reco-url {
       history: cloneJson(historyList) || []
     };
   }
+  function backupSig(o) {
+    /* v40 — 코드 전체(버전·시각·체크섬·데이터)를 묶은 서명 — 데이터 바깥의 글자가 바뀌어도 복원을 거부한다 */
+    return hashStr([String(o.app), String(o.v), String(o.at || ''), String(o.atText || ''), String(o.ck || ''), JSON.stringify(o.data || null)].join('|'));
+  }
   function backupJson() {
     const data = backupData();
-    return JSON.stringify({
+    const base = {
       app: BACKUP_APP, v: BACKUP_VER, at: new Date().toISOString(), atText: nowStamp(),
       ck: hashStr(JSON.stringify(data)), data: data
-    });
+    };
+    base.sig = backupSig(base);
+    return JSON.stringify(base);
   }
   function backupCode() { return BACKUP_TAG + b64encode(backupJson()); }
   function parseBackup(text) {
@@ -18594,6 +18634,8 @@ input, textarea, pre, code, .save-code, .reco-url {
     const data = obj.data;
     if (!data || typeof data !== 'object') return null;
     if (obj.ck !== hashStr(JSON.stringify(data))) return null;
+    /* v40 서명이 붙은 새 코드는 코드 전체를 검증(예전 코드는 sig 가 없어 ck 만 검증) */
+    if (obj.sig != null && obj.sig !== backupSig(obj)) return null;
     return obj;
   }
   /* 백업 복원 — 미션·엔딩 도감·역대 기록은 합치고(중복 제거), 슬롯·진행은 백업 값으로 채운다 */
@@ -25491,7 +25533,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     state.lastOutcome = {
       news: newsF, summary: sum, deltas: dd,
       specEvents: (state.specEvents || []).slice(), win: winFlag, kind: opt.kind || null,
-      cause: (typeof causeLineForOutcome === 'function') ? causeLineForOutcome(dd, { win: winFlag, kind: opt.kind || null }) : ''
+      cause: opt.cause || ((typeof causeLineForOutcome === 'function') ? causeLineForOutcome(dd, { win: winFlag, kind: opt.kind || null }) : '')
     };
     if (typeof fpTakeOutcome === 'function') {
       const fpKey = fpTakeOutcome();
@@ -25707,7 +25749,7 @@ input, textarea, pre, code, .save-code, .reco-url {
         v40ShiftRival(3);
         v40ApplyExact({}, '[핫이슈] ' + state.name + ', 자금·인맥 부족으로 ' + issue.title + ' 선점 놓침 — ' + nm + ' 단독 선점!',
           '먼저 발표할 자금과 인맥이 모자랐습니다. ' + nm + '이(가) 법안을 들고 나와 지지율 +3%p를 챙겼습니다.',
-          { win: false, kind: 'hot' });
+          { win: false, kind: 'hot', cause: '이유: 자금·국회인맥이 모자라 먼저 발표할 타이밍을 놓쳤습니다.' });
         v40CheckReversal();
         return true;
       }
@@ -25721,7 +25763,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     v40ShiftRival(3);
     v40ApplyExact({}, nm + ', 핫이슈 단독 선점! — ' + issue.title + ' 발표, 지지율 +3%p',
       '신중히 검토하는 사이 ' + nm + '이(가) ' + issue.title + '을(를) 먼저 발표하고 단독 선점했습니다. ' + nm + ' 지지율 +3%p.',
-      { win: false, kind: 'hot' });
+      { win: false, kind: 'hot', cause: '이유: 신중히 검토하는 사이 ' + nm + '이(가) 먼저 법안을 들고 나갔습니다.' });
     v40CheckReversal();
     return true;
   }
@@ -26331,6 +26373,24 @@ input, textarea, pre, code, .save-code, .reco-url {
         { t: '국민에게 사과하고 전진한다', d: { ap: 2, op: 2 }, n: '[역공 방어] 국민에게 사과하고 전진... "정리하는 모습" 평가', i: 0, core: true }
       ]
     };
+  }
+
+  /* ---------- v40 전용 무드 바 — 카드 내용과 헤더(키커·라벨·톤)가 어긋나지 않게 ---------- */
+  const V40_MOODS = {
+    rv02: { kicker: 'PRIMARY DEBATE', label: '공천 경쟁 토론', tone: 'party' },
+    rv03: { kicker: 'LIVE DEBATE', label: 'TV 토론 생방송', tone: 'gold' },
+    rv04: { kicker: 'PRESIDENTIAL RACE', label: '대선 후보 경쟁', tone: 'gold' },
+    rt_taunt: { kicker: 'RIVAL ATTACK', label: '라이벌 선제 도발', tone: 'alert' },
+    rh_hot: { kicker: 'HOT ISSUE BILL', label: '핫이슈 선점 경쟁', tone: 'chamber' },
+    rx_rev: { kicker: 'BREAKING · REVERSAL', label: '긴급 역전 경보', tone: 'alert' },
+    rp_audit: { kicker: 'AUDIT SHOWDOWN', label: '국정감사 집중 공세', tone: 'alert' },
+    rp_filibuster: { kicker: 'FILIBUSTER', label: '필리버스터 대치', tone: 'chamber' },
+    rp_opinion: { kicker: 'OPPOSITION CAMPAIGN', label: '차기 정권 여론전', tone: 'gold' },
+    rp_budget: { kicker: 'BUDGET SHOWDOWN', label: '예산안 심사 전면전', tone: 'chamber' }
+  };
+  function v40MoodInfo(ev) {
+    if (!ev) return null;
+    return V40_MOODS[String(ev.id || '')] || null;
   }
 
   /* ===== 40_ui.js ===== */
@@ -27533,6 +27593,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     v40TakeScene: v40TakeScene,
     v40TakeSceneAfter: v40TakeSceneAfter,
     v40FindEvent: v40FindEvent,
+    v40MoodInfo: v40MoodInfo,
     /* v40 — 전체화면 연출 중 토스트 경합 방지 */
     fxOverlayOpen: fxOverlayOpen,
     fxToastHold: fxToastHold,
