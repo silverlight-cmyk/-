@@ -5496,7 +5496,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     position: fixed; z-index: 481; display: none; pointer-events: none;
     border: 2px solid #f5c542; border-radius: 14px;
     box-shadow: 0 0 0 9999px rgba(4, 10, 22, 0.74), 0 0 0 4px rgba(245, 197, 66, 0.25);
-    transition: left 0.18s ease, top 0.18s ease, width 0.18s ease, height 0.18s ease;
+    transition: none;
   }
   .tut-card {
     position: fixed; z-index: 482; pointer-events: auto;
@@ -5513,7 +5513,14 @@ input, textarea, pre, code, .save-code, .reco-url {
   .tut-dots i.on { background: #f5c542; }
   .tut-title { margin: 0 0 6px; padding-right: 56px; color: #ffffff; font-size: 15.5px; font-weight: 900; line-height: 1.35; word-break: keep-all; }
   .tut-body { margin: 0 0 10px; color: #dbe5f3; font-size: 12.5px; font-weight: 700; line-height: 1.62; word-break: keep-all; }
-  .tut-wait { display: block; margin: 0 0 8px; color: #f5c542; font-size: 12px; font-weight: 900; text-align: center; }
+  .tut-wait { display: block; margin: 0 0 8px; color: #f5c542; font-size: 12px; font-weight: 900; text-align: center; word-break: keep-all; }
+  .tut-wait.done { color: #86efac; }
+  .tut-foot { display: flex; gap: 8px; align-items: stretch; margin-top: 8px; }
+  .tut-foot.solo .tut-prev { flex: 1 1 auto; }
+  .tut-foot .tut-next { flex: 1 1 auto; width: auto; }
+  .tut-prev { flex: 0 0 auto; padding: 11px 13px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 11px; background: rgba(255, 255, 255, 0.06); color: #f1f5f9; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .tut-prev:disabled { opacity: 0.35; cursor: default; }
+  .tut-prev:not(:disabled):active { background: rgba(255, 255, 255, 0.16); }
   .tut-next { display: block; width: 100%; padding: 11px; border: none; border-radius: 11px; background: #f5c542; color: #1b1400; font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer; }
   .shop-item.tut-free { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25); }
   .shop-item.tut-free .si-buy { background: #2563eb; }
@@ -6122,7 +6129,7 @@ input, textarea, pre, code, .save-code, .reco-url {
 
       <!-- 🏅 스펙 탭 — 보유 스펙 전체 + 미획득 접이식 + 도감 진행률 -->
       <div class="tab-view hidden" id="tabSpecs">
-        <div class="card">
+        <div class="card" id="specCard">
           <div class="top-actions tab-head">
             <h3 class="tab-title"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4.6"/><path d="M8.6 13.2 7 20l5-2.4L17 20l-1.6-6.8"/></svg></span>상세 스펙</h3>
             <span class="tab-count" id="tabSpecCount">0 / 0</span>
@@ -17713,6 +17720,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   function pickRegion(key) {
     opinionPick = key;
     renderOpinionPanel();
+    /* v39-02 — 튜토리얼 지도 단계: 지역을 직접 눌렀을 때 안내를 갱신한다 */
+    if (typeof tutorialNotify === 'function') tutorialNotify('map:' + key);
   }
   /* 지도 클릭/키보드 */
   function bindKoreaMap(box) {
@@ -24235,39 +24244,56 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (list.indexOf(key) === -1) { list.push(key); if (list.length > 400) list.splice(0, list.length - 400); }
   }
 
-  /* ---------- 작업 12. 입학 후 짧은 하이라이트 튜토리얼 ---------- */
+  /* ---------- 작업 12. 입학 후 짧은 하이라이트 튜토리얼 (v39-02 전면 개편) ----------
+     · 단계마다 해당 탭으로 먼저 전환 → DOM 렌더 후 scrollIntoView(center) + 좌표 보정
+     · 스포트라이트는 실제 타겟(또는 여러 요소의 합집합)에만 맞추고, 카드는 타겟을 가리지 않게 상/하 자동 배치
+     · 2단계 이상에서 「← 이전」 버튼으로 언제든 되돌아가 다시 볼 수 있다 */
   let tutOn = false, tutStep = 0, tutorialPending = false, tutFreeItem = 'it_image';
   /* v39 — 튜토리얼에서 직접 쓴 아이템의 실제 능력치 변화 */
   let tutItemInfo = null;
+  /* v39-02 — 완료한 동작 단계 · 지도 선택 · 레이아웃 타이머 */
+  let tutActionDone = {};
+  let tutMapPick = '';
+  let tutTimers = [];
+  let tutSwitching = false;
+  let tutHooked = false;
+  let tutLastScrollLayout = 0;
+
   const TUT_STEPS = [
-    { id: 'stats', sel: '#statusCard', title: '5가지 능력치와 선택의 대가', body: '지지율·여론·국회인맥·자금·도덕성 — 이 다섯 가지가 당신의 정치 인생을 결정합니다. 어떤 선택이든 올린 쪽의 반대편(도덕성 또는 자금)에는 대가가 따릅니다.', btn: '다음' },
-    { id: 'semester', sel: '#chronicleCard', alt: '#eventCard', title: '학기 활동 선택과 자동 진행', body: '학기 초에 집중 활동 하나를 고르면 학기가 월 단위로 자동 진행됩니다. 총학생회장 선거처럼 중요한 순간엔 멈추고 직접 선택합니다.', btn: '다음' },
-    { id: 'flow', sel: '#rivalBar', alt: '#statusCard', title: '정당 입당 이후 흐름과 라이벌', body: '졸업하면 정당에 입당해 보좌관·국회의원·장관·대통령으로 올라갑니다. 3학년 총학 선거부터는 동갑 라이벌 한도윤이 나타나, 「라이벌 정보 확인하기」로 정보를 볼 수 있습니다.', btn: '다음' },
-    { id: 'specs-tab', sel: '#btnTabSpecs', action: 'tap-specs', title: '스펙 탭을 열어 보세요', body: '아래 스펙 탭을 직접 눌러 보세요. 모은 스펙과 아이템 상점이 여기에 있습니다.' },
-    { id: 'specs-item', sel: '#shopList .shop-item[data-item="it_image"]', action: 'tap-item', title: '아이템을 직접 사용해 보세요', body: '「이미지 트레이닝」은 이번 튜토리얼에서 무료입니다. 버튼을 눌러 능력치가 오르는 걸 직접 확인해 보세요.' },
-    { id: 'specs-result', sel: '#shopList', alt: '#statusCard', title: '능력치가 실제로 올랐습니다', body: '', dyn: 'item', btn: '다음' },
-    { id: 'specs-list', sel: '#tabSpecList', title: '모은 스펙이 쌓입니다', body: '스펙은 개수 제한 없이 쌓이고, 선택지 확률을 올려 줍니다.', btn: '다음' },
-    { id: 'save-intro', sel: '#btnTabProfile', action: 'tap-profile', title: '프로필 탭 — 저장 슬롯', body: '프로필 탭을 열면 내 진행을 3칸 슬롯에 직접 저장할 수 있습니다.' },
-    { id: 'save-detail', sel: '#saveCard', title: '저장 슬롯 3칸 · 백업 코드', body: '자동 저장과 별도로 슬롯 3칸에 보관하고 언제든 불러올 수 있습니다. 백업 코드로 다른 기기로도 옮깁니다.', btn: '다음' },
-    { id: 'opinion-intro', sel: '#btnTabOpinion', action: 'tap-opinion', title: '여론·뉴스 탭', body: '여론·뉴스 탭에서 전국 지지도와 추이, 뉴스를 한번에 확인할 수 있습니다.' },
-    { id: 'opinion-detail', sel: '#krMapWrap', title: '지지율 지도 · 추이', body: '지역을 누르면 그 지역 지지율을, 위 그래프에서는 지지율·여론이 시간에 따라 어떻게 변했는지 볼 수 있습니다.', btn: '다음' },
-    { id: 'tabs', sel: '#bottomNav', title: '나머지 탭도 둘러보세요', body: '업적·도감에서 퀘스트를 깨고 자금을 수령할 수 있고, 홈 탭에서는 이번 분기 사건을 진행합니다.', btn: '튜토리얼 완료' }
+    { id: 'stats', tab: 'home', sel: '#statusCard', anchor: '#statsGrid', title: '5가지 능력치와 선택의 대가', body: '지지율·여론·국회인맥·자금·도덕성 — 이 다섯 가지가 당신의 정치 인생을 결정합니다. 어떤 선택이든 올린 쪽의 반대편(도덕성 또는 자금)에는 대가가 따릅니다.', btn: '다음' },
+    { id: 'semester', tab: 'home', sel: '#chronicleCard', alt: '#eventCard', anchor: '.cc-pick', title: '학기 활동 선택과 자동 진행', body: '학기 초에 집중 활동 하나를 고르면 학기가 월 단위로 자동 진행됩니다. 총학생회장 선거처럼 중요한 순간엔 멈추고 직접 선택합니다.', btn: '다음' },
+    { id: 'flow', tab: 'home', sel: '#rivalBar', alt: '#statusCard', anchor: '#statsGrid', title: '정당 입당 이후 흐름과 라이벌', body: '졸업하면 정당에 입당해 보좌관·국회의원·장관·대통령으로 올라갑니다. 3학년 총학 선거부터는 동갑 라이벌 한도윤이 나타나, 「라이벌 정보 확인하기」로 정보를 볼 수 있습니다.', btn: '다음' },
+    { id: 'specs-tab', sel: '#btnTabSpecs', action: 'tap-specs', title: '스펙 탭을 열어 보세요', body: '아래 「스펙」 탭을 직접 눌러 보세요. 모은 스펙과 아이템 상점이 여기에 있습니다.' },
+    { id: 'specs-item', tab: 'specs', sel: '#shopList .shop-item[data-item="it_image"]', action: 'tap-item', title: '아이템을 직접 사용해 보세요', body: '「이미지 트레이닝」은 이번 튜토리얼에서 무료입니다. 「무료 사용」 버튼을 눌러 능력치가 오르는 걸 직접 확인해 보세요.' },
+    { id: 'specs-result', tab: 'home', sel: '#statsGrid', alt: '#statusCard', title: '능력치가 실제로 올랐습니다', body: '', dyn: 'item', btn: '다음' },
+    { id: 'specs-list', tab: 'specs', sel: '#specCard', alt: '#tabSpecList', title: '모은 스펙이 쌓입니다', body: '스펙은 개수 제한 없이 쌓이고, 선택지 확률을 올려 줍니다.', btn: '다음' },
+    { id: 'save-intro', sel: '#btnTabProfile', action: 'tap-profile', title: '프로필 탭 — 저장 슬롯', body: '아래 「프로필」 탭을 직접 눌러 보세요. 내 진행을 3칸 슬롯에 직접 저장할 수 있습니다.' },
+    { id: 'save-detail', tab: 'profile', sel: '#saveCard', anchor: '#saveCard .save-block', title: '저장 슬롯 3칸 · 백업 코드', body: '자동 저장과 별도로 슬롯 3칸에 보관하고 언제든 불러올 수 있습니다. 백업 코드로 다른 기기로도 옮깁니다.', btn: '다음' },
+    { id: 'opinion-intro', sel: '#btnTabOpinion', action: 'tap-opinion', title: '여론·뉴스 탭', body: '아래 「여론·뉴스」 탭을 직접 눌러 보세요. 전국 지지도와 추이, 뉴스를 한번에 확인할 수 있습니다.' },
+    { id: 'opinion-detail', tab: 'opinion', sel: '#krMapWrap', hint: 'map', title: '지지율 지도 · 추이', body: '지도에서 지역을 직접 눌러 보세요! 지역을 누르면 그 지역의 지지율과 전 분기 대비 변화를 보여 주고, 아래 그래프에서는 지지율·여론 추이가 어떻게 변했는지 확인할 수 있습니다.', btn: '다음' },
+    { id: 'achievements', tab: 'missions', sel: '#btnClaimAll', union: '#tabMissionList .quest-claim', title: '업적·도감 — 미션 보상 수령', body: '미션을 깨면 여기서 자금 보상을 바로 수령할 수 있어요. 「자금 +N 수령하기」로 하나씩, 「모두 수령하기」로 한 번에 받습니다.', btn: '다음' },
+    { id: 'tabs', tab: 'home', sel: '#bottomNav', fixed: true, title: '나머지 탭도 둘러보세요', body: '홈 탭에서는 이번 분기 사건을 진행하고, 프로필·스펙·여론·뉴스·업적·도감 탭은 아래 버튼으로 언제든 오갈 수 있습니다.', btn: '튜토리얼 완료' }
   ];
   function tutorialRecordItem(id, it, before) {
     if (!tutOn || !it) return;
-    const rows = [];
+    const rows = [], brief = [];
     Object.keys(it.d || {}).forEach(function (k) {
       const b = Number((before || {})[k]) || 0;
       const after = (state && state.stats) ? (state.stats[k] || 0) : b;
-      if (after !== b) rows.push((typeof STAT_LABEL !== 'undefined' ? (STAT_LABEL[k] || k) : k) + ' ' + b + ' → ' + after + ' (+' + (after - b) + ')');
+      const d = after - b;
+      if (d !== 0) {
+        const label = (typeof STAT_LABEL !== 'undefined' ? (STAT_LABEL[k] || k) : k);
+        rows.push(label + ' ' + b + ' → ' + after + ' (+' + d + ')');
+        brief.push(label + ' +' + d);
+      }
     });
-    tutItemInfo = { id: id, name: it.n || '', rows: rows };
+    tutItemInfo = { id: id, name: it.n || '', rows: rows, brief: brief };
   }
   function tutorialStepBody(s) {
     if (s && s.dyn === 'item' && tutItemInfo) {
-      const rows = (tutItemInfo.rows || []);
-      if (!rows.length) return '아이템 효과가 반영되었습니다. 스펙 탭 위의 능력치 숫자가 바로 바뀐 것을 확인해 보세요.';
-      return '「' + tutItemInfo.name + '」 사용 결과 — ' + rows.join(' · ') + '. 능력치에 바로 반영되었습니다.';
+      const rows = (tutItemInfo.rows || []), brief = (tutItemInfo.brief || []);
+      if (!rows.length) return '아이템 효과가 바로 반영되었습니다. 홈 탭의 능력치 칸에서 올라간 수치를 확인해 보세요.';
+      return '「' + tutItemInfo.name + '」 사용 결과 — ' + brief.join(' · ') + ' (' + rows.join(' · ') + '). 홈 탭의 능력치 칸에 바로 반영되었습니다.';
     }
     return s ? s.body : '';
   }
@@ -24279,25 +24305,268 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (!sel || typeof document === 'undefined') return null;
     try { return document.querySelector(sel); } catch (e) { return null; }
   }
-  function tutorialVisibleEl(el) {
+  function tutVisible(el) {
     if (!el) return false;
     if (el.classList && el.classList.contains('hidden')) return false;
     try {
+      if (el.getClientRects && el.getClientRects().length === 0) return false;
       const r = el.getBoundingClientRect();
-      if (!r || r.width < 4 || r.height < 4) return false;
-      if (r.bottom < 0 || r.top > (window.innerHeight || 900)) return false;
-      return true;
+      return !!(r && r.width >= 4 && r.height >= 4);
     } catch (e) { return false; }
   }
   function tutorialTarget() {
     const s = TUT_STEPS[tutStep];
     if (!s) return null;
     let el = tutorialEl(s.sel);
-    if (s.alt && !tutorialVisibleEl(el)) el = tutorialEl(s.alt);
-    return el;
+    if (!tutVisible(el) && s.alt) el = tutorialEl(s.alt);
+    return tutVisible(el) ? el : null;
+  }
+  function tutorialAnchor(s) {
+    if (!s || !s.anchor) return null;
+    const a = tutorialEl(s.anchor);
+    return tutVisible(a) ? a : null;
+  }
+  /* 타겟 + union(예: 모두 수령하기 + 첫 자금 수령 버튼) 합집합 박스 (뷰포트 좌표) */
+  function tutorialBox(el, s) {
+    const r = el.getBoundingClientRect();
+    const box = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    if (s && s.union) {
+      const ex = tutorialEl(s.union);
+      if (tutVisible(ex)) {
+        const host = (ex.closest ? (ex.closest('.quest-item') || ex) : ex);
+        const er = host.getBoundingClientRect();
+        if (er.width >= 2 && er.height >= 2) {
+          box.left = Math.min(box.left, er.left); box.top = Math.min(box.top, er.top);
+          box.right = Math.max(box.right, er.right); box.bottom = Math.max(box.bottom, er.bottom);
+        }
+      }
+    }
+    return box;
+  }
+  function tutIsFixed(el) {
+    let n = el;
+    while (n && n.nodeType === 1) {
+      try { if (typeof window !== 'undefined' && window.getComputedStyle && window.getComputedStyle(n).position === 'fixed') return true; } catch (e) { }
+      n = n.parentNode;
+    }
+    return false;
   }
   function tutorialSkipBtn() {
     return '<button class="tut-skip" type="button" data-tut="skip">건너뛰기 ✕</button>';
+  }
+  function tutorialHintHtml(s) {
+    if (s.action) {
+      if (tutActionDone[s.action]) return '<span class="tut-wait done">✓ 이미 완료한 단계예요 — 「다음」을 누르면 이어집니다</span>';
+      if (s.action === 'tap-specs') return '<span class="tut-wait">아래 「스펙」 탭을 눌러 주세요 ↓</span>';
+      if (s.action === 'tap-item') return '<span class="tut-wait">「무료 사용」 버튼을 눌러 주세요 ↓</span>';
+      if (s.action === 'tap-profile') return '<span class="tut-wait">아래 「프로필」 탭을 눌러 주세요 ↓</span>';
+      if (s.action === 'tap-opinion') return '<span class="tut-wait">아래 「여론·뉴스」 탭을 눌러 주세요 ↓</span>';
+    }
+    if (s.hint === 'map') {
+      if (tutMapPick) {
+        let nm = tutMapPick, pct = '';
+        try {
+          const meta = (tutMapPick === 'dokdo')
+            ? (typeof DOKDO_META !== 'undefined' ? DOKDO_META : null)
+            : (typeof SIDO_BY_KEY !== 'undefined' ? SIDO_BY_KEY[tutMapPick] : null);
+          if (meta) nm = meta.name || meta.short || nm;
+          if (typeof regionSupport === 'function') pct = ' ' + regionSupport(tutMapPick) + '%';
+        } catch (e) { }
+        return '<span class="tut-wait done">📍 ' + nm + pct + ' 선택 완료 — 다른 지역도 눌러 보세요!</span>';
+      }
+      return '<span class="tut-wait">👆 지도에서 지역을 직접 눌러 보세요!</span>';
+    }
+    return '';
+  }
+  function tutChrome() {
+    const vw = (typeof window !== 'undefined' && window.innerWidth) || 390;
+    const vh = (typeof window !== 'undefined' && window.innerHeight) || 780;
+    let top = 0, bottom = vh;
+    try {
+      const tick = (typeof document.querySelector === 'function') ? document.querySelector('.ticker') : null;
+      if (tick && typeof tick.getBoundingClientRect === 'function') {
+        const tr = tick.getBoundingClientRect();
+        if (tr.height > 0 && tr.height < 140 && tr.top <= 6 && tr.bottom > 0) top = tr.bottom;
+      }
+      const nav = (typeof document.getElementById === 'function') ? document.getElementById('bottomNav') : null;
+      if (nav && typeof nav.getBoundingClientRect === 'function' && !(nav.classList && nav.classList.contains('hidden'))) {
+        const nr = nav.getBoundingClientRect();
+        if (nr.height > 0 && nr.top > vh * 0.5 && nr.top < vh) bottom = nr.top;
+      }
+    } catch (e) { }
+    return { vw: vw, vh: vh, top: top, bottom: bottom };
+  }
+  function tutCurrentScroll() {
+    return (typeof window !== 'undefined' && (window.pageYOffset || window.scrollY)) || 0;
+  }
+  function tutScrollTo(y) {
+    y = Math.max(0, Math.round(y));
+    try {
+      if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+      }
+    } catch (e) { try { window.scrollTo({ top: y, left: 0, behavior: 'auto' }); } catch (e2) { } }
+    if (Math.abs(tutCurrentScroll() - y) > 3) {
+      try { document.documentElement.scrollTop = y; document.body.scrollTop = y; } catch (e3) { }
+    }
+  }
+  function tutCenterElement(el) {
+    if (!el || typeof el.scrollIntoView !== 'function') return;
+    try { el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' }); }
+    catch (e) { try { el.scrollIntoView({ block: 'center' }); } catch (e2) { } }
+  }
+  function tutClearTimers() {
+    if (tutTimers && tutTimers.length) {
+      for (let i = 0; i < tutTimers.length; i++) { try { clearTimeout(tutTimers[i]); } catch (e) { } }
+    }
+    tutTimers = [];
+  }
+  function tutSwitchTab(name) {
+    if (!name || typeof showPlayTab !== 'function') return;
+    if (typeof currentPlayTab === 'function' && currentPlayTab() === name) return;
+    tutSwitching = true;
+    try { showPlayTab(name, true); } catch (e) { } finally { tutSwitching = false; }
+  }
+  /* 스포트라이트 테두리와 튜토리얼 카드 배치 (스크롤은 하지 않는다) */
+  function tutorialPlace(box, ch, chrome, fixed) {
+    const spot = $('tutSpot'), card = $('tutCard');
+    if (!spot || !card) return;
+    const vw = chrome.vw, vh = chrome.vh;
+    const bandTop = chrome.top + 8;
+    const limBottom = fixed ? vh - 8 : chrome.bottom - 8;
+    const bandBottom = limBottom;
+    const bandH = Math.max(140, bandBottom - bandTop);
+    const pad = 6;
+    let spotRect = null, cardTop = null;
+    if (box) {
+      const h = box.bottom - box.top;
+      const fits = (h + ch + 18) <= bandH;
+      if (fits) {
+        spotRect = { left: box.left - pad, top: box.top - pad, width: (box.right - box.left) + pad * 2, height: h + pad * 2 };
+        const belowTop = spotRect.top + spotRect.height + 12;
+        if (belowTop + ch <= bandBottom) cardTop = belowTop;
+        else {
+          cardTop = spotRect.top - 12 - ch;
+          if (cardTop < bandTop) {
+            /* 위에도 자리가 없으면 아래 빈 영역에 두되, 카드가 가리는 부분만큼만 스포트라이트에서 뺀다 */
+            cardTop = Math.max(bandTop + 40, bandBottom - ch);
+            const ct = Math.max(box.top, bandTop) - pad;
+            const cb = Math.min(box.bottom, cardTop - 12) + pad;
+            if (cb - ct > 24 && cb < spotRect.top + spotRect.height) spotRect = { left: spotRect.left, top: ct, width: spotRect.width, height: cb - ct };
+          }
+        }
+      } else {
+        /* 타겟이 커서 카드와 함께 다 들어가지 않는다: 카드는 하단 고정, 스포트라이트는 가려지지 않는 부분만 */
+        cardTop = Math.max(bandTop + 60, bandBottom - ch);
+        const ct = Math.max(box.top, bandTop) - pad;
+        const cb = Math.min(box.bottom, cardTop - 12) + pad;
+        if (cb - ct > 24) spotRect = { left: box.left - pad, top: ct, width: (box.right - box.left) + pad * 2, height: cb - ct };
+      }
+    }
+    spot.style.transition = 'none';
+    if (spotRect) {
+      const sl = Math.max(2, Math.round(spotRect.left));
+      const st = Math.max(2, Math.round(spotRect.top));
+      const sr = Math.min(vw - 2, Math.round(spotRect.left + spotRect.width));
+      const sb = Math.min(fixed ? vh : chrome.bottom, Math.round(spotRect.top + spotRect.height));
+      if (sr - sl > 8 && sb - st > 8) {
+        spot.style.display = 'block';
+        spot.style.left = sl + 'px';
+        spot.style.top = st + 'px';
+        spot.style.width = (sr - sl) + 'px';
+        spot.style.height = (sb - st) + 'px';
+      } else {
+        spot.style.display = 'none';
+      }
+    } else {
+      spot.style.display = 'none';
+    }
+    const cw = Math.min(340, vw - 24);
+    card.style.width = cw + 'px';
+    card.style.left = Math.max(12, Math.round((vw - cw) / 2)) + 'px';
+    if (cardTop === null) cardTop = bandBottom - ch - 12;
+    cardTop = Math.max(bandTop, Math.min(bandBottom - ch - 4, cardTop));
+    card.style.top = Math.round(cardTop) + 'px';
+    card.style.bottom = 'auto';
+  }
+  /* 현재 스크롤 그대로 두고 스포트라이트/카드 좌표만 다시 맞춘다 */
+  function tutorialReflow() {
+    if (!tutOn) return;
+    const s = TUT_STEPS[tutStep];
+    if (!s) return;
+    const card = $('tutCard');
+    if (!card) return;
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const ch0 = tutChrome();
+    let ch = 170;
+    try { const cr = card.getBoundingClientRect(); if (cr && cr.height > 30) ch = cr.height; } catch (e) { }
+    const el = tutorialTarget();
+    const fixed = !!(s.fixed || (el && tutIsFixed(el)));
+    const box = el ? tutorialBox(el, s) : null;
+    tutorialPlace(box, ch, ch0, fixed);
+  }
+  /* 탭 전환 → 타겟으로 정확히 스크롤 → 스포트라이트·카드 재계산 */
+  function tutorialLayout() {
+    if (!tutOn) return;
+    const s = TUT_STEPS[tutStep];
+    if (!s) return;
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    const card = $('tutCard');
+    if (!card) return;
+    const ch0 = tutChrome();
+    const bandTop = ch0.top + 8, bandBottom = ch0.bottom - 8;
+    const bandH = Math.max(140, bandBottom - bandTop);
+    let ch = 170;
+    try { const cr = card.getBoundingClientRect(); if (cr && cr.height > 30) ch = cr.height; } catch (e) { }
+    const el = tutorialTarget();
+    const fixed = !!(s.fixed || (el && tutIsFixed(el)));
+    let box = el ? tutorialBox(el, s) : null;
+    if (box && !fixed) {
+      const h = box.bottom - box.top;
+      const fits = (h + ch + 18) <= bandH;
+      if (fits) {
+        tutCenterElement(el);
+        const b2 = tutorialBox(el, s);
+        const groupH = h + 12 + ch;
+        const wantTop = bandTop + Math.max(0, (bandH - groupH) / 2);
+        tutScrollTo(tutCurrentScroll() + (b2.top - wantTop));
+      } else {
+        /* 큰 타겟: 앵커(핵심 부분)가 상단에 오도록 정렬하고 카드는 하단에 */
+        const anc = tutorialAnchor(s) || el;
+        tutCenterElement(anc);
+        const a2 = tutorialAnchor(s);
+        const b2 = tutorialBox(el, s);
+        const topRef = a2 ? a2.getBoundingClientRect().top : b2.top;
+        tutScrollTo(tutCurrentScroll() + (topRef - (bandTop + 2)));
+      }
+      box = tutorialBox(el, s);
+    }
+    tutorialPlace(box, ch, ch0, fixed);
+  }
+  function tutorialScheduleLayouts() {
+    tutClearTimers();
+    const run = function () { try { tutorialLayout(); } catch (e) { } };
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(function () { run(); requestAnimationFrame(run); });
+    }
+    [80, 220, 500].forEach(function (ms) { tutTimers.push(setTimeout(run, ms)); });
+  }
+  function tutorialHook() {
+    if (tutHooked || typeof document === 'undefined' || typeof window === 'undefined' || !window.addEventListener) return;
+    tutHooked = true;
+    window.addEventListener('scroll', function () {
+      if (!tutOn) return;
+      const now = Date.now();
+      if (now - tutLastScrollLayout < 40) return;
+      tutLastScrollLayout = now;
+      if (typeof requestAnimationFrame === 'function') requestAnimationFrame(function () { if (tutOn) tutorialReflow(); });
+      else tutorialReflow();
+    }, { passive: true });
+    document.addEventListener('click', function () {
+      if (!tutOn) return;
+      setTimeout(function () { if (tutOn) tutorialReflow(); }, 90);
+      setTimeout(function () { if (tutOn) tutorialReflow(); }, 280);
+    }, true);
   }
   function tutorialPaint() {
     if (!tutOn) return '';
@@ -24305,62 +24574,28 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (!ov) return '';
     const s = TUT_STEPS[tutStep];
     if (!s) { tutorialFinish(false); return ''; }
+    /* 1) 단계에 맞는 탭으로 먼저 전환 (DOM 렌더 완료) */
+    if (s.tab) tutSwitchTab(s.tab);
     ov.classList.remove('hidden');
     ov.classList.add('on');
-    const spot = $('tutSpot'), card = $('tutCard');
-    let rect = null;
-    const el = tutorialTarget();
-    if (el && tutorialVisibleEl(el)) {
-      try {
-        if (typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'center', behavior: 'auto' });
-        rect = el.getBoundingClientRect();
-      } catch (e) { rect = null; }
-    }
-    const vw = (typeof window !== 'undefined' && window.innerWidth) || 390;
-    const vh = (typeof window !== 'undefined' && window.innerHeight) || 780;
-    if (spot) {
-      if (rect) {
-        const pad = 6;
-        spot.style.display = 'block';
-        spot.style.left = Math.max(2, rect.left - pad) + 'px';
-        spot.style.top = Math.max(2, rect.top - pad) + 'px';
-        spot.style.width = Math.max(10, rect.width + pad * 2) + 'px';
-        spot.style.height = Math.max(10, rect.height + pad * 2) + 'px';
-      } else {
-        spot.style.display = 'none';
-      }
-    }
+    const card = $('tutCard');
     if (card) {
       const dots = TUT_STEPS.map(function (x, i) { return '<i class="' + (i === tutStep ? 'on' : i < tutStep ? 'done' : '') + '"></i>'; }).join('');
-      const btn = s.btn ? '<button class="tut-next" type="button" data-tut="next">' + s.btn + '</button>' : '';
-      const hint = s.action === 'tap-specs' ? '<span class="tut-wait">아래 버튼을 눌러 주세요 ↓</span>' :
-        s.action === 'tap-item' ? '<span class="tut-wait">「무료 사용」 버튼을 눌러 주세요 ↓</span>' :
-        s.action === 'tap-profile' ? '<span class="tut-wait">아래 「프로필」 탭을 눌러 주세요 ↓</span>' :
-        s.action === 'tap-opinion' ? '<span class="tut-wait">아래 「여론·뉴스」 탭을 눌러 주세요 ↓</span>' : '';
+      const doneAction = !!(s.action && tutActionDone[s.action]);
+      const nextBtn = s.btn
+        ? '<button class="tut-next" type="button" data-tut="next">' + s.btn + '</button>'
+        : (doneAction ? '<button class="tut-next" type="button" data-tut="next">다음</button>' : '');
+      const prevBtn = '<button class="tut-prev" type="button" data-tut="prev"' + (tutStep > 0 ? '' : ' disabled') + '>← 이전</button>';
       card.innerHTML = tutorialSkipBtn() +
         '<div class="tut-step">' + (tutStep + 1) + ' / ' + TUT_STEPS.length + '</div>' +
         '<div class="tut-dots">' + dots + '</div>' +
         '<h4 class="tut-title">' + s.title + '</h4>' +
-        '<p class="tut-body">' + tutorialStepBody(s) + '</p>' + hint + btn;
-      if (rect) {
-        const cw = Math.min(340, vw - 24);
-        card.style.width = cw + 'px';
-        card.style.left = Math.max(12, Math.min(vw - cw - 12, rect.left + rect.width / 2 - cw / 2)) + 'px';
-        const spaceBelow = vh - rect.bottom;
-        if (spaceBelow > 230 || rect.top < 210) {
-          card.style.bottom = 'auto';
-          card.style.top = Math.min(vh - 220, rect.bottom + 14) + 'px';
-        } else {
-          card.style.top = 'auto';
-          card.style.bottom = Math.max(12, vh - rect.top + 14) + 'px';
-        }
-      } else {
-        card.style.width = Math.min(340, vw - 24) + 'px';
-        card.style.left = Math.max(12, (vw - Math.min(340, vw - 24)) / 2) + 'px';
-        card.style.top = 'auto';
-        card.style.bottom = '24px';
-      }
+        '<p class="tut-body">' + tutorialStepBody(s) + '</p>' + tutorialHintHtml(s) +
+        '<div class="tut-foot' + (nextBtn ? '' : ' solo') + '">' + prevBtn + nextBtn + '</div>';
     }
+    /* 2) 실제 타겟으로 스크롤 + 스포트라이트 좌표 계산 (렌더 직후·rAF·지연 재계산) */
+    tutorialLayout();
+    tutorialScheduleLayouts();
     return s.id;
   }
   function tutorialStart() {
@@ -24368,9 +24603,11 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (typeof document === 'undefined' || !document || typeof document.querySelector !== 'function') return false;
     if (!state || state.tutorialDone) return false;
     tutOn = true; tutStep = 0; tutFreeItem = 'it_image';
+    tutItemInfo = null; tutActionDone = {}; tutMapPick = '';
     showPlayTab('home', true);
     const ov = $('tutOverlay');
     if (ov) ov.classList.remove('hidden');
+    tutorialHook();
     tutorialPaint();
     return true;
   }
@@ -24383,34 +24620,47 @@ input, textarea, pre, code, .save-code, .reco-url {
   function tutorialNext() {
     if (!tutOn) return false;
     const s = TUT_STEPS[tutStep];
-    if (s && s.action) return false;
+    if (s && s.action && !tutActionDone[s.action]) return false;
     tutStep += 1;
     if (tutStep >= TUT_STEPS.length) { tutorialFinish(false); return true; }
     tutorialPaint();
     return true;
   }
+  function tutorialPrev() {
+    if (!tutOn || tutStep <= 0) return false;
+    tutStep -= 1;
+    tutorialPaint();
+    return true;
+  }
   function tutorialNotify(evt) {
     if (!tutOn) return false;
+    if (tutSwitching) return false;
     const s = TUT_STEPS[tutStep];
     if (!s) return false;
-    if (s.action === 'tap-specs' && evt === 'tab:specs') {
-      tutStep += 1; tutorialPaint(); return true;
+    /* 지도에서 지역을 직접 눌렀을 때 — 카드 안내 문구를 선택 지역으로 바꾼다 */
+    if (s.id === 'opinion-detail' && typeof evt === 'string' && evt.indexOf('map:') === 0) {
+      tutMapPick = evt.slice(4);
+      tutorialPaint();
+      return true;
     }
-    if (s.action === 'tap-item' && evt === 'item:' + tutFreeItem) {
-      tutStep += 1; tutorialPaint(); return true;
-    }
-    if (s.action === 'tap-profile' && evt === 'tab:profile') {
-      tutStep += 1; tutorialPaint(); return true;
-    }
-    if (s.action === 'tap-opinion' && evt === 'tab:opinion') {
-      tutStep += 1; tutorialPaint(); return true;
-    }
-    return false;
+    let hit = false;
+    if (s.action === 'tap-specs' && evt === 'tab:specs') hit = true;
+    if (s.action === 'tap-item' && evt === 'item:' + tutFreeItem) hit = true;
+    if (s.action === 'tap-profile' && evt === 'tab:profile') hit = true;
+    if (s.action === 'tap-opinion' && evt === 'tab:opinion') hit = true;
+    if (!hit) return false;
+    tutActionDone[s.action] = true;
+    if (s.action === 'tap-item') tutFreeItem = '';
+    tutStep += 1;
+    tutorialPaint();
+    return true;
   }
   function tutorialFinish(skipped) {
     tutOn = false; tutorialPending = false;
+    tutClearTimers();
     const ov = $('tutOverlay');
     if (ov) { ov.classList.add('hidden'); ov.classList.remove('on'); }
+    const spot = $('tutSpot'); if (spot) spot.style.display = 'none';
     if (state) {
       state.tutorialDone = true;
       saveState();
@@ -24881,7 +25131,8 @@ input, textarea, pre, code, .save-code, .reco-url {
     else if (name === 'dex') { setBookSeg('dex'); renderDexPanel(); renderSavePanel(); }
     /* v38 — 튜토리얼 중 스펙 탭을 직접 눌렀는지 확인 */
     if (typeof tutorialNotify === 'function') tutorialNotify('tab:' + name);
-    if (!noScroll) focusPlayTop();
+    /* v39-02 — 튜토리얼 중에는 탭 클릭 시 맨 위로 부드럽게 스크롤하지 않는다(타겟 좌표 계산 방해 방지) */
+    if (!noScroll && !(typeof tutorialIsOn === 'function' && tutorialIsOn())) focusPlayTop();
   }
 
   function bindUI() {
@@ -24910,6 +25161,7 @@ input, textarea, pre, code, .save-code, .reco-url {
       const act = (el && el.getAttribute) ? el.getAttribute('data-tut') : '';
       if (act === 'skip') tutorialFinish(true);
       else if (act === 'next') tutorialNext();
+      else if (act === 'prev') tutorialPrev();
     });
     if (typeof window !== 'undefined' && window && typeof window.addEventListener === 'function') {
       window.addEventListener('resize', function () { if (typeof tutorialIsOn === 'function' && tutorialIsOn()) tutorialPaint(); });
@@ -25954,6 +26206,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     tutorialMaybeStart: tutorialMaybeStart,
     tutorialStart: tutorialStart,
     tutorialNext: tutorialNext,
+    tutorialPrev: tutorialPrev,
     tutorialNotify: tutorialNotify,
     tutorialFinish: tutorialFinish,
     tutorialIsOn: tutorialIsOn,
