@@ -9219,13 +9219,18 @@ input, textarea, pre, code, .save-code, .reco-url {
     out[gains[0]] = tier.buff * 2;
     return out;
   }
-  /* 핵심 선택 결과 델타 = 효과 + 대가 + 구간 보정 */
-  function coreChoiceDelta(d) {
+  /* 핵심 선택의 효과(대가 제외) — 화면에 '결과'와 '대가'를 나눠 보여 주기 위해 */
+  function coreEffectDelta(d) {
     const out = normD(d);
-    const cost = coreTradeoff(d);
     const buff = coreBuff(d);
-    Object.keys(cost).forEach(function (k) { out[k] += cost[k]; });
     Object.keys(buff).forEach(function (k) { out[k] += buff[k]; });
+    return out;
+  }
+  /* 핵심 선택 결과 델타 = 효과 + 대가 + 구간 보정 (실제 적용값) */
+  function coreChoiceDelta(d) {
+    const out = coreEffectDelta(d);
+    const cost = coreTradeoff(d);
+    Object.keys(cost).forEach(function (k) { out[k] += cost[k]; });
     return out;
   }
 
@@ -11713,7 +11718,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     /* v36 — 핵심 선택(입당·출마·정책·약속·거래·국회 결정)은 확률 없이 확정 */
     const core = (typeof isCoreChoice === 'function') && isCoreChoice(ev, c);
     if (core) {
-      const dAll = coreChoiceDelta(c.d || {});
+      const dAll = coreEffectDelta(c.d || {});
       const dCost = coreTradeoff(c.d || {});
       const htmlC = '<div class="row-top"><span><span class="ide-tag ' + tagCls + '">' + tag + '</span>' + cT + '</span>' +
         '<span class="chance-chip chance-solid">확정</span></div>';
@@ -12040,7 +12045,7 @@ input, textarea, pre, code, .save-code, .reco-url {
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
       if (act.core === true) {
-        const dAll = coreChoiceDelta(act.d || {});
+        const dAll = coreEffectDelta(act.d || {});
         const dCost = coreTradeoff(act.d || {});
         btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span>' +
           '<span class="chance-chip chance-solid">확정</span></div>' +
@@ -12114,7 +12119,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     /* v36 — 핵심 선택은 확률 없이 확정 */
     const core = (typeof isCoreChoice === 'function') && isCoreChoice(ev, c);
     if (core) {
-      const dAll = coreChoiceDelta(c.d || {});
+      const dAll = coreEffectDelta(c.d || {});
       const dCost = coreTradeoff(c.d || {});
       const cT0 = fmt(String(c.t == null ? '' : c.t));
       const parts0 = ['결과: ' + deltaText(dAll) + (c.sp === 'scout' ? ' · 당 스카우트 기회' : '')];
@@ -14408,6 +14413,11 @@ input, textarea, pre, code, .save-code, .reco-url {
       addChoice('🏛️ 정당 입당하기!', '4개 정당 중 하나를 고르면 입당 확정 — 성향·지역이 어긋나면 지지율이 깎입니다', function () {
         if (typeof pixRememberChoice === 'function') pixRememberChoice('정당 입당 청년위원 비서 정계 입문');
         openPartySelect('entry');
+      });
+    } else if (state.party === 'indep') {
+      addChoice('🪪 무소속으로 정계 입문 — 국회 비서로 첫발', '당 없이 지역 민심으로 승부합니다 · 공천·선거·국회로 이어집니다', function () {
+        if (typeof pixRememberChoice === 'function') pixRememberChoice('무소속 정계 입문 국회 비서');
+        attemptPartyEntry();
       });
     } else {
       addChoice('🏛️ ' + p.name + ' 입당 확정 — 청년위원 · 국회 비서로 입문', '당내 경쟁 · 공천 · 선거 · 국회로 바로 이어집니다', function () {
@@ -22729,6 +22739,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     diffCost: diffCost,
     coreTradeoff: coreTradeoff,
     coreBuff: coreBuff,
+    coreEffectDelta: coreEffectDelta,
     coreChoiceDelta: coreChoiceDelta,
     isCoreChoice: isCoreChoice,
     /* v17 — 정당 입당 재도전 · 정치 상황 질문 심사 */
