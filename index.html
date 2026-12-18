@@ -22139,6 +22139,8 @@ input, textarea, pre, code, .save-code, .reco-url {
     const ev = state.evId ? findEvent(state.evId) : null;
     if (!ev) return '';
     if (ev.sched) return '';
+    /* v40 — 라이벌 정치 경쟁(3R 토론·핫이슈·역전 경고·선제 도발·야당 공세)은 전용 카드 아트로 보여 준다 */
+    if (typeof v40ArtKind === 'function' && v40ArtKind(ev)) return '';
     return fpScenePick(ev);
   }
   /* 선택지(#choicesBox)를 1인칭 화면 안으로 옮겨 그 자리에서 바로 고르게 한다 */
