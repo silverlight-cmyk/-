@@ -4867,6 +4867,261 @@ input, textarea, pre, code, .save-code, .reco-url {
   .fp-sheet .fp-dlg-topic { font-size: 12.5px; padding: 3px 10px; }
 }
 
+/* =========================================================
+   v35 — 대학 시절 연대기 (일러스트 · 학기 진행 바 · 타임라인)
+========================================================= */
+.cc-card {
+  margin: 0 0 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e4dfd1;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+.cc-card.hidden { display: none !important; }
+.cc-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 768 / 336;
+  background: #0b1220;
+  overflow: hidden;
+}
+.cc-art-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 46%;
+  transform: scale(1.02);
+}
+.cc-art-img.cc-in { animation: ccArtIn 0.55s ease both; }
+@keyframes ccArtIn {
+  from { opacity: 0.35; transform: scale(1.05); }
+  to { opacity: 1; transform: scale(1.02); }
+}
+.cc-art-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(8, 13, 26, 0.86) 0%, rgba(8, 13, 26, 0.42) 34%, rgba(8, 13, 26, 0) 62%);
+}
+.cc-art-chip {
+  position: absolute;
+  left: 12px;
+  bottom: 38px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #e7c25c, #c99b28);
+  color: #17223c;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.cc-art-title {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.cc-main { padding: 13px 15px 4px; }
+.cc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cc-term {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.03em;
+}
+.cc-pct {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #b3861a;
+  white-space: nowrap;
+}
+.cc-track {
+  position: relative;
+  height: 10px;
+  margin: 10px 0 6px;
+  border-radius: 999px;
+  background: #ece8dc;
+  overflow: visible;
+}
+.cc-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #131f38 0%, #2b4573 42%, #a8862a 78%, #e2bd55 100%);
+  transition: width 0.85s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.cc-knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #d3aa3f;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+  transform: translateY(-50%);
+  transition: left 0.85s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+.cc-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 2px;
+}
+.cc-tick {
+  font-size: 10px;
+  font-weight: 800;
+  color: #a9b2c1;
+  letter-spacing: -0.02em;
+}
+.cc-tick.done { color: #33415c; }
+.cc-tick.on { color: #b3861a; }
+.cc-timeline {
+  position: relative;
+  margin: 10px 0 2px;
+  min-height: 4px;
+}
+.cc-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px 16px 1fr;
+  align-items: start;
+  gap: 6px;
+  padding: 6px 0;
+}
+.cc-row.cc-in { animation: ccRowIn 0.5s ease both; }
+@keyframes ccRowIn {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cc-row + .cc-row::before {
+  content: '';
+  position: absolute;
+  left: 45px;
+  top: -8px;
+  height: 12px;
+  width: 1px;
+  background: #ddd6c4;
+}
+.cc-when {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #7c8798;
+  padding-top: 2px;
+}
+.cc-node {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  margin: 5px auto 0;
+  border-radius: 50%;
+  background: #d3aa3f;
+  box-shadow: 0 0 0 3px rgba(211, 170, 63, 0.18);
+}
+.cc-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cc-txt {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #16213a;
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.cc-d {
+  font-size: 11px;
+  font-weight: 900;
+  color: #b3861a;
+}
+.cc-sum {
+  margin: 12px 0 6px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fbf8ef, #f6f2e6);
+  border: 1px solid #e9dfc5;
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  row-gap: 6px;
+  column-gap: 8px;
+  align-items: baseline;
+}
+.cc-sum.hidden { display: none !important; }
+.ccs-k { font-size: 11px; font-weight: 800; color: #7c8798; }
+.ccs-v { font-size: 12.5px; font-weight: 900; color: #16213a; letter-spacing: -0.02em; }
+.cc-pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 10px 15px 15px;
+}
+.cc-pick:empty { display: none; }
+.cc-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 11px;
+  text-align: left;
+  border-radius: 12px;
+  border: 1.5px solid #e4dfd1;
+  background: #fff;
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.12s ease;
+}
+.cc-choice:active { transform: scale(0.985); }
+.cc-choice:hover { border-color: #d3aa3f; background: #fffdf6; }
+.ccp-ic { font-size: 16px; line-height: 1.1; }
+.ccp-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ccp-n {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #16213a;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+.ccp-d { font-size: 10.5px; font-weight: 900; color: #b3861a; }
+.cc-pick .btn-primary.cc-next {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+@media (max-width: 380px) {
+  .cc-term { font-size: 15.5px; }
+  .ccp-n { font-size: 11.5px; }
+  .ccp-d { font-size: 10px; }
+  .cc-txt { font-size: 12px; }
+}
+
+.cc-pick .cc-leave {
+  grid-column: 1 / -1;
+  justify-self: center;
+  padding: 6px 12px;
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
 </style>
 </head>
 <body>
@@ -5072,6 +5327,23 @@ input, textarea, pre, code, .save-code, .reco-url {
             <div class="event-scene" id="eventScene"></div>
             <!-- v23 — 1인칭 현장 모드 (결정적 순간: 애니메이션 + 목소리 + 1인칭 질문) -->
             <section class="fp-stage hidden" id="fpStage" data-fp="" data-where="" role="region" aria-label="1인칭 현장"></section>
+            <!-- v35 — 대학 시절 연대기 (일러스트 · 학기 진행 바 · 타임라인) -->
+            <div class="cc-card hidden" id="chronicleCard">
+              <div class="cc-art" id="ccArt">
+                <img class="cc-art-img" id="ccArtImg" alt="캠퍼스" width="768" height="336" decoding="async" draggable="false">
+                <span class="cc-art-shade" aria-hidden="true"></span>
+                <span class="cc-art-chip" id="ccArtChip"></span>
+                <span class="cc-art-title" id="ccArtTitle"></span>
+              </div>
+              <div class="cc-main">
+                <div class="cc-head"><span class="cc-term" id="ccTerm"></span><span class="cc-pct" id="ccPct"></span></div>
+                <div class="cc-track"><span class="cc-fill" id="ccBarFill"></span><span class="cc-knob" id="ccBarKnob"></span></div>
+                <div class="cc-ticks" id="ccTicks"></div>
+                <div class="cc-timeline" id="ccTimeline" data-sem="" data-n="0"></div>
+                <div class="cc-sum hidden" id="ccSum"></div>
+              </div>
+              <div class="cc-pick" id="ccChoices"></div>
+            </div>
             <span class="event-tag" id="eventTag">📌 캠퍼스 현안</span>
             <h2 class="event-title" id="eventTitle"></h2>
             <p class="event-body" id="eventBody"></p>
@@ -6169,7 +6441,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     { t: '✉️ 가족·친구와 편지', d: { op: 1, eth: 1 }, n: '[군생활] {n}, 주말마다 가족에게 손편지... 마음이 단단해졌다' },
     { t: '📚 위탁 교육(어학·컴퓨터)', d: { eth: 2, fu: -1 }, s: 's_english', n: '[군생활] {n}, 위탁 어학 교육 수료... 제대 후 계획이 생겼다' }
   ];
-  /* 계급 — 1분기 이등병, 2~3분기 일병, 4~5분기 상병, 6분기 병장 */
+  /* 계급 — v35 복무가 2턴(현역)·3턴(사회복무)이라 진행률로 계산한다 (milRankFor) */
   const MIL_RANKS = [
     { name: '이등병', short: '이병' },
     { name: '일병', short: '일병' },
@@ -9174,8 +9446,10 @@ input, textarea, pre, code, .save-code, .reco-url {
       stage: 'campus', grade: 1, term: 0, q: 0, leave: false, graduated: false,
       /* v13 — 졸업 축하 1회 플래그 · 졸업 후 무직·진로 모색 상태 */
       gradCeremony: false, jobSeeking: false,
-      mil: { active: false, served: 0, done: false, deferred: false, delayUsed: false, delayCount: 0, delayMonths: 0, kind: null, unit: null, exam: null, exempt: false, retest: false, rot: 0 }, 
+      mil: { active: false, served: 0, done: false, deferred: false, delayUsed: false, delayCount: 0, delayMonths: 0, kind: null, unit: null, exam: null, exempt: false, retest: false, rot: 0, moments: 0 }, 
       tracks: { society: 0, council: 0, press: 0 }, electBoost: 0,
+      /* v35 — 대학 시절 연대기 · 학기 자동 진행 상태 */
+      chronicle: [], cf: ccNew(),
       /* v15 — 전문가 트랙(시민단체·대학원) 성장 기록 · 인재영입 가산 · 커리어 회고 마크 */
       ngoYears: 0, ngoExp: 0, ngoLevel: 1, gradExp: 0, expertRecruit: false, careerMarks: [],
       /* v17 — 정당 입당 재도전 심사(정치 상황 질문) 기록 */
@@ -9249,6 +9523,12 @@ input, textarea, pre, code, .save-code, .reco-url {
     ['society', 'council', 'press'].forEach(function (k) { if (typeof s.tracks[k] !== 'number') s.tracks[k] = 0; });
     if (typeof s.electBoost !== 'number') s.electBoost = 0;
     if (typeof s.mil.rot !== 'number') s.mil.rot = 0;
+    if (typeof s.mil.moments !== 'number') s.mil.moments = 0;
+    /* v35 — 대학 시절 연대기 · 학기 자동 진행 상태 호환 */
+    if (!Array.isArray(s.chronicle)) s.chronicle = [];
+    s.cf = ccFix(s.cf);
+    /* v35 — 대학은 1학기·2학기로만 흐른다 (예전 세이브의 방학 분기 정리) */
+    if (s.stage === 'campus' && (s.term === 1 || s.term === 3)) s.term = 2;
     if (s.scoutOffer === undefined) s.scoutOffer = null;
     if (!s.council || typeof s.council !== 'object') s.council = { tried: false, pres: false };
     if (!s.region || typeof s.region !== 'object' || typeof s.region.dist !== 'string') s.region = defaultRegion();
@@ -10587,12 +10867,14 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (state.rank === 5) return '국회의원 · ' + termName(state.terms);
     return CAREER[state.rank].name;
   }
-  /* 5차 — 군 계급 표기 (이등병→일병→상병→병장) */
+  /* 5차 — 군 계급 표기 (이등병→일병→상병→병장) — v35 복무 턴 수가 줄어 진행률로 계산 */
   function milRankBadgeText() {
     if (!state || state.stage !== 'military') return '';
     const served = (state.mil && state.mil.served) || 0;
-    if (state.mil.kind === 'social') return '군휴학 중 · 사회복무요원 ' + (served + 1) + '분기(' + ((served + 1) * 3) + '개월차)';
-    return '군휴학 중 · ' + milRankOf(served).name;
+    const len = (typeof milServiceLen === 'function') ? milServiceLen() : 2;
+    if (state.mil.kind === 'social') return '군휴학 중 · 사회복무요원 ' + Math.min(len, served + 1) + '/' + len;
+    const rk = (typeof milRankFor === 'function') ? milRankFor(served) : milRankOf(served);
+    return '군휴학 중 · ' + rk.name;
   }
   function campusGoal() {
     if (state.jobSeeking) return '졸업 후 진로 모색';
@@ -10902,9 +11184,10 @@ input, textarea, pre, code, .save-code, .reco-url {
     head.className = 'term-strip-head';
     const row = document.createElement('div');
     if (state.stage === 'military') {
-      head.innerHTML = svgIc('helmet', 13) + '<span>군 복무 ' + state.mil.served + ' / ' + MIL_SERVICE + '분기 완료</span>';
+      const mlen = (typeof milServiceLen === 'function') ? milServiceLen() : 2;
+      head.innerHTML = svgIc('helmet', 13) + '<span>군 복무 ' + state.mil.served + ' / ' + mlen + ' 완료</span>';
       row.className = 'term-strip-row six';
-      for (let i = 0; i < MIL_SERVICE; i++) {
+      for (let i = 0; i < mlen; i++) {
         const c = document.createElement('div');
         c.className = 'term-cell' + (i < state.mil.served ? ' done' : '') + (i === state.mil.served ? ' active' : '');
         c.textContent = i < state.mil.served ? '✔' : String(i + 1);
@@ -10954,11 +11237,13 @@ input, textarea, pre, code, .save-code, .reco-url {
       const label = state.graduated ? '졸업' : (state.leave ? '휴학 중' : state.grade + '학년');
       head.innerHTML = svgIc('cap', 13) + '<span>' + label + ' · 현재 ' + (state.leave ? '휴학 중' : termLabel(state.grade, state.term)) + ' · 총 ' + state.q + '분기 경과</span>';
       row.className = 'term-strip-row';
-      for (let t = 0; t < 4; t++) {
+      /* v35 — 대학은 1학기·2학기 두 칸 */
+      for (let t = 0; t < 2; t++) {
         const c = document.createElement('div');
-        const nm = t === 1 ? '여름방학' : t === 3 ? '겨울방학' : ({ 1: 1, 2: 3, 3: 5, 4: 7 }[state.grade] + (t === 2 ? 1 : 0)) + '학기';
-        c.className = 'term-cell' + (t === state.term && !state.graduated && !state.leave ? ' active' : '') + (t < state.term && !state.graduated && !state.leave ? ' done' : '');
-        c.innerHTML = '<span class="term-ic">' + svgIc(TERM_IC[t] || 'sun', 12) + '</span><span>' + nm + '</span>';
+        const termId = t === 0 ? 0 : 2;
+        const nm = t === 0 ? '1학기' : '2학기';
+        c.className = 'term-cell' + (termId === state.term && !state.graduated && !state.leave ? ' active' : '') + (termId < state.term && !state.graduated && !state.leave ? ' done' : '');
+        c.innerHTML = '<span class="term-ic">' + svgIc(TERM_IC[t === 0 ? 0 : 2] || 'sun', 12) + '</span><span>' + nm + '</span>';
         row.appendChild(c);
       }
     }
@@ -11181,7 +11466,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     else if (state.stage === 'career') badge = '만 ' + calcAge() + '세 · ' + state.turn + '년차';
     else if (state.stage === 'grad') badge = '만 ' + calcAge() + '세 · ' + state.gradYears + '년차';
     else if (state.stage === 'ngo') badge = '만 ' + calcAge() + '세 · ' + (state.ngoYears || 0) + '년차';
-    else if (state.stage === 'military') badge = '복무 ' + state.mil.served + '/' + MIL_SERVICE + '분기';
+    else if (state.stage === 'military') badge = '복무 ' + state.mil.served + '/' + ((typeof milServiceLen === 'function') ? milServiceLen() : 2);
     $('turnBadge').textContent = badge;
     renderScheduleBadge();
     renderPaceBar();
@@ -11198,7 +11483,7 @@ input, textarea, pre, code, .save-code, .reco-url {
   }
   /* v34 — 긴 설명만 문장 사이에서 줄을 바꾸고, 짧은 문장은 한 줄에 붙여 읽는다 (CSS white-space: pre-line)
      · 카드 본문 한 줄 폭 ≈ 25em(390px 화면·14px 기준) — 한글 1자 = 1em, 영문·숫자·공백은 그보다 좁게 센다
-     · 예) "홍길동님은 1/6분기 복무 중입니다. 전역까지 5분기." → 한 줄, 다음 문장은 새 줄 */
+     · 예) "홍길동님은 1/2번째 복무 중입니다. 전역까지 1번." → 한 줄, 다음 문장은 새 줄 */
   const SENT_LINE_EM = 25;
   function sentEm(s) {
     let w = 0;
@@ -11376,6 +11661,14 @@ input, textarea, pre, code, .save-code, .reco-url {
     } else {
       renderScene();
     }
+    /* v35 — 대학 연대기 카드: 일반 사건 문구·일러스트 자리를 대신한다 */
+    const ccOn = !outcomeOn && typeof ccScreenOn === 'function' && ccScreenOn();
+    const ccCard = $('chronicleCard');
+    if (ccCard) ccCard.classList.toggle('hidden', !ccOn);
+    ['eventTag', 'eventTitle', 'eventBody'].forEach(function (id) {
+      const el = $(id);
+      if (el) el.classList.toggle('hidden', !!ccOn);
+    });
     renderPromo();
     /* v22 — TV 뉴스 속보 배너 (상태 카드 아래 · 메인 상황 카드 위) */
     if (typeof renderTvNews === 'function') renderTvNews();
@@ -11396,7 +11689,7 @@ input, textarea, pre, code, .save-code, .reco-url {
       if (typeof fpBodyLock === 'function') fpBodyLock(false);
     }
     const sceneBox = $('eventScene');
-    if (sceneBox) sceneBox.classList.toggle('hidden', (!outcomeOn && !!fpKey) || (outcomeOn && !!fpKey));
+    if (sceneBox) sceneBox.classList.toggle('hidden', !!ccOn || !!fpKey);
     if (!outcomeOn) focusPlayTop();
   }
   function outcomeNextLabel() {
@@ -11544,6 +11837,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   }
   function renderActivityScene() {
     if (typeof isPresident === 'function' && isPresident()) { renderPresidentActivityScene(); return; }
+    /* v35 — 대학생은 학기 자동 진행 연대기 화면 */
+    if (typeof ccScreenOn === 'function' && ccScreenOn()) { renderChronicleScene(); return; }
     const acts = currentActivities();
     const t = TERMS[state.term];
     if (state.leave) setSceneText('🏖️ 휴학 · ' + t.icon + ' ' + t.label, '휴학생의 분기 — 무엇에 올인할까요?', quarterFlavor());
@@ -12637,7 +12932,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     state = newState(mode, name, gender, pending.region, 0);
     state.graduated = true;
     state.grade = 4;
-    state.term = 3;
+    state.term = 2;
     state.council.tried = true;
     state.mil.done = true;
     if (mode === 'aide') {
@@ -13228,24 +13523,30 @@ input, textarea, pre, code, .save-code, .reco-url {
     state.deltas = null;
     state.lastOutcome = null;
     state.specEvents = [];
+    /* v35 — 학기 자동 진행 중 중요 순간(1인칭 현장)이 끝나면 멈춰 있던 학기를 이어 붙인다 */
+    if (state.stage === 'campus' && state.cf && state.cf.stage === 'run' && state.cf.paused) {
+      if (ccResume()) return;
+    }
     if (state.stage === 'military' && state.mil.active) {
       state.mil.served += 1;
       state.mil.rot = (state.mil.rot || 0) + 1;
-      state.q += 1;
-      if (state.mil.served >= MIL_SERVICE) { discharge(); return; }
+      state.q += MIL_Q_STEP;
+      if (state.mil.served >= milServiceLen()) { discharge(); return; }
       state.scene = 'military';
-      /* v27 — 군 복무 중에도 1인칭 현장(점호·훈련·선임·지휘관 면담)이 나오게
-         군 사건/위기를 일정 확률로 올린다. 선택이 끝나면 다음 분기로 이어진다. */
-      if (Math.random() < 0.62) {
-        pickEvent();
-        if (state.scene === 'event') { saveState(); renderPlay(); return; }
-      }
+      /* v35 — 복무 중 중요한 순간은 1~2번만 1인칭 현장으로 */
+      if (beginMilMoment()) return;
       saveState(); renderPlay(); return;
     }
     state.q += 1;
     if (state.stage === 'campus') state.stats.funds = clamp(state.stats.funds + 2);
     payPartyDues();
-    state.term += 1;
+    /* v35 — 대학은 학기(1학기·2학기) 단위로 흐른다 — 한 학기 = 2분기 */
+    if (state.stage === 'campus') {
+      state.term = (Number(state.term) >= 2) ? 4 : 2;
+      state.q += 1;
+    } else {
+      state.term += 1;
+    }
     if (state.term > 3) {
       state.term = 0;
       if (!state.leave) {
@@ -13257,6 +13558,19 @@ input, textarea, pre, code, .save-code, .reco-url {
       state.scene = 'enlist';
       if (enlistForced()) state.flags.forcedEnlist = true;
       saveState(); renderPlay(); return;
+    }
+    /* v35 — 대학생 턴은 연대기 화면에서 새 학기를 시작한다 */
+    if (state.stage === 'campus') {
+      state.scene = 'activity';
+      state.evId = null;
+      state.cf = ccNew();
+      /* 학기 첫머리에 당 스카우트 제안이 오면 그 장면을 먼저 */
+      if (shouldScout()) {
+        state.scene = 'scout';
+        setTicker('📞 당 스카우트 제안이 도착했습니다');
+      }
+      saveState(); renderPlay();
+      return;
     }
     rollQuarterScene();
     saveState(); renderPlay();
@@ -13273,6 +13587,8 @@ input, textarea, pre, code, .save-code, .reco-url {
     state.gradExp = Math.min(100, (state.gradExp || 0) + 18);
     payPartyDues();
     if (state.gradYears === 2 && (state.specs || []).indexOf('s_master') === -1) addSpec('s_master');
+    /* v35 — 결혼은 28~32세 사이에 한 줄로 (애니메이션 없음) */
+    if (typeof ccMarriageDue === 'function') ccMarriageDue();
     const gEnd = checkCrisisEnd();
     if (gEnd) { finishGame(gEnd); return; }
     if (state.gradYears >= 4) {
@@ -13319,6 +13635,8 @@ input, textarea, pre, code, .save-code, .reco-url {
       if (asmEv) { startScheduledEvent(asmEv); return; }
     }
     /* v24 — 결혼·자녀 성장·가족 사생활 논란이 먼저 올라온다 */
+    /* v35 — 결혼은 28~32세 사이에 한 줄로 정리한다 (애니메이션 없음) */
+    if (typeof ccMarriageDue === 'function') ccMarriageDue();
     if (typeof v24StoryScene === 'function' && v24StoryScene()) return;
     if (state.rank >= 3 && Math.random() < 0.45 && pickPolicy()) {
       saveState(); renderPlay(); return;
@@ -13409,10 +13727,12 @@ input, textarea, pre, code, .save-code, .reco-url {
     state.scene = 'military';
     state.deltas = null;
     const unit = unitOf(state.mil.unit);
+    state.mil.moments = 0;
     saveState(); renderPlay();
+    const len = milServiceLen();
     showChapter('🪖', k === 'social' ? 'CHAPTER · 사회복무' : 'CHAPTER · 국방의 의무',
       k === 'social' ? '사회복무요원 복무 시작' : '입대 — 훈련소 입소',
-      state.name + '님, ' + MIL_SERVICE + '분기 복무가 시작됩니다' + (unit ? ' · ' + unit.name : '') + '.', 2400, 'military');
+      state.name + '님, ' + len + '번의 분기로 복무를 마칩니다' + (unit ? ' · ' + unit.name : '') + '.', 2400, 'military');
   }
   function deferMilitary() {
     if (calcAge() >= ENLIST_LIMIT.campusAge) {
@@ -13503,26 +13823,28 @@ input, textarea, pre, code, .save-code, .reco-url {
   }
   function discharge() {
     const social = state.mil.kind === 'social';
+    const lastRank = milRankFor(milServiceLen() - 1).name;
     state.mil.active = false;
     state.mil.done = true;
     state.stage = 'campus';
     state.scene = 'activity';
+    state.cf = ccNew();
     /* 군·사회복무 생활은 국회 인맥을 만들지 않는다 — 도덕성·여론만 미미하게 */
     state.stats.ethics = clamp(state.stats.ethics + (social ? 5 : 4));
     state.stats.opinion = clamp(state.stats.opinion + 1);
     addSpec('s_mil');
-    pushCareerMark('student', '🎖️', social ? '사회복무요원 복무 만료' : '병장 만기전역', '국방의 의무 이행 — 도덕성 ' + (social ? '+5' : '+4') + ' · 군 복무는 국회 인맥과 무관', { party: null });
+    pushCareerMark('student', '🎖️', social ? '사회복무요원 복무 만료' : lastRank + ' 만기전역', '국방의 의무 이행 — 도덕성 ' + (social ? '+5' : '+4') + ' · 군 복무는 국회 인맥과 무관', { party: null });
     state.deltas = { approval: 0, opinion: 1, assembly: 0, funds: 0, ethics: social ? 5 : 4 };
-    setTicker('[전역] ' + state.name + (social ? ' 사회복무요원 복무 만료! 도덕성 +5 · 여론 +1 · 국회 인맥 +0' : ' 병장 만기전역! 도덕성 +4 · 여론 +1 · 국회 인맥 +0'));
+    setTicker('[전역] ' + state.name + (social ? ' 사회복무요원 복무 만료! 도덕성 +5 · 여론 +1 · 국회 인맥 +0' : ' ' + lastRank + ' 만기전역! 도덕성 +4 · 여론 +1 · 국회 인맥 +0'));
     saveState(); renderPlay();
-    showChapter('🎖️', 'CHAPTER · 만기전역', social ? '사회복무요원 복무 만료!' : '병장 만기전역!', '스펙 「병역 이행」 획득. 이제 캠퍼스로 복학합니다.', 2600, 'military');
+    showChapter('🎖️', 'CHAPTER · 만기전역', social ? '사회복무요원 복무 만료!' : lastRank + ' 만기전역!', '스펙 「병역 이행」 획득. 이제 캠퍼스로 복학합니다.', 2600, 'military');
   }
   function graduate() {
     /* v13 — 졸업 축하 컷신은 최초 1회만. 입당 실패로 돌아와도 다시 띄우지 않는다 */
     const firstTime = !state.gradCeremony;
     state.graduated = true;
     state.grade = 4;
-    state.term = 3;
+    state.term = 2;
     state.entryFails = 0;
     state.scene = 'graduate';
     state.deltas = null;
@@ -13632,6 +13954,8 @@ input, textarea, pre, code, .save-code, .reco-url {
     state.stats.funds = clamp((state.stats.funds || 0) + 1);
     payPartyDues();
     syncNgoLevel();
+    /* v35 — 결혼은 28~32세 사이에 한 줄로 (애니메이션 없음) */
+    if (typeof ccMarriageDue === 'function') ccMarriageDue();
     const nEnd = checkCrisisEnd();
     if (nEnd) { finishGame(nEnd); return; }
     if ((state.ngoYears || 0) >= 4) {
@@ -13774,17 +14098,27 @@ input, textarea, pre, code, .save-code, .reco-url {
   function renderMilitaryScene() {
     const unit = unitOf(state.mil.unit);
     const social = state.mil.kind === 'social';
-    const rank = milRankOf(state.mil.served);
+    const len = milServiceLen();
+    const rank = milRankFor(state.mil.served);
     const served = state.mil.served;
-    setSceneText((social ? 'SOCIAL SERVICE' : 'MILITARY SERVICE') + ' · ' + (served + 1) + '/' + MIL_SERVICE + '분기',
-      (social ? '사회복무요원 복무 — 이번 분기의 선택' : rank.name + ' · 군 생활의 선택'),
-      state.name + '님은 ' + (served + 1) + '/' + MIL_SERVICE + '분기 복무 중입니다. 전역까지 ' + Math.max(0, MIL_SERVICE - served - 1) +
-      '분기. ' + (social ? '소집 단계 ' + (served + 1) + '/3 · 복무 ' + ((served + 1) * 3) + '개월차입니다. ' : '계급은 ' + rank.name + '입니다. '));
-    if (unit) {
-      showChance('<div class="unit-banner">' + unitLogoHtml(unit.id, 46) +
-        '<div class="ub-body"><b>' + unit.name + '</b><span>' + unit.motto + '</span></div>' +
-        '<span class="ub-term">' + Math.min(MIL_SERVICE, served + 1) + ' / ' + MIL_SERVICE + '분기 · ' + (social ? '복무 ' + ((served + 1) * 3) + '개월차' : rank.name) + '</span></div>');
+    const head = (social ? 'SOCIAL SERVICE' : 'MILITARY SERVICE') + ' · ' + Math.min(len, served + 1) + '/' + len;
+    const unitBanner = unit ? '<div class="unit-banner">' + unitLogoHtml(unit.id, 46) +
+      '<div class="ub-body"><b>' + unit.name + '</b><span>' + unit.motto + '</span></div>' +
+      '<span class="ub-term">' + Math.min(len, served + 1) + ' / ' + len + (social ? ' · 복무 ' + ((served + 1) * 9) + '개월차' : ' · ' + rank.name) + '</span></div>' : '';
+    /* 첫 턴 — 입대 첫 현장을 바로 겪는다 */
+    if (served === 0 && milMomentsHad() === 0) {
+      setSceneText(head, (social ? '소집 첫날 — 기관 배치' : '입대 첫날 — 첫 번째 일과'),
+        state.name + '님은 오늘부터 ' + (social ? '사회복무' : '군 복무') + '입니다. ' + (unit ? unit.name + '에 배치됐습니다. ' : '') +
+        '몇 번의 분기로 끝나는 복무, 그 안에서 판단이 필요한 순간만 직접 마주합니다.');
+      showChance(unitBanner);
+      addChoice('🪖 첫 일과로 들어간다', '현장에서 바로 판단하게 됩니다', function () { beginMilMoment(true); });
+      return;
     }
+    setSceneText(head,
+      (social ? '사회복무요원 복무 — 이번 분기의 선택' : rank.name + ' · 군 생활의 선택'),
+      state.name + '님은 ' + Math.min(len, served + 1) + '/' + len + '번째 복무 중입니다. 전역까지 ' + Math.max(0, len - served - 1) +
+      '번. ' + (social ? '복무 ' + ((served + 1) * 9) + '개월차입니다. ' : '계급은 ' + rank.name + '입니다. '));
+    if (unit) showChance(unitBanner);
     milRoundActs(served, state.mil.rot || served).forEach(function (act, i) {
       addChoice((i + 1) + '. ' + act.t, deltaText(act.d) + (act.s ? ' · 스펙 「' + (SPECS[act.s]||{}).n + '」' : '') + ' · 인맥 +0', function () {
         if (typeof pixRememberActivity === 'function') pixRememberActivity(act.t, act.n);
@@ -13814,9 +14148,9 @@ input, textarea, pre, code, .save-code, .reco-url {
         '<div class="phys-table">' + rows + '</div>' +
       '</div></div>');
     if (ex.kind === 'active') {
-      addChoice('🪖 현역 입영 — ' + MIL_SERVICE + '분기 복무', '전역 시 도덕성 +4 · 여론 +1 · 국회 인맥 +0 · 스펙 「병역 이행」', function () { confirmPhysicalExam(); });
+      addChoice('🪖 현역 입영 — 2분기로 마치는 복무', '전역 시 도덕성 +4 · 여론 +1 · 국회 인맥 +0 · 스펙 「병역 이행」', function () { confirmPhysicalExam(); });
     } else if (ex.kind === 'social') {
-      addChoice('🟦 사회복무요원 복무 — ' + MIL_SERVICE + '분기', '보충역 근무 루트 · 도덕성 +5 · 여론 +1 · 국회 인맥 +0', function () { confirmPhysicalExam(); });
+      addChoice('🟦 사회복무요원 복무 — 3분기', '보충역 근무 루트 · 도덕성 +5 · 여론 +1 · 국회 인맥 +0', function () { confirmPhysicalExam(); });
     } else if (ex.kind === 'exempt') {
       addChoice('🕊️ 병역면제 확인 — 복무 없음', '군 복무 의무 면제 · 여론 +1 · 캠퍼스로 바로 복귀', function () { confirmPhysicalExam(); });
     } else {
@@ -15928,7 +16262,7 @@ input, textarea, pre, code, .save-code, .reco-url {
   function opinionQuarter() {
     if (!state) return '';
     if (state.stage === 'campus') return termLabel(state.grade, state.term);
-    if (state.stage === 'military') return '복무 ' + ((state.mil && state.mil.served) || 0) + '분기';
+    if (state.stage === 'military') return '복무 ' + ((state.mil && state.mil.served) || 0) + '/' + ((typeof milServiceLen === 'function') ? milServiceLen() : 2);
     if (state.stage === 'grad') return '대학원 ' + (state.gradYears || 0) + '년';
     if (state.stage === 'ngo') return '시민단체 ' + (state.ngoYears || 0) + '년';
     if (state.rank >= 7) return '임기 ' + (state.presYears || 0) + '년';
@@ -20866,6 +21200,633 @@ input, textarea, pre, code, .save-code, .reco-url {
     } catch (e) { /* 동기 예외도 무시 */ }
   }
 
+  /* ===== 41_chronicle.js ===== */
+  /* =========================================================
+     v35 — 대학 시절 연대기 · 학기 자동 진행 (작업 1 · 2)
+       · 매 학기 초 집중 활동 1개 선택 → 학기가 스스로 흐른다
+       · 상단 일러스트 → 네이비·골드 프로그레스 바 → 세로 타임라인
+       · 총학 선거·학내 시국선언 같은 순간에만 바가 멈추고 1인칭 현장
+       · 학기 종료 시 '추가된 스펙 + 올라간 능력치'만 정리
+       · 연애·결혼은 애니메이션 없이 연대기 한 줄
+  ========================================================= */
+  const CC_LABEL = { approval: '지지율', opinion: '여론', assembly: '인맥', funds: '자금', ethics: '도덕성' };
+  const CC_ORDER = ['approval', 'opinion', 'assembly', 'funds', 'ethics'];
+  const CC_MONTHS = 4;
+  const CC_TICK_MS = 900;
+
+  const CC_FOCUS = [
+    {
+      id: 'study', n: '학회·학업·스터디', ic: '📚', short: '정책 학회',
+      main: 'assembly', sub: 'ethics', art: 'campus_lib',
+      pool: [
+        '정책 학회 합류 — 개강 세미나 첫 발제를 맡았다',
+        '전공 세미나 발표 A+, 교수 추천서 한 장을 손에 넣었다',
+        '새벽 도서관 3층 — 기말 논문 초안을 끝냈다',
+        '학회 연합 토론회 발제자로 서, 여의도 선배들이 명함을 건넸다',
+        '전국 대학생 정책 공모전 본선 진출',
+        '스터디 팀장을 맡아 후배 다섯 명을 이끌었다',
+        'LEET 언어이해·추리논증 반복 학습, 모의고사 상위권',
+        '지도교수 연구실 조교로 발탁 — 보고서 작성 실무'
+      ],
+      specs: ['s_gpa', 's_thesis', 's_contest', 's_club']
+    },
+    {
+      id: 'council', n: '총학생회·자율기구', ic: '📣', short: '총학생회',
+      main: 'approval', sub: 'assembly', art: 'campus_fest',
+      pool: [
+        '총학생회 국원 지원 — 학식·시설 민원 창구에 배치됐다',
+        '학생회비 예산 집행 회의 첫 참관, 회계 장부를 넘겨봤다',
+        '등록금 심의위원회 학생 대표로 참석했다',
+        '총학 국장 진급 — 학생 예산 3천만 원을 집행했다',
+        '축제 준비위 회의에서 동아리 예산 갈등을 중재했다',
+        '본부 간담회에서 시설 개선안을 관철했다',
+        '대의원회의 발언 영상이 캠퍼스 커뮤니티에서 화제',
+        '학생 대표단으로 타 대학 학생회와 연대 협약을 맺었다'
+      ],
+      specs: ['s_doc', 's_budget', 's_speech', 's_report']
+    },
+    {
+      id: 'press', n: '학내 언론·기고 활동', ic: '📰', short: '학보사',
+      main: 'opinion', sub: 'approval', art: 'campus',
+      pool: [
+        '학보사 수습기자 — 첫 기사가 1면에 실렸다',
+        '등록금 기획 보도, 본부가 해명 자료를 냈다',
+        '교지 편집위원 위촉 — 논설 한 편을 썼다',
+        '총학 예산 문제를 탐사보도로 파고들었다',
+        '캠퍼스 인터뷰 시리즈 연재, 댓글 300개',
+        '논설 칼럼이 지역신문에 전재됐다',
+        '학내 언론 간담회에서 편집권 독립을 주장했다',
+        'SNS 시사 계정 운영 — 구독자 5천 명'
+      ],
+      specs: ['s_press', 's_speech', 's_sns', 's_report']
+    },
+    {
+      id: 'service', n: '지역 봉사·청년 포럼', ic: '🤝', short: '청년 포럼',
+      main: 'ethics', sub: 'opinion', art: 'ngo_square',
+      pool: [
+        '지역아동센터 학습봉사 6개월, 아이들이 형·누나라 부른다',
+        '청년 포럼 간사로 정책 제안서를 작성했다',
+        '골목 상인회와 환경 정비 — 주민들이 이름을 알아봤다',
+        '청년 주거 포럼 토론자로 나섰다',
+        '자원봉사센터 우수 활동자 표창',
+        '지역 청년 네트워크 발족 — 첫 공동 성명을 냈다',
+        '지방의회 예산 심의를 방청하고 조례를 처음 읽었다',
+        '지역 축제 자원활동 — 시장이 악수를 청했다'
+      ],
+      specs: ['s_volunteer', 's_forum', 's_region', 's_civic']
+    }
+  ];
+  const CC_FOCUS_BY = {};
+  CC_FOCUS.forEach(function (f) { CC_FOCUS_BY[f.id] = f; });
+
+  function ccFocusOf(id) { return CC_FOCUS_BY[id] || null; }
+  function ccFocusName() {
+    const f = ccFocusOf(state && state.cf && state.cf.focus);
+    return f ? f.n : '';
+  }
+  /* ---------- 구간 난이도 — 지지율로 자동 조정 (화면에 설명 없이 내부 계산만) ---------- */
+  function ccDiffTier() {
+    const ap = (state && state.stats && Number(state.stats.approval)) || 0;
+    if (ap >= 90) return 'H';
+    if (ap >= 61) return 'A';
+    if (ap >= 31) return 'B';
+    return 'A';
+  }
+  function ccGainOf(tier) {
+    if (tier === 'H') return { main: 2, sub: 1, pen: 1 };
+    if (tier === 'A') return { main: 3, sub: 1, pen: 0 };
+    return { main: 2, sub: 1, pen: 0 };
+  }
+  /* 학기 카드의 선택지 미리보기 문구 (실제 적용값 그대로) */
+  function ccFocusHint(fid) {
+    const f = ccFocusOf(fid) || CC_FOCUS[0];
+    const g = ccGainOf(ccDiffTier());
+    const parts = [CC_LABEL[f.main] + ' +' + g.main, CC_LABEL[f.sub] + ' +' + g.sub];
+    if (g.pen) parts.push('자금 -' + g.pen);
+    return parts.join(' · ');
+  }
+
+  /* ---------- 학기 좌표 ---------- */
+  function ccSemIndex() {
+    const g = Math.min(4, Math.max(1, Math.round(Number(state && state.grade) || 1)));
+    const t = Number(state && state.term) === 2 ? 2 : 0;
+    return (g - 1) * 2 + (t === 2 ? 1 : 0);
+  }
+  function ccTermLabel() {
+    if (!state) return '';
+    return termLabel(Math.min(4, Math.max(1, state.grade || 1)), state.term === 2 ? 2 : 0);
+  }
+  function ccMonthLabel(mon) {
+    const t = Number(state && state.term) === 2;
+    const list = t ? ['9월', '10월', '11월', '12월'] : ['3월', '4월', '5월', '6월'];
+    const i = Math.max(0, Math.min(CC_MONTHS, Math.round(Number(mon) || 0)) - 1);
+    return list[i] || list[0];
+  }
+  function ccDeltaText(d) {
+    if (!d) return '';
+    const parts = [];
+    CC_ORDER.forEach(function (k) {
+      const v = Math.round(Number(d[k]) || 0);
+      if (v) parts.push(CC_LABEL[k] + ' ' + (v > 0 ? '+' : '') + v);
+    });
+    return parts.join(' · ');
+  }
+
+  /* ---------- 상태 ---------- */
+  function ccNew() {
+    return { focus: null, stage: 'choose', mon: 0, shown: 0, paused: false, fired: 0, plan: null, sumD: {}, specs: [], stageSum: null };
+  }
+  function ccFix(c) {
+    const b = ccNew();
+    if (!c || typeof c !== 'object') return b;
+    if (typeof c.focus !== 'string') c.focus = null;
+    if (['choose', 'run', 'done'].indexOf(c.stage) === -1) c.stage = c.focus ? 'done' : 'choose';
+    ['mon', 'shown'].forEach(function (k) { if (typeof c[k] !== 'number') c[k] = 0; });
+    if (typeof c.paused !== 'boolean') c.paused = false;
+    if (typeof c.fired !== 'number') c.fired = 0;
+    if (!c.plan || typeof c.plan !== 'object') c.plan = null;
+    if (!c.sumD || typeof c.sumD !== 'object') c.sumD = {};
+    if (!Array.isArray(c.specs)) c.specs = [];
+    return c;
+  }
+  function ccEnsure() {
+    if (!state) return ccNew();
+    state.cf = ccFix(state.cf);
+    return state.cf;
+  }
+  function ccReset() {
+    if (!state) return null;
+    state.cf = ccNew();
+    return state.cf;
+  }
+  /* 연대기 화면을 쓸 상황인가 (대학생 · 학기 진행 중) */
+  function ccScreenOn() {
+    if (!state) return false;
+    if (state.stage !== 'campus') return false;
+    if (state.graduated || state.jobSeeking || state.leave) return false;
+    return state.scene === 'activity';
+  }
+  function ccStage() {
+    const cf = ccEnsure();
+    return cf ? cf.stage : '';
+  }
+
+  /* ---------- 학기 계획 ---------- */
+  function ccPlanFor(focusId) {
+    const f = ccFocusOf(focusId) || CC_FOCUS[0];
+    const tier = ccDiffTier();
+    const g = ccGainOf(tier);
+    const sem = ccSemIndex();
+    const pool = f.pool;
+    const pick = function (k) { return pool[(sem * 3 + k) % pool.length]; };
+    const lines = [];
+    const one = function (k, v) { const o = {}; o[k] = v; return o; };
+    lines.push({ at: 1, txt: pick(0), d: one(f.main, 1) });
+    lines.push({ at: 2, txt: pick(1), d: one(f.sub, g.sub) });
+    const third = one(f.main, g.main === 3 ? 2 : 1);
+    if (g.pen) third.funds = -g.pen;
+    lines.push({ at: 4, txt: pick(2), d: third });
+    return {
+      focus: f.id, tier: tier, lines: lines,
+      spec: ccSpecDue(f, sem), moment: ccMomentFor(f, sem),
+      label: ccTermLabel(), sem: sem
+    };
+  }
+  /* 학기마다 하나씩, 아직 없는 스펙을 결정적으로 */
+  function ccSpecDue(f, sem) {
+    if (sem % 2 !== 1) return null;
+    const left = (f.specs || []).filter(function (id) { return (state.specs || []).indexOf(id) === -1; });
+    return left.length ? left[0] : null;
+  }
+  /* 중요 순간 — 총학생회장 선거(3학년 이상) · 학내 시국선언 */
+  function ccMomentFor(f, sem) {
+    const grade = Number(state.grade) || 1;
+    const council = state.council || (state.council = { tried: false, pres: false });
+    if (f.id === 'council' && grade >= 3 && !council.pres && !council.tried && (Number(state.stats.funds) || 0) >= 8) return 'council';
+    if (grade >= 2 && Math.random() < 0.2) return 'sit';
+    return null;
+  }
+
+  /* ---------- 연대기 한 줄 ---------- */
+  function ccLog(txt, d) {
+    if (!state) return null;
+    if (!Array.isArray(state.chronicle)) state.chronicle = [];
+    const entry = {
+      at: ccTermLabel(),
+      m: ccMonthLabel(state.cf ? state.cf.mon : 1),
+      t: fmt(String(txt == null ? '' : txt)),
+      d: ccDeltaText(d),
+      q: state.q || 0,
+      kind: 'campus'
+    };
+    state.chronicle.push(entry);
+    if (state.chronicle.length > 240) state.chronicle = state.chronicle.slice(-240);
+    return entry;
+  }
+  function ccApplyLine(d, cf) {
+    if (!d) return;
+    CC_ORDER.forEach(function (k) {
+      const v = Math.round(Number(d[k]) || 0);
+      if (!v) return;
+      state.stats[k] = clamp((Number(state.stats[k]) || 0) + v);
+      cf.sumD = cf.sumD || {};
+      cf.sumD[k] = (cf.sumD[k] || 0) + v;
+    });
+  }
+
+  /* ---------- 진행 ---------- */
+  let ccTimer = 0;
+  function ccStop() {
+    if (ccTimer && typeof clearTimeout === 'function') { try { clearTimeout(ccTimer); } catch (e) { } }
+    ccTimer = 0;
+  }
+  function ccBegin(focusId) {
+    if (!state) return false;
+    const f = ccFocusOf(focusId) || CC_FOCUS[0];
+    const plan = ccPlanFor(f.id);
+    state.cf = { focus: f.id, stage: 'run', mon: 0, shown: 0, paused: false, fired: 0, plan: plan, sumD: {}, specs: [], stageSum: null };
+    state.deltas = null;
+    state.lastOutcome = null;
+    state.specEvents = [];
+    saveState();
+    renderPlay();
+    ccPlay();
+    return true;
+  }
+  function ccPlay() {
+    ccStop();
+    ccStep();
+  }
+  function ccStep() {
+    const cf = ccEnsure();
+    if (!cf || cf.stage !== 'run' || cf.paused) return cf ? cf.stage : '';
+    if (cf.mon >= CC_MONTHS) { ccFinish(); return 'done'; }
+    cf.mon = Math.min(CC_MONTHS, (Number(cf.mon) || 0) + 1);
+    ccReveal(cf);
+    /* 학기 중반 — 연애는 애니메이션 없이 연대기 한 줄로만 */
+    if (!cf.romance && cf.mon >= 3) { cf.romance = 1; ccRomanceLine(cf); }
+    /* 중요 순간 — 바가 멈추고 그대로 1인칭 현장으로 넘어간다 */
+    if (!cf.fired && cf.plan && cf.plan.moment && cf.mon >= 2) {
+      cf.fired = 1;
+      cf.paused = true;
+      if (ccLaunchMoment(cf.plan.moment)) return 'moment';
+      cf.paused = false;
+    }
+    if (cf.mon >= CC_MONTHS) { ccFinish(); return 'done'; }
+    saveState();
+    ccPaint();
+    if (typeof renderStatus === 'function') renderStatus();
+    if (typeof setTimeout === 'function') ccTimer = setTimeout(ccStep, CC_TICK_MS);
+    return 'run';
+  }
+  function ccReveal(cf) {
+    const lines = (cf.plan && cf.plan.lines) || [];
+    while (cf.shown < lines.length && Number(lines[cf.shown].at) <= Number(cf.mon)) {
+      const ln = lines[cf.shown];
+      cf.shown += 1;
+      ccApplyLine(ln.d, cf);
+      ccLog(ln.txt, ln.d);
+    }
+  }
+  function ccFinish() {
+    const cf = ccEnsure();
+    if (!cf || cf.stage !== 'run') return;
+    if (cf.mon < CC_MONTHS) { cf.mon = CC_MONTHS; }
+    ccReveal(cf);
+    const got = [];
+    if (cf.plan && cf.plan.spec && addSpec(cf.plan.spec, true)) { got.push(cf.plan.spec); }
+    cf.specs = got;
+    cf.stage = 'done';
+    cf.stageSum = { d: cf.sumD || {}, specs: got.slice() };
+    ccStop();
+    const add = cf.sumD || {};
+    const parts = [];
+    CC_ORDER.forEach(function (k) { if (Math.round(add[k] || 0)) parts.push(CC_LABEL[k] + ' ' + (add[k] > 0 ? '+' : '') + Math.round(add[k])); });
+    const news = '[캠퍼스] ' + ccTermLabel() + ' — ' + ccFocusName() + (parts.length ? ' · ' + parts.join(' · ') : '');
+    setTicker(news);
+    if (typeof pushNews === 'function') pushNews(news, ccFocusName() + ' 학기를 마쳤습니다.' + (got.length ? ' 스펙 「' + (SPECS[got[0]] || {}).n + '」 획득.' : ''), parts.length ? true : null);
+    if (typeof pushStatHistory === 'function') pushStatHistory();
+    state.deltas = add;
+    if (typeof checkMissions === 'function') checkMissions();
+    const endKey = (typeof checkEnd === 'function') ? checkEnd() : null;
+    if (endKey) { if (typeof finishGame === 'function') finishGame(endKey); return; }
+    saveState();
+    renderPlay();
+  }
+  /* 1인칭 현장으로 넘기기 — 실패하면 바가 이어서 흐른다 */
+  function ccLaunchMoment(kind) {
+    if (!state) return false;
+    if (kind === 'council') {
+      if (typeof fpBeginElection !== 'function') return false;
+      if ((Number(state.stats.funds) || 0) < 8) return false;
+      state.afterOutcome = 'quarter';
+      state.deltas = null;
+      state.lastOutcome = null;
+      if (typeof councilDraft !== 'undefined') councilDraft = null;
+      return !!fpBeginElection('council');
+    }
+    if (kind === 'sit') {
+      if (typeof findEvent !== 'function' || !findEvent('cv04')) return false;
+      state.evId = 'cv04';
+      state.scene = 'event';
+      state.afterOutcome = 'quarter';
+      state.deltas = null;
+      state.lastOutcome = null;
+      state.specEvents = [];
+      setTicker('📣 학내 시국선언 — 총학 대의원회의 긴급 소집');
+      saveState();
+      renderPlay();
+      return true;
+    }
+    return false;
+  }
+  /* 순간이 끝난 뒤 학기 진행을 이어 붙인다 */
+  function ccResume() {
+    const cf = ccEnsure();
+    if (!cf || cf.stage !== 'run') return false;
+    cf.paused = false;
+    cf.fired = 1;
+    state.scene = 'activity';
+    state.evId = null;
+    state.deltas = null;
+    state.lastOutcome = null;
+    state.specEvents = [];
+    saveState();
+    renderPlay();
+    if (typeof setTimeout === 'function') { ccStop(); ccTimer = setTimeout(ccStep, 480); }
+    else ccStep();
+    return true;
+  }
+  /* 테스트·검증용 — 남은 학기를 한 번에 */
+  function ccRunAll() {
+    let guard = 0;
+    while (state && state.cf && state.cf.stage === 'run' && !state.cf.paused && guard++ < 30) ccStep();
+    return state && state.cf ? state.cf.stage : '';
+  }
+
+  /* =========================================================
+     화면 — 일러스트 · 프로그레스 바 · 세로 타임라인
+  ========================================================= */
+  function ccBarPct(cf) {
+    const sem = ccSemIndex();
+    const part = cf && cf.stage === 'run' ? (Math.min(CC_MONTHS, Number(cf.mon) || 0) / CC_MONTHS) : (cf && cf.stage === 'done' ? 1 : 0);
+    return Math.max(0, Math.min(100, Math.round((sem + part) / 8 * 100)));
+  }
+  function ccArtOf(cf) {
+    const f = ccFocusOf(cf && cf.focus);
+    return f ? f.art : 'campus';
+  }
+  function ccPaint() {
+    const cf = ccEnsure();
+    const card = $('chronicleCard');
+    if (!card || !cf) return;
+    const f = ccFocusOf(cf.focus);
+    /* 1) 일러스트 */
+    const img = $('ccArtImg');
+    const key = ccArtOf(cf);
+    const src = (typeof SCENE_IMG !== 'undefined' && SCENE_IMG[key]) ? SCENE_IMG[key] : 'scenes/campus.webp';
+    if (img) {
+      if (img.getAttribute('data-src') !== src) {
+        img.setAttribute('data-src', src);
+        img.setAttribute('src', src);
+        img.setAttribute('alt', (typeof SCENE_ALT !== 'undefined' && SCENE_ALT[key]) || '캠퍼스');
+        img.classList.remove('cc-in');
+        img.classList.add('cc-in');
+      }
+    }
+    const chip = $('ccArtChip');
+    if (chip) chip.textContent = (f ? f.short : '캠퍼스') + ' · ' + ccMonthLabel(cf.mon || 1);
+    const at = $('ccArtTitle');
+    if (at) {
+      const lines = (cf.plan && cf.plan.lines) || [];
+      const last = cf.shown > 0 ? lines[cf.shown - 1] : null;
+      at.textContent = last ? last.txt : (f ? f.n + ' — 이번 학기' : '캠퍼스');
+    }
+    /* 2) 머리말 · 진행률 */
+    const term = $('ccTerm');
+    if (term) term.textContent = ccTermLabel() + (cf.stage === 'done' ? ' 마침' : ' 진행');
+    const pct = $('ccPct');
+    if (pct) pct.textContent = '진행률 ' + ccBarPct(cf) + '%';
+    /* 3) 바 · 눈금 */
+    const fill = $('ccBarFill');
+    if (fill) { fill.style.width = ccBarPct(cf) + '%'; }
+    const knob = $('ccBarKnob');
+    if (knob) { knob.style.left = ccBarPct(cf) + '%'; }
+    const ticks = $('ccTicks');
+    if (ticks) {
+      const sem = ccSemIndex();
+      ticks.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) {
+        const g = Math.floor(i / 2) + 1;
+        const t = i % 2 === 0 ? '1' : '2';
+        const cls = i < sem ? ' done' : (i === sem ? ' on' : '');
+        return '<span class="cc-tick' + cls + '">' + g + '-' + t + '</span>';
+      }).join('');
+    }
+    /* 4) 세로 타임라인 — 새 줄만 이어 붙인다 */
+    const tl = $('ccTimeline');
+    if (tl) {
+      const semKey = String(ccSemIndex());
+      if (tl.getAttribute('data-sem') !== semKey) {
+        tl.innerHTML = '';
+        tl.setAttribute('data-sem', semKey);
+        tl.setAttribute('data-n', '0');
+      }
+      let shown = Number(tl.getAttribute('data-n') || 0);
+      const lines = (cf.plan && cf.plan.lines) || [];
+      if (shown > cf.shown) { tl.innerHTML = ''; shown = 0; }
+      for (let i = shown; i < cf.shown; i++) {
+        const ln = lines[i];
+        if (!ln) break;
+        const row = document.createElement('div');
+        row.className = 'cc-row cc-in';
+        row.innerHTML = '<span class="cc-when">' + ccMonthLabel(ln.at) + '</span>' +
+          '<span class="cc-node"></span>' +
+          '<span class="cc-body"><span class="cc-txt">' + fmt(ln.txt) + '</span>' +
+          (ccDeltaText(ln.d) ? '<span class="cc-d">' + ccDeltaText(ln.d) + '</span>' : '') + '</span>';
+        tl.appendChild(row);
+      }
+      tl.setAttribute('data-n', String(cf.shown));
+    }
+    /* 5) 학기 정리 — 추가된 스펙 + 올라간 능력치만 */
+    const sum = $('ccSum');
+    if (sum) {
+      if (cf.stage === 'done') {
+        const sd = (cf.stageSum && cf.stageSum.d) || {};
+        const rows = [];
+        const specNames = (cf.specs || []).map(function (id) { return '「' + ((SPECS[id] || {}).n || id) + '」'; });
+        const statTxt = [];
+        CC_ORDER.forEach(function (k) { const v = Math.round(sd[k] || 0); if (v) statTxt.push(CC_LABEL[k] + ' ' + (v > 0 ? '+' : '') + v); });
+        if (specNames.length) rows.push('<span class="ccs-k">추가된 스펙</span><span class="ccs-v">' + specNames.join(' ') + '</span>');
+        if (statTxt.length) rows.push('<span class="ccs-k">올라간 능력치</span><span class="ccs-v">' + statTxt.join(' · ') + '</span>');
+        sum.innerHTML = rows.join('');
+        sum.classList.toggle('hidden', !rows.length);
+      } else {
+        sum.innerHTML = '';
+        sum.classList.add('hidden');
+      }
+    }
+  }
+  /* 선택지 — 학기 초 집중 활동 4종 / 학기 마침 다음 학기 */
+  function ccPaintPick() {
+    const cf = ccEnsure();
+    const box = $('ccChoices');
+    if (!box || !cf) return;
+    box.innerHTML = '';
+    if (cf.stage === 'choose') {
+      CC_FOCUS.forEach(function (f) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cc-choice';
+        btn.setAttribute('data-focus', f.id);
+        btn.innerHTML = '<span class="ccp-ic">' + f.ic + '</span>' +
+          '<span class="ccp-body"><span class="ccp-n">' + f.n + '</span>' +
+          '<span class="ccp-d">' + ccFocusHint(f.id) + '</span></span>';
+        btn.addEventListener('click', function () { ccChoose(f.id); });
+        box.appendChild(btn);
+      });
+      const lv = document.createElement('button');
+      lv.type = 'button';
+      lv.className = 'cc-leave';
+      lv.textContent = '🏖️ 휴학하기';
+      lv.addEventListener('click', function () {
+        if (typeof handleActivity === 'function') handleActivity({ t: '🏖️ 휴학하기', special: 'leave' });
+      });
+      box.appendChild(lv);
+      return;
+    }
+    if (cf.stage === 'done') {
+      const last = (Number(state.grade) || 1) >= 4 && Number(state.term) === 2;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-primary cc-next';
+      btn.id = 'btnCcNext';
+      btn.textContent = last ? '졸업하기 →' : '다음 학기로 →';
+      btn.addEventListener('click', function () { ccNextSemester(); });
+      box.appendChild(btn);
+    }
+  }
+  function ccChoose(focusId) {
+    if (!state) return false;
+    const cf = ccEnsure();
+    if (cf.stage !== 'choose') return false;
+    if (typeof pixRememberChoice === 'function') pixRememberChoice('학기 집중 활동 ' + (ccFocusOf(focusId) || {}).n);
+    return ccBegin(focusId);
+  }
+  function ccNextSemester() {
+    if (!state) return;
+    const cf = ccEnsure();
+    if (cf.stage !== 'done') return;
+    state.cf = ccNew();
+    nextStep();
+  }
+  function renderChronicleScene() {
+    const cf = ccEnsure();
+    if (cf.stage === 'choose' && !cf.focus) {
+      /* 새 학기 — 지난 학기 흔적 정리 */
+      cf.mon = 0; cf.shown = 0; cf.plan = null;
+    }
+    /* 저장 후 돌아왔을 때 진행 중이면 이어서 흐르게 */
+    if (cf.stage === 'run') {
+      if (cf.paused) { cf.paused = false; cf.fired = 1; }
+      if (typeof setTimeout === 'function') { ccStop(); ccTimer = setTimeout(ccStep, 320); }
+    }
+    /* 장면 일러스트·일반 문구 자리는 연대기 카드가 대신한다 */
+    ccPaint();
+    ccPaintPick();
+    const tagEl = $('eventTag'), titleEl = $('eventTitle'), bodyEl = $('eventBody');
+    if (tagEl) tagEl.classList.add('hidden');
+    if (titleEl) titleEl.classList.add('hidden');
+    if (bodyEl) bodyEl.classList.add('hidden');
+  }
+
+  /* =========================================================
+     작업 2 — 연애는 한 줄, 결혼은 28~32세 (애니메이션 없음)
+  ========================================================= */
+  /* 학기 진행 중 확률로 '연애를 시작했다' 한 줄 */
+  function ccRomanceLine(cf) {
+    if (!state) return false;
+    const fam = (typeof v24Family === 'function') ? v24Family() : null;
+    if (!fam || fam.status !== 'single') return false;
+    const grade = Number(state.grade) || 1;
+    if (grade > 3) return false;
+    if (Math.random() >= 0.16) return false;
+    const partner = (typeof v24PartnerName === 'function') ? v24PartnerName('cc_' + ccSemIndex()) : '서연';
+    fam.status = 'dating';
+    fam.partner = partner;
+    fam.meet = 'campus';
+    fam.since = state.q || 0;
+    fam.love = 62;
+    fam.lastLoveEv = state.q || 0;
+    ccLog('연애를 시작했다 — ' + partner + ' 씨와 캠퍼스에서', null);
+    if (typeof pushCareerMark === 'function') pushCareerMark('family', '💗', '연애 시작 — ' + partner, '캠퍼스에서 만난 사람');
+    return true;
+  }
+  /* 28~32세 사이 — 결혼은 연대기 한 줄로 (기존 family 상태 호환) */
+  function ccMarriageDue() {
+    if (!state) return false;
+    if (state.stage === 'campus' || state.stage === 'military') return false;
+    const fam = (typeof v24Family === 'function') ? v24Family() : null;
+    if (!fam || fam.status === 'married') return false;
+    const age = calcAge();
+    if (age < 28 || age > 32) return false;
+    if (age < 32 && Math.random() >= 0.4) return false;
+    const partner = fam.partner || ((typeof v24PartnerName === 'function') ? v24PartnerName('wed_' + age) : '서연');
+    fam.status = 'married';
+    fam.partner = partner;
+    fam.wed = state.q || 0;
+    fam.love = Math.max(60, Number(fam.love) || 0);
+    fam.lastLoveEv = state.q || 0;
+    ccLog('결혼했다 — ' + partner + ' 씨와 ' + age + '세에', null);
+    if (typeof pushCareerMark === 'function') pushCareerMark('family', '💒', '결혼 — ' + partner, age + '세 · 가족이 정치의 일부가 되다');
+    const news = '[가족] ' + state.name + ', ' + partner + ' 씨와 결혼 — ' + age + '세';
+    setTicker(news);
+    if (typeof pushNews === 'function') pushNews(news, '조용한 가족 예식이었습니다. 이제 배우자와 가족의 이름이 정치의 일부가 됩니다.', null);
+    return true;
+  }
+
+  /* =========================================================
+     작업 3 — 군 복무 2턴(현역) · 3턴(사회복무) + 1인칭 순간 1~2개
+  ========================================================= */
+  function milServiceLen() {
+    if (!state || !state.mil) return 2;
+    return state.mil.kind === 'social' ? 3 : 2;
+  }
+  const MIL_Q_STEP = 3;                 /* 한 턴이 지나가는 실제 시간(분기) */
+  const MIL_MOMENT_MAX = 2;
+  function milMomentsHad() { return (state && state.mil && Number(state.mil.moments)) || 0; }
+  function milMomentPool() {
+    const pool = (typeof MIL_CRISIS !== 'undefined' && MIL_CRISIS) ? MIL_CRISIS : [];
+    const left = pool.filter(function (e) { return state && !state.usedEv['c:' + e.id]; });
+    return left.length ? left : pool;
+  }
+  function beginMilMoment(force) {
+    if (!state || state.stage !== 'military') return false;
+    if (!force && milMomentsHad() >= MIL_MOMENT_MAX) return false;
+    const pool = milMomentPool();
+    if (!pool.length) return false;
+    const ev = pickFrom(pool);
+    state.mil.moments = milMomentsHad() + 1;
+    state.usedEv['c:' + ev.id] = 1;
+    state.evId = ev.id;
+    state.scene = 'event';
+    state.afterOutcome = 'quarter';
+    state.deltas = null;
+    state.lastOutcome = null;
+    saveState();
+    renderPlay();
+    return true;
+  }
+  /* 계급 표기 — 줄어든 복무 턴에 맞춰 (첫 턴은 이등병, 마지막 턴은 병장) */
+  function milRankFor(served) {
+    const len = milServiceLen();
+    const s = Math.max(0, Math.min(Math.max(0, len - 1), Math.round(Number(served) || 0)));
+    if (len <= 1) return { name: '병장', short: '병장' };
+    if (s === 0) return { name: '이등병', short: '이병' };
+    if (s >= len - 1) return { name: '병장', short: '병장' };
+    if (s / (len - 1) >= 0.66) return { name: '상병', short: '상병' };
+    return { name: '일병', short: '일병' };
+  }
+
   /* ===== 40_ui.js ===== */
   /* =========================================================
      화면 전환 · 부트
@@ -21330,6 +22291,37 @@ input, textarea, pre, code, .save-code, .reco-url {
     advanceQuarter: advanceQuarter,
     advanceCareerTurn: advanceCareerTurn,
     nextStep: nextStep,
+    /* ---- v35: 대학 연대기 · 학기 자동 진행 · 군 복무 축소 ---- */
+    CC_FOCUS: function () { return CC_FOCUS; },
+    ccStage: ccStage,
+    ccSemIndex: ccSemIndex,
+    ccTermLabel: ccTermLabel,
+    ccMonthLabel: ccMonthLabel,
+    ccDiffTier: ccDiffTier,
+    ccGainOf: ccGainOf,
+    ccFocusHint: ccFocusHint,
+    ccPlanFor: ccPlanFor,
+    ccChoose: ccChoose,
+    ccBegin: ccBegin,
+    ccStep: ccStep,
+    ccRunAll: ccRunAll,
+    ccFinish: ccFinish,
+    ccResume: ccResume,
+    ccReset: ccReset,
+    ccEnsure: ccEnsure,
+    ccScreenOn: ccScreenOn,
+    ccNextSemester: ccNextSemester,
+    ccLog: ccLog,
+    ccMarriageDue: ccMarriageDue,
+    ccRomanceLine: ccRomanceLine,
+    chronicle: function () { return (state && state.chronicle) ? state.chronicle.slice() : []; },
+    milServiceLen: milServiceLen,
+    milRankFor: milRankFor,
+    annotateCost: annotateCost,
+    normalizeState: normalizeState,
+    rankLabel: rankLabel,
+    beginMilMoment: beginMilMoment,
+    MIL_MOMENT_MAX: function () { return MIL_MOMENT_MAX; },
     /* v13 — 졸업 축하 1회 · 졸업 후 무직·진로 모색 */
     graduate: graduate,
     openJobSeek: openJobSeek,
