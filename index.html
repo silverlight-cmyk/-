@@ -21229,6 +21229,8 @@ input, textarea, pre, code, .save-code, .reco-url {
       return '';
     }
     const evId = (state && state.evId) ? String(state.evId) : '';
+    /* v37 — 사건이 바뀌었는데 앞 사건의 클립이 남아 있으면 지운다(다른 사건 화면에 재사용 금지) */
+    if (fpCurEvent && evId && fpCurEvent !== evId) fpCurClip = '';
     const same = (key === fpCurKey && evId === fpCurEvent && fpQIndex >= 0);
     box.classList.remove('hidden');
     if (same && !fpElect) {
@@ -22449,6 +22451,15 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (!state) return rivalNew();
     if (!state.rival || typeof state.rival !== 'object') state.rival = rivalNew();
     if (!state.rival.name || state.rival.name === String(state.name || '\u0000')) state.rival.name = rivalPickName();
+    /* 캠퍼스를 건너뛰고 바로 정치인으로 시작한 판에서도 라이벌은 이미 세상에 나와 있다 */
+    if (!state.rival.met && state.stage === 'career') {
+      state.rival.met = true;
+      state.rival.style = rivalStyleOf();
+      state.rival.approval = rivalSeedFor(state);
+      state.rival.delta = 0;
+      state.rival.meetTurn = Number(state.turn) || 0;
+      state.rival.lastPlayerAp = Number(state.stats ? state.stats.approval : 0) || 0;
+    }
     return state.rival;
   }
   function rivalName() { return rivalState().name || RIVAL_BASE.name; }
@@ -22496,8 +22507,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   function rivalSeedApproval() { return rivalSeedFor(state); }
   /* 라이벌이 세상에 알려진 뒤에만 정보 버튼이 보인다 */
   function rivalVisible() {
-    if (!state || !state.rival) return false;
-    const r = state.rival;
+    if (!state) return false;
+    const r = rivalState();
     if (!r.met) return false;
     if (state.stage === 'military') return false;
     return true;
