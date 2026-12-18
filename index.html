@@ -24249,14 +24249,21 @@ input, textarea, pre, code, .save-code, .reco-url {
     ctx.fillStyle = '#ffffff'; rpRound(ctx, bx, y, bw, legH, 16); ctx.fill();
     ctx.strokeStyle = '#e6dfd0'; ctx.lineWidth = 2; ctx.stroke();
     ctx.fillStyle = '#6b7280'; ctx.font = rpFont(22, 700); ctx.fillText('핵심 발자취', bx + 22, y + 40);
-    ctx.fillStyle = '#0f1c3a'; ctx.font = rpFont(27, 800); ctx.fillText(d.legacy, bx + 22, y + 86);
-    ctx.fillStyle = '#1d4ed8'; ctx.font = rpFont(25, 800);
-    ctx.fillText('한 줄 총평: “' + d.verdict + '”', bx + 22, y + 136);
+    /* 긴 발자취·총평은 박스 폭에 맞게 글자 크기를 줄인다 (오른쪽 잘림 방지) */
+    let legSize = 27;
+    while (legSize > 16) { ctx.font = rpFont(legSize, 800); if (ctx.measureText(d.legacy).width <= bw - 44) break; legSize -= 1; }
+    ctx.fillStyle = '#0f1c3a'; ctx.font = rpFont(legSize, 800); ctx.fillText(d.legacy, bx + 22, y + 86);
+    const vTx = '한 줄 총평: “' + d.verdict + '”';
+    let vSize = 25;
+    while (vSize > 16) { ctx.font = rpFont(vSize, 800); if (ctx.measureText(vTx).width <= bw - 44) break; vSize -= 1; }
+    ctx.fillStyle = '#1d4ed8'; ctx.font = rpFont(vSize, 800);
+    ctx.fillText(vTx, bx + 22, y + 136);
     y += legH + 22;
-    /* 하단 네이비 바 */
-    ctx.fillStyle = '#0f1c3a'; rpRound(ctx, bx, y, bw, 72, 16); ctx.fill();
-    ctx.fillStyle = '#f5c542'; ctx.font = rpFont(24, 800); ctx.fillText('여의도 서바이벌 · 공식 명예의 전당 등재', bx + 24, y + 46);
-    ctx.fillStyle = '#94a3b8'; ctx.font = rpFont(20, 700); ctx.textAlign = 'right'; ctx.fillText('yeouido-survival', bx + bw - 24, y + 46);
+    /* 하단 네이비 바 — 카드 맨 아래에 고정 */
+    const fy = Math.max(y, H - 48 - 72);
+    ctx.fillStyle = '#0f1c3a'; rpRound(ctx, bx, fy, bw, 72, 16); ctx.fill();
+    ctx.fillStyle = '#f5c542'; ctx.font = rpFont(24, 800); ctx.fillText('여의도 서바이벌 · 공식 명예의 전당 등재', bx + 24, fy + 46);
+    ctx.fillStyle = '#94a3b8'; ctx.font = rpFont(20, 700); ctx.textAlign = 'right'; ctx.fillText('yeouido-survival', bx + bw - 24, fy + 46);
     ctx.textAlign = 'left';
   }
   function reportPosterCanvas(d, img) {
