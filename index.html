@@ -24428,7 +24428,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     try { showPlayTab(name, true); } catch (e) { } finally { tutSwitching = false; }
   }
   /* 스포트라이트 테두리와 튜토리얼 카드 배치 (스크롤은 하지 않는다) */
-  function tutorialPlace(box, ch, chrome, fixed) {
+  function tutorialPlace(box, ch, chrome, fixed, anchorRect) {
     const spot = $('tutSpot'), card = $('tutCard');
     if (!spot || !card) return;
     const vw = chrome.vw, vh = chrome.vh;
@@ -24448,7 +24448,7 @@ input, textarea, pre, code, .save-code, .reco-url {
         else {
           cardTop = spotRect.top - 12 - ch;
           if (cardTop < bandTop) {
-            /* 위에도 자리가 없으면 아래 빈 영역에 두되, 카드가 가리는 부분만큼만 스포트라이트에서 뺀다 */
+            /* 위에도 자리가 없으면 아래 빈 영역에 두되, 카드가 가리는 부분만큼만 스포트라이트에서 뺸다 */
             cardTop = Math.max(bandTop + 40, bandBottom - ch);
             const ct = Math.max(box.top, bandTop) - pad;
             const cb = Math.min(box.bottom, cardTop - 12) + pad;
@@ -24456,11 +24456,23 @@ input, textarea, pre, code, .save-code, .reco-url {
           }
         }
       } else {
-        /* 타겟이 커서 카드와 함께 다 들어가지 않는다: 카드는 하단 고정, 스포트라이트는 가려지지 않는 부분만 */
-        cardTop = Math.max(bandTop + 60, bandBottom - ch);
-        const ct = Math.max(box.top, bandTop) - pad;
-        const cb = Math.min(box.bottom, cardTop - 12) + pad;
-        if (cb - ct > 24) spotRect = { left: box.left - pad, top: ct, width: (box.right - box.left) + pad * 2, height: cb - ct };
+        /* 타겟이 커서 카드와 함께 다 들어가지 않는다:
+           앵커(핵심 부분)가 밴드 아래쪽에 있으면 카드를 위에, 위쪽에 있으면 카드를 아래에 두고
+           카드가 가리는 부분을 뺸 나머지 부분을 스포트라이트로 보여 준다. */
+        const refRect = anchorRect || box;
+        const refMid = (refRect.top + refRect.bottom) / 2;
+        const cardAtTop = refMid > (bandTop + bandBottom) / 2;
+        if (cardAtTop) {
+          cardTop = bandTop;
+          const ct = Math.max(box.top, bandTop + ch + 12) - pad;
+          const cb = Math.min(box.bottom, bandBottom) + pad;
+          if (cb - ct > 24) spotRect = { left: box.left - pad, top: ct, width: (box.right - box.left) + pad * 2, height: cb - ct };
+        } else {
+          cardTop = Math.max(bandTop + 60, bandBottom - ch);
+          const ct = Math.max(box.top, bandTop) - pad;
+          const cb = Math.min(box.bottom, cardTop - 12) + pad;
+          if (cb - ct > 24) spotRect = { left: box.left - pad, top: ct, width: (box.right - box.left) + pad * 2, height: cb - ct };
+        }
       }
     }
     spot.style.transition = 'none';
@@ -24503,7 +24515,8 @@ input, textarea, pre, code, .save-code, .reco-url {
     const el = tutorialTarget();
     const fixed = !!(s.fixed || (el && tutIsFixed(el)));
     const box = el ? tutorialBox(el, s) : null;
-    tutorialPlace(box, ch, ch0, fixed);
+    const anc = tutorialAnchor(s);
+    tutorialPlace(box, ch, ch0, fixed, anc ? anc.getBoundingClientRect() : null);
   }
   /* 탭 전환 → 타겟으로 정확히 스크롤 → 스포트라이트·카드 재계산 */
   function tutorialLayout() {
@@ -24541,7 +24554,8 @@ input, textarea, pre, code, .save-code, .reco-url {
       }
       box = tutorialBox(el, s);
     }
-    tutorialPlace(box, ch, ch0, fixed);
+    const anc2 = tutorialAnchor(s);
+    tutorialPlace(box, ch, ch0, fixed, anc2 ? anc2.getBoundingClientRect() : null);
   }
   function tutorialScheduleLayouts() {
     tutClearTimers();
