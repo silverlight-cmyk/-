@@ -5707,7 +5707,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   /* =========================================================
      v39 — 1인칭: 소리 없이도 상황이 보이는 「상황」 설명 박스 (1~2줄)
   ========================================================= */
-  .fp-sit {
+  .fp-sit,
+  .fp-stage .fp-sit {
     display: flex; align-items: flex-start; gap: 7px;
     margin: 0 0 2px; padding: 6px 10px 6px 8px;
     align-self: stretch; max-width: 100%;
@@ -13895,7 +13896,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     $('univResultDesc').textContent = '';
     $('univResultDesc').classList.add('hidden');
     const msub = $('majorSub');
-    if (msub) msub.textContent = tier.name + ' 입학';
+    if (msub) msub.textContent = '카드를 누르면 전공이 정해지고 게임이 시작됩니다';
     setTicker('[입학] ' + pending.name + '님, ' + tier.name + ' 입학 확정! 전공 선택 중...');
     const box = $('majorChoices');
     box.innerHTML = '';
@@ -24241,7 +24242,7 @@ input, textarea, pre, code, .save-code, .reco-url {
   const TUT_STEPS = [
     { id: 'stats', sel: '#statusCard', title: '5가지 능력치와 선택의 대가', body: '지지율·여론·국회인맥·자금·도덕성 — 이 다섯 가지가 당신의 정치 인생을 결정합니다. 어떤 선택이든 올린 쪽의 반대편(도덕성 또는 자금)에는 대가가 따릅니다.', btn: '다음' },
     { id: 'semester', sel: '#chronicleCard', alt: '#eventCard', title: '학기 활동 선택과 자동 진행', body: '학기 초에 집중 활동 하나를 고르면 학기가 월 단위로 자동 진행됩니다. 총학생회장 선거처럼 중요한 순간엔 멈추고 직접 선택합니다.', btn: '다음' },
-    { id: 'flow', sel: '#rivalBar', alt: '#statusCard', title: '정당 입당 이후 흐름과 리이벌', body: '졸업하면 정당에 입당해 보좌관·국회의원·장관·대통령으로 올라갑니다. 3학년 총학 선거부터는 동갑 라이벌 한도윤이 나타나, 「리이벌 정보 확인하기」로 정보를 볼 수 있습니다.', btn: '다음' },
+    { id: 'flow', sel: '#rivalBar', alt: '#statusCard', title: '정당 입당 이후 흐름과 라이벌', body: '졸업하면 정당에 입당해 보좌관·국회의원·장관·대통령으로 올라갑니다. 3학년 총학 선거부터는 동갑 라이벌 한도윤이 나타나, 「라이벌 정보 확인하기」로 정보를 볼 수 있습니다.', btn: '다음' },
     { id: 'specs-tab', sel: '#btnTabSpecs', action: 'tap-specs', title: '스펙 탭을 열어 보세요', body: '아래 스펙 탭을 직접 눌러 보세요. 모은 스펙과 아이템 상점이 여기에 있습니다.' },
     { id: 'specs-item', sel: '#shopList .shop-item[data-item="it_image"]', action: 'tap-item', title: '아이템을 직접 사용해 보세요', body: '「이미지 트레이닝」은 이번 튜토리얼에서 무료입니다. 버튼을 눌러 능력치가 오르는 걸 직접 확인해 보세요.' },
     { id: 'specs-result', sel: '#shopList', alt: '#statusCard', title: '능력치가 실제로 올랐습니다', body: '', dyn: 'item', btn: '다음' },
@@ -24266,7 +24267,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (s && s.dyn === 'item' && tutItemInfo) {
       const rows = (tutItemInfo.rows || []);
       if (!rows.length) return '아이템 효과가 반영되었습니다. 스펙 탭 위의 능력치 숫자가 바로 바뀐 것을 확인해 보세요.';
-      return '「' + tutItemInfo.name + '」 사용 결과 — ' + rows.join(' · ') + '. 스펙 탭 위 능력치에 바로 반영되었습니다.';
+      return '「' + tutItemInfo.name + '」 사용 결과 — ' + rows.join(' · ') + '. 능력치에 바로 반영되었습니다.';
     }
     return s ? s.body : '';
   }
