@@ -710,6 +710,9 @@
   .chance-mid { background: var(--gold-bg); color: #92400e; }
   @media (prefers-color-scheme: dark) { .chance-mid { color: #fcd34d; } }
   .chance-low { background: var(--accent-soft); color: var(--accent); }
+  /* v36 — 핵심 선택은 확률 대신 '확정' */
+  .chance-solid { background: rgba(19, 34, 56, 0.08); color: var(--ink-2); letter-spacing: 0.02em; }
+  @media (prefers-color-scheme: dark) { .chance-solid { background: rgba(255, 255, 255, 0.12); color: #fde9c8; } }
   .ide-tag {
     display: inline-block; font-size: 10px; font-weight: 900;
     padding: 1px 5px; border-radius: 6px; margin-right: 4px; vertical-align: 1px;
@@ -5145,7 +5148,7 @@ input, textarea, pre, code, .save-code, .reco-url {
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v35 · 대학 시절이 <b>학기마다 스스로 흘러갑니다.</b> 집중 활동을 고르면 연대기가 한 줄씩 쌓이고, 총학 선거 같은 순간에만 1인칭으로 멈춥니다.</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v36 · 졸업하면 <b>정당 입당은 선택 즉시 확정</b>입니다. 입당·출마·정책·약속은 <b>100% 그대로</b> 이뤄지고, 그 대가가 게이지에 붙습니다.</span>
   </div>
 
   <div class="container">
@@ -5674,10 +5677,15 @@ input, textarea, pre, code, .save-code, .reco-url {
 <div class="modal-backdrop" id="updateModal">
   <div class="modal-card update-modal-card" style="max-height:88dvh;overflow-y:auto;">
     <button class="modal-x" id="btnUpdateClose" aria-label="닫기">✕</button>
-    <span class="pill pill-vip" style="margin:0 0 8px;">v35 업데이트</span>
+    <span class="pill pill-vip" style="margin:0 0 8px;">v36 업데이트</span>
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
-    <p class="modal-text" style="margin-bottom:10px;">대학 시절이 <b>학기마다 스스로 흐릅니다</b>. 고르는 순간은 학기 초 한 번, 나머지는 연대기가 대신 기록합니다.</p>
+    <p class="modal-text" style="margin-bottom:10px;">선택은 <b>반드시 이뤄지고, 대가는 게이지로</b> 치릅니다. 운은 개표·외교 반응처럼 내가 통제할 수 없는 곳에만 남았습니다.</p>
     <ul class="update-list">
+      <li><b>🏛️ 정당 입당 확정</b> — 졸업하면 <b>「정당 입당하기!」</b> 버튼 하나로 4개 정당 중 하나를 고르고 <b>바로 입당</b>합니다. 확률도 재심사도 없습니다. 다만 <b>성향·지역이 어긋나면 지지율이 -3~-5%p</b> 깎입니다.</li>
+      <li><b>✅ 핵심 선택은 100%</b> — 입당·출마 선언·정책 발의와 결정·인물과의 <b>약속·거래</b>는 실패 없이 그대로 이뤄집니다. 대신 올린 쪽의 반대편(<b>도덕성 또는 자금</b>)에 대가가 붙습니다.</li>
+      <li><b>🎲 확률은 외부 변수만</b> — <b>개표 결과</b>, 정상회담 <b>상대국 반응</b>, <b>스캔들 확산</b>처럼 내가 통제할 수 없는 일에만 확률이 남습니다. 준비(능력치·스펙·정책 성과)의 비중이 커져 <b>준비할수록 승률이 확실히</b> 올라갑니다.</li>
+      <li><b>📊 지지율이 높을수록 대가가 무거워집니다</b> — 90% 이상에서는 <b>감시와 견제</b>가 붙어 같은 선택에도 손실이 커집니다. 낮은 구간에서는 대가가 가볍고 보정이 붙습니다.</li>
+      <li><b>🧭 화면이 튀지 않습니다</b> — 학기 연대기가 한 줄씩 쌓이는 동안 <b>보던 자리 그대로</b> 진행됩니다.</li>
       <li><b>🎓 학기 자동 진행</b> — 학기 초에 <b>집중 활동 한 가지</b>(학회·학업·스터디 / 총학생회·자율기구 / 학내 언론·기고 활동 / 지역 봉사·청년 포럼)를 고르면, 학기가 월 단위로 흐르며 <b>활동 연대기</b>가 한 줄씩 쌓입니다. 그림과 능력치 변화도 함께 남습니다.</li>
       <li><b>📜 학기 정리</b> — 학기가 끝나면 <b>추가된 스펙과 올라간 능력치만</b> 따로 정리해 보여 줍니다.</li>
       <li><b>⚡ 결정적 순간</b> — 총학생회장 선거, 학내 시국선언처럼 판단이 필요한 순간에는 진행이 <b>멈추고 그대로 1인칭 현장</b>으로 넘어갑니다. 선택이 끝나면 학기가 다시 이어집니다. 총학생회장은 <b>3학년 이상</b>만 도전할 수 있습니다.</li>
@@ -8754,7 +8762,7 @@ input, textarea, pre, code, .save-code, .reco-url {
   const SUCCESS_BONUS = 5;
   /* v16 난이도 완화 패치 — 노력 60 : 확률 40 구조는 그대로 두고 폭만 키운다 */
   const EASE_PP = 10;           /* 모든 확률에 붙는 완화 가산(%p) — 일반 선택지·위기 방어·커리어 도전 공통 */
-  const EFFORT_GAIN = 1.2;     /* 노력 점수 후한 산정 — 같은 능력치·스펙·정책으로 더 많이 인정(+, 페널티는 그대로) */
+  const EFFORT_GAIN = 1.35;    /* 노력 점수 후한 산정 — 같은 능력치·스펙·정책으로 더 많이 인정(+, 페널티는 그대로) */
   const CRISIS_SEV_SOFT = 0.25; /* 위기 강도(sev)가 실패 타격을 키우는 계수 (0.35 → 0.25) */
   const RETIRE_STREAK = 5;       /* 5차 — 연속 불출마·낙선 은퇴 기준 (3 → 5회) */      /* 4차 업데이트 — 모든 선택지·보직·공천·당선 성공률 +5%p */
   /* v19-08 — 대통령 단계 선택지 실패의 지지율 타격 폭 (v26 최종 -2 ~ -10) */
@@ -9027,8 +9035,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   /* ---------- 확률 엔진 — v15 노력 60 : 확률(운) 40 ---------- */
   const STAT_W = { approval: 0.42, opinion: 0.32, assembly: 0.5, funds: 0.22, ethics: 0.3 };
   const STAT_ALIAS = { ap: 'approval', op: 'opinion', as: 'assembly', fu: 'funds' };
-  const LUCK_SHARE = 0.40;      /* 기본 확률·운 요소가 성공률에서 차지하는 비중 40% */
-  const EFFORT_SHARE = 0.60;    /* 노력 요소(능력치·스펙·정책·연계·전문가) 비중 60% */
+  const LUCK_SHARE = 0.15;      /* v36 — 기본 확률·운 요소 비중 (40% → 15%) — 외부 변수만 남긴 확률 */
+  const EFFORT_SHARE = 0.85;    /* v36 — 준비(능력치·스펙·정책·연계·전문가) 비중 (60% → 85%) */
   const PROB_MAX = 96;          /* 확률 절대 상한 (v16 — 92 → 96) */
   const EFFORT_W = { stat: 0.30, spec: 0.25, policy: 0.15, track: 0.10, expert: 0.20 };
   function ideoTags(i) {
@@ -9163,6 +9171,84 @@ input, textarea, pre, code, .save-code, .reco-url {
     return { p: p, base: basePts, effort: effortPts, luck: Math.round(luck), raw: Math.round(clamped), parts: parts };
   }
   function chanceClass(p) { return p >= 60 ? 'chance-hi' : p >= 35 ? 'chance-mid' : 'chance-low'; }
+
+  /* =========================================================
+     v36 — 지지율대별 내부 난이도 · 핵심 선택 대가
+     · 대가 수치는 내부 계산에만 쓰고 화면에 구간 이름·규칙을 설명하지 않는다
+     · 지지율 0~30 = 부드러운 구간(대가 1·우호 보정) / 31~60 = 표준(대가 2)
+       61~89 = 부드러운 구간(대가 1·우호 보정) / 90 이상 = 최고 난도(대가 3~4·감시 압박)
+  ========================================================= */
+  function diffTier() {
+    const ap = Number(state && state.stats ? state.stats.approval : 50) || 0;
+    if (ap >= 90) return { id: 'king', cost: ap >= 95 ? 4 : 3, buff: 0, watch: 1 };
+    if (ap >= 61) return { id: 'soft', cost: 1, buff: 1, watch: 0 };
+    if (ap >= 31) return { id: 'std', cost: 2, buff: 0, watch: 0 };
+    return { id: 'soft', cost: 1, buff: 1, watch: 0 };
+  }
+  function diffCost() { return diffTier().cost; }
+
+  /* 대가 — 올린 쪽의 반대편(도덕성 또는 자금)이 깎인다 (기본 뼈대: +3 이면 -2)
+     실제 적용은 applyDeltas 가 하락분을 0.45배로 줄이므로 원값은 2배로 준다(적용 후 대가 1·2·3~4). */
+  function coreTradeoff(d) {
+    const o = normD(d);
+    const tier = diffTier();
+    const gains = ['approval', 'opinion', 'assembly', 'funds', 'ethics'].filter(function (k) { return (o[k] || 0) > 0; });
+    if (!gains.length) return {};
+    gains.sort(function (a, b) { return (o[b] || 0) - (o[a] || 0); });
+    const main = gains[0];
+    let opp = main === 'ethics' ? 'funds' : 'ethics';
+    if ((o[opp] || 0) > 0) opp = opp === 'ethics' ? 'funds' : 'ethics';
+    const cost = {};
+    cost[opp] = -(tier.cost * 2);
+    /* 끝판왕 구간 — 감시·견제가 최대로 붙는다 */
+    if (tier.watch) {
+      const other = opp === 'ethics' ? 'funds' : 'ethics';
+      cost[other] = (cost[other] || 0) - 2;
+    }
+    return cost;
+  }
+  /* 부드러운 구간의 우호 보정 — 주 스탯을 한 칸 더 준다 */
+  function coreBuff(d) {
+    const tier = diffTier();
+    if (!tier.buff) return {};
+    const o = normD(d);
+    const gains = ['approval', 'opinion', 'assembly', 'funds', 'ethics'].filter(function (k) { return (o[k] || 0) > 0; });
+    if (!gains.length) return {};
+    gains.sort(function (a, b) { return (o[b] || 0) - (o[a] || 0); });
+    const out = {};
+    out[gains[0]] = tier.buff * 2;
+    return out;
+  }
+  /* 핵심 선택 결과 델타 = 효과 + 대가 + 구간 보정 */
+  function coreChoiceDelta(d) {
+    const out = normD(d);
+    const cost = coreTradeoff(d);
+    const buff = coreBuff(d);
+    Object.keys(cost).forEach(function (k) { out[k] += cost[k]; });
+    Object.keys(buff).forEach(function (k) { out[k] += buff[k]; });
+    return out;
+  }
+
+  /* 핵심 선택 판정 — 플레이어가 직접 결정하는 일은 100% 확정으로 처리한다.
+     (정당 입당 · 출마 선언 · 정책 발의·결정 · 인물과의 약속·거래 · 국회·당내 결정)
+     확률은 개표·정상회담 상대국 반응·스캔들 확산처럼 통제할 수 없는 외부 변수에만 남긴다. */
+  const CORE_PHASES = { party: 1, leader: 1, assembly: 1, aide: 1, local: 1, metro: 1, president: 1 };
+  const DEAL_RE = /약속|거래|담판|협약|합의|요직|특혜|조건부|협상|유혹|캐스팅보트/;
+  function isCoreChoice(ev, c) {
+    if (!c) return false;
+    if (c.core === true) return true;
+    if (c.core === false) return false;
+    const ct = String((c.t || '') + ' ' + (c.n || ''));
+    if (DEAL_RE.test(ct)) return true;
+    if (c.pol) return true;
+    if (!ev) return false;
+    const tag = String((ev.tag || '') + ' ' + (ev.title || ''));
+    if (/스캔들|의혹|논란|폭로/.test(tag)) return false;
+    if (/정상회담|외교|통상/.test(tag)) return false;
+    if (ev.dom) return false;
+    if (ev.annual || ev.sched) return false;
+    return !!CORE_PHASES[ev.ph];
+  }
 
   /* ---------- 효과 ---------- */
   function fxFlash(color) {
@@ -11194,9 +11280,25 @@ input, textarea, pre, code, .save-code, .reco-url {
       const div = document.createElement('div');
       div.className = 'stat-item' + (item.wide ? ' stat-wide' : '');
       div.innerHTML =
-        '<div class="stat-top"><span class="stat-lbl" style="--stat-c:' + item.color + '">' + svgIc(item.ic || 'chart', 13) + '<em>' + item.label + '</em></span><span class="stat-val">' + v + dHtml + '</span></div>' +
-        '<div class="bar-bg"><div class="bar-fill" style="width:' + v + '%;background:' + barColor + ';"></div></div>';
+        '<div class="stat-top"><span class="stat-lbl" style="--stat-c:' + item.color + '">' + svgIc(item.ic || 'chart', 13) + '<em>' + item.label + '</em></span><span class="stat-val" id="statVal_' + item.key + '">' + v + dHtml + '</span></div>' +
+        '<div class="bar-bg"><div class="bar-fill" id="statBar_' + item.key + '" style="width:' + v + '%;background:' + barColor + ';"></div></div>';
       grid.appendChild(div);
+    });
+  }
+  /* v36 — 상단 게이지 숫자·바만 제자리에서 갱신한다.
+     연대기 자동 진행 중에는 이 함수만 쓰고 renderStatus()(=상단 전체 재작성)를 부르지 않는다.
+     DOM을 갈아 끼우면 스크롤 앙커가 사라져 모바일에서 화면이 맨 위로 튀기 때문이다. */
+  function refreshStatValues() {
+    if (!state) return;
+    STAT_DEFS.forEach(function (item) {
+      const v = state.stats[item.key];
+      const valEl = $('statVal_' + item.key);
+      if (valEl) valEl.textContent = String(v);
+      const barEl = $('statBar_' + item.key);
+      if (barEl && barEl.style) {
+        barEl.style.width = v + '%';
+        barEl.style.background = v <= 20 ? '#dc2626' : item.color;
+      }
     });
   }
 
@@ -11608,6 +11710,31 @@ input, textarea, pre, code, .save-code, .reco-url {
     const tag = ideoTags(c.i == null ? 0 : c.i);
     const tagCls = tag === '진보' ? 'ide-prog' : tag === '보수' ? 'ide-cons' : 'ide-cent';
     const cT = fmt(String(c.t == null ? '' : c.t));
+    /* v36 — 핵심 선택(입당·출마·정책·약속·거래·국회 결정)은 확률 없이 확정 */
+    const core = (typeof isCoreChoice === 'function') && isCoreChoice(ev, c);
+    if (core) {
+      const dAll = coreChoiceDelta(c.d || {});
+      const dCost = coreTradeoff(c.d || {});
+      const htmlC = '<div class="row-top"><span><span class="ide-tag ' + tagCls + '">' + tag + '</span>' + cT + '</span>' +
+        '<span class="chance-chip chance-solid">확정</span></div>';
+      const partsC = [];
+      if (c.d) partsC.push('결과: ' + deltaText(dAll, '', c.apRaw));
+      if (dCost && Object.keys(dCost).length) partsC.push('대가: ' + deltaText(dCost, '', true));
+      if (c.s) partsC.push('스펙 「' + (SPECS[c.s] ? (SPECS[c.s] || {}).n : c.s) + '」');
+      if (extraHint) partsC.push(extraHint);
+      const btnC = document.createElement('button');
+      btnC.className = 'choice-btn';
+      btnC.innerHTML = htmlC + '<span class="choice-hint">' + partsC.join('<br>') + '</span>';
+      btnC.setAttribute('data-fp-t', cT);
+      btnC.setAttribute('data-fp-h', partsC.join(' · ').replace(/<br\s*\/?>/g, ' · '));
+      btnC.addEventListener('click', function () {
+        if (typeof fpMarkChoice === 'function') fpMarkChoice();
+        if (typeof pixRememberChoice === 'function') pixRememberChoice(String(c.t || '') + ' ' + String(c.w || ''));
+        onClick(info);
+      });
+      $('choicesBox').appendChild(btnC);
+      return btnC;
+    }
     const html = '<div class="row-top"><span><span class="ide-tag ' + tagCls + '">' + tag + '</span>' + cT + '</span>' +
       '<span class="chance-chip ' + chanceClass(info.p) + '">성공 ' + info.p + '%</span></div>';
     const hintParts = [];
@@ -11713,7 +11840,8 @@ input, textarea, pre, code, .save-code, .reco-url {
     }
     const sceneBox = $('eventScene');
     if (sceneBox) sceneBox.classList.toggle('hidden', !!ccOn || !!fpKey);
-    if (!outcomeOn) focusPlayTop();
+    /* v36 — 연대기 화면에서는 화면을 맨 위로 끌어올리지 않는다(자동 진행 중 스크롤 유지) */
+    if (!outcomeOn && !ccOn) focusPlayTop();
   }
   function outcomeNextLabel() {
     if (typeof isPresident === 'function' && isPresident()) return presSpeed() === 'week' ? '1주 뒤로 →' : '1달 뒤로 →';
@@ -11867,8 +11995,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (state.leave) setSceneText('🏖️ 휴학 · ' + t.icon + ' ' + t.label, '휴학생의 분기 — 무엇에 올인할까요?', quarterFlavor());
     else setSceneText(t.icon + ' ' + termLabel(state.grade, state.term), termLabel(state.grade, state.term) + ' — 이번 분기의 선택', quarterFlavor());
     if (state.grade === 4 && !state.leave) {
-      const pe = partyEntryInfo();
-      showChance('🎓 정계 입문 확률 <strong>' + pe.p + '%</strong> ' + probBreakHtml(pe) + ' <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 스펙 ' + state.specs.length + '개 · 스카우트 ' + (state.scout ? 'O' : 'X') + ' · 💰 자금 ' + state.stats.funds + ')</span>');
+      showChance('🎓 졸업을 앞뒀습니다 — 정당 입당하기!를 누르면 바로 입당 단계로 이어집니다. <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 스펙 ' + state.specs.length + '개 · 💰 자금 ' + state.stats.funds + ')</span>');
     }
     acts.forEach(function (act, i) {
       if (act.special) {
@@ -11912,10 +12039,19 @@ input, textarea, pre, code, .save-code, .reco-url {
       const info2 = probOf({ c: act.c, w: act.w, kind: 'policy' });
       const btn = document.createElement('button');
       btn.className = 'choice-btn';
-      btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span>' +
-        '<span class="chance-chip ' + chanceClass(info2.p) + '">성공 ' + info2.p + '%</span></div>' +
-        '<span class="choice-hint">' + (act.hint || '') + ' · 성공: ' + deltaText(act.d) +
-        ' · 실패: 지지율 ' + presFailApproval(normD(act.df || { approval: -3, opinion: -2, ethics: -1 }).approval) + '</span>';
+      if (act.core === true) {
+        const dAll = coreChoiceDelta(act.d || {});
+        const dCost = coreTradeoff(act.d || {});
+        btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span>' +
+          '<span class="chance-chip chance-solid">확정</span></div>' +
+          '<span class="choice-hint">' + (act.hint || '') + ' · 결과: ' + deltaText(dAll) +
+          (Object.keys(dCost).length ? ' · 대가: ' + deltaText(dCost) : '') + '</span>';
+      } else {
+        btn.innerHTML = '<div class="row-top"><span>' + (i + 1) + '. ' + act.t + '</span>' +
+          '<span class="chance-chip ' + chanceClass(info2.p) + '">성공 ' + info2.p + '%</span></div>' +
+          '<span class="choice-hint">' + (act.hint || '') + ' · 성공: ' + deltaText(act.d) +
+          ' · 실패: 지지율 ' + presFailApproval(normD(act.df || { approval: -3, opinion: -2, ethics: -1 }).approval) + '</span>';
+      }
       btn.addEventListener('click', function () { handleActivity(act, info2); });
       $('choicesBox').appendChild(btn);
     });
@@ -11975,6 +12111,28 @@ input, textarea, pre, code, .save-code, .reco-url {
     const p = probOf({ c: plainChanceOf(c.d), w: plainWeights(c.d), kind: 'event', base: true }).p;
     const btn = document.createElement('button');
     btn.className = 'choice-btn';
+    /* v36 — 핵심 선택은 확률 없이 확정 */
+    const core = (typeof isCoreChoice === 'function') && isCoreChoice(ev, c);
+    if (core) {
+      const dAll = coreChoiceDelta(c.d || {});
+      const dCost = coreTradeoff(c.d || {});
+      const cT0 = fmt(String(c.t == null ? '' : c.t));
+      const parts0 = ['결과: ' + deltaText(dAll) + (c.sp === 'scout' ? ' · 당 스카우트 기회' : '')];
+      if (Object.keys(dCost).length) parts0.push('대가: ' + deltaText(dCost));
+      if (c.i) parts0.push('성향 ' + ideoTags(c.i) + (c.i > 0 ? ' +' : ' ') + c.i);
+      const hint0 = parts0.join(' · ');
+      btn.innerHTML = '<div class="row-top"><span>' + ideoTagHtml(c.i) + (i + 1) + '. ' + cT0 + '</span>' +
+        '<span class="chance-chip chance-solid">확정</span></div>' +
+        '<span class="choice-hint">' + fmt(hint0) + '</span>';
+      btn.setAttribute('data-fp-t', cT0);
+      btn.setAttribute('data-fp-h', hint0);
+      btn.addEventListener('click', function () {
+        if (typeof fpMarkChoice === 'function') fpMarkChoice();
+        handlePlainChoice(ev, c, 100);
+      });
+      $('choicesBox').appendChild(btn);
+      return btn;
+    }
     const hint = '성공: ' + deltaText(c.d) + (c.sp === 'scout' ? ' · 당 스카우트 기회' : '') +
       '<br>실패: ' + ((typeof isPresident === 'function' && isPresident())
         ? '얻으려던 효과의 절반 + 지지율 -2~-10 하락'
@@ -12031,7 +12189,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     const ev = findEvent(state.evId);
     if (!ev) { pickEvent(); renderScene(); return; }
     setSceneText(ev.tag, fmt(ev.title), fmt(ev.body));
-    showChance('📜 정책 카드 — 성공하면 지지율과 <strong>정책 성과 보정</strong>이 쌓여 이후 모든 도전 확률이 올라갑니다. <span style="color:var(--text-sub)">(현재 +' + state.policyBonus + '%)</span>');
+    showChance('📜 정책 카드 — 발의한 정책은 그대로 관철됩니다. 지지율과 <strong>정책 성과 보정</strong>이 쌓이지만, 반대편 게이지에 대가가 붙어요. <span style="color:var(--text-sub)">(현재 +' + state.policyBonus + '%)</span>');
     ev.ch.forEach(function (c, i) {
       addChanceChoice(Object.assign({ t: (i + 1) + '. ' + c.t }, c), '', function (info) {
         handlePolicyChoice(ev, c, info);
@@ -13057,6 +13215,14 @@ input, textarea, pre, code, .save-code, .reco-url {
     applyPartyTheme(id, true);
     $('partyModal').classList.remove('open');
     const p = partyOf(id);
+    /* v36 — 성향·지역 불일치 페널티 (스카우트 영입은 기존 로직 유지) */
+    if (partyCtx !== 'scout') {
+      const pen = partyMismatchPenalty(id);
+      if (pen) {
+        state.stats.approval = clamp((state.stats.approval || 0) - pen);
+        fxBadge('🪪 ' + p.name + ' 입당 — 성향·지역 불일치로 지지율 -' + pen + '%p', 'loss');
+      }
+    }
     if (p) pushCareerMark('party', '🪪', p.name + ' 입당', '이념 적합 ' + (partyFit() >= 0 ? '+' : '') + partyFit(), { party: id });
     fxVote(true, p.icon + ' ' + p.name + ' 입당', '사이트 테마가 ' + p.name + ' 색으로 바뀌었습니다');
     setTicker('[' + p.name + '] ' + state.name + ', ' + p.name + ' 입당 — 이념 적합도 ' + (partyFit() >= 0 ? '+' : '') + partyFit());
@@ -13192,6 +13358,14 @@ input, textarea, pre, code, .save-code, .reco-url {
     const after = act.after || (state.stage === 'ngo' ? 'ngoTurn' : (state.stage === 'grad' ? 'gradTurn' : 'quarter'));
     state.afterOutcome = after;
     if (act.c != null) {
+      /* v36 — 국정 운영(정책 결정)은 확정 · 대가는 함께 치른다 */
+      if (act.core === true && typeof coreChoiceDelta === 'function') {
+        const dCore = coreChoiceDelta(act.d || {});
+        if (act.s) addSpec(act.s);
+        if (act.ngoExp) addNgoExp(act.ngoExp);
+        applyDeltas(dCore, fmt(act.n), deltaText(dCore) + (act.cost ? ' · 자금 -' + act.cost : ''), { policy: act.pol, win: true });
+        return;
+      }
       const p = info ? info.p : probOf({ c: act.c, w: act.w, req: act.req, kind: 'policy' }).p;
       const win = Math.random() * 100 < p;
       if (win) {
@@ -13275,6 +13449,15 @@ input, textarea, pre, code, .save-code, .reco-url {
 
   function handlePlainChoice(ev, c, prob) {
     if (typeof pixRememberChoice === 'function') pixRememberChoice(String((c && c.t) || '') + ' ' + String((ev && ev.title) || ''));
+    /* v36 — 핵심 선택은 확정 */
+    if (typeof isCoreChoice === 'function' && isCoreChoice(ev, c)) {
+      const dCore = coreChoiceDelta(c.d || {});
+      state.afterOutcome = state.stage === 'grad' ? 'gradTurn' : (state.stage === 'ngo' ? 'ngoTurn' : (state.stage === 'career' ? 'careerTurn' : 'quarter'));
+      if (c.sp === 'scout') state.scout = true;
+      if (state.stage === 'grad') state.gradExp = Math.min(100, (state.gradExp || 0) + 6);
+      applyDeltas(dCore, fmt(c.n), deltaText(dCore) + (c.sp === 'scout' ? ' · 📞 당 스카우트 제안 수락' : ''), { ideo: c.i || 0, win: true });
+      return;
+    }
     const p = (typeof prob === 'number') ? prob : plainChanceOf(c.d);
     const win = Math.random() * 100 < p;
     state.afterOutcome = state.stage === 'grad' ? 'gradTurn' : (state.stage === 'ngo' ? 'ngoTurn' : (state.stage === 'career' ? 'careerTurn' : 'quarter'));
@@ -13294,6 +13477,19 @@ input, textarea, pre, code, .save-code, .reco-url {
 
   function handleChanceChoice(ev, c, info) {
     if (typeof pixRememberChoice === 'function') pixRememberChoice(String((c && c.t) || '') + ' ' + String((ev && ev.title) || ''));
+    /* v36 — 핵심 선택은 확률 없이 100% 확정. 대가는 델타에 함께 붙는다 */
+    if (typeof isCoreChoice === 'function' && isCoreChoice(ev, c)) {
+      const dCore = coreChoiceDelta(c.d || {});
+      if (typeof v24WarOnChoice === 'function') v24WarOnChoice(ev, c, true);
+      state.afterOutcome = state.stage === 'grad' ? 'gradTurn' : (state.stage === 'ngo' ? 'ngoTurn' : (state.stage === 'career' ? 'careerTurn' : 'quarter'));
+      const specNote = c.s ? ' · 스펙 「' + (SPECS[c.s] || {}).n + '」' : '';
+      if (c.s) addSpec(c.s);
+      if (state.stage === 'grad') state.gradExp = Math.min(100, (state.gradExp || 0) + 8);
+      if (ev.sev >= 2 && state.stage === 'career') state.counters.crisisWon = (state.counters.crisisWon || 0) + 1;
+      applyDeltas(dCore, fmt(c.n), deltaText(dCore) + specNote + (c.pol ? ' · 정책 성과 보정이 쌓입니다.' : ''),
+        { ideo: c.i || 0, policy: c.pol, apRaw: !!c.apRaw, win: true });
+      return;
+    }
     const p = info.p;
     const win = Math.random() * 100 < p;
     /* v24 — 안보 위기 연작은 선택 결과로 다음 단계가 예약된다 */
@@ -13317,16 +13513,10 @@ input, textarea, pre, code, .save-code, .reco-url {
 
   function handlePolicyChoice(ev, c, info) {
     if (typeof pixRememberChoice === 'function') pixRememberChoice(String((c && c.t) || '') + ' ' + String((ev && ev.title) || ''));
-    const p = info.p;
-    const win = Math.random() * 100 < p;
+    /* v36 — 정책 발의·결정은 확률 없이 관철된다(100% 확정) · 대가는 델타에 포함 */
+    const dCore = (typeof coreChoiceDelta === 'function') ? coreChoiceDelta(c.d || {}) : (c.d || {});
     state.afterOutcome = state.stage === 'career' ? 'careerTurn' : (state.stage === 'ngo' ? 'ngoTurn' : 'gradTurn');
-    if (win) {
-      applyDeltas(c.d, fmt(c.n), '정책 성공 확률 ' + p + '% → 통과. 정책 성과 보정이 쌓입니다.', { ideo: c.i || 0, policy: c.pol || 1 });
-    } else {
-      applyDeltas(c.f || { approval: -4, opinion: -3, funds: -2, ethics: -1 },
-        '[정책] ' + state.name + ', ' + ev.tag.replace(/^[^\s]+\s/, '') + ' 정책 실패... (' + p + '% 벽)',
-        '정책이 무산됐습니다. 지지율과 여론이 하락하고, 스펙도 흔들립니다.', { ideo: c.i || 0, win: false });
-    }
+    applyDeltas(dCore, fmt(c.n), deltaText(dCore) + ' · 정책 성과 보정이 쌓입니다.', { ideo: c.i || 0, policy: c.pol || 1, win: true });
   }
 
   /* =========================================================
@@ -13859,6 +14049,11 @@ input, textarea, pre, code, .save-code, .reco-url {
     pushCareerMark('student', '🎖️', social ? '사회복무요원 복무 만료' : lastRank + ' 만기전역', '국방의 의무 이행 — 도덕성 ' + (social ? '+5' : '+4') + ' · 군 복무는 국회 인맥과 무관', { party: null });
     state.deltas = { approval: 0, opinion: 1, assembly: 0, funds: 0, ethics: social ? 5 : 4 };
     setTicker('[전역] ' + state.name + (social ? ' 사회복무요원 복무 만료! 도덕성 +5 · 여론 +1 · 국회 인맥 +0' : ' ' + lastRank + ' 만기전역! 도덕성 +4 · 여론 +1 · 국회 인맥 +0'));
+    /* v36 — 이미 졸업한 상태로 전역했다면 무소속으로 머무를 구간 없이 바로 입당 단계로 */
+    if (state.graduated) {
+      state.gradCeremony = true;
+      state.scene = 'graduate';
+    }
     saveState(); renderPlay();
     showChapter('🎖️', 'CHAPTER · 만기전역', social ? '사회복무요원 복무 만료!' : lastRank + ' 만기전역!', '스펙 「병역 이행」 획득. 이제 캠퍼스로 복학합니다.', 2600, 'military');
   }
@@ -14198,41 +14393,33 @@ input, textarea, pre, code, .save-code, .reco-url {
   }
   /* 졸업 후 화면 — 최초 1회는 학위수여식, 그 뒤(입당 실패 후)는 무직·진로 모색 */
   function renderGraduateScene() {
-    const pe = partyEntryInfo();
-    const p = pe.p;
+    const p = partyOf(state.party);
     const seeking = !!state.jobSeeking;
     if (seeking) {
       if (typeof pixRememberChoice === 'function') pixRememberChoice('');
       setSceneText('🧭 졸업 후 진로 모색', state.name + '님, 이제 어디로 갈까요?',
-        '졸업은 끝났지만 아직 소속이 없습니다(무직 · 정치 지망생). 정당·국회 입문에 다시 도전하거나, 시민단체 전문가 트랙으로 전문성을 쌓거나, 기초의원·대학원·일반 취업 중에서 고르세요. (정계 입문 성공 확률 ' + p + '%)');
+        '졸업은 끝났지만 아직 소속이 없습니다(무직 · 정치 지망생). 정당에 입당해 청년위원·국회 비서로 첫발을 내딛거나, 시민단체 전문가 트랙·기초의원·대학원·일반 취업 중에서 고르세요.');
     } else {
       setSceneText('🎓 학위수여식', state.name + '님, 졸업을 축하합니다',
-        '이제 본격적으로 정계 입문 루트를 선택할 차례입니다. 정당 청년위원·비서, 시민단체, 지방의회 직행, 대학원, 취업 중에서 고르세요. (정계 입문 성공 확률 ' + p + '%)');
+        '이제 본격적으로 정계 입문 루트를 고를 차례입니다. 정당에 입당해 청년위원·국회 비서로 시작하거나, 시민단체·지방의회 직행·대학원·취업 중에서 고르세요.');
     }
-    showChance('🎯 정계 입문 확률: <strong>' + p + '%</strong> ' + probBreakHtml(pe) +
-      ' <span style="color:var(--text-sub)">(인맥 ' + state.stats.assembly + ' · 지지율 ' + state.stats.approval + ' · 여론 ' + state.stats.opinion + ' · 스펙 ' + state.specs.length + '개 · 스카우트 ' + (state.scout ? 'O' : 'X') + ' · 정당 ' + partyName() + ')</span>');
-    if ((Number(state.entryFails) || 0) < 3) {
-      const tryNo = entryTryNo();
-      const retryTag = entryRetryLabel();
-      const label = '🏛️ 정당 청년위원 · 국회 비서로 정계 입문' + (retryTag ? ' — ' + retryTag : '');
-      const hint = tryNo === 1
-        ? '성공 확률 ' + p + '% · 실패하면 재도전(정치 상황 질문 심사)이 열립니다'
-        : '정치 상황 질문 심사 — 당 방향과 맞으면 <b>입당 확정</b>, 어긋나면 불발 · ' + retryTag + ' (' + state.entryFails + '회 실패)';
-      addChoice(label, hint, function () {
+    /* v36 — 입당은 문턱 없이 바로. 버튼을 누르면 4개 정당 선택 → 선택 즉시 입당 확정 */
+    if (!state.party) {
+      addChoice('🏛️ 정당 입당하기!', '4개 정당 중 하나를 고르면 입당 확정 — 성향·지역이 어긋나면 지지율이 깎입니다', function () {
+        if (typeof pixRememberChoice === 'function') pixRememberChoice('정당 입당 청년위원 비서 정계 입문');
+        openPartySelect('entry');
+      });
+    } else {
+      addChoice('🏛️ ' + p.name + ' 입당 확정 — 청년위원 · 국회 비서로 입문', '당내 경쟁 · 공천 · 선거 · 국회로 바로 이어집니다', function () {
         if (typeof pixRememberChoice === 'function') pixRememberChoice('정당 입당 청년위원 비서 정계 입문');
         attemptPartyEntry();
       });
-    } else {
-      const note = document.createElement('p');
-      note.className = 'council-pick';
-      note.textContent = '정계 입문 3수 실패 — 재도전은 닫혔습니다. 시민단체(NGO)·대학원·기초의원·일반 취업으로 진로를 바꿔 보세요.';
-      $('choicesBox').appendChild(note);
     }
     addChoice('📣 시민단체(NGO) 활동 · 정책 연구원 합류', '시민단체 전문가 트랙 진입 (활동가 → 정책국장 → 사무총장 → 정계 진출)', function () {
       if (typeof pixRememberChoice === 'function') pixRememberChoice('시민단체 봉사 활동 정책 연구원');
       startNgo();
     });
-    addChoice('🗳️ 지방의회(기초의원) 도전', '공천 ' + nominationProb('local') + '% → 본선 ' + electionProb('local') + '%', function () {
+    addChoice('🗳️ 지방의회(기초의원) 도전', '출마 선언 → 본선 개표 ' + electionProb('local') + '%', function () {
       if (typeof pixRememberChoice === 'function') pixRememberChoice('지방의회 기초의원 출마 선거');
       attemptLocalDirect();
     });
@@ -14402,25 +14589,51 @@ input, textarea, pre, code, .save-code, .reco-url {
       closed ? '정당의 문은 닫혔다' : '입당 심사 불발 — ' + n + '수',
       closed ? '재도전은 여기서 끝. 다른 진로에서 다시 쌓아 보세요.' : reason + ' — 다음 도전을 준비합니다.', 2600, 'fail');
   }
+  /* v36 — 성향·지역 불일치 페널티 — 선택한 정당의 이념과 내 좌표가 크게 어긋나거나
+     출신 지역이 그 당의 기반 지역이 아니면 지지율이 -3~-5%p 깎인다. */
+  function regionAliasList() {
+    const r = (state && state.region) || {};
+    const out = [];
+    if (r.sido) out.push(r.sido);
+    if (r.dist) {
+      out.push(r.dist);
+      out.push(String(r.dist).replace(/(특별시|광역시|특별자치시|특별자치도)$/, ''));
+    }
+    return out.filter(function (x, i) { return x && out.indexOf(x) === i; });
+  }
+  function partyMismatchPenalty(pid) {
+    const p = partyOf(pid);
+    if (!p || !state || pid === 'indep') return 0;
+    const gap = Math.abs((Number(state.ideo) || 0) - (Number(p.ideo) || 0));
+    const ideoPen = gap >= 55 ? 5 : gap >= 40 ? 4 : gap >= 25 ? 3 : 0;
+    let regPen = 0;
+    const fav = p.favor || [];
+    if (fav.length) {
+      const mine = regionAliasList();
+      const hit = fav.some(function (f) { return mine.indexOf(f) !== -1; });
+      if (!hit) regPen = 3;
+    }
+    let pen = Math.max(ideoPen, regPen);
+    if (ideoPen && regPen) pen += 1;
+    return Math.min(5, pen);
+  }
+  /* v36 — 정당 입당은 100% 확정. 문턱(확률·재심사) 없이 선택한 당에 바로 들어간다. */
   function attemptPartyEntry() {
+    if (!state) return;
     if (!state.party) {
       openPartySelect('entry');
       return;
     }
-    if ((Number(state.entryFails) || 0) >= ENTRY_TRY_MAX) return;   /* 3회 실패 → 재도전 닫힘 */
-    /* 2차·3차 도전은 확률 판정 전에 정치 상황 질문(당 방향성 심사)을 먼저 받는다 */
-    if ((Number(state.entryFails) || 0) > 0) {
-      openEntryScreen();
-      return;
-    }
-    const p = partyEntryProb();
-    if (Math.random() * 100 < p) {
-      addSpec('s_youth');
-      pushCareerMark('entry', '🧑‍💼', '정당 청년위원 · 국회 비서로 정계 입문', partyName() + ' — ' + state.name + '님의 첫 여의도 발걸음', { party: state.party || null });
-      enterCareer(1, '정당 청년위원 · 국회 비서', '🧑‍💼', state.name + '님, ' + partyName() + ' 청년위원과 국회 비서로 정계에 입문했습니다.', true);
-      return;
-    }
-    failPartyEntry(p + '% 확률 불발');
+    const p = partyOf(state.party);
+    addSpec('s_youth');
+    state.jobSeeking = false;
+    state.entryFails = 0;
+    pushCareerMark('entry', '🧑‍💼', '정당 청년위원 · 국회 비서로 정계 입문', partyName() + ' — ' + state.name + '님의 첫 여의도 발걸음', { party: state.party || null });
+    fxBadge('🪪 ' + partyName() + ' 입당 확정 — 청년위원 · 국회 비서', 'gain');
+    setTicker('[입당] ' + state.name + ', ' + partyName() + ' 입당 — 청년위원 · 국회 비서로 정계 입문');
+    enterCareer(1, '정당 청년위원 · 국회 비서', '🧑‍💼',
+      state.name + '님, ' + partyName() + ' 청년위원과 국회 비서로 정계에 입문했습니다.' +
+      (p ? ' 오늘부터 당내 경쟁과 공천, 선거, 국회 일정이 이어집니다.' : ''), true);
   }
   function attemptLocalDirect() {
     if (!state.party) { openPartySelect('entry'); return; }
@@ -14450,18 +14663,20 @@ input, textarea, pre, code, .save-code, .reco-url {
      선거 · 임용
   ========================================================= */
   /* v26 — 선거를 '공천 심사'와 '본선'으로 나눈다 (1인칭 화면에서 단계별로 치르기 위해) */
+  /* v36 — 출마 선언은 100% 확정. 공천 문턱(확률)을 없애고 대가를 치른다.
+     · 대가: 자금 -1~-5 (구간별) · 도덕성 -1
+     · 본선 개표(표심)만 외부 변수로 남긴다 */
   function runNomination(kind, bonus) {
+    if (!state) return true;
     if (!state.party || state.party === 'indep') return true;
-    const nom = clamp(Math.round(nominationProb(kind) + (Number(bonus) || 0)));
-    if (Math.random() * 100 < nom) return true;
-    state.strike += 1;
-    if (state.strike >= RETIRE_STREAK) { finishGame('retire_dry'); return false; }
-    state.afterOutcome = fallbackAfterOutcome();
-    if (state.afterOutcome === 'jobSeek') state.jobSeeking = true;
-    applyDeltas({ approval: -3, opinion: -2, assembly: -3, funds: -4, ethics: -1 },
-      '[컷오프] ' + partyName() + ' 공천 심사 탈락... (' + nom + '% 벽 · 연속 ' + state.strike + '회)',
-      '공천을 받지 못했습니다. 인맥·도덕성·조직력을 더 쌓아야 합니다.');
-    return false;
+    const tier = (typeof diffTier === 'function') ? diffTier() : { cost: 2, watch: 0 };
+    const fundsCost = Math.min(state.stats.funds || 0, Math.max(1, Math.round(tier.cost * 3 * LOSS_SCALE)));
+    const ethCost = 1;
+    if (fundsCost) state.stats.funds = clamp((state.stats.funds || 0) - fundsCost);
+    if (ethCost) state.stats.ethics = clamp((state.stats.ethics || 0) - ethCost);
+    fxBadge('🗳️ 출마 선언 — 자금 -' + fundsCost + ' · 도덕성 -' + ethCost, 'loss');
+    setTicker('[출마] ' + state.name + ', ' + partyName() + ' ' + officeName(kind) + ' 출마 선언 — ' + partyName() + ' 공천 확정');
+    return true;
   }
   function runBallot(kind, bonus) {
     const p = Math.max(1, Math.min(96, Math.round(electionProb(kind) + (Number(bonus) || 0))));
@@ -19227,11 +19442,11 @@ input, textarea, pre, code, .save-code, .reco-url {
 
   /* ---------- 대통령 국정 활동 (조용한 주) ---------- */
   const PRESIDENT_ACTIVITIES = [
-    { t: '🏛️ 국무회의 주재', hint: '부처 현안 조정', c: 64, w: ['admin', 'org'], d: { as: 3, ap: 2, op: 2, eth: 2 }, n: '[국정] {n} 대통령, 국무회의 주재... 부처 현안 조정', after: 'careerTurn' },
-    { t: '🏘️ 민생 현장 방문', hint: '시장·전통시장·산단', c: 62, w: ['op', 'pol'], d: { ap: 4, op: 4, eth: 2 }, n: '[국정] 민생 현장 방문... \\"현장 대통령\\"', after: 'careerTurn' },
-    { t: '🎤 대국민 담화', hint: '현안 설명·국정 방향', c: 58, w: ['media', 'op'], d: { op: 4, ap: 3 }, n: '[국정] 대국민 담화... 국정 방향 설명', after: 'careerTurn' },
-    { t: '🤝 여야 원내대표 회동', hint: '법안·예산 협의', c: 54, w: ['as', 'org'], d: { as: 5, op: 2, eth: 3 }, n: '[국정] 여야 원내대표 회동... 협의 채널 가동', after: 'careerTurn' },
-    { t: '📞 정상 외교 전화', hint: '주요국 정상과 통화', c: 66, w: ['pol', 'admin'], d: { as: 3, op: 2, fu: 1 }, n: '[외교] 정상 전화 외교... 현안 조율', after: 'careerTurn' },
+    { t: '🏛️ 국무회의 주재', hint: '부처 현안 조정', c: 64, w: ['admin', 'org'], core: true, d: { as: 3, ap: 2, op: 2, eth: 2 }, n: '[국정] {n} 대통령, 국무회의 주재... 부처 현안 조정', after: 'careerTurn' },
+    { t: '🏘️ 민생 현장 방문', hint: '시장·전통시장·산단', c: 62, w: ['op', 'pol'], core: true, d: { ap: 4, op: 4, eth: 2 }, n: '[국정] 민생 현장 방문... \\"현장 대통령\\"', after: 'careerTurn' },
+    { t: '🎤 대국민 담화', hint: '현안 설명·국정 방향', c: 58, w: ['media', 'op'], core: true, d: { op: 4, ap: 3 }, n: '[국정] 대국민 담화... 국정 방향 설명', after: 'careerTurn' },
+    { t: '🤝 여야 원내대표 회동', hint: '법안·예산 협의', c: 54, w: ['as', 'org'], core: true, d: { as: 5, op: 2, eth: 3 }, n: '[국정] 여야 원내대표 회동... 협의 채널 가동', after: 'careerTurn' },
+    { t: '📞 정상 외교 전화', hint: '주요국 정상과 통화', c: 66, w: ['pol', 'admin'], core: true, d: { as: 3, op: 2, fu: 1 }, n: '[외교] 정상 전화 외교... 현안 조율', after: 'careerTurn' },
     { t: '☕ 관저에서 재충전', hint: '체력·판단력 회복', c: 76, w: ['eth'], d: { ap: 0, op: 1, eth: 2 }, n: '[국정] 관저에서 하루 재충전... 컨디션 회복', after: 'careerTurn' }
   ];
   function presidentActivities() {
@@ -21499,10 +21714,16 @@ input, textarea, pre, code, .save-code, .reco-url {
     }
     if (cf.mon >= CC_MONTHS) { ccFinish(); return 'done'; }
     saveState();
-    ccPaint();
-    if (typeof renderStatus === 'function') renderStatus();
+    /* v36 — 화면 갱신은 카드 안쪽(바·월·일러스트·타임라인)과 상단 게이지 숫자만.
+       상단 전체를 다시 그리는 호출을 하지 않아 스크롤이 맨 위로 튀지 않는다. */
+    ccTickPaint();
     if (typeof setTimeout === 'function') ccTimer = setTimeout(ccStep, CC_TICK_MS);
     return 'run';
+  }
+  /* 틱 단위 부분 갱신 — 카드 + 상단 게이지 숫자만 제자리에서 바꿔 끼지 않고 갱신한다 */
+  function ccTickPaint() {
+    ccPaint();
+    if (typeof refreshStatValues === 'function') refreshStatValues();
   }
   function ccReveal(cf) {
     const lines = (cf.plan && cf.plan.lines) || [];
@@ -21640,22 +21861,35 @@ input, textarea, pre, code, .save-code, .reco-url {
     const ticks = $('ccTicks');
     if (ticks) {
       const sem = ccSemIndex();
-      ticks.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) {
-        const g = Math.floor(i / 2) + 1;
-        const t = i % 2 === 0 ? '1' : '2';
-        const cls = i < sem ? ' done' : (i === sem ? ' on' : '');
-        return '<span class="cc-tick' + cls + '">' + g + '-' + t + '</span>';
-      }).join('');
+      /* v36 — 같은 학기 동안에는 눈금 DOM을 그대로 둔다(자동 진행 중 재작성 금지) */
+      if (ticks.getAttribute('data-sem') !== String(sem)) {
+        ticks.setAttribute('data-sem', String(sem));
+        ticks.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) {
+          const g = Math.floor(i / 2) + 1;
+          const t = i % 2 === 0 ? '1' : '2';
+          const cls = i < sem ? ' done' : (i === sem ? ' on' : '');
+          return '<span class="cc-tick' + cls + '">' + g + '-' + t + '</span>';
+        }).join('');
+      }
     }
-    /* 월 눈금 — 이번 학기 4개월 */
+    /* 월 눈금 — 이번 학기 4개월 (이미 있으면 글자·클래스만 바꾼다) */
     const mos = $('ccMonths');
     if (mos) {
       const mm = ccMonthNames();
       const cur = cf.stage === 'choose' ? 0 : Math.min(CC_MONTHS, Number(cf.mon) || 0);
-      mos.innerHTML = mm.map(function (n, i) {
-        const cls = (cur > i ? ' done' : '') + (cur === i + 1 ? ' on' : '');
-        return '<span class="cc-mon' + (cls ? ' ' + cls.trim() : '') + '">' + n + '</span>';
-      }).join('');
+      const kids = mos.children || [];
+      if (kids.length === mm.length) {
+        for (let i = 0; i < mm.length; i++) {
+          const cls = (cur > i ? ' done' : '') + (cur === i + 1 ? ' on' : '');
+          if (kids[i].textContent !== mm[i]) kids[i].textContent = mm[i];
+          kids[i].className = 'cc-mon' + (cls ? ' ' + cls.trim() : '');
+        }
+      } else {
+        mos.innerHTML = mm.map(function (n, i) {
+          const cls = (cur > i ? ' done' : '') + (cur === i + 1 ? ' on' : '');
+          return '<span class="cc-mon' + (cls ? ' ' + cls.trim() : '') + '">' + n + '</span>';
+        }).join('');
+      }
     }
     /* 4) 세로 타임라인 — 새 줄만 이어 붙인다 */
     const tl = $('ccTimeline');
@@ -22339,6 +22573,8 @@ input, textarea, pre, code, .save-code, .reco-url {
     ccChoose: ccChoose,
     ccBegin: ccBegin,
     ccStep: ccStep,
+    ccTickPaint: ccTickPaint,
+    refreshStatValues: refreshStatValues,
     ccRunAll: ccRunAll,
     ccFinish: ccFinish,
     ccResume: ccResume,
@@ -22486,6 +22722,15 @@ input, textarea, pre, code, .save-code, .reco-url {
     retroPartyColor: function (pid) { return retroPartyColor(pid); },
     attemptPartyEntry: attemptPartyEntry,
     renderGraduateScene: renderGraduateScene,
+    /* v36 — 정당 입당 확정 · 성향·지역 불일치 페널티 · 확정 선택 대가 */
+    partyMismatchPenalty: partyMismatchPenalty,
+    regionAliasList: regionAliasList,
+    diffTier: diffTier,
+    diffCost: diffCost,
+    coreTradeoff: coreTradeoff,
+    coreBuff: coreBuff,
+    coreChoiceDelta: coreChoiceDelta,
+    isCoreChoice: isCoreChoice,
     /* v17 — 정당 입당 재도전 · 정치 상황 질문 심사 */
     openEntryScreen: openEntryScreen,
     renderEntryScreenScene: renderEntryScreenScene,
