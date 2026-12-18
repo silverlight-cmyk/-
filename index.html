@@ -4996,17 +4996,21 @@ input, textarea, pre, code, .save-code, .reco-url {
 .cc-tick.on { color: #b3861a; }
 .cc-months {
   display: flex;
-  justify-content: space-between;
-  margin: 4px 0 0;
+  justify-content: flex-start;
+  gap: 6px;
+  margin: 5px 0 0;
 }
 .cc-mon {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #f4f1e8;
   font-size: 9.5px;
   font-weight: 800;
-  color: #c3cad6;
+  color: #a9b2c1;
   letter-spacing: -0.02em;
 }
-.cc-mon.done { color: #9aa5b5; }
-.cc-mon.on { color: #b3861a; }
+.cc-mon.done { color: #6b7688; background: #efece2; }
+.cc-mon.on { color: #8a6412; background: #f7ecc9; }
 .cc-timeline {
   position: relative;
   margin: 10px 0 2px;
@@ -5141,7 +5145,7 @@ input, textarea, pre, code, .save-code, .reco-url {
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v33 · <b>화면 문구를 깔끔하게, 한글 줄바꿈도 자연스럽게</b> 다듬었습니다. 시스템 설명 문구를 걷어내고, 단어가 글자 중간에서 잘리지 않습니다.</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v35 · 대학 시절이 <b>학기마다 스스로 흘러갑니다.</b> 집중 활동을 고르면 연대기가 한 줄씩 쌓이고, 총학 선거 같은 순간에만 1인칭으로 멈춥니다.</span>
   </div>
 
   <div class="container">
@@ -21621,7 +21625,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (at) {
       const lines = (cf.plan && cf.plan.lines) || [];
       const last = cf.shown > 0 ? lines[cf.shown - 1] : null;
-      at.textContent = last ? last.txt : (f ? f.n + ' — 이번 학기' : '캠퍼스');
+      at.textContent = last ? last.txt : (f ? f.n : (Number(state.term) === 2 ? '가을 캠퍼스 — 두 번째 학기' : '새 학기 — 캠퍼스가 다시 북적인다'));
     }
     /* 2) 머리말 · 진행률 */
     const term = $('ccTerm');
