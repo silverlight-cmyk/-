@@ -5179,7 +5179,7 @@ input, textarea, pre, code, .save-code, .reco-url {
   .rival-bar .rb-pct { font-style: normal; font-variant-numeric: tabular-nums; }
   .rival-bar .rb-arrow { font-style: normal; opacity: 0.75; font-weight: 900; }
 
-  .rival-card { max-width: 392px; }
+  .rival-card { max-width: 392px; position: relative; }
   .rival-x { width: 28px; height: 28px; border-radius: 999px; }
   .rival-head {
     display: grid;
@@ -5297,7 +5297,7 @@ input, textarea, pre, code, .save-code, .reco-url {
 <div class="app-shell">
   <div class="ticker">
     <span class="ticker-badge">LIVE 속보</span>
-    <span class="ticker-text" id="tickerText">여의도 서바이벌 v36 · 졸업하면 <b>정당 입당은 선택 즉시 확정</b>입니다. 입당·출마·정책·약속은 <b>100% 그대로</b> 이뤄지고, 그 대가가 게이지에 붙습니다.</span>
+    <span class="ticker-text" id="tickerText">여의도 서바이벌 v37 · <b>동갑 라이벌 한도윤</b>이 옆에서 따라붙습니다. 가만히 있으면 지지율이 밀리고, 그때의 선택은 <b>3~6턴 뒤 후폭풍</b>으로 돌아옵니다.</span>
   </div>
 
   <div class="container">
@@ -15221,7 +15221,7 @@ input, textarea, pre, code, .save-code, .reco-url {
       if (typeof rivalState === 'function' && rivalState().met) {
         rivalState().duels.council = 'win';
         rivalState().approval = Math.max(6, Math.round((Number(rivalState().approval) - 3) * 10) / 10);
-        news = '[당선] ' + state.name + ', ' + state.univName + ' 총학생회장 당선! 동갑 라이벌 ' + rivalName() + '와의 첫 맞대결 승리 (예상 ' + pr.prob + '% → 득표 ' + share + '%)';
+        news = '[당선] ' + state.name + ', ' + state.univName + ' 총학생회장 당선! 동갑 라이벌 ' + rivalJosa('과', '와') + '의 첫 맞대결 승리 (예상 ' + pr.prob + '% → 득표 ' + share + '%)';
       }
     } else {
       d = focusDelta({ approval: -4, opinion: -2, assembly: 1, funds: -7, ethics: 1 });
@@ -20822,6 +20822,10 @@ input, textarea, pre, code, .save-code, .reco-url {
       const kid = (f && f.kids && f.kids.length) ? f.kids[f.kids.length - 1] : null;
       if (kid && (who === s.q2who || (base.q2who && who === base.q2who))) return '자녀 · ' + kid.name;
     }
+    /* v37 — 총학 선거의 상대 후보는 동갑 라이벌의 이름으로 (카드와 화면의 이름이 어긋나지 않게) */
+    if (key === 'fp_election' && w.indexOf('상대 후보') === 0 && state && state.rival && state.rival.met) {
+      return '상대 후보 · ' + rivalName();
+    }
     return who;
   }
   /* ---------- 주제 카드 ---------- */
@@ -22409,6 +22413,7 @@ input, textarea, pre, code, .save-code, .reco-url {
       });
     }
     if (!out.name) out.name = RIVAL_BASE.name;
+    if (s && String(s.name || '') === out.name) out.name = rivalPickNameFrom(s.name);
     if (typeof out.ageOffset !== 'number') out.ageOffset = 0;
     if (typeof out.school !== 'string' || !out.school) out.school = RIVAL_BASE.school;
     if (out.style !== 'won' && out.style !== 'sil') out.style = 'sil';
@@ -22429,12 +22434,26 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (st && st.party && st.party !== 'indep' && !out.partyId) out.partyId = st.party;
     return out;
   }
+  /* 플레이어가 라이벌과 같은 이름을 골랐다면 다른 이름으로 (한 화면에 같은 이름 두 명이 서지 않게) */
+  const RIVAL_ALT_NAMES = ['서지후', '차도현', '윤재하', '문시우'];
+  function rivalPickNameFrom(mine0) {
+    const mine = String(mine0 == null ? ((state && state.name) || '') : mine0);
+    const cands = [RIVAL_BASE.name].concat(RIVAL_ALT_NAMES);
+    for (let i = 0; i < cands.length; i++) if (cands[i] !== mine) return cands[i];
+    return RIVAL_BASE.name;
+  }
+  function rivalPickName() { return rivalPickNameFrom(null); }
   function rivalState() {
     if (!state) return rivalNew();
     if (!state.rival || typeof state.rival !== 'object') state.rival = rivalNew();
+    if (!state.rival.name || state.rival.name === String(state.name || '\u0000')) state.rival.name = rivalPickName();
     return state.rival;
   }
   function rivalName() { return rivalState().name || RIVAL_BASE.name; }
+  /* 이름 뒤에 붙는 조사(과/와) — 이름이 바뀌어도 문장이 어색해지지 않게 */
+  function rivalJosa(withB, withoutB) {
+    return (typeof krJosaWord === 'function') ? krJosaWord(rivalName(), withB, withoutB) : rivalName() + (withB || '');
+  }
   function rivalAge() {
     return (typeof calcAge === 'function' ? calcAge() : 20) + (Number(rivalState().ageOffset) || 0);
   }
@@ -22511,12 +22530,12 @@ input, textarea, pre, code, .save-code, .reco-url {
     const g = Number(state.grade) || 1;
     if (g === 1 && !r.seen.echo1) {
       r.seen.echo1 = 1;
-      if (typeof ccLog === 'function') ccLog('오리엔테이션에서 동갑 한도윤을 스쳤다 — 말솜씨가 좋다는 소문', null);
+      if (typeof ccLog === 'function') ccLog('오리엔테이션에서 동갑 ' + ((typeof krJosaWord === 'function') ? krJosaWord(rivalName(), '을', '를') : rivalName()) + ' 스쳤다 — 말솜씨가 좋다는 소문', null);
       return;
     }
     if (g === 2 && !r.seen.echo2) {
       r.seen.echo2 = 1;
-      if (typeof ccLog === 'function') ccLog('학보에 「한도윤, 전국 대학생 토론대회 우수상」 기사가 실렸다', null);
+      if (typeof ccLog === 'function') ccLog('학보에 「' + rivalName() + ', 전국 대학생 토론대회 우수상」 기사가 실렸다', null);
     }
   }
   /* 같은 당 입당 — 라이벌도 따라 들어와 당내 경쟁자가 된다 */
@@ -22533,7 +22552,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     const nm = p ? p.name : '같은 당';
     if (typeof setTicker === 'function') setTicker('🪪 ' + nm + ' — 동갑 라이벌 ' + r.name + '도 같은 날 입당했습니다');
     if (typeof pushNews === 'function') pushNews('[정당] ' + r.name + ', ' + nm + ' 입당 — "' + (state.name || '나') + '와 같은 무대에서 겨루겠다"', nm + '에 동갑 라이벌이 함께 들어왔습니다. 당내 경쟁이 시작됩니다.', null);
-    if (typeof ccLog === 'function' && state.stage === 'campus') ccLog('캠퍼스 정당 청년위원회에 한도윤도 이름을 올렸다', null);
+    if (typeof ccLog === 'function' && state.stage === 'campus') ccLog('캠퍼스 정당 청년위원회에 ' + rivalName() + '도 이름을 올렸다', null);
   }
   /* 턴이 흐르면 라이벌 지지율이 조금씩 올라 뒤처지게 만든다 (지지율대별 난이도) */
   function rivalTick() {
@@ -22723,8 +22742,8 @@ input, textarea, pre, code, .save-code, .reco-url {
         title: '동갑 라이벌 ' + nm + ', 첫 대면',
         body: '3학년 총학생회장 선거 게시판에 나란히 이름이 올랐습니다. 같은 해에 태어난 한국대 정치외교학과 ' + nm + ' — 말투는 부드러운데 셈은 빠릅니다. 그가 먼저 손을 내밉니다. "같이 크자고? 아니면 여기서 갈라서자고?"',
         ch: [
-          { t: '정면 승부 — 총학 선거에서 붙는다', i: 0, d: { ap: 5, op: 3, as: 2 }, rv: 2, core: true, n: '[총학] {n}, 동갑 라이벌 ' + nm + '와 정면 승부 선언... 캠퍼스가 들썩' },
-          { t: '공동 공약을 제안하며 연대한다', i: -2, d: { ap: 2, op: 2, as: 5, eth: 2 }, rv: -2, core: true, n: '[총학] 공동 공약 제안... "' + nm + '와 손잡았다"는 소문' },
+          { t: '정면 승부 — 총학 선거에서 붙는다', i: 0, d: { ap: 5, op: 3, as: 2 }, rv: 2, core: true, n: '[총학] {n}, 동갑 라이벌 ' + rivalJosa('과', '와') + ' 정면 승부 선언... 캠퍼스가 들썩' },
+          { t: '공동 공약을 제안하며 연대한다', i: -2, d: { ap: 2, op: 2, as: 5, eth: 2 }, rv: -2, core: true, n: '[총학] 공동 공약 제안... "' + rivalJosa('과', '와') + ' 손잡았다"는 소문' },
           { t: '말없이 내 캠퍼스부터 챙긴다', i: 0, d: { ap: -2, as: 2 }, rv: 4, core: true, n: '[총학] ' + nm + '가 먼저 캠퍼스를 훑기 시작했습니다... "한발 늦었다"' }
         ]
       };
@@ -22744,7 +22763,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (id === 'rv03') {
       return {
         id: 'rv03', ph: 'assembly', tag: '📺 TV 토론', rv: true,
-        title: 'TV 토론 — ' + nm + '와 정면 대결',
+        title: 'TV 토론 — ' + rivalJosa('과', '와') + ' 정면 대결',
         body: '방송사가 같은 시간대에 ' + nm + '과 나를 나란히 세웠습니다. 그는 준비된 숫자와 부드러운 말투로 중도층을 파고듭니다. 첫 질문은 내 과거 선택입니다.',
         ch: [
           { t: '정책 숫자로 정면 반박한다', i: 0, d: { ap: 4, op: 4, eth: 1 }, rv: 2, duel: 'tv', core: true, n: '[토론] ' + nm + '의 주장을 숫자로 반박... "준비된 사람" 평가' },
@@ -22756,7 +22775,7 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (id === 'rv04') {
       return {
         id: 'rv04', ph: 'leader', tag: '🇰🇷 대선 후보 경선', rv: true,
-        title: '대선 후보 경선 — ' + nm + '과 마지막 표 대결',
+        title: '대선 후보 경선 — ' + rivalJosa('과', '와') + ' 마지막 표 대결',
         body: '당의 대선 후보 경선에 ' + nm + '이 나란히 출마했습니다. 전국을 도는 동안 그와 나의 유세차가 같은 날 같은 도시에 서는 일이 잦아졌습니다. 마지막 남은 표는 수도권 청년층입니다.',
         ch: [
           { t: '조직전으로 당심을 결집한다', i: 0, d: { as: 5, ap: 3, fu: -3 }, rv: 2, duel: 'pres', core: true, n: '[경선] 조직 결집으로 당심 장악... ' + nm + ' 측 반발' },
@@ -22782,7 +22801,7 @@ input, textarea, pre, code, .save-code, .reco-url {
       return {
         id: 'rv06', ph: 'assembly', tag: '🎤 라이벌 공격', rv: true,
         title: nm + ', 내 과거 「' + atk + '」를 들고 나왔다',
-        body: nm + '이 기자회견에서 내 과거 선택을 정면으로 겨냥했습니다. "저분은 「' + atk + '」를 선택했습니다. 지금도 그 선택을 지키겠습니까?" 카메라가 내 얼굴을 비춥니다.',
+        body: ((typeof krJosaWord === 'function') ? krJosaWord(nm, '이', '가') : nm) + ' 기자회견에서 내 과거 선택을 정면으로 겨냥했습니다. "저분은 과거에 「' + atk + '」 선택을 했습니다. 지금도 그 선택을 지키겠습니까?" 카메라가 내 얼굴을 비춥니다.',
         ch: [
           { t: '과거 선택을 인정하고 결과로 답한다', i: 0, d: { eth: 4, op: 3, ap: 1 }, rv: -2, core: true, n: '[반격] 과거 선택을 인정... "달라졌다"는 평가' },
           { t: '맞받아 역공한다', i: 0, d: { ap: 4, op: -2, eth: -2 }, rv: 3, core: true, n: '[반격] ' + nm + '에게 맞불... 진영 결집, 중도층 이탈' },
@@ -22968,7 +22987,7 @@ input, textarea, pre, code, .save-code, .reco-url {
      화면 전환 · 부트
   ========================================================= */
   /* v33 — 시작 화면 속보 티커는 한 곳에서만 고친다(초기화 뒤 v12 문구가 남지 않게) */
-  const START_TICKER = '여의도 서바이벌 v35 · 대학 시절이 학기마다 스스로 흐릅니다. 집중 활동을 고르면 연대기가 한 줄씩 쌓이고, 총학 선거와 시국선언 같은 순간에만 1인칭으로 멈춥니다.';
+  const START_TICKER = '여의도 서바이벌 v37 · 동갑 라이벌 한도윤이 3학년 총학 선거부터 따라붙습니다. 같은 당에 들어오면 공천·TV 토론·대선 경선에서 다시 마주칩니다.';
   function fixScene() {
     if (!state) return;
     const s = state.scene;
