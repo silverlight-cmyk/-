@@ -9199,11 +9199,14 @@ input, textarea, pre, code, .save-code, .reco-url {
     let opp = main === 'ethics' ? 'funds' : 'ethics';
     if ((o[opp] || 0) > 0) opp = opp === 'ethics' ? 'funds' : 'ethics';
     const cost = {};
-    cost[opp] = -(tier.cost * 2);
+    /* 작은 수확(주 스탯 +1~+2)에는 대가도 가볍게 — 큰 결정에만 구간 대가가 온다 */
+    let unit = tier.cost;
+    if ((o[main] || 0) <= 2) unit = Math.min(unit, 1);
+    cost[opp] = -(unit * 2);
     /* 끝판왕 구간 — 감시·견제가 최대로 붙는다 */
     if (tier.watch) {
       const other = opp === 'ethics' ? 'funds' : 'ethics';
-      cost[other] = (cost[other] || 0) - 2;
+      cost[other] = (cost[other] || 0) - (unit >= 2 ? 2 : 0);
     }
     return cost;
   }
