@@ -20,13 +20,13 @@
 <meta property="og:title" content="여의도 서바이벌 — 대한민국 정치 시뮬레이터">
 <meta property="og:description" content="대학생에서 총학생회장·국회의원·대통령까지! 1인칭 선택지와 한국어 성우 음성으로 즐기는 무료 정치 생존 시뮬레이터">
 <meta property="og:url" content="https://yeouido-survival.pages.dev/">
-<meta property="og:image" content="https://yeouido-survival.pages.dev/og-image.png?v=139">
+<meta property="og:image" content="https://yeouido-survival.pages.dev/og-image.png?v=140">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="여의도 서바이벌 — 대한민국 정치 시뮬레이터">
 <meta name="twitter:description" content="대학생에서 총학생회장·국회의원·대통령까지! 1인칭 선택지와 한국어 성우 음성으로 즐기는 무료 정치 생존 시뮬레이터">
-<meta name="twitter:image" content="https://yeouido-survival.pages.dev/og-image.png?v=139">
+<meta name="twitter:image" content="https://yeouido-survival.pages.dev/og-image.png?v=140">
 <!-- SEO — 표준 주소·색인 지시·키워드·구조화 데이터 -->
 <link rel="canonical" href="https://yeouido-survival.pages.dev/">
 <meta name="robots" content="index, follow">
@@ -40,7 +40,7 @@
   "description": "대학생에서 총학생회장·국회의원·대통령까지 성장하는 무료 정치인 키우기 시뮬레이션 게임! 1인칭 선택지와 한국어 성우 음성으로 즐기는 대한민국 정치 게임, 여의도 서바이벌. 20세 대학생부터 시작하는 키우기 게임.",
   "keywords": "여의도 서바이벌, 정치인, 정치 게임, 정치인 키우기, 키우기 게임, 시뮬레이션 게임, 정치 시뮬레이터, 대통령 게임, 총선 게임, 무료 웹게임",
   "url": "https://yeouido-survival.pages.dev/",
-  "image": "https://yeouido-survival.pages.dev/og-image.png?v=139",
+  "image": "https://yeouido-survival.pages.dev/og-image.png?v=140",
   "applicationCategory": "Game",
   "genre": "Political Simulation",
   "operatingSystem": "Web Browser",
@@ -6008,6 +6008,83 @@ input, textarea, pre, code, .save-code, .reco-url {
     .rv-title { font-size: 29px; }
   }
 
+  /* =========================================================
+     v41-03 — 입학 퀴즈 채점 결과(#screenResult): 2단계 진행 바 · 시선 집중 배너 · 강조 [입학하기]
+     확정 시안 downloads/v41-enroll-cta-preview.png
+  ========================================================= */
+  #screenResult .result-steps {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin: 10px 0 4px; padding: 7px 12px;
+    background: #f8f5ee; border: 1px solid #e1d9c8; border-radius: 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  #screenResult .result-steps .rs-step {
+    font-size: 13px; font-weight: 800; line-height: 1.35; letter-spacing: -0.01em;
+    white-space: nowrap; word-break: keep-all;
+  }
+  #screenResult .result-steps .rs-step.rs-done { color: #107d56; }
+  #screenResult .result-steps .rs-step.rs-now { color: #b41e38; }
+  #screenResult .result-steps .rs-arrow {
+    flex: 0 0 auto; display: inline-flex; align-items: center;
+    color: #968c7d; font-size: 13px; font-weight: 800; line-height: 1;
+  }
+  #screenResult .result-steps .rs-arrow .ic-inl { display: inline-flex; }
+
+  #screenResult .result-cta#resultStartCta {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+    margin: 12px 0 0; padding: 12px 16px 13px;
+    background: #fff7ed; border: 2px solid #ea580c; border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(234, 88, 12, 0.12);
+  }
+  #screenResult .result-cta#resultStartCta.hidden { display: none !important; }
+  #screenResult .result-cta .rc-title {
+    display: block; color: #c2410c; font-size: 16px; font-weight: 900; line-height: 1.35;
+    letter-spacing: -0.01em; word-break: keep-all;
+  }
+  #screenResult .result-cta .rc-desc {
+    display: block; color: #413228; font-size: 13px; font-weight: 600; line-height: 1.5;
+    letter-spacing: -0.01em; word-break: keep-all;
+  }
+
+  #screenResult .result-actions { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+  #screenResult #btnEnterUniv {
+    position: relative; overflow: hidden;
+    width: 100%; padding: 15px 14px;
+    background: linear-gradient(180deg, #a51d32 0%, #991b2e 55%, #8a1628 100%);
+    color: #ffffff; border: 2px solid #fbbf24; border-radius: 14px;
+    font-size: 16.5px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.3;
+    word-break: keep-all;
+    box-shadow: 0 10px 22px rgba(153, 27, 46, 0.32), 0 0 0 0 rgba(251, 191, 36, 0.55);
+    animation: v41EnterPulse 2.1s ease-in-out infinite;
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  #screenResult #btnEnterUniv::after {
+    content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.26) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-18deg); pointer-events: none;
+    animation: v41EnterShine 2.8s ease-in-out infinite;
+  }
+  #screenResult #btnEnterUniv:hover { filter: brightness(1.06); }
+  #screenResult #btnEnterUniv:active { transform: scale(0.985); }
+  #screenResult #btnEnterUniv.hidden { display: none !important; }
+  @keyframes v41EnterPulse {
+    0%, 100% { box-shadow: 0 10px 22px rgba(153, 27, 46, 0.30), 0 0 0 0 rgba(251, 191, 36, 0.55); }
+    50% { box-shadow: 0 12px 26px rgba(153, 27, 46, 0.42), 0 0 0 6px rgba(251, 191, 36, 0); }
+  }
+  @keyframes v41EnterShine {
+    0%, 55% { left: -60%; }
+    85%, 100% { left: 125%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #screenResult #btnEnterUniv { animation: none; }
+    #screenResult #btnEnterUniv::after { animation: none; display: none; }
+  }
+
+  /* v41-03 — 튜토리얼 라이벌 미리 보기: 모달은 보여 주기만 하고 견제 버튼·닫기는 눌리지 않게 */
+  body.tut-rival-demo #rivalModal .rc-act { pointer-events: none; }
+  body.tut-rival-demo #rivalModal .rival-x,
+  body.tut-rival-demo #rivalModal .rival-close-btn { pointer-events: none; opacity: 0.5; }
+
 </style>
 </head>
 <body>
@@ -6120,22 +6197,25 @@ input, textarea, pre, code, .save-code, .reco-url {
     <!-- 4. 채점 결과 · 대학 들어가기 / 재수하기 -->
     <div id="screenResult" class="card hidden">
       <span class="pill pill-sky" id="resultBadge">📊 채점 결과</span>
+      <!-- v41-03 — 상단 2단계 진행 바: 1. 입학 고사 완료 → 2. 입학하기 (본게임 시작) -->
+      <div class="result-steps" id="resultSteps" role="list" aria-label="입학 진행 단계">
+        <span class="rs-step rs-done" role="listitem">1. 입학 고사 완료</span>
+        <span class="rs-arrow" aria-hidden="true">→</span>
+        <span class="rs-step rs-now" role="listitem">2. 입학하기 (본게임 시작)</span>
+      </div>
       <div class="score-hero">
         <div class="score-big" id="scoreBig">0<small>점</small></div>
         <div class="score-univ" id="scoreUniv"></div>
         <p class="score-sub" id="scoreSub"></p>
       </div>
       <div class="admit-list" id="admitList"></div>
-      <!-- v39 — 입학 = 본게임 시작 강조 배너 -->
+      <!-- v41-03 — 입학 = 본게임 시작 강조 배너 (주황 테두리 · 따뜻한 크림/오렌지 박스) -->
       <div class="result-cta" id="resultStartCta">
-        <span class="rc-ic" aria-hidden="true">🎬</span>
-        <span class="rc-body">
-          <b>[입학하기]를 누르면 본격적인 여의도 서바이벌이 시작됩니다!</b>
-          <em>대학생 → 보좌관 → 국회의원 → 대통령, 정치 인생의 첫 장이 열립니다</em>
-        </span>
+        <b class="rc-title">아직 게임이 시작되지 않았어요!</b>
+        <span class="rc-desc">아래 [입학하기] 버튼을 눌러야 20세 새내기부터 대통령까지 이어지는 본게임이 시작됩니다 ↓</span>
       </div>
       <div class="result-actions">
-        <button class="btn-primary" id="btnEnterUniv">🎓 대학 들어가기</button>
+        <button class="btn-primary" id="btnEnterUniv">🎓 입학하기 (본게임 시작) →</button>
         <button class="btn-ghost" id="btnRetake">📚 재수하기</button>
         <button class="btn-ghost hidden" id="btnDowngrade">⬇️ 하향 지원 — 다른 대학 진학</button>
       </div>
@@ -6563,6 +6643,9 @@ input, textarea, pre, code, .save-code, .reco-url {
     <h3 class="modal-title" style="margin:4px 0 6px;">최근 업데이트 내용</h3>
     <p class="modal-text" style="margin-bottom:10px;">그림 화풍을 <b>한국 웹툰·애니메이션 스타일</b>로 통일하고, 플레이어 <b>성별에 맞는 입학·시험·졸업·당선·취임 그림</b>을 새로 넣었습니다. 3학년 <b>동갑 라이벌 첫 대면</b>은 화려한 <b>VS 스플릿 컷신</b>으로 먼저 맞이합니다.</p>
     <ul class="update-list">
+      <li><b>🎓 입학 전 화면 강조</b> — 채점 결과 화면에 <b>1. 입학 고사 완료 → 2. 입학하기 (본게임 시작)</b> 2단계 진행 바와 주황색 «아직 게임이 시작되지 않았어요!» 배너, 버건디·골드 <b>[대학명 입학하기 (본게임 시작)]</b> 버튼이 시선을 확 끌도록 바뀌었습니다.</li>
+      <li><b>🎯 미션은 판마다 새로!</b> — 업적·미션 해금과 「자금 +N 수령하기」가 이번 판 기준으로 동작해, 새 게임을 시작하면 「캠퍼스의 첫발」부터 매 판 새로 깨고 보상을 받습니다.</li>
+      <li><b>⚔️ 튜토리얼 라이벌 미리 보기</b> — 1~2학년 때도 튜토리얼에서만 동갑 라이벌 버튼과 정보 모달을 잠깐 열어 <b>정치적 견제 3종</b>을 보여 주고, 끝나면 원래 잠김 상태로 돌아갑니다. (라이벌은 3학년 총학생회 선거 때부터 본격 해금)</li>
       <li><b>🧥 정당 야구잠바 4당 맞춤</b> — 국민의기둥(빨강)·함께여는당(파랑)·개혁새물결(주황)·녹색민생당(초록) 입당 컷신이 각 당 색 야구잠바로 나오고, 프로필·헤더 잠바도 당 색으로 맞춰집니다.</li>
       <li><b>🪖 입대 챕터 · 📝 대입 시험 새 일러스트</b> — 「입대 — 국방의 의무」 챕터는 위병소·디지털 전투복 일러스트로, 대입 시험은 남/여 학생 일러스트로 새로 맞췄습니다.</li>
       <li><b>🎓 튜토리얼 「정치적 견제」 안내</b> — 라이벌 정보 모달의 매 턴 1회 정치적 견제(정책 선점 · 과거 발언 제보 · 당내 세력 포섭, 후폭풍 주의)를 튜토리얼에서 안내합니다.</li>
@@ -10610,6 +10693,8 @@ input, textarea, pre, code, .save-code, .reco-url {
       voicePlayed: [],
       /* v39 — 업적·미션(퀘스트) 자본 수령 기록 */
       claimedQuests: [],
+      /* v41-03 — 이번 판(state)에서 해금한 미션 목록. 새 게임을 시작하면 캠퍼스의 첫발부터 다시 깬다 */
+      missions: [],
       legis: { gov: 0, opp: 0, posture: null, midtermDone: false },
       deltas: null, specEvents: [],
       scene: 'activity', evId: null, afterOutcome: null, lastOutcome: null,
@@ -10636,6 +10721,9 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (!Array.isArray(s.voicePlayed)) s.voicePlayed = [];
     /* v39 — 퀘스트 수령 기록 호환 */
     if (!Array.isArray(s.claimedQuests)) s.claimedQuests = [];
+    /* v41-03 — 이번 판 미션 해금 기록 호환 (옛 세이브는 현재 상태로 다시 판정한다) */
+    if (!Array.isArray(s.missions)) s.missions = [];
+    s.missions = s.missions.filter(function (id) { return !!missionOf(id); });
     /* v15 — 전문가 트랙·인재영입·커리어 마크 호환 */
     if (typeof s.ngoYears !== 'number') s.ngoYears = 0;
     if (typeof s.ngoExp !== 'number') s.ngoExp = 0;
@@ -10870,7 +10958,11 @@ input, textarea, pre, code, .save-code, .reco-url {
     for (let i = 0; i < MISSIONS.length; i++) if (MISSIONS[i].id === id) return MISSIONS[i];
     return null;
   }
-  function missionDone(id) { return unlockedMissions.indexOf(id) !== -1; }
+  /* v41-03 — 미션 해금은 이번 판(state.missions) 기준. 새 게임을 시작하면 미션은 새로 깬다 */
+  function missionDone(id) {
+    if (state && Array.isArray(state.missions)) return state.missions.indexOf(id) !== -1;
+    return false;
+  }
   function missionStats() {
     let done = 0;
     MISSIONS.forEach(function (m) { if (missionDone(m.id)) done++; });
@@ -10937,21 +11029,28 @@ input, textarea, pre, code, .save-code, .reco-url {
     const st = missionStats();
     if (el) el.textContent = st.done + '/' + st.total;
   }
-  /* 미션 달성 검사 — 새로 해금된 미션 배열 반환 */
+  /* 미션 달성 검사 — 새로 해금된 미션 배열 반환 (이번 판 state.missions 에 기록) */
   function checkMissions() {
     if (!state) return [];
+    if (!Array.isArray(state.missions)) state.missions = [];
     const fresh = [];
     MISSIONS.forEach(function (m) {
-      if (missionDone(m.id)) return;
+      if (state.missions.indexOf(m.id) !== -1) return;
       if (fresh.indexOf(m) !== -1) return;
       let ok = false;
       try { ok = !!m.chk(state); } catch (e) { ok = false; }
-      if (ok) { unlockedMissions.push(m.id); fresh.push(m); }
+      if (ok) {
+        state.missions.push(m.id);
+        fresh.push(m);
+        /* 영구 누적 기록(백업 코드 합치기용)에도 남긴다 */
+        if (unlockedMissions.indexOf(m.id) === -1) unlockedMissions.push(m.id);
+      }
     });
     if (fresh.length) {
       saveMissions();
       fxBadge(fresh.length === 1 ? '🎯 미션 해금 · ' + fresh[0].n : '🎯 미션 ' + fresh.length + '개 해금!', 'gain');
       updateMissionCount();
+      if (typeof saveState === 'function') saveState();
     }
     return fresh;
   }
@@ -14207,7 +14306,10 @@ input, textarea, pre, code, .save-code, .reco-url {
       list.appendChild(div);
     });
     setTicker('[입시속보] ' + pending.name + '님, ' + score + '점 — ' + (adm.admitted ? adm.admitted.name + ' 합격!' : '전형 불합격 · 재수/하향 지원 가능'));
-    $('btnEnterUniv').textContent = '🎬 입학하고 여의도 서바이벌 시작하기';
+    /* v41-03 — 강조 메인 버튼: 「🎓 {대학명} 입학하기 (본게임 시작) →」 */
+    $('btnEnterUniv').textContent = adm.admitted
+      ? '🎓 ' + adm.admitted.name + ' 입학하기 (본게임 시작) →'
+      : '🎓 입학하기 (본게임 시작) →';
     $('btnEnterUniv').classList.toggle('hidden', !adm.admitted);
     const down = $('btnDowngrade');
     if (down) down.classList.toggle('hidden', !!adm.admitted);
@@ -24819,8 +24921,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   const TUT_STEPS = [
     { id: 'stats', tab: 'home', sel: '#statusCard', anchor: '#statsGrid', title: '5가지 능력치와 선택의 대가', body: '지지율·여론·국회인맥·자금·도덕성 — 이 다섯 가지가 당신의 정치 인생을 결정합니다. 어떤 선택이든 올린 쪽의 반대편(도덕성 또는 자금)에는 대가가 따릅니다.', btn: '다음' },
     { id: 'semester', tab: 'home', sel: '#chronicleCard', alt: '#eventCard', anchor: '.cc-pick', title: '학기 활동 선택과 자동 진행', body: '학기 초에 집중 활동 하나를 고르면 학기가 월 단위로 자동 진행됩니다. 총학생회장 선거처럼 중요한 순간엔 멈추고 직접 선택합니다.', btn: '다음' },
-    { id: 'flow', tab: 'home', sel: '#rivalBar', alt: '#statusCard', anchor: '#statsGrid', title: '정당 입당 이후 흐름과 라이벌', body: '졸업하면 정당에 입당해 보좌관·국회의원·장관·대통령으로 올라갑니다. 3학년 총학 선거부터는 동갑 라이벌 한도윤이 나타나, 「라이벌 정보 확인하기」로 정보를 볼 수 있습니다.', btn: '다음' },
-    { id: 'rival-counter', tab: 'home', sel: '#rivalBar', alt: '#statusCard', anchor: '#statsGrid', title: '라이벌 정보 — 매 턴 1회 정치적 견제', body: '「라이벌 정보 확인하기」 모달 아래에서 매 턴 1회 정치적 견제를 쓸 수 있습니다. 📜 정책 선점(자금·국회인맥 — 법안 선점으로 내 지지율 ↑·라이벌 ↓), 🎯 과거 발언 제보(도덕성 — 라이벌 지지율을 크게 견제, 단 몇 턴 뒤 후폭풍 주의!), 🤝 당내 세력 포섭(국회인맥 — 경선·공천 보너스 확보).', btn: '다음' },
+    { id: 'flow', tab: 'home', sel: '#rivalBar', alt: '#statusCard', anchor: '#statsGrid', tutorialRival: true, title: '3학년 총학 선거 — 동갑 라이벌 한도윤', body: '졸업하면 정당에 입당해 보좌관·국회의원·장관·대통령으로 올라갑니다. 아래 강조된 「라이벌 정보 확인하기」 버튼은 3학년 총학생회장 선거부터 등장하는 동갑 라이벌 한도윤의 정보를 보여 줍니다.<br><br>※ 동갑 라이벌 시스템은 3학년 총학생회 선거 때부터 본격 해금됩니다. (지금은 튜토리얼용 미리 보기입니다)', btn: '다음' },
+    { id: 'rival-counter', tab: 'home', sel: '#rivalCounterBox', tutorialRivalModal: true, title: '라이벌 정보 — 매 턴 1회 정치적 견제', body: '「라이벌 정보 확인하기」를 누르면 열리는 이 모달 아래에서 매 턴 1회 정치적 견제를 쓸 수 있습니다. 📜 정책 선점(자금·국회인맥 — 법안 선점으로 내 지지율 ↑·라이벌 ↓), 🎯 과거 발언 제보(도덕성 — 라이벌 지지율을 크게 견제, 단 몇 턴 뒤 후폭풍 주의!), 🤝 당내 세력 포섭(국회인맥 — 경선·공천 보너스 확보).<br><br>※ 동갑 라이벌 시스템은 3학년 총학생회 선거 때부터 본격 해금됩니다. (지금은 튜토리얼용 미리 보기입니다)', btn: '다음' },
     { id: 'specs-tab', sel: '#btnTabSpecs', action: 'tap-specs', title: '스펙 탭을 열어 보세요', body: '아래 「스펙」 탭을 직접 눌러 보세요. 모은 스펙과 아이템 상점이 여기에 있습니다.' },
     { id: 'specs-item', tab: 'specs', sel: '#shopList .shop-item[data-item="it_image"]', action: 'tap-item', title: '아이템을 직접 사용해 보세요', body: '「이미지 트레이닝」은 이번 튜토리얼에서 무료입니다. 「무료 사용」 버튼을 눌러 능력치가 오르는 걸 직접 확인해 보세요.' },
     { id: 'specs-result', tab: 'home', sel: '#statsGrid', alt: '#statusCard', title: '능력치가 실제로 올랐습니다', body: '', dyn: 'item', btn: '다음' },
@@ -24832,6 +24934,68 @@ input, textarea, pre, code, .save-code, .reco-url {
     { id: 'achievements', tab: 'missions', sel: '#btnClaimAll', union: '#tabMissionList .quest-claim', title: '업적·도감 — 미션 보상 수령', body: '미션을 깨면 여기서 자금 보상을 바로 수령할 수 있어요. 「자금 +N 수령하기」로 하나씩, 「모두 수령하기」로 한 번에 받습니다.', btn: '다음' },
     { id: 'tabs', tab: 'home', sel: '#bottomNav', fixed: true, title: '나머지 탭도 둘러보세요', body: '홈 탭에서는 이번 분기 사건을 진행하고, 프로필·스펙·여론·뉴스·업적·도감 탭은 아래 버튼으로 언제든 오갈 수 있습니다.', btn: '튜토리얼 완료' }
   ];
+  /* ---------- v41-03 — 튜토리얼 전용 임시 라이벌 미리 보기 ----------
+     · 3학년 총학 선거 전(1~2학년)에도 라이벌 UI(#rivalBar · #rivalModal)를 미리 보여 준다
+     · 튜토리얼을 벗어나면(다음/이전/건너뛰기/완료) 원래의 미해금 상태로 깨끗이 되돌린다 */
+  let tutRivalTemp = null;
+  function tutorialRivalPreview(needModal) {
+    if (!state) return false;
+    if (!tutRivalTemp) {
+      const r0 = (typeof rivalState === 'function') ? rivalState() : (state.rival || {});
+      let snap = {};
+      try { snap = JSON.parse(JSON.stringify(r0 || {})); } catch (e) { snap = {}; }
+      tutRivalTemp = {
+        snapshot: snap,
+        modalWasOpen: !!($('rivalModal') && $('rivalModal').classList.contains('open'))
+      };
+    }
+    const r = state.rival;
+    if (r && !r.met) {
+      r.met = true;
+      r.style = r.style || (typeof rivalStyleOf === 'function' ? rivalStyleOf() : 'sil');
+      if (!(Number(r.approval) > 0)) r.approval = (typeof rivalSeedApproval === 'function') ? rivalSeedApproval() : 20;
+      r.delta = 0;
+      r.meetTurn = Number(state.turn) || 0;
+      r.lastPlayerAp = Number(state.stats ? state.stats.approval : 0) || 0;
+    }
+    if (typeof renderRivalBar === 'function') { try { renderRivalBar(); } catch (e) { } }
+    const m = $('rivalModal');
+    if (needModal) {
+      if (m) m.classList.add('open');
+      if (typeof renderRivalModal === 'function') { try { renderRivalModal(); } catch (e) { } }
+      if (document.body && document.body.classList) document.body.classList.add('tut-rival-demo');
+      const box = $('rivalCounterBox');
+      if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'center' }); } catch (e) { } }
+    } else {
+      if (m && !(tutRivalTemp && tutRivalTemp.modalWasOpen)) m.classList.remove('open');
+      if (document.body && document.body.classList) document.body.classList.remove('tut-rival-demo');
+    }
+    return true;
+  }
+  function tutorialRivalCleanup() {
+    if (document.body && document.body.classList) document.body.classList.remove('tut-rival-demo');
+    if (!tutRivalTemp) return false;
+    const t = tutRivalTemp;
+    tutRivalTemp = null;
+    if (state) {
+      state.rival = t.snapshot;
+      if (typeof renderRivalBar === 'function') { try { renderRivalBar(); } catch (e) { } }
+    }
+    const m = $('rivalModal');
+    if (m && !t.modalWasOpen) m.classList.remove('open');
+    return true;
+  }
+  function tutorialRivalActive() { return !!tutRivalTemp; }
+  function tutEnsureRivalDemo(s) {
+    if (!tutOn || !s || !state) return;
+    if (s.tutorialRivalModal) {
+      const mm = $('rivalModal');
+      if (!tutRivalTemp || !mm || !mm.classList.contains('open')) tutorialRivalPreview(true);
+    } else if (s.tutorialRival) {
+      if (!tutRivalTemp) tutorialRivalPreview(false);
+    }
+  }
+
   function tutorialRecordItem(id, it, before) {
     if (!tutOn || !it) return;
     const rows = [], brief = [];
@@ -25064,9 +25228,10 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (!tutOn) return;
     const s = TUT_STEPS[tutStep];
     if (!s) return;
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    tutEnsureRivalDemo(s);
     const card = $('tutCard');
     if (!card) return;
-    if (typeof window === 'undefined' || typeof document === 'undefined') return;
     const ch0 = tutChrome();
     let ch = 170;
     try { const cr = card.getBoundingClientRect(); if (cr && cr.height > 30) ch = cr.height; } catch (e) { }
@@ -25082,6 +25247,8 @@ input, textarea, pre, code, .save-code, .reco-url {
     const s = TUT_STEPS[tutStep];
     if (!s) return;
     if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    /* v41-03 — 라이벌 미리 보기 단계: 닫혀 버린 모달·버튼을 다시 켜 둔다 */
+    tutEnsureRivalDemo(s);
     const card = $('tutCard');
     if (!card) return;
     const ch0 = tutChrome();
@@ -25148,6 +25315,10 @@ input, textarea, pre, code, .save-code, .reco-url {
     if (!s) { tutorialFinish(false); return ''; }
     /* 1) 단계에 맞는 탭으로 먼저 전환 (DOM 렌더 완료) */
     if (s.tab) tutSwitchTab(s.tab);
+    /* v41-03 — 라이벌 단계: 미해금 상태여도 튜토리얼용 임시 라이벌을 켜서 보여 주고,
+       다른 단계로 넘어가면 임시 라이벌과 모달을 원래 상태로 되돌린다 */
+    if (s.tutorialRival || s.tutorialRivalModal) tutorialRivalPreview(!!s.tutorialRivalModal);
+    else tutorialRivalCleanup();
     ov.classList.remove('hidden');
     ov.classList.add('on');
     const card = $('tutCard');
@@ -25230,6 +25401,8 @@ input, textarea, pre, code, .save-code, .reco-url {
   function tutorialFinish(skipped) {
     tutOn = false; tutorialPending = false;
     tutClearTimers();
+    /* v41-03 — 튜토리얼 종료·건너뛰기: 임시 라이벌과 라이벌 모달을 원래 미해금 상태로 복구 */
+    tutorialRivalCleanup();
     const ov = $('tutOverlay');
     if (ov) { ov.classList.add('hidden'); ov.classList.remove('on'); }
     const spot = $('tutSpot'); if (spot) spot.style.display = 'none';
@@ -27916,6 +28089,9 @@ input, textarea, pre, code, .save-code, .reco-url {
     tutorialStepIndex: tutorialStepIndex,
     tutorialPaint: tutorialPaint,
     tutorialFreeItemId: tutorialFreeItemId,
+    tutorialRivalPreview: tutorialRivalPreview,
+    tutorialRivalCleanup: tutorialRivalCleanup,
+    tutorialRivalActive: tutorialRivalActive,
     TUT_STEPS: function () { return TUT_STEPS; },
     /* ---- v40: 라이벌 정치 경쟁 풀 패키지 ---- */
     rivalPost: rivalPost,
